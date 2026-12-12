@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "p_a67e2286b773",
+    "doi": "10.1103/65qp-7psc",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-11",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 9.5,
+    "impactScore": 8.5,
+    "ramanRole": "experimental",
+    "materialFormula": "CrOCl, VOCl",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "二维材料拉曼光谱",
+      "声子与电子-声子耦合",
+      "拉曼光谱新技术与仪器方法"
+    ],
+    "ramanKeywords": [
+      "Angle-resolved polarized Raman",
+      "Symmetry-forbidden phonons",
+      "Edge-plane Raman",
+      "Raman selection rules",
+      "Raman tensor",
+      "CrOCl",
+      "VOCl"
+    ],
+    "titleEn": "Detection of symmetry-forbidden Raman-active phonons at the edge plane of layered crystals",
+    "titleZh": "层状晶体边缘平面对称禁戒拉曼活性声子的探测",
+    "authors": "Soumik Das, et al., Subhadeep Datta*",
+    "firstAuthors": [
+      {
+        "name": "Soumik Das",
+        "affiliation": "需全文确认（通常为首位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Subhadeep Datta",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文专门针对范德华层状材料拉曼散射选择定则与边缘探测进行了深入实验与理论解析，拉曼光谱是论文绝对的核心实验与物理研究手段。"
+  },
+  {
+    "id": "p_ea1bf02ea3ce",
+    "doi": "10.1002/jrs.70246",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-09",
+    "pubStatus": "Early View",
+    "journal": "Journal of Raman Spectroscopy",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 8.5,
+    "impactScore": 7.2,
+    "ramanRole": "theoretical",
+    "materialFormula": "Biological samples / SERS substrate",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "SERS与TERS",
+      "拉曼光谱新技术与仪器方法"
+    ],
+    "ramanKeywords": [
+      "Surface-enhanced Raman scattering",
+      "SERS",
+      "Variable selection",
+      "Partial least squares",
+      "Random forest",
+      "Chemometrics"
+    ],
+    "titleEn": "Evaluation of Partial Least Squares– and Random Forest–Based Variable Selection Methods for Classification of Surface‐Enhanced Raman Scattering Data",
+    "titleZh": "基于偏最小二乘与随机森林变量选择方法在表面增强拉曼散射数据分类中的评估",
+    "authors": "Florian Gärber, et al., Stephan Seifert*",
+    "firstAuthors": [
+      {
+        "name": "Florian Gärber",
+        "affiliation": "Universität Hamburg; Humboldt-Universität zu Berlin",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Stephan Seifert",
+        "affiliation": "Universität Hamburg"
+      }
+    ],
+    "reason": "本文建立了专门针对SERS数据特性的模拟与变量选择评估框架，系统解构了SERS光谱分类中的特征拉曼峰提取问题，属于拉曼光谱数据处理与新技术方法方向的深入理论计算研究。"
+  },
+  {
+    "id": "p_5aab6d142c70",
+    "doi": "10.1038/s41567-026-03536-5",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-08",
+    "pubStatus": "在线发表",
+    "journal": "Nature Physics",
+    "journalGroup": "Nature / npj 系列",
+    "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+    "ramanScore": 4.0,
+    "impactScore": 9.8,
+    "ramanRole": "mention",
+    "materialFormula": "Bilayer MoS<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "激子绝缘体"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Interlayer exciton",
+      "Rydberg series",
+      "Bilayer MoS2",
+      "Exciton hybridization",
+      "Stark effect"
+    ],
+    "titleEn": "Hybridization-brightened interlayer 2p exciton state in bilayer MoS2",
+    "titleZh": "双层 MoS2 中杂化点亮的层间 2p 激子态",
+    "authors": "Soonyoung Cha, et al., Yia‐Chung Chang*, Nathaniel M. Gabor*, Chun Hung Lui*",
+    "firstAuthors": [
+      {
+        "name": "Soonyoung Cha",
+        "affiliation": "University of California, Riverside",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yia‐Chung Chang",
+        "affiliation": "University of California, Riverside"
+      },
+      {
+        "name": "Nathaniel M. Gabor",
+        "affiliation": "University of California, Riverside"
+      },
+      {
+        "name": "Chun Hung Lui",
+        "affiliation": "University of California, Riverside"
+      }
+    ],
+    "reason": "文章发表于 Nature Physics，重点解析二维半导体中的层间激子里德堡态与电场杂化机制，不涉及拉曼光谱分析。"
+  },
+  {
+    "id": "p_2c493ecaed91",
+    "doi": "10.1038/s41567-026-03457-3",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-08",
+    "pubStatus": "在线发表",
+    "journal": "Nature Physics",
+    "journalGroup": "Nature / npj 系列",
+    "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+    "ramanScore": 3.0,
+    "impactScore": 9.5,
+    "ramanRole": "mention",
+    "materialFormula": "Graphene",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "超导",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Dual flat-band surface states in thick rhombohedral graphene",
+    "titleZh": "厚层菱方石墨烯中的双重平带表面态",
+    "authors": "Yi Guo, et al., Andrea F. Young*",
+    "firstAuthors": [
+      {
+        "name": "Yi Guo",
+        "affiliation": "University of California, Santa Barbara",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Andrea F. Young",
+        "affiliation": "University of California, Santa Barbara"
+      }
+    ],
+    "reason": "本文研究厚层菱方石墨烯中的双重平带表面态，属于强关联与二维材料前沿，由于未涉及拉曼光谱表征，分类为mention，Raman分数为3.0分。"
+  },
+  {
+    "id": "p_7699dc6a973b",
+    "doi": "10.1103/nbwq-sx6g",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-09",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review Letters",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 3.0,
+    "impactScore": 9.3,
+    "ramanRole": "mention",
+    "materialFormula": "Bi<sub>2</sub>Se<sub>3</sub>",
+    "cmpCategories": [
+      "拓扑物态",
+      "超导",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Hydrostatic pressure",
+      "Topological insulator",
+      "Superconductivity",
+      "Bi2Se3"
+    ],
+    "titleEn": "Hydrostatic Pressure-Induced Superconductivity in the Topological Phase of Bi2Se3",
+    "titleZh": "静水压诱导拓扑相 Bi2Se3 中的超导性",
+    "authors": "Qunfei Zheng, et al., Jinlong Zhu*, Ying Liu*",
+    "firstAuthors": [
+      {
+        "name": "Qunfei Zheng",
+        "affiliation": "Southern University of Science and Technology",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Jinlong Zhu",
+        "affiliation": "Southern University of Science and Technology, Quantum Science Center of Guangdong-Hong Kong-Macao Greater Bay Area · 需全文确认（通常为末位作者）"
+      },
+      {
+        "name": "Ying Liu",
+        "affiliation": "Southern University of Science and Technology, Quantum Science Center of Guangdong-Hong Kong-Macao Greater Bay Area · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文聚焦高压下的拓扑超导与结构相变，属于高质量凝聚态物理前沿文献，但未涉及拉曼光谱深度应用。"
+  },
+  {
+    "id": "p_f782a9cd819e",
+    "doi": "10.1103/n2jv-x8j7",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-08",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review X",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 3.0,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "MoTe<sub>2</sub>/WSe<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "莫尔超晶格",
+      "激子绝缘体"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Destructive Interference of Second Harmonic Generation in AA-Stacked MoTe2/WSe2",
+    "titleZh": "AA堆垛MoTe2/WSe2异质双层中二次谐波发生的相消干涉",
+    "authors": "Yiduo Wang†, Yao Lu†, et al., Yang Xu*",
+    "firstAuthors": [
+      {
+        "name": "Yiduo Wang",
+        "affiliation": "Chinese Academy of Sciences, Institute of Physics",
+        "coFirst": true
+      },
+      {
+        "name": "Yao Lu",
+        "affiliation": "Xiamen University",
+        "coFirst": true
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yang Xu",
+        "affiliation": "Chinese Academy of Sciences, Institute of Physics (需全文确认) · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文属于非线性光学光谱（SHG）与电子显微学前沿研究，虽然同属于非破坏性光学表征，但非拉曼散射过程，无拉曼峰或拉曼张量分析，故 ramanRole 设为 mention，ramanScore 设为 3.0。"
+  },
+  {
+    "id": "p_a88301709d71",
+    "doi": "10.1103/s4xx-lpx7",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-07",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "ScV<sub>6</sub>Sn<sub>6</sub>",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "电荷密度波"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Photoinduced dynamic phonon behaviors in three-dimensional kagome ${\\mathrm{ScV}}_{6}{\\mathrm{Sn}}_{6}$",
+    "titleZh": "三维 Kagome 材料 ${\\mathrm{ScV}}_{6}{\\mathrm{Sn}}_{6}$ 中光诱导的动态声子行为",
+    "authors": "Wei Wang, et al., Jing Tao*",
+    "firstAuthors": [
+      {
+        "name": "Wei Wang",
+        "affiliation": "University of Science and Technology of China",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Jing Tao",
+        "affiliation": "University of Science and Technology of China (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "论文涉及极度前沿的声子动力学与非平衡态物理，但主要实验方法为超快电子散射，非拉曼散射实验或理论计算，因此判定为mention。"
+  },
+  {
+    "id": "p_b6e259522286",
+    "doi": "10.1103/r4xl-j3fx",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-07",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "FPU-β Lattice",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Phonon dynamics"
+    ],
+    "titleEn": "Thermal bath preserving intrinsic phonon dynamics in crystalline lattices",
+    "titleZh": "保持晶体点阵本征声子动力学的热浴方法",
+    "authors": "Javier Cristín, et al., Albert Beardo*",
+    "firstAuthors": [
+      {
+        "name": "Javier Cristín",
+        "affiliation": "Universitat Autònoma de Barcelona",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Albert Beardo",
+        "affiliation": "Universitat Autònoma de Barcelona（需全文确认） · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "研究核心为理论分子动力学方法学突破，未涉及拉曼张量、散射截面或光谱分析。"
+  },
+  {
+    "id": "p_d432bcadeb67",
+    "doi": "10.1103/1rvt-4vgs",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-08",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review Letters",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 2.5,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "Twisted Kagome Bilayers",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Twisted Kagome Bilayers: High-Order Van Hove Singularities, Sublattice Interference, Magic Angles, and Possible Topology",
+    "titleZh": "转角Kagome双层体系：高阶范霍夫奇异性、子晶格干涉、魔角与潜在拓扑",
+    "authors": "David T. S. Perkins, Joseph J. Betouras*",
+    "firstAuthors": [
+      {
+        "name": "David T. S. Perkins",
+        "affiliation": "Loughborough University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Joseph J. Betouras",
+        "affiliation": "Loughborough University · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章探讨转角Kagome双层的魔角、高阶范霍夫奇异性与拓扑能带结构，未涉及拉曼光谱，故分类为mention，Raman得分为2.5分。"
+  },
+  {
+    "id": "p_619c0d69b89a",
+    "doi": "10.1103/31c3-873d",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-10",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review Materials",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 2.5,
+    "impactScore": 6.8,
+    "ramanRole": "mention",
+    "materialFormula": "α-MnTe",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Growth of altermagnetic α-MnTe films: Substrate variation and surface modification",
+    "titleZh": "交替磁体 α-MnTe 薄膜的生长：衬底变化与表面修饰",
+    "authors": "M. Dittmar, et al., M. Ünzelmann*",
+    "firstAuthors": [
+      {
+        "name": "M. Dittmar",
+        "affiliation": "University of Würzburg",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "M. Ünzelmann",
+        "affiliation": "University of Würzburg"
+      }
+    ],
+    "reason": "高质量材料生长论文，由于未在摘要中呈现拉曼光谱实验或解析，拉曼角色归类为 mention。"
+  },
+  {
+    "id": "p_a1767316aaa3",
+    "doi": "10.1038/s41567-026-03545-4",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-08",
+    "pubStatus": "在线发表",
+    "journal": "Nature Physics",
+    "journalGroup": "Nature / npj 系列",
+    "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+    "ramanScore": 2.0,
+    "impactScore": 9.5,
+    "ramanRole": "mention",
+    "materialFormula": "r-C",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "超导",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Surface affairs in rhombohedral graphene",
+    "titleZh": "菱形堆垛石墨烯的表面电子态行为",
+    "authors": "Yves H. Kwan*",
+    "firstAuthors": [
+      {
+        "name": "Yves H. Kwan",
+        "affiliation": "The University of Texas at Dallas",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yves H. Kwan",
+        "affiliation": "The University of Texas at Dallas"
+      }
+    ],
+    "reason": "文章为 Nature Physics 的 News & Views 亮点评论文章，讨论了菱形堆垛石墨烯表面态超导与磁性的实验突破，未涉及拉曼光谱测试或计算，划分为 mention，ramanScore 给 2.0。"
+  },
+  {
+    "id": "p_ca15651050cb",
+    "doi": "10.1103/9fgl-n9b7",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-09",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review Letters",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 2.0,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "J-aggregate organic thin film",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Unconventional Strong-to-Weak Coupling Transition of an Organic Exciton Mirror in a Microcavity",
+    "titleZh": "微腔中有机激子镜非常规的强-弱耦合转变",
+    "authors": "Christoph Bennenhei, et al., Christian Schneider*",
+    "firstAuthors": [
+      {
+        "name": "Christoph Bennenhei",
+        "affiliation": "Carl von Ossietzky Universität Oldenburg",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Christian Schneider",
+        "affiliation": "Carl von Ossietzky Universität Oldenburg (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "光子-激子极化激元前沿物理研究，未涉及拉曼散射光谱数据，判定为 mention。"
+  },
+  {
+    "id": "p_e97bf83124c9",
+    "doi": "10.1103/ldw6-pr9r",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-08",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Mn<sub>3</sub>Si<sub>2</sub>Te<sub>6</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Strain tuning of orbital-driven giant magnetoresistance in the van der Waals ferrimagnet ${\\mathrm{Mn}}_{3}{\\mathrm{Si}}_{2}{\\mathrm{Te}}_{6}$",
+    "titleZh": "范德华亚铁磁体 Mn<sub>3</sub>Si<sub>2</sub>Te<sub>6</sub> 中轨道驱动庞磁电阻的应变调控",
+    "authors": "Abdul Ahad, et al., Toshiya Ideue*",
+    "firstAuthors": [
+      {
+        "name": "Abdul Ahad",
+        "affiliation": "The University of Tokyo",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Toshiya Ideue",
+        "affiliation": "The University of Tokyo（需全文确认） · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章核心聚焦于应变工程对手性轨道电流及庞磁电阻的调制，未包含拉曼光谱数据。"
+  },
+  {
+    "id": "p_2bfccea8b268",
+    "doi": "10.1103/q39f-b32w",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-10",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "HoTe<sub>3</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "电荷密度波",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Stripe antiferromagnetism in the van der Waals metal ${\\mathrm{HoTe}}_{3}$ decoupled from charge density wave order",
+    "titleZh": "范德华金属 ${\\mathrm{HoTe}}_{3}$ 中与电荷密度波序解耦的条纹反铁磁性",
+    "authors": "Weiyi Yun, et al., Max Hirschberger*",
+    "firstAuthors": [
+      {
+        "name": "Weiyi Yun",
+        "affiliation": "The University of Tokyo",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Max Hirschberger",
+        "affiliation": "RIKEN Center for Emergent Matter Science; The University of Tokyo (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "本文聚焦于中子衍射探讨范德华层状材料的磁结构，完全未开展拉曼表征或理论计算，故判定为mention。"
+  },
+  {
+    "id": "p_d83be649ca67",
+    "doi": "10.1103/c9dl-s57t",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-10",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "C",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Tunable topological narrow bands in twisted bilayer-trilayer graphene",
+    "titleZh": "转角双层-三层石墨烯中可调控的拓扑窄带",
+    "authors": "Dong Wang, et al., Shengjun Yuan*",
+    "firstAuthors": [
+      {
+        "name": "Dong Wang",
+        "affiliation": "Wuhan University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Shengjun Yuan",
+        "affiliation": "Wuhan University; Wuhan Institute of Quantum Technology (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "文章属于莫尔超晶格与拓扑物态方向的高水平理论物理研究，但全文未开展拉曼实验或理论拉曼张量计算，故分类为mention。"
+  },
+  {
+    "id": "p_50c8644f022d",
+    "doi": "10.1103/th22-7ycv",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-10",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.4,
+    "ramanRole": "mention",
+    "materialFormula": "Graphene",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "拓扑物态",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Skyrmion excitations in the ν=−1 quantum Hall state in monolayer graphene",
+    "titleZh": "单层石墨烯 ν=−1 量子霍尔态中的斯开米子激发",
+    "authors": "Jincheng An, et al., Ganpathy N. Murthy*",
+    "firstAuthors": [
+      {
+        "name": "Jincheng An",
+        "affiliation": "Shandong Normal University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Ganpathy N. Murthy",
+        "affiliation": "University of Kentucky (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "文章聚焦于单层石墨烯量子霍尔态下的Skyrmion拓扑激发与SU(4)自旋-谷结构，属于二维材料与拓扑磁性理论研究。"
+  },
+  {
+    "id": "p_af509525819d",
+    "doi": "10.1103/trrv-6mhy",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-07",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.1,
+    "ramanRole": "mention",
+    "materialFormula": "石墨烯纳米带",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Floquet superlattices and edge states in graphene nanoribbon",
+    "titleZh": "石墨烯纳米带中的Floquet超晶格与边缘态",
+    "authors": "Siam Sarower, et al., Mahmoud M. Asmar*",
+    "firstAuthors": [
+      {
+        "name": "Siam Sarower",
+        "affiliation": "Kennesaw State University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Mahmoud M. Asmar",
+        "affiliation": "Kennesaw State University (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "文章重点关注强光-物质相互作用驱动下的Floquet能带工程与谷分辨边缘态调控，未开展拉曼光谱相关研究，故ramanRole设为mention，拉曼得分较低，拉曼细分专题置空。"
+  },
+  {
+    "id": "p_d8d0efc9a903",
+    "doi": "10.1103/vc5h-sqhr",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-11",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "1D Quasiperiodic Moiré System",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "电荷密度波"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Ground state and excitations of quasiperiodic one-dimensional narrow-band moiré systems: A mean-field approach",
+    "titleZh": "准周期一维窄带莫尔体系的基态与激发：平均场方法",
+    "authors": "Nicolau Sobrosa, et al., Bruno Amorim*",
+    "firstAuthors": [
+      {
+        "name": "Nicolau Sobrosa",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Bruno Amorim",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文关注准周期莫尔体系的CDW相变与激发谱理论，不涉及拉曼光谱，标记为mention，Raman分数为2.0分。"
+  },
+  {
+    "id": "p_d88a8deca29f",
+    "doi": "10.1103/rm4r-hz92",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-11",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "Fe<sub>3</sub>Si, Fe<sub>3</sub>Ge, Fe<sub>3</sub>Sn",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Evolution of crossing bands and Berry-phase driven transport in polystructural ${\\mathrm{Fe}}_{3}X$ magnets $(X=\\mathrm{Si}, \\mathrm{Ge}, \\.Sn})$",
+    "titleZh": "多结构Fe<sub>3</sub>X磁体（X = Si, Ge, Sn）中交叠能带演化与贝里相位驱动的输运研究",
+    "authors": "Yibo Wang, et al., Enke Liu*",
+    "firstAuthors": [
+      {
+        "name": "Yibo Wang",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Enke Liu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章探讨Fe3X磁体中能带交叉演化与反常霍尔效应，属于磁性拓扑材料理论研究，无拉曼内容，分类为mention，Raman得分为2.0分。"
+  },
+  {
+    "id": "p_799f19d9765d",
+    "doi": "10.1103/kyc4-s1yx",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-09",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review X",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.5,
+    "impactScore": 9.6,
+    "ramanRole": "mention",
+    "materialFormula": "Rhombohedral Graphene",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Rhombohedral graphene",
+      "Skyrmion lattice",
+      "Chern insulator",
+      "Collective excitations"
+    ],
+    "titleEn": "Ideal Limit of Rhombohedral Graphene: Dynamical Skyrmion Lattices and Their Excitations",
+    "titleZh": "菱方石墨烯的理想极限：动态斯天明子晶格及其激发",
+    "authors": "Tixuan Tan, et al., Trithep Devakul*",
+    "firstAuthors": [
+      {
+        "name": "Tixuan Tan",
+        "affiliation": "Stanford University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Trithep Devakul",
+        "affiliation": "Stanford University · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文为 PRX 发表的高水平纯理论凝聚态文献，聚焦强关联陈绝缘体与动态斯天明子晶格，不涉及拉曼光谱。"
+  },
+  {
+    "id": "p_108e290c4159",
+    "doi": "10.1103/ryfm-yr5m",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-07",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "K-Γ-Γ′ Model",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Field-selected seven-site topological magnons in a classical frustrated triangular-lattice $K\\text{−}\\mathrm{Γ}\\text{−}{\\mathrm{Γ}}^{′}$ magnet",
+    "titleZh": "磁场选择的经典受阻三角晶格 K-Γ-Γ′ 磁体中的七位点拓扑磁振子",
+    "authors": "Bin Xi, et al., Yafang Xu*",
+    "firstAuthors": [
+      {
+        "name": "Bin Xi",
+        "affiliation": "Yangzhou University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yafang Xu",
+        "affiliation": "Yangzhou University（需全文确认） · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文工作纯属理论磁学与自旋波拓扑计算，未涉及拉曼光谱学相关内容。"
+  },
+  {
+    "id": "p_8dd3215f4bea",
+    "doi": "10.1103/25bn-x6hh",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-10",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "一维自旋链",
+    "cmpCategories": [
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Pauli spectrum and stabilizer Rényi entropy in gapless symmetry-protected topological phases",
+    "titleZh": "无隙对称保护拓扑相中的泡利谱与稳定者雷尼熵",
+    "authors": "Ying-Lin Li, Po-Yao Chang*",
+    "firstAuthors": [
+      {
+        "name": "Ying-Lin Li",
+        "affiliation": "National Tsing Hua University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Po-Yao Chang",
+        "affiliation": "National Tsing Hua University (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "文章探讨一维无隙对称保护拓扑相的泡利谱与非稳定度表征，属于拓扑物态理论研究，未涉及拉曼光谱。"
+  },
+  {
+    "id": "p_86d0eb8d7cba",
+    "doi": "10.1103/4vsw-pcsm",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-10",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.5,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "Kekulé-lattice",
+    "cmpCategories": [
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Alternative ν+ν picture of bosonic fractional Chern insulators at high filling factors in multiple flat-band systems",
+    "titleZh": "多平带体系高填充数下玻色分数量子陈绝缘体的替代ν+ν图像",
+    "authors": "Licheng Wang, et al., Yuan Zhou*",
+    "firstAuthors": [
+      {
+        "name": "Licheng Wang",
+        "affiliation": "National Laboratory of Solid State Microstructures, Nanjing University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yuan Zhou",
+        "affiliation": "National Laboratory of Solid State Microstructures, Nanjing University (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "本文属于凝聚态拓扑物态理论前沿研究，未包含拉曼光谱相关内容，按规范归类为非拉曼研究（ramanRole 为 mention），分值给定 1.5。"
+  },
+  {
+    "id": "p_d7fc855ba80d",
+    "doi": "10.1103/cj76-jc8c",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-10",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.5,
+    "impactScore": 7.6,
+    "ramanRole": "mention",
+    "materialFormula": "Altermagnetic multilayers",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Floquet-induced higher-order topological phase transitions in altermagnetic multilayers",
+    "titleZh": "交替磁多层膜中 Floquet 诱导的高阶拓扑相变",
+    "authors": "Cheng-Ming Miao, et al., Qing-Feng Sun*",
+    "firstAuthors": [
+      {
+        "name": "Cheng-Ming Miao",
+        "affiliation": "Peking University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Qing-Feng Sun",
+        "affiliation": "Peking University (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "本文聚焦交替磁性与 Floquet 高阶拓扑的理论拟合，未包含拉曼光谱相关表征或计算，标记为 mention。"
+  },
+  {
+    "id": "p_36e536c34cff",
+    "doi": "10.1103/x7xc-1m98",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-08",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.5,
+    "impactScore": 7.2,
+    "ramanRole": "mention",
+    "materialFormula": "BN-ZGNR",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Built-in electric field modulation of spontaneous magnetism and thermospin transport in boron-nitrogen–doped zigzag graphene nanoribbons",
+    "titleZh": "硼氮掺杂锯齿形石墨烯纳米带中内建电场对自发磁性与热自旋输运的调制",
+    "authors": "Ma Luo*, et al.",
+    "firstAuthors": [
+      {
+        "name": "Ma Luo",
+        "affiliation": "Guangdong Polytechnic Normal University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Ma Luo",
+        "affiliation": "Guangdong Polytechnic Normal University (需全文确认) · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文专注于 BN 掺杂石墨烯纳米带的自旋热电（Spin-Caloritronics）与电子结构第一性原理计算，无拉曼计算与实验，判定为 mention，ramanScore 设为 1.5。"
+  },
+  {
+    "id": "p_02c161f28ec8",
+    "doi": "10.1103/4zmd-tdwg",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-08",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "Hofstadter Model",
+    "cmpCategories": [
+      "拓扑物态",
+      "电荷密度波"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Discrete shift and polarization from response to symmetry defects in interacting topological phases",
+    "titleZh": "相互作用拓扑相中对对称性缺陷响应的离散位移与极化",
+    "authors": "Lu Zhang, et al., Xue-Yang Song*",
+    "firstAuthors": [
+      {
+        "name": "Lu Zhang",
+        "affiliation": "Hong Kong University of Science and Technology",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Xue-Yang Song",
+        "affiliation": "Hong Kong University of Science and Technology（需全文确认） · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文重点关注强关联体系中的拓扑不变量与结晶对称性缺陷响应，未涉及拉曼散射或光谱学表征。"
+  },
+  {
+    "id": "p_6d89b1a70acd",
+    "doi": "10.1103/b6w8-hx9l",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-09",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 7.5,
+    "ramanRole": "mention",
+    "materialFormula": "C",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Static and ensemble-dependent thermodynamics of the strain-induced parity anomaly in gapped graphene",
+    "titleZh": "带隙石墨烯中应变诱导宇称异常的静态与系综依赖热力学",
+    "authors": "Ara Sedrakyan, Klaus Ziegler*",
+    "firstAuthors": [
+      {
+        "name": "Ara Sedrakyan",
+        "affiliation": "A. Alikhanyan National Laboratory",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Klaus Ziegler",
+        "affiliation": "University of Augsburg / New York City College of Technology (需全文确认) · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文属于凝聚态理论研究，探讨带隙石墨烯的应变工程与宇称异常热力学，无拉曼实验或拉曼理论计算，故判定 ramanRole 为 mention，ramanScore 为 1.0，ramanCategories 置空。"
+  }
+]

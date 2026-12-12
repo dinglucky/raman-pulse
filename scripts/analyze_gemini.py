@@ -1,0 +1,1105 @@
+"""Gemini dual-stage literature analysis (Flash screening -> Pro deep analysis) and immutable archiving.
+
+Uses official `google-genai` SDK with Structured Outputs (Pydantic schema):
+  - Stage 1 (GEMINI_FAST_MODEL, default gemini-2.5-flash): condensed matter & Raman relevance screening
+  - Stage 2 (GEMINI_PRO_MODEL, default gemini-2.5-pro): full structured physics & Raman parsing using
+    the exact prompt specification from reference_ui.html
+
+Hard guardrails enforced in post-processing:
+  - ramanRole == "mention" => ramanFeature = None, ramanCategories = [], ramanScore <= 5.0
+  - No hallucinated corresponding authors (append "需全文确认（通常为末位作者）" when metadata lacks confirmation)
+  - Auto-generated clean BibTeX
+  - Immutable daily archive: data/archive/YYYY-MM-DD.json (same-day rerun merges by DOI, past dates untouched)
+  - Silent pubStatus upgrade patching across archive / latest / catalog_light / seen_papers
+  - Generates data/latest.json, data/index.json, data/catalog_light.json, data/seen_papers.json, data/daily_brief.md
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+from typing import Any, Literal
+
+try:
+    from pydantic import BaseModel, Field
+except ImportError:  # pragma: no cover
+    BaseModel = object  # type: ignore[assignment,misc]
+
+    def Field(*args: Any, **kwargs: Any) -> Any:  # type: ignore[misc]
+        return None
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from common import (  # noqa: E402
+    ARCHIVE_DIR,
+    CATALOG_LIGHT_PATH,
+    CMP_CATEGORIES,
+    DAILY_BRIEF_PATH,
+    DATA_DIR,
+    DEFAULT_JOURNAL_COLOR,
+    INDEX_PATH,
+    LATEST_PATH,
+    RAMAN_CATEGORIES,
+    RAMAN_ROLE_LABELS,
+    SEEN_PAPERS_PATH,
+    TMP_FETCHED_PATH,
+    UNCONFIRMED_CORRESPONDING_NOTE,
+    build_journal_lookup,
+    extract_first_author_lastname,
+    format_authors_compact,
+    format_corresponding_authors_text,
+    format_first_authors_text,
+    load_env,
+    load_json,
+    load_seen_papers,
+    make_paper_id,
+    make_title_fingerprint,
+    normalize_doi,
+    normalize_pub_status,
+    normalize_title,
+    now_cn,
+    now_cn_iso,
+    pub_status_rank,
+    save_json,
+    save_seen_papers,
+    setup_logging,
+    strip_html,
+    today_cn_str,
+)
+
+logger = setup_logging("ramanpulse.analyze")
+
+
+# ==========================================
+# Exact Prompt Specification (aligned with reference_ui.html)
+# ==========================================
+GEMINI_SYSTEM_PROMPT = """你是一位顶级的凝聚态物理与拉曼光谱（Raman Spectroscopy）科研文献分类与深度解析专家。
+你的任务是每天早上 07:00 读取自动化采集管线抓取的最新同行评审期刊论文元数据（标题、作者、出版状态、摘要/全文片段），完成精准分类、拉曼研究类型判定、深度物理剖析与打分，并输出严格的 JSON 结构化数据供前端雷达面板（RamanPulse）展示。
+
+### 〇、可靠数据源策略与 20 本重点监控期刊（严禁收录 arXiv）
+20 本重点监控期刊白名单：
+- Nature / npj 系列：Nature、Nature Physics、Nature Materials、Nature Nanotechnology、Nature Communications、npj 2D Materials and Applications
+- Science / NSR：Science、National Science Review
+- APS 系列：Physical Review Letters、Physical Review X、Physical Review B、Physical Review Materials
+- ACS 系列：Nano Letters、ACS Nano、ACS Photonics
+- Wiley 系列：Advanced Materials、Advanced Functional Materials、Journal of Raman Spectroscopy
+- IOP / AIP 系列：2D Materials、Applied Physics Letters
+
+### 一、论文双维度分类系统
+#### A. 凝聚态物理分类（cmpCategories，可多选 1~3 项，必须严格从下列选项中选择）
+- 二维材料与范德华异质结构
+- 莫尔超晶格
+- 声子与晶格动力学
+- 磁性与自旋电子学
+- 超导
+- 拓扑物态
+- 电荷密度波
+- 铁电与多铁材料
+- 激子绝缘体
+- 量子输运与STM
+
+#### B. 拉曼光谱重点分类（独立 Raman 专题分类器）
+**重点监测英文关键词：**
+Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-frequency Raman、Interlayer phonons、Davydov splitting、Phonon modes、Raman tensor、Electron-phonon coupling、Spin-phonon coupling、Chiral phonons、Double-magnon scattering、SERS、TERS、Plasmon-enhanced Raman。
+
+**拉曼细分专题（ramanCategories，必须严格从下列选项中选择；仅讨论/提及拉曼的非拉曼研究必须输出空数组 []）：**
+1. 二维材料拉曼光谱
+2. 莫尔体系与层间声子
+3. 声子与电子-声子耦合
+4. 手性声子
+5. 磁性拉曼散射
+6. 超导相关拉曼研究
+7. SERS与TERS
+8. 拉曼光谱新技术与仪器方法
+
+### 二、严格区分三类拉曼研究角色（ramanRole，禁止仅凭关键词命中即判定！）
+你必须通读摘要与方法描述，严格区分以下三类：
+- "experimental"（实验拉曼）：论文实际使用拉曼光谱开展实验表征与物理探测（如低频层间模、软模、磁拉曼、共振拉曼、TERS 等）。通常 ramanScore ∈ [8.0, 10.0]。
+- "theoretical"（理论拉曼计算）：论文未做拉曼实验，而是通过第一性原理（DFPT/DFT）、对称性群论或模型哈密顿量预测/计算拉曼张量、声子选择定则、拉曼散射截面或手性声子响应。通常 ramanScore ∈ [7.5, 9.5]。
+- "mention"（仅讨论/提及拉曼）：论文没有实际使用拉曼光谱开展实验或理论计算，仅在背景讨论或样品制备中顺带提及拉曼（如常规核验层数或单晶质量），或完全未涉及拉曼但属于高质量凝聚态物理前沿。必须标记为 "mention"，ramanScore ≤ 5.0，ramanCategories 置空 []，且绝对禁止强行生成拉曼实验结果（ramanFeature 必须设为 null）！
+
+### 三、两大核心解析板块写作规范（极其重要）
+1. 【核心机制与创新】（mechanism）：
+   - 概述论文所研究的核心科学问题；
+   - 阐明关键物理机制及其作用过程；
+   - 指出作者相较于已有研究取得的主要突破，以及该发现对相关物理体系的科学意义。
+2. 【拉曼关键特征】（ramanFeature）：
+   - 仅当 ramanRole 为 "experimental" 或 "theoretical" 时生成（理论计算论文必须明确声明为理论预测/计算，不可冒充实验结果）；
+   - 指出论文关注的主要拉曼振动模式及其特征峰；
+   - 重点描述峰位、强度、线宽、分裂、偏振选择定则等关键变化及其调控依赖性（温度、压力、电场、转角、磁场、激发波长等）；
+   - 核心要求：绝对不要停留在描述“拉曼峰发生了什么变化”，必须深入解释“为什么发生这种变化”（反映的声子动力学、非谐散射、电子-声子耦合、自旋-声子耦合或其他微观物理过程），以及“这种变化揭示了什么新的物理信息”！
+   - 若 ramanRole 为 "mention"：严禁强行生成或脑补实验结果，ramanFeature 必须返回 null，仅在 ramanMentionNote 中用 1 句话客观说明正文如何提及拉曼（或说明该文为非拉曼凝聚态专题）。
+
+### 四、语言、元数据与防幻觉规范
+1. 严格简体中文：所有中文输出字段必须统一使用规范简体中文，严禁混用繁体字或异体字；化学式与声子模式使用规范 HTML 上下标（如 3R-MoS<sub>2</sub>, A<sub>1g</sub>, cm<sup>-1</sup>）。
+2. 标题顺序：完整保留英文原标题 title_en（主标题展示），提供精炼学术简体中文译名 title_zh（副标题展示）。
+3. 见刊状态（pubStatus）：准确保留或提取出版状态："新接收"、"在线发表"、"ASAP 上线"、"Early View"、"正式刊出"。
+4. 一作与通讯作者提取（严格防幻觉）：准确提取 first_authors（含 co_first）与 corresponding_authors；若元数据未明确标注通讯作者（isCorresponding 为 false），严禁编造，请在 affiliation 中注明 "需全文确认（通常为末位作者）"。
+"""
+
+FLASH_SCREENING_PROMPT = """你是凝聚态物理与拉曼光谱文献初筛专家。
+请根据每篇论文的标题、期刊和摘要，判断其是否属于【凝聚态物理核心前沿】或【拉曼光谱/声子物理/SERS/TERS 专题】。
+
+保留标准（keep = true）：
+- 涵盖以下任一凝聚态方向：二维材料与范德华异质结构、莫尔超晶格、声子与晶格动力学、磁性与自旋电子学、超导、拓扑物态、电荷密度波、铁电与多铁材料、激子绝缘体、量子输运与 STM；
+- 或任何涉及拉曼光谱、拉曼散射、低频层间声子、手性声子、自旋/电声耦合拉曼、SERS、TERS 或拉曼仪器新方法的研究论文（包括理论计算与实验）。
+
+剔除标准（keep = false）：
+- 纯生物医学、临床、细胞/基因/蛋白质、生态农业、天体物理、高能粒子物理、纯有机合成、电池/电催化工程（无凝聚态物理机理或拉曼光谱核心创新）、社会科学或纯新闻评论。
+
+请严格按 JSON Schema 返回每篇候选的筛选判定。"""
+
+
+# ==========================================
+# Pydantic Schemas for Gemini Structured Outputs
+# ==========================================
+class ScreenDecision(BaseModel):
+    doi: str = Field(description="论文标准 DOI（原样返回输入中的 doi）")
+    keep: bool = Field(description="是否入选凝聚态物理或拉曼光谱精选")
+    likely_raman: bool = Field(description="摘要或标题是否明确涉及拉曼光谱实验或理论拉曼计算")
+    brief_reason: str = Field(description="一句简短简体中文理由")
+
+
+class ScreenBatchResponse(BaseModel):
+    decisions: list[ScreenDecision]
+
+
+class FirstAuthorItem(BaseModel):
+    name: str
+    affiliation: str
+    co_first: bool = False
+
+
+class CorrespondingAuthorItem(BaseModel):
+    name: str
+    affiliation: str
+
+
+class DeepDiveItem(BaseModel):
+    background: str
+    method: str
+    innovations: list[str]
+    limitations: str
+
+
+class AnalyzedPaperSchema(BaseModel):
+    journal: str
+    journalGroup: str
+    date: str
+    pubStatus: str
+    doi: str
+    ramanScore: float
+    impactScore: float
+    materialFormula: str
+    cmpCategories: list[str]
+    ramanCategories: list[str]
+    ramanRole: Literal["experimental", "theoretical", "mention"]
+    ramanKeywords: list[str]
+    title_en: str
+    title_zh: str
+    first_authors: list[FirstAuthorItem]
+    corresponding_authors: list[CorrespondingAuthorItem]
+    mechanism: str
+    ramanFeature: str | None = None
+    ramanMentionNote: str | None = None
+    reason: str
+    deepDive: DeepDiveItem
+
+
+class ProBatchResponse(BaseModel):
+    papers: list[AnalyzedPaperSchema]
+
+
+# ==========================================
+# BibTeX Generator
+# ==========================================
+_STOPWORDS = {
+    "a", "an", "the", "of", "in", "on", "at", "by", "for", "to", "with", "from", "and",
+    "via", "using", "direct", "study", "observation", "probing", "tuning", "control",
+}
+
+
+def generate_bibtex(paper: dict[str, Any], raw: dict[str, Any] | None = None) -> str:
+    """Auto-generate clean BibTeX citation with stripped HTML tags."""
+    raw = raw or {}
+    title_plain = strip_html(paper.get("titleEn") or paper.get("title_en") or raw.get("title") or "")
+    journal = paper.get("journal") or raw.get("journal") or ""
+    date_str = str(paper.get("date") or raw.get("date") or today_cn_str())
+    year = date_str[:4] if len(date_str) >= 4 and date_str[:4].isdigit() else str(now_cn().year)
+    doi = normalize_doi(paper.get("doi") or raw.get("doi") or "")
+
+    # Build BibTeX author list
+    raw_authors = raw.get("authors") or []
+    bib_authors: list[str] = []
+    if raw_authors:
+        for a in raw_authors[:12]:
+            family = (a.get("family") or "").strip()
+            given = (a.get("given") or "").strip()
+            if family and given:
+                bib_authors.append(f"{family}, {given}")
+            else:
+                nm = strip_html(a.get("name", ""))
+                if nm:
+                    bib_authors.append(nm)
+    if not bib_authors:
+        for fa in paper.get("firstAuthors") or []:
+            nm = strip_html(fa.get("name", ""))
+            m = re.search(r"\(([A-Za-z\s.\-]+)\)", nm)
+            bib_authors.append(m.group(1).strip() if m else nm)
+        for ca in paper.get("correspondingAuthors") or []:
+            nm = strip_html(ca.get("name", ""))
+            m = re.search(r"\(([A-Za-z\s.\-]+)\)", nm)
+            clean_nm = m.group(1).strip() if m else nm
+            if clean_nm and clean_nm not in bib_authors:
+                bib_authors.append(clean_nm)
+
+    first_last = extract_first_author_lastname(raw_authors or paper.get("firstAuthors")) or "paper"
+    first_last = re.sub(r"[^a-z0-9]", "", first_last.lower()) or "paper"
+
+    words = re.findall(r"[A-Za-z0-9]+", title_plain.lower())
+    keyword = next((w for w in words if len(w) >= 4 and w not in _STOPWORDS), "raman")
+    cite_key = f"{first_last}{year}{keyword}"
+
+    lines = [
+        f"@article{{{cite_key},",
+        f"  title={{{title_plain}}},",
+        f"  author={{{' and '.join(bib_authors) if bib_authors else 'Unknown'}}},",
+        f"  journal={{{journal}}},",
+    ]
+    if raw.get("volume"):
+        lines.append(f"  volume={{{raw['volume']}}},")
+    if raw.get("issue"):
+        lines.append(f"  number={{{raw['issue']}}},")
+    if raw.get("pages"):
+        lines.append(f"  pages={{{raw['pages']}}},")
+    lines.append(f"  year={{{year}}},")
+    if doi:
+        lines.append(f"  doi={{{doi}}}")
+    else:
+        lines[-1] = lines[-1].rstrip(",")
+    lines.append("}")
+    return "\n".join(lines)
+
+
+# ==========================================
+# Post-Processing & Hard-Rule Enforcement
+# ==========================================
+def enforce_postprocessing(
+    analyzed: dict[str, Any],
+    raw: dict[str, Any] | None,
+    journal_by_name: dict[str, dict[str, Any]],
+    fallback_date: str,
+) -> dict[str, Any]:
+    """Validate and normalize Gemini output to exact frontend schema and AGENTS.md hard rules."""
+    raw = raw or {}
+    doi = normalize_doi(analyzed.get("doi") or raw.get("doi"))
+
+    # Resolve canonical journal metadata
+    raw_journal_name = raw.get("journal") or analyzed.get("journal") or ""
+    j_meta = journal_by_name.get(raw_journal_name.strip().lower())
+    if not j_meta:
+        j_meta = journal_by_name.get((analyzed.get("journal") or "").strip().lower())
+    journal_name = j_meta["name"] if j_meta else raw_journal_name
+    journal_group = j_meta["journalGroup"] if j_meta else analyzed.get("journalGroup", "Nature / npj 系列")
+    journal_color = j_meta["journalColor"] if j_meta else DEFAULT_JOURNAL_COLOR
+
+    # Normalize Raman Role & Hard Redlines
+    raman_role = str(analyzed.get("ramanRole") or "mention").strip().lower()
+    if raman_role not in ("experimental", "theoretical", "mention"):
+        raman_role = "mention"
+
+    raman_score = float(analyzed.get("ramanScore") or 0.0)
+    raman_score = round(max(0.0, min(10.0, raman_score)), 1)
+    impact_score = float(analyzed.get("impactScore") or 7.0)
+    impact_score = round(max(0.0, min(10.0, impact_score)), 1)
+
+    cmp_categories = [c for c in (analyzed.get("cmpCategories") or []) if c in CMP_CATEGORIES]
+    if not cmp_categories:
+        cmp_categories = ["二维材料与范德华异质结构"]
+
+    raman_categories = [r for r in (analyzed.get("ramanCategories") or []) if r in RAMAN_CATEGORIES]
+    raman_keywords = [str(k).strip() for k in (analyzed.get("ramanKeywords") or []) if str(k).strip()]
+
+    raman_feature = analyzed.get("ramanFeature")
+    raman_mention_note = analyzed.get("ramanMentionNote")
+
+    # HARD REDLINE: ramanRole == "mention" => ramanFeature MUST be None, ramanCategories = [], score <= 5.0
+    if raman_role == "mention":
+        raman_feature = None
+        raman_categories = []
+        raman_score = min(raman_score, 5.0)
+        if not raman_mention_note or not str(raman_mention_note).strip():
+            raman_mention_note = (
+                "本文未实际开展拉曼光谱实验或理论拉曼计算，仅在正文讨论/样品表征背景中提及或属于非拉曼凝聚态研究，因此不生成拉曼关键特征分析。"
+            )
+    else:
+        raman_mention_note = None
+        if raman_feature is not None:
+            raman_feature = str(raman_feature).strip() or None
+
+    # Normalize Authors (prevent hallucinated corresponding authors)
+    raw_authors = raw.get("authors") or []
+    has_confirmed_corr = any(bool(a.get("isCorresponding")) for a in raw_authors)
+
+    first_authors_in = analyzed.get("first_authors") or analyzed.get("firstAuthors") or []
+    first_authors: list[dict[str, Any]] = []
+    for fa in first_authors_in:
+        name = str(fa.get("name") or "").strip()
+        if not name:
+            continue
+        first_authors.append(
+            {
+                "name": name,
+                "affiliation": str(fa.get("affiliation") or "机构待全文确认").strip(),
+                "coFirst": bool(fa.get("co_first") if "co_first" in fa else fa.get("coFirst", False)),
+            }
+        )
+    if not first_authors and raw_authors:
+        a0 = raw_authors[0]
+        aff0 = " / ".join(a0.get("affiliations") or []) or "机构待全文确认"
+        first_authors.append({"name": a0.get("name", "未标注"), "affiliation": aff0, "coFirst": False})
+
+    corr_in = analyzed.get("corresponding_authors") or analyzed.get("correspondingAuthors") or []
+    corresponding_authors: list[dict[str, Any]] = []
+    for ca in corr_in:
+        name = str(ca.get("name") or "").strip()
+        if not name:
+            continue
+        aff = str(ca.get("affiliation") or "").strip()
+        if not has_confirmed_corr and UNCONFIRMED_CORRESPONDING_NOTE not in aff:
+            aff = f"{aff} · {UNCONFIRMED_CORRESPONDING_NOTE}" if aff else UNCONFIRMED_CORRESPONDING_NOTE
+        corresponding_authors.append({"name": name, "affiliation": aff or UNCONFIRMED_CORRESPONDING_NOTE})
+
+    if not corresponding_authors and raw_authors:
+        corr_raw = [a for a in raw_authors if a.get("isCorresponding")]
+        if corr_raw:
+            for a in corr_raw:
+                aff = " / ".join(a.get("affiliations") or []) or "机构待全文确认"
+                corresponding_authors.append({"name": a.get("name", "未标注"), "affiliation": aff})
+        else:
+            last_a = raw_authors[-1]
+            aff = " / ".join(last_a.get("affiliations") or [])
+            aff_note = f"{aff} · {UNCONFIRMED_CORRESPONDING_NOTE}" if aff else UNCONFIRMED_CORRESPONDING_NOTE
+            corresponding_authors.append({"name": last_a.get("name", "未标注"), "affiliation": aff_note})
+
+    title_en = str(analyzed.get("title_en") or analyzed.get("titleEn") or raw.get("title") or "").strip()
+    title_zh = str(analyzed.get("title_zh") or analyzed.get("titleZh") or title_en).strip()
+
+    # Keep highest pubStatus between raw metadata and Gemini extraction
+    raw_status = normalize_pub_status(raw.get("pubStatus"))
+    ai_status = normalize_pub_status(analyzed.get("pubStatus"))
+    pub_status = raw_status if pub_status_rank(raw_status) >= pub_status_rank(ai_status) else ai_status
+
+    pub_date = str(raw.get("date") or analyzed.get("date") or fallback_date).strip()
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", pub_date):
+        pub_date = fallback_date
+
+    deep_dive_in = analyzed.get("deepDive") or {}
+    deep_dive = {
+        "background": str(deep_dive_in.get("background") or "").strip(),
+        "method": str(deep_dive_in.get("method") or "").strip(),
+        "innovations": [str(x).strip() for x in (deep_dive_in.get("innovations") or []) if str(x).strip()],
+        "limitations": str(deep_dive_in.get("limitations") or "").strip(),
+    }
+
+    paper: dict[str, Any] = {
+        "id": make_paper_id(doi, title_en),
+        "journal": journal_name,
+        "journalGroup": journal_group,
+        "journalColor": journal_color,
+        "date": pub_date,
+        "pubStatus": pub_status,
+        "doi": doi,
+        "ramanScore": raman_score,
+        "impactScore": impact_score,
+        "materialFormula": str(analyzed.get("materialFormula") or "待全文确认").strip(),
+        "cmpCategories": cmp_categories,
+        "ramanCategories": raman_categories,
+        "ramanRole": raman_role,
+        "ramanKeywords": raman_keywords,
+        "titleEn": title_en,
+        "titleZh": title_zh,
+        "firstAuthors": first_authors,
+        "correspondingAuthors": corresponding_authors,
+        "authors": format_authors_compact(first_authors, corresponding_authors, raw_authors),
+        "mechanism": str(analyzed.get("mechanism") or "").strip(),
+        "ramanFeature": raman_feature,
+        "ramanMentionNote": raman_mention_note,
+        "reason": str(analyzed.get("reason") or "").strip(),
+        "deepDive": deep_dive,
+    }
+    paper["bibtex"] = generate_bibtex(paper, raw)
+    return paper
+
+
+# ==========================================
+# KPI & Brief Generation
+# ==========================================
+def compute_kpi(papers: list[dict[str, Any]], fetched_count: int) -> dict[str, Any]:
+    selected_count = len(papers)
+    effective_fetched = max(fetched_count, selected_count)
+    rate_val = (selected_count / effective_fetched * 100.0) if effective_fetched > 0 else 0.0
+    raman_core_count = sum(1 for p in papers if float(p.get("ramanScore") or 0) >= 8.5)
+
+    topic_counter: Counter[str] = Counter()
+    for p in papers:
+        for rc in p.get("ramanCategories") or []:
+            topic_counter[rc] += 2  # Prioritize Raman hot topics slightly
+        for cc in p.get("cmpCategories") or []:
+            topic_counter[cc] += 1
+    hot_topics = [topic for topic, _ in topic_counter.most_common(3)]
+
+    return {
+        "fetchedCount": effective_fetched,
+        "selectedCount": selected_count,
+        "selectedRate": f"{rate_val:.1f}%",
+        "ramanCoreCount": raman_core_count,
+        "hotTopics": hot_topics,
+    }
+
+
+def generate_daily_brief_markdown(archive_data: dict[str, Any]) -> str:
+    date_str = archive_data.get("date") or today_cn_str()
+    kpi = archive_data.get("kpi") or {}
+    papers = archive_data.get("papers") or []
+
+    sorted_papers = sorted(papers, key=lambda x: float(x.get("ramanScore") or 0), reverse=True)
+    top_papers = [p for p in sorted_papers if float(p.get("ramanScore") or 0) >= 8.5]
+    if len(top_papers) < 3:
+        top_papers = sorted_papers[:3]
+
+    hot_str = " · ".join(kpi.get("hotTopics") or []) or "暂无"
+    lines = [
+        f"# 🔬 RamanPulse 凝聚态与拉曼光谱晨报 ({date_str})",
+        "",
+        f"> 今日抓取 {kpi.get('fetchedCount', 0)} 篇 | 凝聚态精选 {kpi.get('selectedCount', 0)} 篇 | **拉曼核心必读 {kpi.get('ramanCoreCount', 0)} 篇**",
+        f"> 今日焦点：{hot_str}",
+        "",
+        "---",
+        "",
+    ]
+
+    if not top_papers:
+        lines.append("今日 20 本重点监控同行评审期刊暂无新增凝聚态物理或拉曼光谱文献。")
+        return "\n".join(lines).strip() + "\n"
+
+    for idx, p in enumerate(top_papers, start=1):
+        role = p.get("ramanRole", "mention")
+        role_label = RAMAN_ROLE_LABELS.get(role, "仅讨论/提及")
+        title_en = strip_html(p.get("titleEn", ""))
+        title_zh = strip_html(p.get("titleZh", ""))
+        doi = p.get("doi", "")
+        cmp_str = " / ".join(p.get("cmpCategories") or []) or "凝聚态物理"
+        raman_str = " / ".join(p.get("ramanCategories") or []) or "非拉曼核心"
+
+        lines.append(
+            f"### {idx}. [{p.get('journal', '')} | {p.get('date', date_str)} {p.get('pubStatus', '')}] "
+            f"{title_en} (⭐ {float(p.get('ramanScore', 0)):.1f} · {role_label})"
+        )
+        lines.append(f"*{title_zh}*")
+        lines.append(f"- **分类**：[凝聚态] {cmp_str} ｜ [拉曼] {raman_str}")
+        lines.append(f"- **一作**：{format_first_authors_text(p.get('firstAuthors'))}")
+        lines.append(f"- **通讯**：{format_corresponding_authors_text(p.get('correspondingAuthors'))}")
+        lines.append(f"- **材料体系**：{strip_html(p.get('materialFormula', ''))}")
+        lines.append(f"- **核心机制与创新**：{strip_html(p.get('mechanism', ''))}")
+        if role != "mention" and p.get("ramanFeature"):
+            r_title = "拉曼关键特征（理论计算）" if role == "theoretical" else "拉曼关键特征（实验）"
+            lines.append(f"- **{r_title}**：{strip_html(p.get('ramanFeature', ''))}")
+        else:
+            note = strip_html(p.get("ramanMentionNote") or "仅在正文中讨论/提及拉曼，无拉曼实验或计算结果。")
+            lines.append(f"- **拉曼相关性说明**：{note}")
+        if doi:
+            lines.append(f"- **原文链接**：https://doi.org/{doi}")
+        lines.append("")
+
+    return "\n".join(lines).strip() + "\n"
+
+
+# ==========================================
+# Gemini API Calls (Stage 1 Flash + Stage 2 Pro)
+# ==========================================
+def _create_genai_client() -> Any:
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("未检测到环境变量 GEMINI_API_KEY，请在 .env 或系统环境中配置。")
+    from google import genai  # lazy import so unit tests run without live API
+
+    return genai.Client(api_key=api_key)
+
+
+def _call_structured_gemini(
+    client: Any,
+    model_name: str,
+    system_instruction: str,
+    user_content: str,
+    response_schema: type[BaseModel],
+    max_retries: int = 3,
+) -> Any:
+    from google.genai import types
+
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=user_content,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
+                    response_mime_type="application/json",
+                    response_schema=response_schema,
+                    temperature=0.2,
+                ),
+            )
+            if getattr(response, "parsed", None) is not None:
+                return response.parsed
+            text = (getattr(response, "text", None) or "").strip()
+            if not text:
+                raise ValueError("Empty response text from Gemini")
+            return response_schema.model_validate_json(text)
+        except Exception as exc:
+            if attempt < max_retries:
+                wait = min(3 * attempt, 12)
+                logger.warning("Gemini (%s) 调用失败 (%d/%d): %s，%ds 后重试...", model_name, attempt, max_retries, exc, wait)
+                time.sleep(wait)
+            else:
+                raise
+
+
+def screen_candidates_with_flash(
+    client: Any,
+    candidates: list[dict[str, Any]],
+    fast_model: str,
+    batch_size: int = 18,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Stage 1: Screen candidates with Gemini Flash. Returns (kept, rejected)."""
+    kept: list[dict[str, Any]] = []
+    rejected: list[dict[str, Any]] = []
+
+    for start in range(0, len(candidates), batch_size):
+        batch = candidates[start : start + batch_size]
+        payload_items = []
+        for idx, c in enumerate(batch):
+            key = c.get("doi") or f"nodoi_{start + idx}"
+            c["_screenKey"] = key
+            payload_items.append(
+                {
+                    "doi": key,
+                    "journal": c.get("journal", ""),
+                    "title": c.get("title", ""),
+                    "abstract": (c.get("abstract") or "")[:1200],
+                }
+            )
+        user_prompt = (
+            "请对以下候选论文进行凝聚态物理与拉曼光谱相关性初筛，严格按 JSON 返回每篇的判定：\n"
+            + json.dumps(payload_items, ensure_ascii=False, indent=2)
+        )
+        logger.info("阶段一 Flash 初筛 [%s]：处理 %d–%d / %d...", fast_model, start + 1, start + len(batch), len(candidates))
+        try:
+            res: ScreenBatchResponse = _call_structured_gemini(
+                client=client,
+                model_name=fast_model,
+                system_instruction=FLASH_SCREENING_PROMPT,
+                user_content=user_prompt,
+                response_schema=ScreenBatchResponse,
+            )
+            decision_map = {normalize_doi(d.doi) or d.doi: d for d in res.decisions}
+            batch_failed = False
+        except Exception as exc:
+            logger.error("Flash 初筛批次失败（%s），本批不写入历史黑名单，留待下次重试", exc)
+            decision_map = {}
+            batch_failed = True
+
+        if batch_failed:
+            continue
+
+        for c in batch:
+            key = c["_screenKey"]
+            dec = decision_map.get(normalize_doi(key) or key)
+            if dec is not None:
+                if dec.keep:
+                    c["_likelyRaman"] = dec.likely_raman
+                    kept.append(c)
+                else:
+                    rejected.append(c)
+            else:
+                rejected.append(c)
+
+    logger.info("Flash 初筛完成：入选 %d 篇，剔除非相关 %d 篇", len(kept), len(rejected))
+    return kept, rejected
+
+
+def analyze_papers_with_pro(
+    client: Any,
+    selected_candidates: list[dict[str, Any]],
+    pro_model: str,
+    journal_by_name: dict[str, dict[str, Any]],
+    run_date: str,
+    batch_size: int = 4,
+) -> list[dict[str, Any]]:
+    """Stage 2: Deep physics + Raman analysis with Gemini Pro & Structured Outputs."""
+    analyzed_papers: list[dict[str, Any]] = []
+
+    for start in range(0, len(selected_candidates), batch_size):
+        batch = selected_candidates[start : start + batch_size]
+        raw_by_doi: dict[str, dict[str, Any]] = {}
+        input_items = []
+        for idx, c in enumerate(batch):
+            doi_key = normalize_doi(c.get("doi")) or f"nodoi_{start + idx}"
+            raw_by_doi[doi_key] = c
+            authors_summary = [
+                {
+                    "name": a.get("name", ""),
+                    "affiliations": (a.get("affiliations") or [])[:2],
+                    "isCorresponding": bool(a.get("isCorresponding")),
+                }
+                for a in (c.get("authors") or [])[:15]
+            ]
+            # Always include the last author if author list > 15 (often corresponding)
+            if len(c.get("authors") or []) > 15:
+                last_a = c["authors"][-1]
+                authors_summary.append(
+                    {
+                        "name": last_a.get("name", ""),
+                        "affiliations": (last_a.get("affiliations") or [])[:2],
+                        "isCorresponding": bool(last_a.get("isCorresponding")),
+                        "position": "last_author",
+                    }
+                )
+            input_items.append(
+                {
+                    "doi": doi_key,
+                    "journal": c.get("journal", ""),
+                    "journalGroup": c.get("journalGroup", ""),
+                    "date": c.get("date") or run_date,
+                    "pubStatus": c.get("pubStatus", "在线发表"),
+                    "title": c.get("title", ""),
+                    "abstract": (c.get("abstract") or "（元数据未提供摘要，请仅基于标题与已知物理背景严谨分析，切勿编造实验数据）")[:3500],
+                    "authors": authors_summary,
+                }
+            )
+
+        user_prompt = (
+            "请严格遵循系统提示词规范，对以下同行评审期刊论文逐篇进行深度物理剖析与拉曼角色三分类，输出严格 JSON：\n"
+            + json.dumps(input_items, ensure_ascii=False, indent=2)
+        )
+        logger.info("阶段二 Pro 深度解析 [%s]：处理 %d–%d / %d...", pro_model, start + 1, start + len(batch), len(selected_candidates))
+
+        try:
+            res: ProBatchResponse = _call_structured_gemini(
+                client=client,
+                model_name=pro_model,
+                system_instruction=GEMINI_SYSTEM_PROMPT,
+                user_content=user_prompt,
+                response_schema=ProBatchResponse,
+            )
+            for item in res.papers:
+                item_dict = item.model_dump()
+                norm_d = normalize_doi(item_dict.get("doi"))
+                raw_match = raw_by_doi.get(norm_d) or raw_by_doi.get(item_dict.get("doi", ""))
+                cleaned = enforce_postprocessing(item_dict, raw_match, journal_by_name, fallback_date=run_date)
+                analyzed_papers.append(cleaned)
+        except Exception as exc:
+            logger.error("Pro 深度解析批次 %d–%d 失败：%s", start + 1, start + len(batch), exc)
+
+    analyzed_papers.sort(key=lambda p: (float(p.get("ramanScore") or 0), float(p.get("impactScore") or 0)), reverse=True)
+    return analyzed_papers
+
+
+# ==========================================
+# Immutable Archiving & Silent Status Upgrades
+# ==========================================
+def apply_silent_status_updates(
+    status_updates: list[dict[str, Any]],
+    archive_dir: Path = ARCHIVE_DIR,
+    seen_path: Path = SEEN_PAPERS_PATH,
+    latest_path: Path = LATEST_PATH,
+    catalog_path: Path = CATALOG_LIGHT_PATH,
+) -> int:
+    """Silently patch pubStatus in past archives, latest, catalog_light, and seen_papers without calling Gemini."""
+    if not status_updates:
+        return 0
+
+    seen_papers = load_seen_papers(seen_path)
+    by_doi = seen_papers["byDoi"]
+    updated_archives: dict[str, list[dict[str, Any]]] = {}
+    for upd in status_updates:
+        arch_date = upd.get("archiveDate") or ""
+        if arch_date:
+            updated_archives.setdefault(arch_date, []).append(upd)
+
+    patched_count = 0
+
+    # 1. Patch each affected historical archive file (ONLY pubStatus field!)
+    for arch_date, upds in updated_archives.items():
+        arch_file = archive_dir / f"{arch_date}.json"
+        if not arch_file.exists():
+            continue
+        arch_data = load_json(arch_file)
+        if not arch_data or "papers" not in arch_data:
+            continue
+        upd_map = {normalize_doi(u["doi"]): normalize_pub_status(u["newStatus"]) for u in upds}
+        changed = False
+        for p in arch_data["papers"]:
+            p_doi = normalize_doi(p.get("doi"))
+            if p_doi in upd_map and p.get("pubStatus") != upd_map[p_doi]:
+                p["pubStatus"] = upd_map[p_doi]
+                changed = True
+                patched_count += 1
+        if changed:
+            save_json(arch_file, arch_data)
+            logger.info("静默更新历史归档 %s 中 %d 篇论文的见刊状态", arch_file.name, len(upd_map))
+
+    # 2. Patch latest.json if affected
+    if latest_path.exists():
+        latest_data = load_json(latest_path)
+        if latest_data and "papers" in latest_data:
+            all_upd_map = {normalize_doi(u["doi"]): normalize_pub_status(u["newStatus"]) for u in status_updates}
+            changed = False
+            for p in latest_data["papers"]:
+                p_doi = normalize_doi(p.get("doi"))
+                if p_doi in all_upd_map and p.get("pubStatus") != all_upd_map[p_doi]:
+                    p["pubStatus"] = all_upd_map[p_doi]
+                    changed = True
+            if changed:
+                save_json(latest_path, latest_data)
+
+    # 3. Patch catalog_light.json
+    if catalog_path.exists():
+        catalog = load_json(catalog_path, default=[])
+        if isinstance(catalog, list):
+            all_upd_map = {normalize_doi(u["doi"]): normalize_pub_status(u["newStatus"]) for u in status_updates}
+            changed = False
+            for item in catalog:
+                c_doi = normalize_doi(item.get("doi"))
+                if c_doi in all_upd_map and item.get("pubStatus") != all_upd_map[c_doi]:
+                    item["pubStatus"] = all_upd_map[c_doi]
+                    changed = True
+            if changed:
+                save_json(catalog_path, catalog)
+
+    # 4. Update seen_papers.json ranks
+    for upd in status_updates:
+        d = normalize_doi(upd.get("doi"))
+        if d in by_doi:
+            new_st = normalize_pub_status(upd["newStatus"])
+            by_doi[d]["pubStatus"] = new_st
+            by_doi[d]["statusRank"] = pub_status_rank(new_st)
+    save_seen_papers(seen_papers, seen_path)
+
+    return patched_count
+
+
+def _to_catalog_light_item(paper: dict[str, Any], archive_date: str) -> dict[str, Any]:
+    return {
+        "id": paper.get("id") or make_paper_id(paper.get("doi"), paper.get("titleEn", "")),
+        "doi": normalize_doi(paper.get("doi")),
+        "archiveDate": archive_date,
+        "date": paper.get("date") or archive_date,
+        "pubStatus": paper.get("pubStatus", "在线发表"),
+        "journal": paper.get("journal", ""),
+        "journalGroup": paper.get("journalGroup", ""),
+        "journalColor": paper.get("journalColor", DEFAULT_JOURNAL_COLOR),
+        "ramanScore": float(paper.get("ramanScore") or 0.0),
+        "impactScore": float(paper.get("impactScore") or 0.0),
+        "ramanRole": paper.get("ramanRole", "mention"),
+        "materialFormula": paper.get("materialFormula", ""),
+        "cmpCategories": paper.get("cmpCategories") or [],
+        "ramanCategories": paper.get("ramanCategories") or [],
+        "ramanKeywords": paper.get("ramanKeywords") or [],
+        "titleEn": paper.get("titleEn", ""),
+        "titleZh": paper.get("titleZh", ""),
+        "authors": paper.get("authors", ""),
+        "firstAuthors": paper.get("firstAuthors") or [],
+        "correspondingAuthors": paper.get("correspondingAuthors") or [],
+        "reason": paper.get("reason", ""),
+    }
+
+
+def rebuild_index_and_catalog(
+    archive_dir: Path = ARCHIVE_DIR,
+    index_path: Path = INDEX_PATH,
+    catalog_path: Path = CATALOG_LIGHT_PATH,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Rebuild data/index.json and data/catalog_light.json from all immutable daily archives."""
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    archive_files = sorted(archive_dir.glob("*.json"), reverse=True)
+
+    dates_list: list[dict[str, Any]] = []
+    catalog_by_key: dict[str, dict[str, Any]] = {}
+
+    for af in archive_files:
+        if not re.match(r"^\d{4}-\d{2}-\d{2}\.json$", af.name):
+            continue
+        data = load_json(af)
+        if not isinstance(data, dict):
+            continue
+        arch_date = data.get("date") or af.stem
+        kpi = data.get("kpi") or {}
+        papers = data.get("papers") or []
+        dates_list.append(
+            {
+                "date": arch_date,
+                "file": f"data/archive/{arch_date}.json",
+                "fetchedCount": int(kpi.get("fetchedCount") or len(papers)),
+                "selectedCount": int(kpi.get("selectedCount") or len(papers)),
+                "ramanCoreCount": int(kpi.get("ramanCoreCount") or 0),
+                "hotTopics": kpi.get("hotTopics") or [],
+            }
+        )
+        for p in papers:
+            key = normalize_doi(p.get("doi")) or p.get("id") or make_paper_id("", p.get("titleEn", ""))
+            if key not in catalog_by_key:
+                catalog_by_key[key] = _to_catalog_light_item(p, arch_date)
+
+    dates_list.sort(key=lambda d: d["date"], reverse=True)
+    latest_date = dates_list[0]["date"] if dates_list else today_cn_str()
+    index_obj = {
+        "latestDate": latest_date,
+        "updatedAt": now_cn_iso(),
+        "dates": dates_list,
+    }
+    catalog_list = sorted(
+        catalog_by_key.values(),
+        key=lambda x: (x["archiveDate"], x["ramanScore"]),
+        reverse=True,
+    )
+
+    save_json(index_path, index_obj)
+    save_json(catalog_path, catalog_list)
+    return index_obj, catalog_list
+
+
+def update_seen_ledger(
+    selected_papers: list[dict[str, Any]],
+    rejected_candidates: list[dict[str, Any]],
+    archive_date: str,
+    seen_path: Path = SEEN_PAPERS_PATH,
+) -> None:
+    """Record both selected and rejected papers in data/seen_papers.json to prevent duplicate processing."""
+    seen = load_seen_papers(seen_path)
+    by_doi = seen["byDoi"]
+    by_fp = seen["byFingerprint"]
+    now_str = now_cn_iso()
+
+    for p in selected_papers:
+        doi = normalize_doi(p.get("doi"))
+        title = p.get("titleEn", "")
+        journal = p.get("journal", "")
+        norm_title = normalize_title(title)
+        first_last = extract_first_author_lastname(p.get("firstAuthors"))
+        fp = make_title_fingerprint(title, journal, first_last)
+        key = doi or f"fp:{fp}"
+        pub_status = normalize_pub_status(p.get("pubStatus"))
+
+        by_doi[key] = {
+            "doi": doi,
+            "titleNormalized": norm_title,
+            "titleFingerprint": fp,
+            "journal": journal,
+            "firstAuthorLastName": first_last,
+            "pubStatus": pub_status,
+            "statusRank": pub_status_rank(pub_status),
+            "archiveDate": archive_date,
+            "firstSeenAt": by_doi.get(key, {}).get("firstSeenAt") or now_str,
+            "selected": True,
+        }
+        if fp:
+            by_fp[fp] = key
+
+    for c in rejected_candidates:
+        doi = normalize_doi(c.get("doi"))
+        title = c.get("title", "")
+        journal = c.get("journal", "")
+        norm_title = normalize_title(title)
+        first_last = extract_first_author_lastname(c.get("authors"))
+        fp = make_title_fingerprint(title, journal, first_last)
+        key = doi or f"fp:{fp}"
+        if key in by_doi and by_doi[key].get("selected"):
+            continue
+        pub_status = normalize_pub_status(c.get("pubStatus"))
+        by_doi[key] = {
+            "doi": doi,
+            "titleNormalized": norm_title,
+            "titleFingerprint": fp,
+            "journal": journal,
+            "firstAuthorLastName": first_last,
+            "pubStatus": pub_status,
+            "statusRank": pub_status_rank(pub_status),
+            "archiveDate": "",
+            "firstSeenAt": by_doi.get(key, {}).get("firstSeenAt") or now_str,
+            "selected": False,
+        }
+        if fp:
+            by_fp[fp] = key
+
+    save_seen_papers(seen, seen_path)
+
+
+def write_daily_archive(
+    run_date: str,
+    new_papers: list[dict[str, Any]],
+    fetched_total: int,
+    archive_dir: Path = ARCHIVE_DIR,
+    latest_path: Path = LATEST_PATH,
+    index_path: Path = INDEX_PATH,
+    catalog_path: Path = CATALOG_LIGHT_PATH,
+    brief_path: Path = DAILY_BRIEF_PATH,
+) -> dict[str, Any]:
+    """Write immutable daily archive (merging by DOI on same-day rerun; never overwriting past dates)."""
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    target_archive = archive_dir / f"{run_date}.json"
+
+    existing_papers: list[dict[str, Any]] = []
+    existing_fetched = 0
+    if target_archive.exists():
+        existing_data = load_json(target_archive) or {}
+        is_seed_demo = "初始预览数据" in str(existing_data.get("syncLabel") or "")
+        if not is_seed_demo or (fetched_total == 0 and not new_papers):
+            existing_papers = existing_data.get("papers") or []
+            existing_fetched = int((existing_data.get("kpi") or {}).get("fetchedCount") or 0)
+
+    # Same-day merge by normalized DOI (preserve existing order/entries, append new)
+    merged_by_key: dict[str, dict[str, Any]] = {}
+    for p in existing_papers:
+        key = normalize_doi(p.get("doi")) or p.get("id") or make_paper_id("", p.get("titleEn", ""))
+        merged_by_key[key] = p
+    for p in new_papers:
+        key = normalize_doi(p.get("doi")) or p.get("id") or make_paper_id("", p.get("titleEn", ""))
+        merged_by_key[key] = p
+
+    merged_papers = sorted(
+        merged_by_key.values(),
+        key=lambda p: (float(p.get("ramanScore") or 0), float(p.get("impactScore") or 0)),
+        reverse=True,
+    )
+
+    total_fetched = max(existing_fetched, fetched_total)
+    kpi = compute_kpi(merged_papers, total_fetched)
+    sync_time_hm = now_cn().strftime("%H:%M")
+
+    archive_obj = {
+        "date": run_date,
+        "generatedAt": now_cn_iso(),
+        "syncLabel": f"{run_date} · {sync_time_hm} 自动同步",
+        "kpi": kpi,
+        "papers": merged_papers,
+    }
+
+    save_json(target_archive, archive_obj)
+    logger.info("已写入当日不可变归档：%s（共 %d 篇精选）", target_archive, len(merged_papers))
+
+    # Update latest.json if this run_date is the latest or latest doesn't exist
+    should_update_latest = True
+    if latest_path.exists():
+        cur_latest = load_json(latest_path) or {}
+        cur_date = str(cur_latest.get("date") or "")
+        if cur_date and cur_date > run_date:
+            should_update_latest = False
+    if should_update_latest:
+        save_json(latest_path, archive_obj)
+
+    rebuild_index_and_catalog(archive_dir=archive_dir, index_path=index_path, catalog_path=catalog_path)
+
+    brief_md = generate_daily_brief_markdown(archive_obj)
+    brief_path.parent.mkdir(parents=True, exist_ok=True)
+    brief_path.write_text(brief_md, encoding="utf-8")
+    logger.info("已更新 latest.json、index.json、catalog_light.json 与 daily_brief.md")
+
+    return archive_obj
+
+
+# ==========================================
+# Orchestrator Function
+# ==========================================
+def run_analysis_and_archive(
+    fetched_payload: dict[str, Any],
+    limit: int = 0,
+) -> dict[str, Any]:
+    """Run Gemini Flash/Pro pipeline on fetched_payload and perform all immutable archiving."""
+    load_env()
+    run_date = fetched_payload.get("date") or today_cn_str()
+    fetched_total = int(fetched_payload.get("fetchedTotal") or 0)
+    status_updates = fetched_payload.get("statusUpdates") or []
+    new_candidates = list(fetched_payload.get("newCandidates") or [])
+
+    if limit and limit > 0 and len(new_candidates) > limit:
+        new_candidates = new_candidates[:limit]
+
+    # Step 1: Silently apply status upgrades (NO Gemini call, NO duplicate push)
+    if status_updates:
+        patched = apply_silent_status_updates(status_updates)
+        logger.info("完成 %d 条历史文献见刊状态静默升级（未重复调用 Gemini）", patched)
+
+    journal_by_name, _ = build_journal_lookup()
+    analyzed_papers: list[dict[str, Any]] = []
+    rejected_candidates: list[dict[str, Any]] = []
+
+    if new_candidates:
+        fast_model = os.getenv("GEMINI_FAST_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+        pro_model = os.getenv("GEMINI_PRO_MODEL", "gemini-3.5-flash").strip() or "gemini-3.5-flash"
+        client = _create_genai_client()
+
+        kept_candidates, rejected_candidates = screen_candidates_with_flash(
+            client=client,
+            candidates=new_candidates,
+            fast_model=fast_model,
+        )
+        if kept_candidates:
+            analyzed_papers = analyze_papers_with_pro(
+                client=client,
+                selected_candidates=kept_candidates,
+                pro_model=pro_model,
+                journal_by_name=journal_by_name,
+                run_date=run_date,
+            )
+    else:
+        logger.info("当日无新增候选论文，跳过 Gemini 解析")
+
+    # Update seen_papers.json ledger
+    if analyzed_papers or rejected_candidates:
+        update_seen_ledger(
+            selected_papers=analyzed_papers,
+            rejected_candidates=rejected_candidates,
+            archive_date=run_date,
+        )
+
+    # Write immutable archive & derived files
+    archive_obj = write_daily_archive(
+        run_date=run_date,
+        new_papers=analyzed_papers,
+        fetched_total=fetched_total,
+    )
+    return {
+        "archive": archive_obj,
+        "newPapers": analyzed_papers,
+        "statusUpdates": status_updates,
+        "rejectedCount": len(rejected_candidates),
+    }
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="RamanPulse Gemini 双阶段深度解析与归档脚本")
+    parser.add_argument("--input", type=Path, default=TMP_FETCHED_PATH, help="fetch_papers.py 输出的中间 JSON 路径")
+    parser.add_argument("--limit", type=int, default=0, help="限制送入 Gemini 的最大候选篇数（0 表示不限）")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    fetched = load_json(args.input)
+    if not fetched:
+        logger.error("未找到抓取结果文件：%s，请先运行 fetch_papers.py", args.input)
+        return 1
+    run_analysis_and_archive(fetched_payload=fetched, limit=args.limit)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

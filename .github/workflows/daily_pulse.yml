@@ -1,0 +1,137 @@
+name: RamanPulse Daily Radar & Pages Deploy
+
+on:
+  schedule:
+    # 每日 UTC 23:00 运行（北京时间 07:00）
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "回溯抓取天数"
+        required: false
+        default: "3"
+      limit:
+        description: "调试限制最大候选数（0 为不限）"
+        required: false
+        default: "0"
+      no_push:
+        description: "跳过飞书晨报卡片推送"
+        required: false
+        type: boolean
+        default: false
+      no_bitable:
+        description: "跳过飞书多维表格同步"
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "data/**"
+      - "config/journals.json"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "ramanpulse-pages"
+  cancel-in-progress: false
+
+jobs:
+  run-pipeline:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run RamanPulse pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FAST_MODEL: ${{ vars.GEMINI_FAST_MODEL || 'gemini-3.5-flash-lite' }}
+          GEMINI_PRO_MODEL: ${{ vars.GEMINI_PRO_MODEL || 'gemini-3.5-flash' }}
+          CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO || vars.CROSSREF_MAILTO || 'ramanpulse@users.noreply.github.com' }}
+          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+          FEISHU_PUSH_ON_EMPTY: ${{ vars.FEISHU_PUSH_ON_EMPTY || 'true' }}
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          FEISHU_BITABLE_APP_TOKEN: ${{ secrets.FEISHU_BITABLE_APP_TOKEN }}
+          FEISHU_BITABLE_TABLE_ID: ${{ secrets.FEISHU_BITABLE_TABLE_ID }}
+          FEISHU_BITABLE_MIN_SCORE: ${{ vars.FEISHU_BITABLE_MIN_SCORE || '0' }}
+        run: |
+          ARGS="--days ${{ inputs.days || '3' }} --limit ${{ inputs.limit || '0' }}"
+          if [ "${{ inputs.no_push }}" = "true" ]; then
+            ARGS="$ARGS --no-push"
+          fi
+          if [ "${{ inputs.no_bitable }}" = "true" ]; then
+            ARGS="$ARGS --no-bitable"
+          fi
+          python scripts/run_pipeline.py $ARGS
+
+      - name: Remove temporary fetch cache
+        run: rm -f data/.tmp_fetched.json
+
+      - name: Commit and push updated archives
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): daily RamanPulse archive update ($(TZ=Asia/Shanghai date +%Y-%m-%d))"
+            git push
+          fi
+
+  deploy-pages:
+    needs: run-pipeline
+    if: always() && (needs.run-pipeline.result == 'success' || needs.run-pipeline.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Stage static site files
+        run: |
+          mkdir -p _site/data _site/config
+          cp index.html _site/index.html
+          cp -r data/* _site/data/
+          rm -f _site/data/.tmp_fetched.json
+          cp config/journals.json _site/config/journals.json
+          touch _site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

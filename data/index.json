@@ -1,0 +1,18 @@
+{
+  "latestDate": "2026-12-12",
+  "updatedAt": "2026-12-12T11:04:05+08:00",
+  "dates": [
+    {
+      "date": "2026-12-12",
+      "file": "data/archive/2026-12-12.json",
+      "fetchedCount": 619,
+      "selectedCount": 27,
+      "ramanCoreCount": 2,
+      "hotTopics": [
+        "二维材料与范德华异质结构",
+        "拓扑物态",
+        "磁性与自旋电子学"
+      ]
+    }
+  ]
+}

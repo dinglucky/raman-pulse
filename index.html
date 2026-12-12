@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RamanPulse · 凝聚态与拉曼光谱每日文献雷达</title>
+    <!-- 引入 Google Fonts: JetBrains Mono (等宽代码/数据) 与 Noto Sans SC (跨平台简体中文回退) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Arial', '"Microsoft YaHei"', '"微软雅黑"', '"PingFang SC"', '"Noto Sans SC"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', '"Microsoft YaHei"', '"微软雅黑"', '"Noto Sans SC"', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#F6F8FB',
+                        laser: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                        },
+                        spectral: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自定义细微滚动条与化学式上下标微调 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.55);
+        }
+        sub, sup {
+            font-size: 72%;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+        }
+        sup { top: -0.45em; }
+        sub { bottom: -0.22em; }
+
+        /* 范围滑块美化 */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 9999px;
+            background: #CBD5E1;
+        }
+        .dark input[type="range"]::-webkit-slider-runnable-track {
+            background: #334155;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 9999px;
+            background: #0284C7;
+            margin-top: -5px;
+            box-shadow: 0 1px 3px rgba(2, 132, 199, 0.4);
+            border: 2px solid #ffffff;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* 抽屉与弹窗过渡 */
+        .drawer-enter {
+            transform: translateX(100%);
+        }
+        .drawer-active {
+            transform: translateX(0);
+        }
+
+        /* 强制英文优先 Arial、中文优先微软雅黑，并保持规范简体中文字形 */
+        html, body {
+            font-family: Arial, "Microsoft YaHei", "微软雅黑", "PingFang SC", "Noto Sans SC", sans-serif;
+            font-variant-east-asian: simplified;
+        }
+    </style>
+</head>
+<body class="bg-[#F6F8FB] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-100 antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- 顶部导航栏 -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+                <!-- 左侧 Logo 与标题 -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-emerald-600 flex items-center justify-center shadow-sm shadow-sky-600/20 shrink-0">
+                        <!-- 光谱峰波形 SVG -->
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 21H6.5C7.8 21 8.5 19.5 9.2 15.5L10.4 8.5C10.7 6.8 11.8 6.8 12.1 8.5L13.5 17.8C13.9 20.1 15.2 20.5 16 18.2L17.4 12.5C17.8 11 18.8 11 19.2 12.5L20.5 18.5C21 20.3 22 21 23.5 21H26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="11.2" cy="5.2" r="1.5" fill="#A7F3D0"/>
+                            <circle cx="18.3" cy="9.2" r="1.2" fill="#BAE6FD"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-none">RamanPulse</h1>
+                            <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800">v2.4 AI</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">凝聚态物理 & 拉曼光谱每日晨报</p>
+                    </div>
+                </div>
+
+                <!-- 中间 实时搜索框 + 全历史检索开关 -->
+                <div class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 lg:max-w-lg xl:max-w-xl flex items-center gap-2">
+                    <div class="relative flex-1">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="searchInput" type="text" placeholder="检索标题、材料 (MoS2)、声子模式、一作/通讯作者或机构..."
+                            class="w-full pl-10 pr-9 py-2 text-sm bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 dark:text-slate-100 placeholder-slate-400 transition-all">
+                        <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1" title="清空搜索">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer select-none hover:border-sky-400 transition-colors shrink-0" title="勾选后跨全部历史归档目录检索，并可一键跳转至当日完整精读">
+                        <input id="allHistoryToggle" type="checkbox" class="rounded text-sky-600 focus:ring-sky-500 w-3.5 h-3.5">
+                        <span>全历史检索</span>
+                    </label>
+                </div>
+
+                <!-- 右侧 工具栏 -->
+                <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2">
+                    <!-- 历史日期切换下拉框 -->
+                    <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                        <select id="archiveDateSelect" aria-label="切换历史归档日期" class="bg-transparent text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer pr-1">
+                            <option value="">加载日期...</option>
+                        </select>
+                    </div>
+
+                    <!-- Gemini 提示词按钮 -->
+                    <button id="openPromptModalBtn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors" title="查看 Gemini 自动化抓取与解析提示词">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        <span class="hidden xl:inline">Gemini 提示词</span>
+                    </button>
+
+                    <!-- 今日晨报推送预览按钮 -->
+                    <button id="openBriefModalBtn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium bg-sky-600 hover:bg-sky-700 text-white shadow-sm shadow-sky-600/20 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                        <span class="hidden sm:inline">晨报预览</span>
+                    </button>
+
+                    <!-- 仅看已收藏开关 + 导出/导入收藏夹 JSON -->
+                    <div class="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden">
+                        <button id="favOnlyToggle" class="inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/70 transition-colors" title="仅看已收藏论文">
+                            <svg id="favToggleIcon" class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                            <span class="hidden md:inline">已收藏</span>
+                            <span id="favCountBadge" class="px-1.5 py-0.2 rounded-md bg-slate-100 dark:bg-slate-700 text-[11px] font-mono">0</span>
+                        </button>
+                        <button id="exportFavBtn" class="px-1.5 py-2 border-l border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-50 dark:hover:bg-slate-700/70 transition-colors" title="导出收藏夹 JSON">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        </button>
+                        <button id="importFavBtn" class="px-1.5 py-2 border-l border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-50 dark:hover:bg-slate-700/70 transition-colors" title="导入收藏夹 JSON">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                        </button>
+                        <input id="importFavFileInput" type="file" accept=".json,application/json" class="hidden">
+                    </div>
+
+                    <!-- 主题切换按钮 -->
+                    <button id="themeToggleBtn" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" title="切换浅色/深色主题">
+                        <!-- Sun Icon (dark mode) -->
+                        <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <!-- Moon Icon (light mode) -->
+                        <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主容器 -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+        <!-- 顶部数据源轻提示 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50 text-xs text-sky-800 dark:text-sky-200">
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span id="statusBannerText"><strong>每日自动雷达：</strong>聚焦 20 本重点同行评审期刊（已排除 arXiv），数据源采用 Crossref / OpenAlex / Europe PMC / 官方 RSS；支持历史归档切换与全历史跨期检索。</span>
+            </div>
+            <span id="syncBadgeText" class="font-mono text-[11px] text-sky-700 dark:text-sky-300">--</span>
+        </div>
+
+        <!-- 顶部 KPI 数据概览区 (紧凑单行展示) -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl px-4 py-2.5 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-x-auto">
+            <div class="flex items-center justify-between gap-4 min-w-max divide-x divide-slate-200/80 dark:divide-slate-800">
+                <!-- KPI 1 -->
+                <div class="flex items-center gap-2 pr-4">
+                    <span class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    </span>
+                    <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">今日抓取</span>
+                    <span id="kpiFetchedCount" class="text-base font-bold font-mono text-slate-900 dark:text-white">--</span>
+                    <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300 hidden xl:inline">20 刊 · Crossref/OpenAlex/RSS</span>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="flex items-center gap-2 pl-4 pr-4">
+                    <span class="p-1.5 rounded-lg bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                    </span>
+                    <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">凝聚态精选</span>
+                    <span id="kpiSelectedCount" class="text-base font-bold font-mono text-sky-700 dark:text-sky-300">--</span>
+                    <span id="kpiSelectedRate" class="text-[10px] font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-1.5 py-0.5 rounded">--</span>
+                </div>
+
+                <!-- KPI 3 -->
+                <div class="flex items-center gap-2 pl-4 pr-4">
+                    <span class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                    </span>
+                    <span class="text-xs font-semibold text-emerald-900 dark:text-emerald-200">拉曼核心必读</span>
+                    <span id="kpiCoreCount" class="text-base font-bold font-mono text-emerald-700 dark:text-emerald-300">--</span>
+                    <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300">≥8.5分</span>
+                </div>
+
+                <!-- KPI 4 -->
+                <div class="flex items-center gap-1.5 pl-4">
+                    <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 mr-0.5">高频焦点:</span>
+                    <div id="kpiHotTopics" class="flex items-center gap-1.5">
+                        <span class="text-xs text-slate-400">加载中...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 移动端筛选折叠按钮 -->
+        <div class="lg:hidden">
+            <button id="mobileFilterToggle" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200 shadow-sm">
+                <span class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                    展开 / 收起多维文献筛选面板
+                </span>
+                <svg id="mobileFilterChevron" class="w-4 h-4 text-slate-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+        </div>
+
+        <!-- 主体双栏区：左侧多维筛选 + 右侧论文流 -->
+        <div class="flex flex-col lg:flex-row gap-5 items-start">
+            <!-- 左侧筛选侧边栏 -->
+            <aside id="filterSidebar" class="hidden lg:block w-full lg:w-72 xl:w-80 shrink-0 space-y-4 lg:sticky lg:top-20">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                        <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                            多维文献筛选
+                        </h2>
+                        <button id="resetFiltersBtn" type="button" class="text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline">重置筛选</button>
+                    </div>
+
+                    <!-- 1. 期刊筛选（20 本重点监控同行评审期刊，不含 arXiv） -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">重点监控期刊 (20 刊)</label>
+                            <span class="text-[10px] font-medium text-slate-600 dark:text-slate-300">不含 arXiv</span>
+                        </div>
+                        <div id="journalFilters" class="flex flex-wrap gap-1.5">
+                            <!-- 由 JS 渲染出版商/期刊系列分组 -->
+                        </div>
+                        <details class="group pt-1">
+                            <summary class="text-[11px] font-semibold text-sky-700 dark:text-sky-300 cursor-pointer select-none hover:underline list-none flex items-center gap-1">
+                                <svg class="w-3 h-3 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                <span>展开按单刊精确筛选 (20 本)</span>
+                            </summary>
+                            <div id="exactJournalFilters" class="flex flex-wrap gap-1 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                                <!-- 由 JS 渲染全部 20 本单刊 -->
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- 2. 拉曼研究类型判定（区分实验/理论/提及） -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">拉曼研究类型判定</label>
+                        <div id="ramanRoleFilters" class="flex flex-wrap gap-1.5">
+                            <!-- 由 JS 渲染 -->
+                        </div>
+                    </div>
+
+                    <!-- 3. A. 凝聚态物理分类 -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">A. 凝聚态物理分类</label>
+                        <div id="cmpCategoryFilters" class="flex flex-wrap gap-1.5">
+                            <!-- 由 JS 渲染 -->
+                        </div>
+                    </div>
+
+                    <!-- 4. B. 拉曼光谱重点分类 -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">B. 拉曼光谱重点分类</label>
+                        <div id="ramanCategoryFilters" class="flex flex-wrap gap-1.5">
+                            <!-- 由 JS 渲染 -->
+                        </div>
+                    </div>
+
+                    <!-- 5. 最低拉曼相关度滑块 -->
+                    <div class="space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <label for="scoreSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">最低拉曼相关度</label>
+                            <span id="scoreSliderValue" class="text-xs font-mono font-semibold text-sky-700 dark:text-sky-300">≥ 0.0 分</span>
+                        </div>
+                        <input id="scoreSlider" type="range" min="0" max="10" step="0.5" value="0" class="w-full">
+                        <div class="flex justify-between text-[10px] font-mono font-medium text-slate-600 dark:text-slate-300">
+                            <span>0.0</span>
+                            <span>5.0</span>
+                            <span>8.5 (核心)</span>
+                            <span>10.0</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 右侧主论文流区域 -->
+            <section class="flex-1 w-full min-w-0 space-y-4">
+                <!-- 顶部排序与快捷筛选条 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 px-4 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-2 text-sm">
+                        <span id="feedModeBadge" class="hidden px-2 py-0.5 rounded-md text-[11px] font-semibold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">全历史检索</span>
+                        <span class="text-slate-500 dark:text-slate-400">已匹配</span>
+                        <span id="resultCount" class="font-mono font-bold text-slate-900 dark:text-white">0</span>
+                        <span class="text-slate-500 dark:text-slate-400">篇前沿文献</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <!-- 标题中英文顺序切换按钮 -->
+                        <button id="titleOrderToggle" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-sky-400 transition-colors" title="动态切换中英文标题显示顺序">
+                            <svg class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+                            <span id="titleOrderLabel">标题顺序：EN → 中</span>
+                        </button>
+
+                        <!-- 仅看拉曼核心 (≥8.5) 快捷切换 -->
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 transition-colors">
+                            <input id="coreOnlyCheckbox" type="checkbox" class="rounded text-emerald-600 focus:ring-emerald-500 w-3.5 h-3.5">
+                            <span class="text-xs font-medium text-slate-700 dark:text-slate-200">仅看拉曼核心 (≥8.5)</span>
+                        </label>
+
+                        <!-- 排序选择 -->
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">排序:</span>
+                            <select id="sortSelect" class="text-xs font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500/40">
+                                <option value="ramanScore">拉曼相关度优先</option>
+                                <option value="impactScore">综合影响力优先</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 论文卡片列表 -->
+                <div id="paperFeed" class="space-y-4">
+                    <!-- 由 JS 动态渲染 -->
+                </div>
+
+                <!-- 空状态提示 -->
+                <div id="emptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-12 text-center border border-slate-200/80 dark:border-slate-800">
+                    <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 id="emptyStateTitle" class="text-base font-semibold text-slate-800 dark:text-slate-100">未找到符合条件的文献</h3>
+                    <p id="emptyStateDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-1">尝试放宽拉曼相关度阈值、清除搜索关键词或重置左侧筛选条件。</p>
+                    <button id="emptyResetBtn" class="mt-4 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium transition-colors">重置所有筛选</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 深度精读笔记 侧滑抽屉 -->
+    <div id="detailDrawerOverlay" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden transition-opacity">
+        <div id="detailDrawer" class="fixed right-0 top-0 h-full w-full max-w-2xl bg-white dark:bg-slate-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col transform translate-x-full transition-transform duration-300 ease-out">
+            <!-- 抽屉头部 -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-900">
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300">Gemini 深度精读笔记</span>
+                    <span id="drawerJournal" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
+                </div>
+                <button id="closeDrawerBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <!-- 抽屉内容 -->
+            <div id="drawerContent" class="flex-1 overflow-y-auto p-6 space-y-5">
+                <!-- 由 JS 填充 -->
+            </div>
+            <!-- 抽屉底部 -->
+            <div class="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 flex items-center justify-between">
+                <button id="drawerCopyBibBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    复制 BibTeX
+                </button>
+                <button id="drawerCloseFooterBtn" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-900 dark:bg-sky-600 text-white hover:opacity-90 transition-opacity">关闭精读</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 今日晨报推送预览 模态框 -->
+    <div id="briefModalOverlay" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h3 id="briefModalTitle" class="text-base font-bold text-slate-900 dark:text-white">今日晨报推送预览</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">支持邮件 / 飞书卡片 / Telegram 自动化推送格式</p>
+                </div>
+                <button id="closeBriefModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- 格式切换 Tab -->
+            <div class="px-5 pt-3 flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+                    <button id="tabCardStyle" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs transition-all">邮件 / 飞书卡片样式</button>
+                    <button id="tabMarkdownStyle" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">纯文本 Markdown 样式</button>
+                </div>
+                <button id="copyBriefBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium bg-sky-600 hover:bg-sky-700 text-white transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                    一键复制推送内容
+                </button>
+            </div>
+
+            <!-- 预览内容区 -->
+            <div class="p-5 overflow-y-auto flex-1 bg-slate-50/70 dark:bg-slate-950/50">
+                <div id="briefCardView" class="space-y-3">
+                    <!-- JS 渲染飞书/邮件卡片 -->
+                </div>
+                <pre id="briefMarkdownView" class="hidden text-xs font-mono whitespace-pre-wrap bg-slate-900 text-slate-100 p-4 rounded-xl leading-relaxed overflow-x-auto"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gemini 自动化提示词 模态框 -->
+    <div id="promptModalOverlay" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        Gemini 自动化筛选与结构化解析 Prompt
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">可直接接入 Python / n8n / GitHub Actions + Gemini API 每日定时任务</p>
+                </div>
+                <button id="closePromptModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">System Prompt & JSON Output Schema</span>
+                    <button id="copyPromptBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        复制完整提示词
+                    </button>
+                </div>
+                <pre id="geminiPromptText" class="text-xs font-mono whitespace-pre-wrap bg-slate-900 text-slate-100 p-4 rounded-xl leading-relaxed overflow-x-auto border border-slate-700"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 轻提示 -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium shadow-lg">
+            <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span id="toastMessage">已复制到剪贴板</span>
+        </div>
+    </div>
+
+    <!-- 主逻辑脚本 -->
+    <script>
+        // ==========================================
+        // 1. 筛选维度定义（与 reference_ui.html 100% 一致）
+        // ==========================================
+        const JOURNAL_GROUPS = [
+            '全部',
+            'Nature / npj 系列',
+            'Science / NSR',
+            'APS 系列',
+            'ACS 系列',
+            'Wiley 系列',
+            'IOP / AIP 系列'
+        ];
+        const MONITORED_JOURNALS = [
+            'Nature',
+            'Science',
+            'Nature Physics',
+            'Nature Materials',
+            'Nature Nanotechnology',
+            'Nature Communications',
+            'Physical Review Letters',
+            'Physical Review X',
+            'Physical Review B',
+            'Physical Review Materials',
+            'Applied Physics Letters',
+            'Advanced Materials',
+            'Advanced Functional Materials',
+            'Nano Letters',
+            'ACS Nano',
+            '2D Materials',
+            'npj 2D Materials and Applications',
+            'Journal of Raman Spectroscopy',
+            'ACS Photonics',
+            'National Science Review'
+        ];
+        const CMP_CATEGORIES = [
+            '二维材料与范德华异质结构',
+            '莫尔超晶格',
+            '声子与晶格动力学',
+            '磁性与自旋电子学',
+            '超导',
+            '拓扑物态',
+            '电荷密度波',
+            '铁电与多铁材料',
+            '激子绝缘体',
+            '量子输运与STM'
+        ];
+        const RAMAN_CATEGORIES = [
+            '二维材料拉曼光谱',
+            '莫尔体系与层间声子',
+            '声子与电子-声子耦合',
+            '手性声子',
+            '磁性拉曼散射',
+            '超导相关拉曼研究',
+            'SERS与TERS',
+            '拉曼光谱新技术与仪器方法'
+        ];
+        const RAMAN_ROLES = [
+            { key: 'experimental', label: '实验拉曼', desc: '直接使用拉曼光谱开展实验' },
+            { key: 'theoretical', label: '理论拉曼计算', desc: '理论预测或第一性原理计算拉曼光谱' },
+            { key: 'mention', label: '仅讨论/提及', desc: '未实际开展拉曼实验或计算，仅在正文中讨论/提及' }
+        ];
+
+        const HOT_TOPIC_STYLES = [
+            'bg-sky-50 dark:bg-sky-900/40 text-sky-900 dark:text-sky-200 border-sky-200/70 dark:border-sky-800',
+            'bg-emerald-50 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 border-emerald-200/70 dark:border-emerald-800',
+            'bg-amber-50 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 border-amber-200/70 dark:border-amber-800'
+        ];
+
+        // ==========================================
+        // 2. 应用状态管理
+        // ==========================================
+        let currentArchive = {
+            date: '',
+            syncLabel: '',
+            kpi: { fetchedCount: 0, selectedCount: 0, selectedRate: '0.0%', ramanCoreCount: 0, hotTopics: [] },
+            papers: []
+        };
+        let archiveIndex = { latestDate: '', dates: [] };
+        let catalogLightCache = null;
+
+        let state = {
+            search: '',
+            allHistory: false,
+            activeArchiveDate: '',
+            selectedJournals: new Set(),
+            selectedExactJournals: new Set(),
+            selectedRamanRoles: new Set(),
+            selectedCmpCategories: new Set(),
+            selectedRamanCategories: new Set(),
+            minScore: 0,
+            coreOnly: false,
+            favOnly: false,
+            sortBy: 'ramanScore',
+            titleOrder: 'en-zh', // 'en-zh' (英文在上，中文在下) | 'zh-en'
+            favorites: new Set(JSON.parse(localStorage.getItem('ramanpulse_favs') || '[]')),
+            activeDrawerPaperId: null,
+            briefTab: 'card'
+        };
+
+        // ==========================================
+        // 3. Gemini 自动化提示词模板 (100% 保留母版)
+        // ==========================================
+        const GEMINI_PROMPT_TEMPLATE = `你是一位顶级的凝聚态物理与拉曼光谱（Raman Spectroscopy）科研文献分类与深度解析专家。
+你的任务是每天早上 07:00 读取自动化采集管线抓取的最新同行评审期刊论文元数据（标题、作者、出版状态、摘要/全文片段），完成精准分类、拉曼研究类型判定、深度物理剖析与打分，并输出严格的 JSON 结构化数据供前端雷达面板（RamanPulse）展示。
+
+### 〇、可靠数据源策略与 20 本重点监控期刊（严禁收录 arXiv）
+1. **优先使用的可靠、可持续访问数据源**：
+   - **Crossref API**（按 ISSN 检索最新 DOI 元数据、发表日期与见刊状态）
+   - **OpenAlex API**（开放学术图谱，用于摘要补全、作者机构与主题消歧）
+   - **Europe PMC**（适用时，用于开放获取摘要与全文方法段核验）
+   - **各期刊官方网站的 RSS Feed 和公开 API**
+   - **出版商提供的公开元数据接口**（Springer Nature / AAAS / APS / AIP / Wiley / ACS / IOP / OUP）
+   - *说明：严格排除 arXiv 预印本；即便底层抓取框架保留 arXiv API 适配器，在本任务中必须关闭 arXiv 收录，仅处理同行评审期刊。*
+2. **20 本重点监控期刊白名单（非白名单期刊直接跳过）**：
+   - Nature / npj 系列：Nature、Nature Physics、Nature Materials、Nature Nanotechnology、Nature Communications、npj 2D Materials and Applications
+   - Science / NSR：Science、National Science Review
+   - APS 系列：Physical Review Letters、Physical Review X、Physical Review B、Physical Review Materials
+   - ACS 系列：Nano Letters、ACS Nano、ACS Photonics
+   - Wiley 系列：Advanced Materials、Advanced Functional Materials、Journal of Raman Spectroscopy
+   - IOP / AIP 系列：2D Materials、Applied Physics Letters
+
+### 一、论文双维度分类系统
+#### A. 凝聚态物理分类（cmpCategories，可多选 1~3 项）
+- 二维材料与范德华异质结构
+- 莫尔超晶格
+- 声子与晶格动力学
+- 磁性与自旋电子学
+- 超导
+- 拓扑物态
+- 电荷密度波
+- 铁电与多铁材料
+- 激子绝缘体
+- 量子输运与STM
+
+#### B. 拉曼光谱重点分类（独立 Raman 专题分类器）
+**重点监测英文关键词：**
+Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-frequency Raman、Interlayer phonons、Davydov splitting、Phonon modes、Raman tensor、Electron-phonon coupling、Spin-phonon coupling、Chiral phonons、Double-magnon scattering、SERS、TERS、Plasmon-enhanced Raman。
+
+**拉曼细分专题（ramanCategories，仅讨论/提及拉曼的非拉曼研究请输出空数组 []）：**
+1. 二维材料拉曼光谱
+2. 莫尔体系与层间声子
+3. 声子与电子-声子耦合
+4. 手性声子
+5. 磁性拉曼散射
+6. 超导相关拉曼研究
+7. SERS与TERS
+8. 拉曼光谱新技术与仪器方法
+
+### 二、严格区分三类拉曼研究角色（ramanRole，禁止仅凭关键词命中即判定！）
+你必须通读摘要与方法描述，严格区分以下三类：
+- **"experimental"（实验拉曼）**：论文实际使用拉曼光谱开展实验表征与物理探测（如低频层间模、软模、磁拉曼、共振拉曼、TERS 等）。通常 ramanScore ∈ [8.0, 10.0]。
+- **"theoretical"（理论拉曼计算）**：论文未做拉曼实验，而是通过第一性原理（DFPT/DFT）、对称性群论或模型哈密顿量预测/计算拉曼张量、声子选择定则、拉曼散射截面或手性声子响应。通常 ramanScore ∈ [7.5, 9.5]。
+- **"mention"（仅讨论/提及拉曼）**：论文没有实际使用拉曼光谱开展实验或理论计算，仅在背景讨论或样品制备中顺带提及拉曼（如常规核验层数或单晶质量）。**必须标记为 "mention"，ramanScore ≤ 5.0，ramanCategories 置空 []，且绝对禁止强行生成第二段的拉曼实验结果（ramanFeature 必须设为 null）！**
+
+### 三、两大核心解析板块写作规范（极其重要）
+1. **【核心机制与创新】（mechanism）**：
+   - 概述论文所研究的核心科学问题；
+   - 阐明关键物理机制及其作用过程；
+   - 指出作者相较于已有研究取得的主要突破，以及该发现对相关物理体系的科学意义。
+2. **【拉曼关键特征】（ramanFeature）**：
+   - **仅当 ramanRole 为 "experimental" 或 "theoretical" 时生成**（理论计算论文必须明确声明为理论预测/计算，不可冒充实验结果）；
+   - 指出论文关注的主要拉曼振动模式及其特征峰；
+   - 重点描述峰位、强度、线宽、分裂、偏振选择定则等关键变化及其调控依赖性（温度、压力、电场、转角、磁场、激发波长等）；
+   - **核心要求：绝对不要停留在描述“拉曼峰发生了什么变化”，必须深入解释“为什么发生这种变化”（反映的声子动力学、非谐散射、电子-声子耦合、自旋-声子耦合或其他微观物理过程），以及“这种变化揭示了什么新的物理信息”！**
+   - **若 ramanRole 为 "mention"（论文未实际使用拉曼光谱）**：严禁强行生成或脑补实验结果，\`ramanFeature\` 必须返回 \`null\`，仅在 \`ramanMentionNote\` 中用 1 句话客观说明正文如何提及拉曼。
+
+### 四、语言、元数据与防幻觉规范
+1. **严格简体中文**：所有中文输出字段必须统一使用规范**简体中文**，严禁混用繁体字或异体字；化学式与声子模式使用规范 HTML 上下标（如 3R-MoS<sub>2</sub>, A<sub>1g</sub>, cm<sup>-1</sup>）。
+2. **标题顺序**：完整保留英文原标题 \`title_en\`（主标题展示），提供精炼学术简体中文译名 \`title_zh\`（副标题展示）。
+3. **见刊状态（pubStatus）**：准确提取出版状态，如 \`"新接收"\`、\`"在线发表"\`、\`"ASAP 上线"\`、\`"Early View"\`、\`"正式刊出"\`。
+4. **一作与通讯作者提取（严格防幻觉）**：准确提取 \`first_authors\`（含 \`co_first\`）与 \`corresponding_authors\`；若 Crossref/OpenAlex 元数据未明确标注通讯作者，**严禁编造**，请在 \`affiliation\` 中注明 \`"需全文确认（通常为末位作者）"\`。
+5. 严格仅输出合法的 JSON 数组，不要包含 Markdown 代码块之外的多余解释。`;
+
+        // ==========================================
+        // 4. DOM 元素引用
+        // ==========================================
+        const els = {
+            searchInput: document.getElementById('searchInput'),
+            clearSearchBtn: document.getElementById('clearSearchBtn'),
+            allHistoryToggle: document.getElementById('allHistoryToggle'),
+            archiveDateSelect: document.getElementById('archiveDateSelect'),
+            syncBadgeText: document.getElementById('syncBadgeText'),
+            kpiFetchedCount: document.getElementById('kpiFetchedCount'),
+            kpiSelectedCount: document.getElementById('kpiSelectedCount'),
+            kpiSelectedRate: document.getElementById('kpiSelectedRate'),
+            kpiCoreCount: document.getElementById('kpiCoreCount'),
+            kpiHotTopics: document.getElementById('kpiHotTopics'),
+            feedModeBadge: document.getElementById('feedModeBadge'),
+            journalFilters: document.getElementById('journalFilters'),
+            exactJournalFilters: document.getElementById('exactJournalFilters'),
+            ramanRoleFilters: document.getElementById('ramanRoleFilters'),
+            cmpCategoryFilters: document.getElementById('cmpCategoryFilters'),
+            ramanCategoryFilters: document.getElementById('ramanCategoryFilters'),
+            scoreSlider: document.getElementById('scoreSlider'),
+            scoreSliderValue: document.getElementById('scoreSliderValue'),
+            coreOnlyCheckbox: document.getElementById('coreOnlyCheckbox'),
+            sortSelect: document.getElementById('sortSelect'),
+            titleOrderToggle: document.getElementById('titleOrderToggle'),
+            titleOrderLabel: document.getElementById('titleOrderLabel'),
+            paperFeed: document.getElementById('paperFeed'),
+            resultCount: document.getElementById('resultCount'),
+            emptyState: document.getElementById('emptyState'),
+            emptyStateTitle: document.getElementById('emptyStateTitle'),
+            emptyStateDesc: document.getElementById('emptyStateDesc'),
+            favOnlyToggle: document.getElementById('favOnlyToggle'),
+            favToggleIcon: document.getElementById('favToggleIcon'),
+            favCountBadge: document.getElementById('favCountBadge'),
+            exportFavBtn: document.getElementById('exportFavBtn'),
+            importFavBtn: document.getElementById('importFavBtn'),
+            importFavFileInput: document.getElementById('importFavFileInput'),
+            themeToggleBtn: document.getElementById('themeToggleBtn'),
+            mobileFilterToggle: document.getElementById('mobileFilterToggle'),
+            mobileFilterChevron: document.getElementById('mobileFilterChevron'),
+            filterSidebar: document.getElementById('filterSidebar'),
+            // Drawer
+            detailDrawerOverlay: document.getElementById('detailDrawerOverlay'),
+            detailDrawer: document.getElementById('detailDrawer'),
+            drawerJournal: document.getElementById('drawerJournal'),
+            drawerContent: document.getElementById('drawerContent'),
+            drawerCopyBibBtn: document.getElementById('drawerCopyBibBtn'),
+            // Brief Modal
+            openBriefModalBtn: document.getElementById('openBriefModalBtn'),
+            briefModalOverlay: document.getElementById('briefModalOverlay'),
+            briefModalTitle: document.getElementById('briefModalTitle'),
+            briefCardView: document.getElementById('briefCardView'),
+            briefMarkdownView: document.getElementById('briefMarkdownView'),
+            tabCardStyle: document.getElementById('tabCardStyle'),
+            tabMarkdownStyle: document.getElementById('tabMarkdownStyle'),
+            copyBriefBtn: document.getElementById('copyBriefBtn'),
+            // Prompt Modal
+            openPromptModalBtn: document.getElementById('openPromptModalBtn'),
+            promptModalOverlay: document.getElementById('promptModalOverlay'),
+            geminiPromptText: document.getElementById('geminiPromptText'),
+            copyPromptBtn: document.getElementById('copyPromptBtn'),
+            // Toast
+            toast: document.getElementById('toast'),
+            toastMessage: document.getElementById('toastMessage')
+        };
+
+        // ==========================================
+        // 5. 通用辅助与格式化函数
+        // ==========================================
+        function stripHtml(html) {
+            if (!html) return '';
+            return String(html).replace(/<[^>]*>/g, '');
+        }
+
+        function getPaperFavKey(paper) {
+            if (paper && paper.doi) return String(paper.doi).trim().toLowerCase();
+            return paper ? String(paper.id || '') : '';
+        }
+
+        function isPaperFavorited(paper) {
+            if (!paper) return false;
+            const key = getPaperFavKey(paper);
+            return state.favorites.has(key) || (paper.id && state.favorites.has(paper.id));
+        }
+
+        function buildDoiUrl(doi) {
+            if (!doi) return '#';
+            const cleaned = String(doi).trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
+            return `https://doi.org/${encodeURI(cleaned)}`;
+        }
+
+        function getOrderedTitles(paper) {
+            if (state.titleOrder === 'zh-en') {
+                return { primary: paper.titleZh || paper.titleEn, secondary: paper.titleEn || '' };
+            }
+            return { primary: paper.titleEn || paper.titleZh, secondary: paper.titleZh || '' };
+        }
+
+        function getRamanRoleMeta(role) {
+            switch (role) {
+                case 'experimental':
+                    return {
+                        label: '实验拉曼',
+                        title: '直接使用拉曼光谱开展实验的论文',
+                        badgeClass: 'bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-600 dark:text-white dark:border-emerald-500'
+                    };
+                case 'theoretical':
+                    return {
+                        label: '理论拉曼计算',
+                        title: '理论预测或第一性原理计算拉曼光谱的论文',
+                        badgeClass: 'bg-violet-600 text-white border-violet-600 dark:bg-violet-600 dark:text-white dark:border-violet-500'
+                    };
+                default:
+                    return {
+                        label: '仅讨论/提及',
+                        title: '未实际使用拉曼光谱开展实验或计算，仅在正文中讨论/提及',
+                        badgeClass: 'bg-slate-200 text-slate-900 border-slate-300 dark:bg-slate-700 dark:text-slate-100 dark:border-slate-600'
+                    };
+            }
+        }
+
+        function formatFirstAuthorsText(paper) {
+            if (!paper.firstAuthors || paper.firstAuthors.length === 0) return '未标注';
+            return paper.firstAuthors.map(a => `${a.name}${a.coFirst ? '†' : ''}（${a.affiliation || '机构待确认'}）`).join('、');
+        }
+
+        function formatCorrespondingAuthorsText(paper) {
+            if (!paper.correspondingAuthors || paper.correspondingAuthors.length === 0) return '未标注（需全文确认（通常为末位作者））';
+            return paper.correspondingAuthors.map(a => `${a.name}*（${a.affiliation || '需全文确认（通常为末位作者）'}）`).join('、');
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            els.toastMessage.textContent = message;
+            els.toast.classList.remove('translate-y-16', 'opacity-0');
+            els.toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                els.toast.classList.remove('translate-y-0', 'opacity-100');
+                els.toast.classList.add('translate-y-16', 'opacity-0');
+            }, 2400);
+        }
+
+        function copyToClipboard(text, successMsg = '已复制到剪贴板') {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.left = '-9999px';
+                textarea.style.top = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                const copied = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                if (copied) {
+                    showToast(successMsg);
+                    return;
+                }
+            } catch (err) {
+                // 降级尝试 Clipboard API
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg))
+                    .catch(() => showToast('复制失败，请手动复制'));
+            } else {
+                showToast('复制失败，请手动复制');
+            }
+        }
+
+        // ==========================================
+        // 6. 动态数据加载（latest.json / index.json / archive / catalog_light）
+        // ==========================================
+        async function fetchJsonNoCache(url) {
+            const resp = await fetch(url, { cache: 'no-cache' });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status} (${url})`);
+            return resp.json();
+        }
+
+        function renderKpiBar() {
+            const kpi = currentArchive.kpi || {};
+            const papers = currentArchive.papers || [];
+            const fetched = kpi.fetchedCount ?? papers.length;
+            const selected = kpi.selectedCount ?? papers.length;
+            const rate = kpi.selectedRate || (fetched > 0 ? `${(selected / fetched * 100).toFixed(1)}%` : '0.0%');
+            const core = kpi.ramanCoreCount ?? papers.filter(p => (p.ramanScore || 0) >= 8.5).length;
+            const hotTopics = Array.isArray(kpi.hotTopics) ? kpi.hotTopics : [];
+
+            els.kpiFetchedCount.textContent = fetched;
+            els.kpiSelectedCount.textContent = selected;
+            els.kpiSelectedRate.textContent = rate;
+            els.kpiCoreCount.textContent = core;
+            els.syncBadgeText.textContent = currentArchive.syncLabel || `${currentArchive.date || '--'} 自动同步`;
+
+            if (hotTopics.length === 0) {
+                els.kpiHotTopics.innerHTML = `<span class="text-xs text-slate-400">暂无焦点</span>`;
+            } else {
+                els.kpiHotTopics.innerHTML = hotTopics.slice(0, 3).map((t, i) =>
+                    `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${HOT_TOPIC_STYLES[i % HOT_TOPIC_STYLES.length]}">${t}</span>`
+                ).join('');
+            }
+        }
+
+        function renderArchiveDateDropdown() {
+            const dates = (archiveIndex && Array.isArray(archiveIndex.dates)) ? archiveIndex.dates : [];
+            if (dates.length === 0) {
+                const fallbackDate = currentArchive.date || '暂无归档';
+                els.archiveDateSelect.innerHTML = `<option value="${currentArchive.date || ''}">${fallbackDate}</option>`;
+                return;
+            }
+            els.archiveDateSelect.innerHTML = dates.map(d =>
+                `<option value="${d.date}">${d.date} (${d.selectedCount} 篇)</option>`
+            ).join('');
+            if (state.activeArchiveDate) {
+                els.archiveDateSelect.value = state.activeArchiveDate;
+            }
+        }
+
+        async function loadArchiveByDate(dateStr, openPaperDoiOrId = null) {
+            try {
+                const data = await fetchJsonNoCache(`./data/archive/${encodeURIComponent(dateStr)}.json`);
+                currentArchive = data;
+                state.activeArchiveDate = data.date || dateStr;
+                if (els.archiveDateSelect.value !== state.activeArchiveDate) {
+                    els.archiveDateSelect.value = state.activeArchiveDate;
+                }
+                renderKpiBar();
+                renderPapers();
+
+                if (openPaperDoiOrId) {
+                    const target = (currentArchive.papers || []).find(p =>
+                        p.id === openPaperDoiOrId ||
+                        (p.doi && p.doi.toLowerCase() === String(openPaperDoiOrId).toLowerCase())
+                    );
+                    if (target) {
+                        openDrawer(target.id);
+                    }
+                }
+            } catch (err) {
+                showToast(`加载历史归档 ${dateStr} 失败`);
+            }
+        }
+
+        async function ensureCatalogLightLoaded() {
+            if (catalogLightCache !== null) return catalogLightCache;
+            try {
+                const data = await fetchJsonNoCache('./data/catalog_light.json');
+                catalogLightCache = Array.isArray(data) ? data : [];
+                return catalogLightCache;
+            } catch (err) {
+                showToast('加载全历史索引 catalog_light.json 失败');
+                catalogLightCache = [];
+                return catalogLightCache;
+            }
+        }
+
+        async function loadInitialData() {
+            try {
+                const [latestResult, indexResult] = await Promise.allSettled([
+                    fetchJsonNoCache('./data/latest.json'),
+                    fetchJsonNoCache('./data/index.json')
+                ]);
+
+                if (indexResult.status === 'fulfilled' && indexResult.value) {
+                    archiveIndex = indexResult.value;
+                }
+
+                const urlParams = new URLSearchParams(window.location.search);
+                const queryDate = urlParams.get('date');
+                const queryDoi = urlParams.get('doi');
+
+                if (queryDate) {
+                    await loadArchiveByDate(queryDate, queryDoi);
+                    renderArchiveDateDropdown();
+                    return;
+                }
+
+                if (latestResult.status === 'fulfilled' && latestResult.value) {
+                    currentArchive = latestResult.value;
+                    state.activeArchiveDate = currentArchive.date || archiveIndex.latestDate || '';
+                    renderArchiveDateDropdown();
+                    renderKpiBar();
+                    renderPapers();
+                    if (queryDoi) {
+                        const target = (currentArchive.papers || []).find(p =>
+                            p.doi && p.doi.toLowerCase() === queryDoi.toLowerCase()
+                        );
+                        if (target) openDrawer(target.id);
+                    }
+                } else {
+                    renderArchiveDateDropdown();
+                    renderKpiBar();
+                    els.paperFeed.innerHTML = '';
+                    els.emptyStateTitle.textContent = '暂未加载到归档数据';
+                    els.emptyStateDesc.textContent = '请通过本地 HTTP 服务（如 python -m http.server 8000）或 GitHub Pages 打开，并确认 data/latest.json 已生成。';
+                    els.emptyState.classList.remove('hidden');
+                }
+            } catch (err) {
+                els.emptyStateTitle.textContent = '数据加载异常';
+                els.emptyStateDesc.textContent = '请检查网络连接或本地 HTTP 服务状态。';
+                els.emptyState.classList.remove('hidden');
+            }
+        }
+
+        // ==========================================
+        // 7. 左侧筛选胶囊渲染
+        // ==========================================
+        function renderFilterPills() {
+            const pillClass = (active) => active
+                ? 'filter-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-600 text-white border border-sky-600 shadow-xs transition-all cursor-pointer'
+                : 'filter-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-sky-400 dark:hover:border-sky-500 transition-all cursor-pointer';
+
+            els.journalFilters.innerHTML = JOURNAL_GROUPS.map(g => {
+                const isActive = g === '全部'
+                    ? (state.selectedJournals.size === 0 && state.selectedExactJournals.size === 0)
+                    : state.selectedJournals.has(g);
+                return `<button type="button" class="${pillClass(isActive)}" data-type="journal" data-value="${g}">${g}</button>`;
+            }).join('');
+
+            els.exactJournalFilters.innerHTML = MONITORED_JOURNALS.map(j => {
+                const isActive = state.selectedExactJournals.has(j);
+                return `<button type="button" class="${pillClass(isActive)}" data-type="exactJournal" data-value="${j}">${j}</button>`;
+            }).join('');
+
+            els.ramanRoleFilters.innerHTML = RAMAN_ROLES.map(r => {
+                const isActive = state.selectedRamanRoles.has(r.key);
+                return `<button type="button" class="${pillClass(isActive)}" data-type="ramanRole" data-value="${r.key}" title="${r.desc}">${r.label}</button>`;
+            }).join('');
+
+            els.cmpCategoryFilters.innerHTML = CMP_CATEGORIES.map(c => {
+                const isActive = state.selectedCmpCategories.has(c);
+                return `<button type="button" class="${pillClass(isActive)}" data-type="cmp" data-value="${c}">${c}</button>`;
+            }).join('');
+
+            els.ramanCategoryFilters.innerHTML = RAMAN_CATEGORIES.map(r => {
+                const isActive = state.selectedRamanCategories.has(r);
+                return `<button type="button" class="${pillClass(isActive)}" data-type="ramanCat" data-value="${r}">${r}</button>`;
+            }).join('');
+        }
+
+        // ==========================================
+        // 8. 论文筛选、排序与卡片渲染（含全历史检索模式）
+        // ==========================================
+        function filterPaperList(sourceList) {
+            const q = state.search.trim().toLowerCase();
+            return (sourceList || []).filter(p => {
+                if (q) {
+                    const authorText = [
+                        ...(p.firstAuthors || []).map(a => `${a.name} ${a.affiliation || ''}`),
+                        ...(p.correspondingAuthors || []).map(a => `${a.name} ${a.affiliation || ''}`)
+                    ].join(' ');
+                    const roleLabel = getRamanRoleMeta(p.ramanRole).label;
+                    const haystack = [
+                        stripHtml(p.titleEn),
+                        stripHtml(p.titleZh),
+                        stripHtml(p.materialFormula),
+                        p.journal || '',
+                        p.pubStatus || '',
+                        p.doi || '',
+                        roleLabel,
+                        (p.cmpCategories || []).join(' '),
+                        (p.ramanCategories || []).join(' '),
+                        (p.ramanKeywords || []).join(' '),
+                        stripHtml(p.ramanFeature || ''),
+                        stripHtml(p.ramanMentionNote || ''),
+                        stripHtml(p.mechanism || ''),
+                        stripHtml(p.reason || ''),
+                        authorText
+                    ].join(' ').toLowerCase();
+                    if (!haystack.includes(q)) return false;
+                }
+                if (state.selectedJournals.size > 0 || state.selectedExactJournals.size > 0) {
+                    const matchGroup = state.selectedJournals.has(p.journalGroup);
+                    const matchExact = state.selectedExactJournals.has(p.journal);
+                    if (!matchGroup && !matchExact) return false;
+                }
+                if (state.selectedRamanRoles.size > 0 && !state.selectedRamanRoles.has(p.ramanRole)) {
+                    return false;
+                }
+                if (state.selectedCmpCategories.size > 0) {
+                    const hasCmp = (p.cmpCategories || []).some(c => state.selectedCmpCategories.has(c));
+                    if (!hasCmp) return false;
+                }
+                if (state.selectedRamanCategories.size > 0) {
+                    const hasRamanCat = (p.ramanCategories || []).some(r => state.selectedRamanCategories.has(r));
+                    if (!hasRamanCat) return false;
+                }
+                if ((p.ramanScore || 0) < state.minScore) return false;
+                if (state.coreOnly && (p.ramanScore || 0) < 8.5) return false;
+                if (state.favOnly && !isPaperFavorited(p)) return false;
+                return true;
+            }).sort((a, b) => {
+                if (state.sortBy === 'impactScore') return (b.impactScore || 0) - (a.impactScore || 0);
+                return (b.ramanScore || 0) - (a.ramanScore || 0);
+            });
+        }
+
+        function renderPapers() {
+            const sourceList = state.allHistory ? (catalogLightCache || []) : (currentArchive.papers || []);
+            const list = filterPaperList(sourceList);
+            els.resultCount.textContent = list.length;
+            els.favCountBadge.textContent = state.favorites.size;
+            els.feedModeBadge.classList.toggle('hidden', !state.allHistory);
+
+            if (state.favOnly) {
+                els.favOnlyToggle.classList.add('bg-amber-50', 'dark:bg-amber-950/40', 'text-amber-700', 'dark:text-amber-300');
+                els.favToggleIcon.classList.add('text-amber-500', 'fill-amber-500');
+            } else {
+                els.favOnlyToggle.classList.remove('bg-amber-50', 'dark:bg-amber-950/40', 'text-amber-700', 'dark:text-amber-300');
+                els.favToggleIcon.classList.remove('text-amber-500', 'fill-amber-500');
+            }
+
+            if (list.length === 0) {
+                els.paperFeed.innerHTML = '';
+                els.emptyStateTitle.textContent = '未找到符合条件的文献';
+                els.emptyStateDesc.textContent = '尝试放宽拉曼相关度阈值、清除搜索关键词或重置左侧筛选条件。';
+                els.emptyState.classList.remove('hidden');
+                return;
+            }
+            els.emptyState.classList.add('hidden');
+
+            if (state.allHistory) {
+                els.paperFeed.innerHTML = list.map(p => renderHistoryCard(p)).join('');
+                return;
+            }
+
+            els.paperFeed.innerHTML = list.map(p => renderDailyCard(p)).join('');
+        }
+
+        function renderHistoryCard(p) {
+            const isFav = isPaperFavorited(p);
+            const favKey = getPaperFavKey(p);
+            const { primary, secondary } = getOrderedTitles(p);
+            const roleMeta = getRamanRoleMeta(p.ramanRole);
+            const doiUrl = buildDoiUrl(p.doi);
+            const archDate = p.archiveDate || p.date || '';
+
+            return `
+                <article class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-sky-300 dark:hover:border-sky-700 shadow-sm hover:shadow-md transition-all space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200 border border-sky-200 dark:border-sky-800">归档 ${archDate}</span>
+                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold border ${p.journalColor}">${p.journal}</span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200">
+                                <span>${p.date}</span>
+                                <span>${p.pubStatus}</span>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200/70 dark:border-slate-700">${p.materialFormula}</span>
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${roleMeta.badgeClass}" title="${roleMeta.title}">${roleMeta.label}</span>
+                            ${(p.cmpCategories || []).map(c => `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50/90 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-800/60">${c}</span>`).join('')}
+                            ${(p.ramanCategories || []).map(r => `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50/90 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60">${r}</span>`).join('')}
+                        </div>
+                        <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-mono font-bold ${
+                            p.ramanScore >= 9.0
+                                ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700'
+                                : p.ramanScore >= 8.0
+                                    ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800'
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                        }">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span>拉曼 ${Number(p.ramanScore || 0).toFixed(1)}</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <h3 class="text-base sm:text-[17px] font-bold text-black dark:text-white leading-snug hover:text-sky-600 dark:hover:text-sky-400 cursor-pointer transition-colors jump-history-btn" data-date="${archDate}" data-doi="${p.doi || p.id}">
+                            ${primary}
+                        </h3>
+                        <p class="text-xs sm:text-[13px] text-black dark:text-slate-100 font-medium leading-relaxed">
+                            ${secondary}
+                        </p>
+                    </div>
+
+                    <div class="text-xs sm:text-[13px] text-black dark:text-slate-100 leading-relaxed">
+                        <span class="font-semibold text-emerald-700 dark:text-emerald-400">【推荐理由】</span>${p.reason || '点击右侧按钮跳转至该日归档查看完整精读。'}
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-medium text-slate-700 dark:text-slate-300 truncate max-w-[240px]">${p.authors || ''}</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button data-date="${archDate}" data-doi="${p.doi || p.id}" class="jump-history-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-sky-600 hover:bg-sky-700 text-white transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                跳转 ${archDate} 完整精读
+                            </button>
+                            <button data-fav-key="${favKey}" class="fav-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors ${
+                                isFav
+                                    ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300'
+                                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+                            }">
+                                <svg class="w-3.5 h-3.5 ${isFav ? 'fill-amber-500 text-amber-500' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                                ${isFav ? '已收藏' : '收藏'}
+                            </button>
+                            <a href="${doiUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                                原文
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderDailyCard(p) {
+            const isFav = isPaperFavorited(p);
+            const favKey = getPaperFavKey(p);
+            const isCore = (p.ramanScore || 0) >= 8.5;
+            const { primary, secondary } = getOrderedTitles(p);
+            const roleMeta = getRamanRoleMeta(p.ramanRole);
+            const doiUrl = buildDoiUrl(p.doi);
+            const ramanSectionTitle = p.ramanRole === 'theoretical'
+                ? '【拉曼关键特征 · 理论计算】'
+                : '【拉曼关键特征 · 实验】';
+            const ramanSectionHtml = (p.ramanRole !== 'mention' && p.ramanFeature)
+                ? `
+                    <div class="text-black dark:text-slate-100 space-y-1.5">
+                        <div>
+                            <span class="font-semibold text-black dark:text-white">${ramanSectionTitle}</span>${p.ramanFeature}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                            ${(p.ramanKeywords || []).map(kw => `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-slate-100/90 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">${kw}</span>`).join('')}
+                        </div>
+                    </div>
+                `
+                : `
+                    <div class="text-slate-700 dark:text-slate-300">
+                        <span class="font-semibold text-slate-900 dark:text-slate-100">【拉曼相关性说明 · 仅讨论/提及】</span>${p.ramanMentionNote || '本文未实际使用拉曼光谱开展实验或理论计算，故不生成拉曼光谱特征分析。'}
+                    </div>
+                `;
+
+            return `
+                <article class="bg-white dark:bg-slate-900 rounded-2xl p-5 border ${isCore ? 'border-slate-200/90 dark:border-slate-800 hover:border-sky-300 dark:hover:border-sky-700' : 'border-slate-200/80 dark:border-slate-800'} shadow-sm hover:shadow-md transition-all space-y-3.5">
+                    <!-- 顶部元信息条：期刊 + 同样式日期与见刊状态 + 化学式 + A/B 分类系统标签与拉曼类型判定 -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold border ${p.journalColor}">${p.journal}</span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200">
+                                <span>${p.date}</span>
+                                <span>${p.pubStatus}</span>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200/70 dark:border-slate-700">${p.materialFormula}</span>
+                            <!-- 拉曼研究类型判定（实验拉曼/理论拉曼计算/仅讨论提及） -->
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${roleMeta.badgeClass}" title="${roleMeta.title}">${roleMeta.label}</span>
+                            <!-- A. 凝聚态物理分类标签 -->
+                            ${(p.cmpCategories || []).map(c => `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50/90 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 border border-indigo-200/80 dark:border-indigo-800/60" title="A. 凝聚态物理分类">${c}</span>`).join('')}
+                            <!-- B. 拉曼光谱重点分类标签 -->
+                            ${(p.ramanCategories || []).map(r => `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50/90 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border border-emerald-200/80 dark:border-emerald-800/60" title="B. 拉曼光谱重点分类">${r}</span>`).join('')}
+                        </div>
+
+                        <!-- 拉曼相关度评分徽章 -->
+                        <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-mono font-bold ${
+                            p.ramanScore >= 9.0
+                                ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700'
+                                : p.ramanScore >= 8.0
+                                    ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800'
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                        }">
+                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span>拉曼 ${Number(p.ramanScore || 0).toFixed(1)}</span>
+                        </div>
+                    </div>
+
+                    <!-- 标题区（默认英文原标题在上，中文标题在下） -->
+                    <div class="space-y-1">
+                        <h3 class="text-base sm:text-[17px] font-bold text-black dark:text-white leading-snug hover:text-sky-600 dark:hover:text-sky-400 cursor-pointer transition-colors open-drawer-trigger" data-id="${p.id}">
+                            ${primary}
+                        </h3>
+                        <p class="text-xs sm:text-[13px] text-black dark:text-slate-100 font-medium leading-relaxed">
+                            ${secondary}
+                        </p>
+                    </div>
+
+                    <!-- 一作与通讯作者信息栏 -->
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-3 py-2 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-[11px] sm:text-xs">
+                        <div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-200">
+                            <span class="px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 font-semibold text-[10px] shrink-0">一作</span>
+                            <span>${formatFirstAuthorsText(p)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-200">
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-semibold text-[10px] shrink-0">通讯</span>
+                            <span>${formatCorrespondingAuthorsText(p)}</span>
+                        </div>
+                    </div>
+
+                    <!-- Gemini 结构化解析区（无闪电标识、无蓝色外框，严格区分实验/理论/仅提及） -->
+                    <div class="space-y-2.5 text-xs sm:text-[13px] leading-relaxed">
+                        <div class="text-black dark:text-slate-100">
+                            <span class="font-semibold text-black dark:text-white">【核心机制与创新】</span>${p.mechanism}
+                        </div>
+
+                        ${ramanSectionHtml}
+
+                        <div class="text-black dark:text-slate-100">
+                            <span class="font-semibold text-emerald-700 dark:text-emerald-400">【推荐理由】</span>${p.reason}
+                        </div>
+                    </div>
+
+                    <!-- 卡片底部操作栏 -->
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-medium text-slate-700 dark:text-slate-300 truncate max-w-[240px]">${p.authors || ''}</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button data-id="${p.id}" class="open-drawer-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/70 transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                深度精读笔记
+                            </button>
+
+                            <button data-fav-key="${favKey}" class="fav-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors ${
+                                isFav
+                                    ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300'
+                                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+                            }">
+                                <svg class="w-3.5 h-3.5 ${isFav ? 'fill-amber-500 text-amber-500' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                                ${isFav ? '已收藏' : '收藏'}
+                            </button>
+
+                            <button data-id="${p.id}" class="bib-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                BibTeX
+                            </button>
+
+                            <a href="${doiUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                                原文
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // ==========================================
+        // 9. 深度精读抽屉控制
+        // ==========================================
+        function openDrawer(paperId) {
+            const p = (currentArchive.papers || []).find(item => item.id === paperId);
+            if (!p) return;
+            state.activeDrawerPaperId = paperId;
+            const { primary, secondary } = getOrderedTitles(p);
+            const roleMeta = getRamanRoleMeta(p.ramanRole);
+            const doiUrl = buildDoiUrl(p.doi);
+            const deepDive = p.deepDive || {};
+            const drawerRamanHtml = (p.ramanRole !== 'mention' && p.ramanFeature)
+                ? `
+                    <div class="space-y-1.5 text-xs sm:text-sm text-black dark:text-slate-100 leading-relaxed">
+                        <div class="font-semibold text-black dark:text-white">${p.ramanRole === 'theoretical' ? '【拉曼关键特征 · 理论计算】' : '【拉曼关键特征 · 实验】'}</div>
+                        <p>${p.ramanFeature}</p>
+                    </div>
+                `
+                : `
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        <span class="font-semibold text-slate-700 dark:text-slate-300">【拉曼相关性说明 · 仅讨论/提及】</span>${p.ramanMentionNote || '本文未实际开展拉曼光谱实验或理论计算，故不生成拉曼光谱特征分析。'}
+                    </div>
+                `;
+            els.drawerJournal.innerHTML = `${p.journal} · <span class="font-mono font-semibold text-slate-700 dark:text-slate-200">${p.date} ${p.pubStatus}</span>`;
+            els.drawerContent.innerHTML = `
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800">拉曼相关度 ${Number(p.ramanScore || 0).toFixed(1)}</span>
+                        <span class="px-2 py-0.5 rounded-md text-xs font-semibold border ${roleMeta.badgeClass}">${roleMeta.label}</span>
+                        <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100">${p.materialFormula}</span>
+                        ${(p.cmpCategories || []).map(c => `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200">${c}</span>`).join('')}
+                        ${(p.ramanCategories || []).map(r => `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200">${r}</span>`).join('')}
+                    </div>
+                    <h2 class="text-lg font-bold text-black dark:text-white leading-snug">${primary}</h2>
+                    <p class="text-xs text-black dark:text-slate-100 leading-relaxed">${secondary}</p>
+                </div>
+
+                <!-- 作者与机构信息卡片 -->
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-2 text-xs">
+                    <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-700 pb-1.5">
+                        <span class="font-semibold text-slate-800 dark:text-slate-200">作者与机构信息</span>
+                        <a href="${doiUrl}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-sky-600 dark:text-sky-400 hover:underline">${p.doi || ''}</a>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 font-semibold text-[10px] shrink-0 mt-0.5">一作</span>
+                        <span class="text-slate-700 dark:text-slate-200 leading-relaxed">${formatFirstAuthorsText(p)}</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-semibold text-[10px] shrink-0 mt-0.5">通讯</span>
+                        <span class="text-slate-700 dark:text-slate-200 leading-relaxed">${formatCorrespondingAuthorsText(p)}</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3 text-xs sm:text-sm text-black dark:text-slate-100 leading-relaxed border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <div class="space-y-1">
+                        <div class="font-semibold text-black dark:text-white">【核心机制与创新】</div>
+                        <p>${p.mechanism}</p>
+                    </div>
+                    ${drawerRamanHtml}
+                </div>
+
+                <div class="space-y-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">1. 研究背景与科学问题</h4>
+                        <p>${deepDive.background || '暂无补充'}</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">2. 实验方法与光谱配置</h4>
+                        <p>${deepDive.method || '暂无补充'}</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">3. 关键创新点</h4>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            ${(deepDive.innovations || []).map(inv => `<li>${inv}</li>`).join('') || '<li>暂无补充</li>'}
+                        </ul>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50">
+                        <h4 class="text-xs font-bold text-amber-800 dark:text-amber-300 mb-1">4. 潜在局限与实验启发</h4>
+                        <p class="text-xs sm:text-sm text-amber-950 dark:text-amber-100">${deepDive.limitations || '暂无补充'}</p>
+                    </div>
+                </div>
+            `;
+            els.detailDrawerOverlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                els.detailDrawer.classList.remove('translate-x-full');
+            });
+        }
+
+        function closeDrawer() {
+            els.detailDrawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                els.detailDrawerOverlay.classList.add('hidden');
+            }, 280);
+        }
+
+        // ==========================================
+        // 10. 今日晨报推送预览控制
+        // ==========================================
+        function getBriefTopPapers() {
+            const papers = [...(currentArchive.papers || [])].sort((a, b) => (b.ramanScore || 0) - (a.ramanScore || 0));
+            const core = papers.filter(p => (p.ramanScore || 0) >= 8.5);
+            return core.length >= 3 ? core : papers.slice(0, 3);
+        }
+
+        function generateBriefMarkdown() {
+            const dateStr = currentArchive.date || '--';
+            const kpi = currentArchive.kpi || {};
+            const topPapers = getBriefTopPapers();
+            const hotStr = (kpi.hotTopics || []).join(' · ') || '暂无';
+            let md = `# 🔬 RamanPulse 凝聚态与拉曼光谱晨报 (${dateStr})\n\n`;
+            md += `> 今日抓取 ${kpi.fetchedCount ?? 0} 篇 | 凝聚态精选 ${kpi.selectedCount ?? 0} 篇 | **拉曼核心必读 ${kpi.ramanCoreCount ?? 0} 篇**\n`;
+            md += `> 今日焦点：${hotStr}\n\n---\n\n`;
+            topPapers.forEach((p, idx) => {
+                const { primary, secondary } = getOrderedTitles(p);
+                const roleLabel = getRamanRoleMeta(p.ramanRole).label;
+                md += `### ${idx + 1}. [${p.journal} | ${p.date} ${p.pubStatus}] ${stripHtml(primary)} (⭐ ${Number(p.ramanScore || 0).toFixed(1)} · ${roleLabel})\n`;
+                md += `*${stripHtml(secondary)}*\n`;
+                md += `- **分类**：[凝聚态] ${(p.cmpCategories || []).join(' / ')} ｜ [拉曼] ${(p.ramanCategories || []).join(' / ') || '非拉曼核心'}\n`;
+                md += `- **一作**：${formatFirstAuthorsText(p)}\n`;
+                md += `- **通讯**：${formatCorrespondingAuthorsText(p)}\n`;
+                md += `- **材料体系**：${stripHtml(p.materialFormula)}\n`;
+                md += `- **核心机制与创新**：${stripHtml(p.mechanism)}\n`;
+                if (p.ramanRole !== 'mention' && p.ramanFeature) {
+                    const ramanTitle = p.ramanRole === 'theoretical' ? '拉曼关键特征（理论计算）' : '拉曼关键特征（实验）';
+                    md += `- **${ramanTitle}**：${stripHtml(p.ramanFeature)}\n`;
+                } else {
+                    md += `- **拉曼相关性说明**：${stripHtml(p.ramanMentionNote || '仅在正文中讨论/提及拉曼，无拉曼实验或计算结果。')}\n`;
+                }
+                if (p.doi) md += `- **原文链接**：${buildDoiUrl(p.doi)}\n`;
+                md += `\n`;
+            });
+            return md.trim();
+        }
+
+        function renderBriefModal() {
+            const dateStr = currentArchive.date || '--';
+            const kpi = currentArchive.kpi || {};
+            const topPapers = getBriefTopPapers();
+            els.briefModalTitle.textContent = `今日晨报推送预览 (${dateStr})`;
+            els.briefCardView.innerHTML = `
+                <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-xs">
+                    <div class="bg-gradient-to-r from-sky-600 to-emerald-600 px-4 py-3 text-white">
+                        <div class="text-sm font-bold">🔬 RamanPulse 每日文献晨报 · ${dateStr}</div>
+                        <div class="text-[11px] opacity-90 mt-0.5">今日抓取 ${kpi.fetchedCount ?? 0} 篇 · 凝聚态精选 ${kpi.selectedCount ?? 0} 篇 · 拉曼核心必读 ${kpi.ramanCoreCount ?? 0} 篇</div>
+                    </div>
+                    <div class="p-4 space-y-3 divide-y divide-slate-100 dark:divide-slate-800">
+                        ${topPapers.length === 0 ? '<div class="text-xs text-slate-500 py-4 text-center">当日暂无新增精选文献</div>' : topPapers.map((p, idx) => {
+                            const { primary, secondary } = getOrderedTitles(p);
+                            const roleMeta = getRamanRoleMeta(p.ramanRole);
+                            return `
+                            <div class="${idx > 0 ? 'pt-3' : ''} space-y-1.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="space-y-0.5">
+                                        <div class="text-xs font-bold text-black dark:text-white leading-snug">${idx + 1}. ${primary}</div>
+                                        <div class="text-[11px] text-black dark:text-slate-200 leading-snug">${secondary}</div>
+                                    </div>
+                                    <span class="shrink-0 text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">★ ${Number(p.ramanScore || 0).toFixed(1)}</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                    <span class="font-semibold text-sky-700 dark:text-sky-400">${p.journal}</span>
+                                    <span class="font-mono font-semibold text-slate-700 dark:text-slate-200">${p.date} ${p.pubStatus}</span>
+                                    <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold border ${roleMeta.badgeClass}">${roleMeta.label}</span>
+                                    <span class="text-slate-500 dark:text-slate-400">· ${p.materialFormula}</span>
+                                </div>
+                                <div class="text-[11px] text-slate-600 dark:text-slate-300 space-y-0.5">
+                                    <div><span class="font-semibold text-sky-700 dark:text-sky-400">一作：</span>${formatFirstAuthorsText(p)}</div>
+                                    <div><span class="font-semibold text-emerald-700 dark:text-emerald-400">通讯：</span>${formatCorrespondingAuthorsText(p)}</div>
+                                </div>
+                                ${p.ramanRole !== 'mention' && p.ramanFeature
+                                    ? `<p class="text-xs text-black dark:text-slate-100 leading-relaxed"><span class="font-semibold text-black dark:text-white">${p.ramanRole === 'theoretical' ? '【拉曼关键特征 · 理论计算】' : '【拉曼关键特征 · 实验】'}</span>${p.ramanFeature}</p>`
+                                    : ''
+                                }
+                            </div>
+                        `}).join('')}
+                    </div>
+                </div>
+            `;
+            els.briefMarkdownView.textContent = generateBriefMarkdown();
+        }
+
+        function switchBriefTab(tab) {
+            state.briefTab = tab;
+            if (tab === 'card') {
+                els.briefCardView.classList.remove('hidden');
+                els.briefMarkdownView.classList.add('hidden');
+                els.tabCardStyle.classList.add('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-xs');
+                els.tabMarkdownStyle.classList.remove('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-xs');
+            } else {
+                els.briefCardView.classList.add('hidden');
+                els.briefMarkdownView.classList.remove('hidden');
+                els.tabMarkdownStyle.classList.add('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-xs');
+                els.tabCardStyle.classList.remove('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-xs');
+            }
+        }
+
+        // ==========================================
+        // 11. 收藏夹导出 / 导入 JSON
+        // ==========================================
+        function exportFavoritesJson() {
+            const favList = [...state.favorites];
+            const payload = {
+                app: 'RamanPulse',
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                count: favList.length,
+                favorites: favList
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const today = (currentArchive.date || new Date().toISOString().slice(0, 10));
+            a.href = url;
+            a.download = `ramanpulse-favorites-${today}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`已导出 ${favList.length} 条收藏记录`);
+        }
+
+        function importFavoritesJsonFile(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    const incoming = Array.isArray(parsed)
+                        ? parsed
+                        : (Array.isArray(parsed.favorites) ? parsed.favorites : null);
+                    if (!incoming) {
+                        showToast('无效的收藏夹 JSON 格式');
+                        return;
+                    }
+                    let added = 0;
+                    incoming.forEach(item => {
+                        const key = typeof item === 'string'
+                            ? item.trim().toLowerCase()
+                            : (item && item.doi ? String(item.doi).trim().toLowerCase() : '');
+                        if (key && !state.favorites.has(key)) {
+                            state.favorites.add(key);
+                            added += 1;
+                        }
+                    });
+                    localStorage.setItem('ramanpulse_favs', JSON.stringify([...state.favorites]));
+                    renderPapers();
+                    showToast(`导入成功：新增 ${added} 条收藏（总计 ${state.favorites.size} 条）`);
+                } catch (err) {
+                    showToast('解析收藏夹 JSON 失败');
+                }
+            };
+            reader.readAsText(file, 'utf-8');
+        }
+
+        // ==========================================
+        // 12. 事件绑定与初始化
+        // ==========================================
+        function resetAllFilters() {
+            state.search = '';
+            els.searchInput.value = '';
+            els.clearSearchBtn.classList.add('hidden');
+            state.selectedJournals.clear();
+            state.selectedExactJournals.clear();
+            state.selectedRamanRoles.clear();
+            state.selectedCmpCategories.clear();
+            state.selectedRamanCategories.clear();
+            state.minScore = 0;
+            els.scoreSlider.value = 0;
+            els.scoreSliderValue.textContent = '≥ 0.0 分';
+            state.coreOnly = false;
+            els.coreOnlyCheckbox.checked = false;
+            state.favOnly = false;
+            renderFilterPills();
+            renderPapers();
+        }
+
+        function bindEvents() {
+            // 搜索
+            els.searchInput.addEventListener('input', (e) => {
+                state.search = e.target.value;
+                els.clearSearchBtn.classList.toggle('hidden', !state.search);
+                renderPapers();
+            });
+            els.clearSearchBtn.addEventListener('click', () => {
+                state.search = '';
+                els.searchInput.value = '';
+                els.clearSearchBtn.classList.add('hidden');
+                renderPapers();
+            });
+
+            // 全历史检索开关
+            els.allHistoryToggle.addEventListener('change', async (e) => {
+                state.allHistory = e.target.checked;
+                if (state.allHistory) {
+                    await ensureCatalogLightLoaded();
+                }
+                renderPapers();
+            });
+
+            // 历史日期切换下拉框
+            els.archiveDateSelect.addEventListener('change', async (e) => {
+                const chosenDate = e.target.value;
+                if (!chosenDate) return;
+                if (state.allHistory) {
+                    state.allHistory = false;
+                    els.allHistoryToggle.checked = false;
+                }
+                await loadArchiveByDate(chosenDate);
+                showToast(`已切换至 ${chosenDate} 归档`);
+            });
+
+            // 左侧胶囊点击代理
+            document.getElementById('filterSidebar').addEventListener('click', (e) => {
+                const btn = e.target.closest('.filter-pill');
+                if (!btn) return;
+                const { type, value } = btn.dataset;
+                if (type === 'journal') {
+                    if (value === '全部') {
+                        state.selectedJournals.clear();
+                        state.selectedExactJournals.clear();
+                    } else {
+                        state.selectedJournals.has(value) ? state.selectedJournals.delete(value) : state.selectedJournals.add(value);
+                    }
+                } else if (type === 'exactJournal') {
+                    state.selectedExactJournals.has(value) ? state.selectedExactJournals.delete(value) : state.selectedExactJournals.add(value);
+                } else if (type === 'ramanRole') {
+                    state.selectedRamanRoles.has(value) ? state.selectedRamanRoles.delete(value) : state.selectedRamanRoles.add(value);
+                } else if (type === 'cmp') {
+                    state.selectedCmpCategories.has(value) ? state.selectedCmpCategories.delete(value) : state.selectedCmpCategories.add(value);
+                } else if (type === 'ramanCat') {
+                    state.selectedRamanCategories.has(value) ? state.selectedRamanCategories.delete(value) : state.selectedRamanCategories.add(value);
+                }
+                renderFilterPills();
+                renderPapers();
+            });
+
+            // 滑块
+            els.scoreSlider.addEventListener('input', (e) => {
+                state.minScore = parseFloat(e.target.value);
+                els.scoreSliderValue.textContent = `≥ ${state.minScore.toFixed(1)} 分`;
+                renderPapers();
+            });
+
+            // 重置
+            document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+            document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+            // 排序与核心切换
+            els.coreOnlyCheckbox.addEventListener('change', (e) => {
+                state.coreOnly = e.target.checked;
+                renderPapers();
+            });
+            els.sortSelect.addEventListener('change', (e) => {
+                state.sortBy = e.target.value;
+                renderPapers();
+            });
+
+            // 标题中英文顺序动态切换
+            els.titleOrderToggle.addEventListener('click', () => {
+                state.titleOrder = state.titleOrder === 'zh-en' ? 'en-zh' : 'zh-en';
+                els.titleOrderLabel.textContent = state.titleOrder === 'zh-en' ? '标题顺序：中 → EN' : '标题顺序：EN → 中';
+                renderPapers();
+                if (!els.briefModalOverlay.classList.contains('hidden')) {
+                    renderBriefModal();
+                }
+                if (!els.detailDrawerOverlay.classList.contains('hidden') && state.activeDrawerPaperId) {
+                    openDrawer(state.activeDrawerPaperId);
+                }
+            });
+
+            // 仅看已收藏开关 + 导出/导入
+            els.favOnlyToggle.addEventListener('click', () => {
+                state.favOnly = !state.favOnly;
+                renderPapers();
+            });
+            els.exportFavBtn.addEventListener('click', exportFavoritesJson);
+            els.importFavBtn.addEventListener('click', () => els.importFavFileInput.click());
+            els.importFavFileInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                importFavoritesJsonFile(file);
+                e.target.value = '';
+            });
+
+            // 论文卡片内部操作代理（精读抽屉、历史跳转、收藏、BibTeX）
+            els.paperFeed.addEventListener('click', async (e) => {
+                const jumpBtn = e.target.closest('.jump-history-btn');
+                if (jumpBtn) {
+                    const targetDate = jumpBtn.dataset.date;
+                    const targetDoi = jumpBtn.dataset.doi;
+                    state.allHistory = false;
+                    els.allHistoryToggle.checked = false;
+                    await loadArchiveByDate(targetDate, targetDoi);
+                    showToast(`已定位至 ${targetDate} 完整精读`);
+                    return;
+                }
+
+                const drawerTrigger = e.target.closest('.open-drawer-trigger');
+                if (drawerTrigger) {
+                    openDrawer(drawerTrigger.dataset.id);
+                    return;
+                }
+
+                const favBtn = e.target.closest('.fav-btn');
+                if (favBtn) {
+                    const favKey = favBtn.dataset.favKey;
+                    if (!favKey) return;
+                    if (state.favorites.has(favKey)) {
+                        state.favorites.delete(favKey);
+                        showToast('已移出收藏夹');
+                    } else {
+                        state.favorites.add(favKey);
+                        showToast('已加入收藏夹');
+                    }
+                    localStorage.setItem('ramanpulse_favs', JSON.stringify([...state.favorites]));
+                    renderPapers();
+                    return;
+                }
+
+                const bibBtn = e.target.closest('.bib-btn');
+                if (bibBtn) {
+                    const p = (currentArchive.papers || []).find(item => item.id === bibBtn.dataset.id);
+                    if (p) copyToClipboard(p.bibtex, 'BibTeX 引用已复制');
+                }
+            });
+
+            // 抽屉关闭与复制
+            document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+            document.getElementById('drawerCloseFooterBtn').addEventListener('click', closeDrawer);
+            els.detailDrawerOverlay.addEventListener('click', (e) => {
+                if (e.target === els.detailDrawerOverlay) closeDrawer();
+            });
+            els.drawerCopyBibBtn.addEventListener('click', () => {
+                const p = (currentArchive.papers || []).find(item => item.id === state.activeDrawerPaperId);
+                if (p) copyToClipboard(p.bibtex, 'BibTeX 引用已复制');
+            });
+
+            // 晨报推送模态框
+            els.openBriefModalBtn.addEventListener('click', () => {
+                renderBriefModal();
+                els.briefModalOverlay.classList.remove('hidden');
+            });
+            document.getElementById('closeBriefModalBtn').addEventListener('click', () => {
+                els.briefModalOverlay.classList.add('hidden');
+            });
+            els.briefModalOverlay.addEventListener('click', (e) => {
+                if (e.target === els.briefModalOverlay) els.briefModalOverlay.classList.add('hidden');
+            });
+            els.tabCardStyle.addEventListener('click', () => switchBriefTab('card'));
+            els.tabMarkdownStyle.addEventListener('click', () => switchBriefTab('markdown'));
+            els.copyBriefBtn.addEventListener('click', () => {
+                copyToClipboard(generateBriefMarkdown(), '今日晨报 Markdown 已复制');
+            });
+
+            // Gemini 提示词模态框
+            els.geminiPromptText.textContent = GEMINI_PROMPT_TEMPLATE;
+            els.openPromptModalBtn.addEventListener('click', () => {
+                els.promptModalOverlay.classList.remove('hidden');
+            });
+            document.getElementById('closePromptModalBtn').addEventListener('click', () => {
+                els.promptModalOverlay.classList.add('hidden');
+            });
+            els.promptModalOverlay.addEventListener('click', (e) => {
+                if (e.target === els.promptModalOverlay) els.promptModalOverlay.classList.add('hidden');
+            });
+            els.copyPromptBtn.addEventListener('click', () => {
+                copyToClipboard(GEMINI_PROMPT_TEMPLATE, 'Gemini 自动化提示词已复制');
+            });
+
+            // 深浅色主题切换
+            els.themeToggleBtn.addEventListener('click', () => {
+                const html = document.documentElement;
+                html.classList.toggle('dark');
+                const isDark = html.classList.contains('dark');
+                localStorage.setItem('ramanpulse_theme', isDark ? 'dark' : 'light');
+            });
+
+            // 移动端侧边栏折叠
+            els.mobileFilterToggle.addEventListener('click', () => {
+                els.filterSidebar.classList.toggle('hidden');
+                els.mobileFilterChevron.classList.toggle('rotate-180');
+            });
+        }
+
+        // 初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('ramanpulse_theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+            renderFilterPills();
+            bindEvents();
+            loadInitialData();
+        });
+    </script>
+</body>
+</html>
