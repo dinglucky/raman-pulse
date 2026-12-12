@@ -1,11 +1,11 @@
 {
   "date": "2026-12-12",
-  "generatedAt": "2026-12-12T11:04:05+08:00",
-  "syncLabel": "2026-12-12 · 11:04 自动同步",
+  "generatedAt": "2026-12-12T16:13:19+08:00",
+  "syncLabel": "2026-12-12 · 16:13 自动同步",
   "kpi": {
-    "fetchedCount": 619,
-    "selectedCount": 27,
-    "selectedRate": "4.4%",
+    "fetchedCount": 624,
+    "selectedCount": 31,
+    "selectedRate": "5.0%",
     "ramanCoreCount": 2,
     "hotTopics": [
       "二维材料与范德华异质结构",
@@ -198,6 +198,114 @@
         "limitations": "需要较强的外加垂直电场才能实现有效的激子轨道杂化点亮。"
       },
       "bibtex": "@article{cha2026hybridization,\n  title={Hybridization-brightened interlayer 2p exciton state in bilayer MoS2},\n  author={Soonyoung Cha and Zhaoran Xu and Tianyi Ouyang and Hongyu Yao and Raj Kumar Paudel and Takashi Taniguchi and Kenji Watanabe and Andrew Y. Joe and Yia‐Chung Chang and Nathaniel M. Gabor and Chun Hung Lui},\n  journal={Nature Physics},\n  year={2026},\n  doi={10.1038/s41567-026-03536-5}\n}"
+    },
+    {
+      "id": "p_369d175c604c",
+      "journal": "Physical Review B",
+      "journalGroup": "APS 系列",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-07",
+      "pubStatus": "在线发表",
+      "doi": "10.1103/1wfw-kl32",
+      "ramanScore": 4.0,
+      "impactScore": 8.8,
+      "materialFormula": "Graphene",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "quantum Monte Carlo",
+        "electronic correlation",
+        "uniaxial strain",
+        "bonding anisotropy"
+      ],
+      "titleEn": "Correlation-driven bonding anisotropy in uniaxially strained graphene",
+      "titleZh": "单轴应变石墨烯中电子关联驱动的键合各向异性",
+      "firstAuthors": [
+        {
+          "name": "S. Azadi",
+          "affiliation": "University of Manchester",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "M. S. Bahramy",
+          "affiliation": "University of Manchester (需全文确认（通常为末位作者）)"
+        }
+      ],
+      "authors": "S. Azadi, et al., M. S. Bahramy*",
+      "mechanism": "利用变分与扩散量子蒙特卡洛（QMC）方法揭示了单轴应变下石墨烯电子关联效应引起的非单调键合各向异性。与DFT及紧束缚模型预测的单调线性响应不同，电子关联使得两种不同应变方向（沿锯齿形与扶手椅形）的总能量差在应变达到约20%时发生符号改变，证明了多体效应在应变二维材料晶格重构中的关键作用。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文采用量子蒙特卡洛与DFT方法计算单轴应变石墨烯的键合各向异性与电子关联效应，正文未进行拉曼声子谱计算或实验表征。",
+      "reason": "文章为高精度的计算凝聚态物理理论研究，探讨电子关联与应变键合各向异性，未专门计算拉曼光谱张量或声子响应，标记为拉曼mention。",
+      "deepDive": {
+        "background": "常规单电子单粒子近似（如DFT-PBE）通常认为应变对石墨烯键合各向异性的调制是单调且平滑的，忽略了强应变诱导的强电子关联效应。",
+        "method": "运用结合Jastrow-Slater波函数的变分蒙特卡洛（VMC）与扩散蒙特卡洛（DMC）从头算方法，对比分析DFT与QMC在不同拉伸方向及应变幅度下的能量与波函数特征。",
+        "innovations": [
+          "发现应变达~20%时总能量各向异性发生非单调的变号现象",
+          "揭示了沿y方向拉伸时原位（三体）Jastrow系数出现空间均匀化现象",
+          "修正了单粒子理论在强应变石墨烯物理预测中的局限性"
+        ],
+        "limitations": "高应变（>20%）在实验样品中极易引发机械断裂或局部褶皱，实验验证难度极大。"
+      },
+      "bibtex": "@article{azadi2026correlation,\n  title={Correlation-driven bonding anisotropy in uniaxially strained graphene},\n  author={S. Azadi and T. D. Kühne and A. Principi and M. S. Bahramy},\n  journal={Physical Review B},\n  volume={114},\n  number={35},\n  pages={355111},\n  year={2026},\n  doi={10.1103/1wfw-kl32}\n}"
+    },
+    {
+      "id": "p_7683f89232d2",
+      "journal": "Applied Physics Letters",
+      "journalGroup": "IOP / AIP 系列",
+      "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+      "date": "2026-12-11",
+      "pubStatus": "在线发表",
+      "doi": "10.1063/5.0332607",
+      "ramanScore": 3.5,
+      "impactScore": 7.8,
+      "materialFormula": "BN/Ag",
+      "cmpCategories": [
+        "二维材料与范德华异质结构"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "exciton-plasmon coupling",
+        "charge transfer",
+        "Schottky barrier"
+      ],
+      "titleEn": "Exciton–plasmon coupling in BNQDs–AgNP hybrids for efficient photoelectrochemical water splitting and photodetector response",
+      "titleZh": "BNQD–AgNP杂化体系中的激子-等离子体耦合及其高效光电化学水分解与光电探测响应",
+      "firstAuthors": [
+        {
+          "name": "待补充",
+          "affiliation": "需全文确认",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "待补充",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "待补充*",
+      "mechanism": "研究揭示了氮化硼量子点（BNQDs）与银纳米颗粒（AgNPs）杂化体系中激子与表面等离子体之间的强烈相互作用。银纳米颗粒作为光学天线产生局域近场增强效果，同时与BNQDs界面形成肖特基势垒，有效促进了光生电子-空穴对的超快分离与界面载流子提取，显著提升了光电化学水分解与光电响应性能。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该论文重点探究氮化硼量子点与银纳米颗粒复合体系的激子-等离子体相互作用及光致发光淬灭效应，正文未涉及拉曼光谱表征。",
+      "reason": "论文聚焦于光电化学水分解与载流子寿命衰减动力学，缺乏拉曼光谱表征，故归类为拉曼mention。",
+      "deepDive": {
+        "background": "低维半导体量子点受限于光吸收能力和载流子复合速率，结合金属纳米颗粒的局域表面等离子体共振（LSPR）是提升光电转换效率的有效途径。",
+        "method": "采用时间分辨荧光光谱（TCSPC）、光电化学测试（PEC）及交流阻抗谱分析BNQDs–AgNP杂化物中的载流子动力学。",
+        "innovations": [
+          "实现了BNQDs与AgNPs的协同激子-等离子体耦合效应",
+          "通过颗粒比例调控将荧光寿命从1.86 ns缩短至1.03 ns",
+          "显著降低了界面电荷转移电阻（Rct）"
+        ],
+        "limitations": "高AgNP含量会导致光电流淬灭与电阻增加，需精确控制金属载量。"
+      },
+      "bibtex": "@article{paper2026exciton,\n  title={Exciton–plasmon coupling in BNQDs–AgNP hybrids for efficient photoelectrochemical water splitting and photodetector response},\n  author={待补充},\n  journal={Applied Physics Letters},\n  volume={129},\n  number={23},\n  pages={233902},\n  year={2026},\n  doi={10.1063/5.0332607}\n}"
     },
     {
       "id": "p_2c493ecaed91",
@@ -464,6 +572,115 @@
         "limitations": "目前主要在标量 FPU-β 模型晶格中进行验证，推广至包含多原子基底的复杂实际三维材料仍需进一步算法优化。"
       },
       "bibtex": "@article{cristn2026thermal,\n  title={Thermal bath preserving intrinsic phonon dynamics in crystalline lattices},\n  author={Javier Cristín and Adrián Gómez-Fernández and Albert Beardo},\n  journal={Physical Review B},\n  volume={114},\n  number={33},\n  pages={334302},\n  year={2026},\n  doi={10.1103/r4xl-j3fx}\n}"
+    },
+    {
+      "id": "p_2173f93b2a5a",
+      "journal": "Applied Physics Letters",
+      "journalGroup": "IOP / AIP 系列",
+      "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+      "date": "2026-12-11",
+      "pubStatus": "在线发表",
+      "doi": "10.1063/5.0355706",
+      "ramanScore": 3.0,
+      "impactScore": 8.0,
+      "materialFormula": "MoTe<sub>2</sub>/Bi<sub>2</sub>Te<sub>3</sub>",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "拓扑物态"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "van der Waals heterojunction",
+        "photodetector",
+        "electrostatic gating",
+        "responsivity"
+      ],
+      "titleEn": "Gate adjustable MoTe 2 /Bi 2 Te 3 heterojunction photodetectors",
+      "titleZh": "栅极可调控的MoTe2/Bi2Te3异质结光电探测器",
+      "firstAuthors": [
+        {
+          "name": "待补充",
+          "affiliation": "需全文确认",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "待补充",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "待补充*",
+      "mechanism": "构筑了二酰胺化钼（MoTe2）与碲化铋（Bi2Te3）范德华异质结器件，利用静电栅压调控实现了能带结构从P–n结到N–n结的动态转变。在零偏压及近红外（900 nm）照射下，光电流方向发生极性翻转，且器件具有24 ns的超快响应时间和超2 MHz的动态响应带宽。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文展示了MoTe2/Bi2Te3范德华异质结在静电栅压下的PN/NN结转换与超快光电响应性能，未采用拉曼光谱分析。",
+      "reason": "文章主要围绕范德华异质结半导体器件的光电响应与能带调控，属于器件物理研究，标记为拉曼mention。",
+      "deepDive": {
+        "background": "结合过渡金属硫族化合物（TMDs）与拓扑绝缘体（TI）的范德华异质结具备丰富的界面物理与宽光谱响应潜力。",
+        "method": "制备干法转移的MoTe2/Bi2Te3场效应器件，在不同静电栅压和光照条件下测量I-V特性、光响应度及高频调制带宽。",
+        "innovations": [
+          "实现了MoTe2/Bi2Te3界面能带从P-n到N-n的栅压连续可调",
+          "实现了零偏压自驱动下的光电流极性反转",
+          "获得24 ns超快响应速率与>2 MHz高动态带宽"
+        ],
+        "limitations": "多层异质结界面的转移缺陷可能影响极短波长下的量子效率。"
+      },
+      "bibtex": "@article{paper2026gate,\n  title={Gate adjustable MoTe 2 /Bi 2 Te 3 heterojunction photodetectors},\n  author={待补充},\n  journal={Applied Physics Letters},\n  volume={129},\n  number={23},\n  pages={232106},\n  year={2026},\n  doi={10.1063/5.0355706}\n}"
+    },
+    {
+      "id": "p_3ab976258381",
+      "journal": "Applied Physics Letters",
+      "journalGroup": "IOP / AIP 系列",
+      "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+      "date": "2026-12-11",
+      "pubStatus": "在线发表",
+      "doi": "10.1063/5.0354732",
+      "ramanScore": 3.0,
+      "impactScore": 7.9,
+      "materialFormula": "MoS<sub>2</sub>",
+      "cmpCategories": [
+        "二维材料与范德华异质结构"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "optical trapping",
+        "photothermal effect",
+        "microbubble",
+        "self-diffraction"
+      ],
+      "titleEn": "Laser-induced microbubble-mediated self-diffraction from optically trapped MoS 2 particles",
+      "titleZh": "光镊捕获MoS2颗粒诱导微气泡介导的自衍射效应",
+      "firstAuthors": [
+        {
+          "name": "待补充",
+          "affiliation": "需全文确认",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "待补充",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "待补充*",
+      "mechanism": "实验演示了在连续波激光光镊作用下，悬浮MoS2颗粒凭借强光吸收实现局域光热转换，在固液界面诱导生成稳定的微气泡。微气泡作为相位调制器介导了可调控的同心自衍射环图案。该机制不同于常规的三阶非线性折射率调制或热自相调制，为波前调控提供了新物理途径。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文聚焦于激光光镊捕获MoS2颗粒引发的光热微气泡自衍射现象，未包含拉曼散射光谱测试。",
+      "reason": "文章属于非线性光学与非谐波波前调控研究，未涉及拉曼光谱应用，归为拉曼mention。",
+      "deepDive": {
+        "background": "二维材料在强烈激光照射下的空间自相调制（SPSM）通常被归因于本征非线性折射率，而固液界面热相变引起的环境介质调制常被忽略。",
+        "method": "构建连续激光光镊系统捕获MoS2微粒，通过轴向调谐激光焦平面控制微气泡尺寸，结合菲涅耳衍射理论模型进行模拟验证。",
+        "innovations": [
+          "首次证实MoS2光热微气泡产生的空间相位调制可诱导可调衍射环",
+          "澄清了该衍射并非来源于本征非线性光学效应",
+          "拓展了光镊在流体微纳光学调控中的应用"
+        ],
+        "limitations": "实验需在液体环境中进行，微气泡稳定性受功率与流体温度波动影响。"
+      },
+      "bibtex": "@article{paper2026laser,\n  title={Laser-induced microbubble-mediated self-diffraction from optically trapped MoS 2 particles},\n  author={待补充},\n  journal={Applied Physics Letters},\n  volume={129},\n  number={23},\n  pages={232703},\n  year={2026},\n  doi={10.1063/5.0354732}\n}"
     },
     {
       "id": "p_d432bcadeb67",

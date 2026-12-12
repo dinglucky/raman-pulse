@@ -1,12 +1,12 @@
 {
   "latestDate": "2026-12-12",
-  "updatedAt": "2026-12-12T11:04:05+08:00",
+  "updatedAt": "2026-12-12T16:13:19+08:00",
   "dates": [
     {
       "date": "2026-12-12",
       "file": "data/archive/2026-12-12.json",
-      "fetchedCount": 619,
-      "selectedCount": 27,
+      "fetchedCount": 624,
+      "selectedCount": 31,
       "ramanCoreCount": 2,
       "hotTopics": [
         "二维材料与范德华异质结构",

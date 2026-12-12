@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T11:04:05+08:00",
+  "updatedAt": "2026-12-12T16:13:19+08:00",
   "byDoi": {
     "10.1103/65qp-7psc": {
       "doi": "10.1103/65qp-7psc",
@@ -361,6 +361,66 @@
       "archiveDate": "",
       "firstSeenAt": "2026-12-12T11:04:05+08:00",
       "selected": false
+    },
+    "10.1103/1wfw-kl32": {
+      "doi": "10.1103/1wfw-kl32",
+      "titleNormalized": "correlationdrivenbondinganisotropyinuniaxiallystrainedgraphene",
+      "titleFingerprint": "correlationdrivenbondinganisotropyinuniaxiallystrainedgraphene|physicalreviewb|azadi",
+      "journal": "Physical Review B",
+      "firstAuthorLastName": "azadi",
+      "pubStatus": "在线发表",
+      "statusRank": 3,
+      "archiveDate": "2026-12-12",
+      "firstSeenAt": "2026-12-12T16:13:19+08:00",
+      "selected": true
+    },
+    "10.1063/5.0332607": {
+      "doi": "10.1063/5.0332607",
+      "titleNormalized": "excitonplasmoncouplinginbnqdsagnphybridsforefficientphotoelectrochemicalwatersplittingandphotodetectorresponse",
+      "titleFingerprint": "excitonplasmoncouplinginbnqdsagnphybridsforefficientphotoelectrochemicalwatersplittingandphotodetectorresponse|appliedphysicsletters|待补充",
+      "journal": "Applied Physics Letters",
+      "firstAuthorLastName": "待补充",
+      "pubStatus": "在线发表",
+      "statusRank": 3,
+      "archiveDate": "2026-12-12",
+      "firstSeenAt": "2026-12-12T16:13:19+08:00",
+      "selected": true
+    },
+    "10.1063/5.0355706": {
+      "doi": "10.1063/5.0355706",
+      "titleNormalized": "gateadjustablemote2bi2te3heterojunctionphotodetectors",
+      "titleFingerprint": "gateadjustablemote2bi2te3heterojunctionphotodetectors|appliedphysicsletters|待补充",
+      "journal": "Applied Physics Letters",
+      "firstAuthorLastName": "待补充",
+      "pubStatus": "在线发表",
+      "statusRank": 3,
+      "archiveDate": "2026-12-12",
+      "firstSeenAt": "2026-12-12T16:13:19+08:00",
+      "selected": true
+    },
+    "10.1063/5.0354732": {
+      "doi": "10.1063/5.0354732",
+      "titleNormalized": "laserinducedmicrobubblemediatedselfdiffractionfromopticallytrappedmos2particles",
+      "titleFingerprint": "laserinducedmicrobubblemediatedselfdiffractionfromopticallytrappedmos2particles|appliedphysicsletters|待补充",
+      "journal": "Applied Physics Letters",
+      "firstAuthorLastName": "待补充",
+      "pubStatus": "在线发表",
+      "statusRank": 3,
+      "archiveDate": "2026-12-12",
+      "firstSeenAt": "2026-12-12T16:13:19+08:00",
+      "selected": true
+    },
+    "10.1002/adfm.79729": {
+      "doi": "10.1002/adfm.79729",
+      "titleNormalized": "atwostagegrapheneoxidecompositemembranesystemforrecyclinglithiumfromspentlithiumironphosphate",
+      "titleFingerprint": "atwostagegrapheneoxidecompositemembranesystemforrecyclinglithiumfromspentlithiumironphosphate|advancedfunctionalmaterials|wang",
+      "journal": "Advanced Functional Materials",
+      "firstAuthorLastName": "wang",
+      "pubStatus": "Early View",
+      "statusRank": 2,
+      "archiveDate": "",
+      "firstSeenAt": "2026-12-12T16:13:19+08:00",
+      "selected": false
     }
   },
   "byFingerprint": {
@@ -393,6 +453,11 @@
     "discreteshiftandpolarizationfromresponsetosymmetrydefectsininteractingtopologicalphases|physicalreviewb|zhang": "10.1103/4zmd-tdwg",
     "staticandensembledependentthermodynamicsofthestraininducedparityanomalyingappedgraphene|physicalreviewb|sedrakyan": "10.1103/b6w8-hx9l",
     "consecutivejunctionenhancedmos2pbsquantumdotphotodetector|appliedphysicsletters|chen": "10.1063/5.0363884",
-    "gateprogrammablewse2homojunctionwithbidirectionalphotovoltaicstatesforinsensorvisualpreprocessing|appliedphysicsletters|liu": "10.1063/5.0355092"
+    "gateprogrammablewse2homojunctionwithbidirectionalphotovoltaicstatesforinsensorvisualpreprocessing|appliedphysicsletters|liu": "10.1063/5.0355092",
+    "correlationdrivenbondinganisotropyinuniaxiallystrainedgraphene|physicalreviewb|azadi": "10.1103/1wfw-kl32",
+    "excitonplasmoncouplinginbnqdsagnphybridsforefficientphotoelectrochemicalwatersplittingandphotodetectorresponse|appliedphysicsletters|待补充": "10.1063/5.0332607",
+    "gateadjustablemote2bi2te3heterojunctionphotodetectors|appliedphysicsletters|待补充": "10.1063/5.0355706",
+    "laserinducedmicrobubblemediatedselfdiffractionfromopticallytrappedmos2particles|appliedphysicsletters|待补充": "10.1063/5.0354732",
+    "atwostagegrapheneoxidecompositemembranesystemforrecyclinglithiumfromspentlithiumironphosphate|advancedfunctionalmaterials|wang": "10.1002/adfm.79729"
   }
 }

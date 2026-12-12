@@ -146,6 +146,88 @@
     "reason": "文章发表于 Nature Physics，重点解析二维半导体中的层间激子里德堡态与电场杂化机制，不涉及拉曼光谱分析。"
   },
   {
+    "id": "p_369d175c604c",
+    "doi": "10.1103/1wfw-kl32",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-07",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 4.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Graphene",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "quantum Monte Carlo",
+      "electronic correlation",
+      "uniaxial strain",
+      "bonding anisotropy"
+    ],
+    "titleEn": "Correlation-driven bonding anisotropy in uniaxially strained graphene",
+    "titleZh": "单轴应变石墨烯中电子关联驱动的键合各向异性",
+    "authors": "S. Azadi, et al., M. S. Bahramy*",
+    "firstAuthors": [
+      {
+        "name": "S. Azadi",
+        "affiliation": "University of Manchester",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "M. S. Bahramy",
+        "affiliation": "University of Manchester (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "文章为高精度的计算凝聚态物理理论研究，探讨电子关联与应变键合各向异性，未专门计算拉曼光谱张量或声子响应，标记为拉曼mention。"
+  },
+  {
+    "id": "p_7683f89232d2",
+    "doi": "10.1063/5.0332607",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-11",
+    "pubStatus": "在线发表",
+    "journal": "Applied Physics Letters",
+    "journalGroup": "IOP / AIP 系列",
+    "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+    "ramanScore": 3.5,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "BN/Ag",
+    "cmpCategories": [
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "exciton-plasmon coupling",
+      "charge transfer",
+      "Schottky barrier"
+    ],
+    "titleEn": "Exciton–plasmon coupling in BNQDs–AgNP hybrids for efficient photoelectrochemical water splitting and photodetector response",
+    "titleZh": "BNQD–AgNP杂化体系中的激子-等离子体耦合及其高效光电化学水分解与光电探测响应",
+    "authors": "待补充*",
+    "firstAuthors": [
+      {
+        "name": "待补充",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "待补充",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文聚焦于光电化学水分解与载流子寿命衰减动力学，缺乏拉曼光谱表征，故归类为拉曼mention。"
+  },
+  {
     "id": "p_2c493ecaed91",
     "doi": "10.1038/s41567-026-03457-3",
     "archiveDate": "2026-12-12",
@@ -347,6 +429,89 @@
       }
     ],
     "reason": "研究核心为理论分子动力学方法学突破，未涉及拉曼张量、散射截面或光谱分析。"
+  },
+  {
+    "id": "p_2173f93b2a5a",
+    "doi": "10.1063/5.0355706",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-11",
+    "pubStatus": "在线发表",
+    "journal": "Applied Physics Letters",
+    "journalGroup": "IOP / AIP 系列",
+    "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "MoTe<sub>2</sub>/Bi<sub>2</sub>Te<sub>3</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "van der Waals heterojunction",
+      "photodetector",
+      "electrostatic gating",
+      "responsivity"
+    ],
+    "titleEn": "Gate adjustable MoTe 2 /Bi 2 Te 3 heterojunction photodetectors",
+    "titleZh": "栅极可调控的MoTe2/Bi2Te3异质结光电探测器",
+    "authors": "待补充*",
+    "firstAuthors": [
+      {
+        "name": "待补充",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "待补充",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章主要围绕范德华异质结半导体器件的光电响应与能带调控，属于器件物理研究，标记为拉曼mention。"
+  },
+  {
+    "id": "p_3ab976258381",
+    "doi": "10.1063/5.0354732",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-11",
+    "pubStatus": "在线发表",
+    "journal": "Applied Physics Letters",
+    "journalGroup": "IOP / AIP 系列",
+    "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+    "ramanScore": 3.0,
+    "impactScore": 7.9,
+    "ramanRole": "mention",
+    "materialFormula": "MoS<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "optical trapping",
+      "photothermal effect",
+      "microbubble",
+      "self-diffraction"
+    ],
+    "titleEn": "Laser-induced microbubble-mediated self-diffraction from optically trapped MoS 2 particles",
+    "titleZh": "光镊捕获MoS2颗粒诱导微气泡介导的自衍射效应",
+    "authors": "待补充*",
+    "firstAuthors": [
+      {
+        "name": "待补充",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "待补充",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章属于非线性光学与非谐波波前调控研究，未涉及拉曼光谱应用，归为拉曼mention。"
   },
   {
     "id": "p_d432bcadeb67",
