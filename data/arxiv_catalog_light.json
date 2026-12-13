@@ -1,0 +1,445 @@
+[
+  {
+    "id": "p_d5886814a50e",
+    "doi": "arXiv:2612.08789",
+    "url": "https://arxiv.org/abs/2612.08789",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-05",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 9.1,
+    "impactScore": 8.8,
+    "ramanRole": "experimental",
+    "materialFormula": "V-MoS<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "二维材料拉曼光谱",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "MoS2",
+      "Vanadium doping",
+      "Disorder-induced modes",
+      "Exciton quenching"
+    ],
+    "titleEn": "Vanadium Shapes Crystal Morphology, Disorder, and Excitons in Layered MoS$_2$",
+    "titleZh": "钒掺杂塑造层状MoS$_2$的晶体形貌、结构无序与激子特性",
+    "authors": "Diego Delfino, et al., Mirjana Dimitrievska*",
+    "firstAuthors": [
+      {
+        "name": "Diego Delfino",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Mirjana Dimitrievska",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文通过结合高分辨率空间分辨拉曼光谱成像与DFT理论计算，精准刻画了V掺杂MoS2中声子振动模的变化、无序激活模的产生以及各向异性声子散射，揭示了杂质掺杂对声子动力学和电学特性的微观调控机制，属于典型且高质量的实验拉曼光谱研究。"
+  },
+  {
+    "id": "p_8f2f05534222",
+    "doi": "arXiv:2612.14940",
+    "url": "https://arxiv.org/abs/2612.14940",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-09",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 8.8,
+    "impactScore": 8.7,
+    "ramanRole": "experimental",
+    "materialFormula": "3R-MoS<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "莫尔超晶格"
+    ],
+    "ramanCategories": [
+      "二维材料拉曼光谱",
+      "莫尔体系与层间声子"
+    ],
+    "ramanKeywords": [
+      "3R-MoS2",
+      "Gold-assisted exfoliation",
+      "Interlayer domains",
+      "Raman spectroscopy",
+      "Moiré reconstruction"
+    ],
+    "titleEn": "Large-Area Interlayer Domain Formation in 3R-MoS$_2$ by Gold-Assisted Exfoliation: Towards Scalable Moiré Engineering",
+    "titleZh": "金辅助剥离在3R-MoS$_2$中诱导大面积层间畴形成：迈向可拓展的莫尔工程",
+    "authors": "Mariana M. Gomes, et al., Pablo Ares*",
+    "firstAuthors": [
+      {
+        "name": "Mariana M. Gomes",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Pablo Ares",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文利用空间相关拉曼光谱配合KPFM对金辅助剥离产生的3R-MoS2大面积层间畴进行了系统的振动模光谱表征与对比度分析，提供了层间耦合与晶格重组的拉曼光谱证据，符合实验拉曼光谱研究判定。"
+  },
+  {
+    "id": "p_94e37bb54210",
+    "doi": "arXiv:2612.15010",
+    "url": "https://arxiv.org/abs/2612.15010",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-09",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 8.2,
+    "impactScore": 8.5,
+    "ramanRole": "theoretical",
+    "materialFormula": "2D Crystals",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "拉曼光谱新技术与仪器方法",
+      "二维材料拉曼光谱"
+    ],
+    "ramanKeywords": [
+      "Cross-modal retrieval",
+      "Raman spectroscopy",
+      "2D crystals",
+      "Structure-property prediction",
+      "Machine learning"
+    ],
+    "titleEn": "SPADE: Budgeted Cross-Modal Retrieval for Raman-Guided Discovery of Two-Dimensional Crystals",
+    "titleZh": "SPADE：用于拉曼光谱指导二维晶体发现的预算受限跨模态检索框架",
+    "authors": "Xiangwen Wang, et al., Qian Yang*",
+    "firstAuthors": [
+      {
+        "name": "Xiangwen Wang",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Qian Yang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该预印本提出了一种基于机器学习的跨模态数据驱动算法SPADE，专门利用拉曼光谱指导二维晶体结构的反向检索与预测，属于拉曼光谱的数据分析新技术与计算方法研究。"
+  },
+  {
+    "id": "p_60e7993ee38d",
+    "doi": "arXiv:2612.17341",
+    "url": "https://arxiv.org/abs/2612.17341",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-11",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 8.2,
+    "impactScore": 8.5,
+    "ramanRole": "experimental",
+    "materialFormula": "CdSe/CdS",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "SERS与TERS"
+    ],
+    "ramanKeywords": [
+      "ligand Raman scattering",
+      "anti-Stokes photoluminescence",
+      "plasmonic nanocavities",
+      "surface-enhanced Raman"
+    ],
+    "titleEn": "Nanocavity-enabled anti-Stokes initialisation of trions in quantum dots",
+    "titleZh": "纳米腔介导的量子点三子反斯托克斯初始化",
+    "authors": "Lille Børresen, et al., Rakesh Arul*",
+    "firstAuthors": [
+      {
+        "name": "Lille Børresen",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Rakesh Arul",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文通过实验观测了等离激元纳米腔中量子点配体拉曼散射的增强（SERS效应），并利用配体拉曼信号与反斯托克斯发光的相关性揭示了界面声子介导的三子初始化过程，判定为experimental，得分8.2。"
+  },
+  {
+    "id": "p_a1e6c347b6c0",
+    "doi": "arXiv:2612.12816",
+    "url": "https://arxiv.org/abs/2612.12816",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-08",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 8.2,
+    "impactScore": 7.5,
+    "ramanRole": "experimental",
+    "materialFormula": "Nd<sup>3+</sup>:ZnO-rGO",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "二维材料拉曼光谱",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "Phonon modes",
+      "Electron-phonon coupling"
+    ],
+    "titleEn": "Defect-Activated Strong Reverse Saturable Absorption in Nd3+ Doped ZnO-rGO: Role of Defect States and Excited State Absorption Processes",
+    "titleZh": "Nd3+ 掺杂 ZnO-rGO 中缺陷激活的强反饱和吸收：缺陷态与激发态吸收过程的作用",
+    "authors": "Wasif Rahman, et al., Ishtiaque M. Syed*",
+    "firstAuthors": [
+      {
+        "name": "Wasif Rahman",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Ishtiaque M. Syed",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文实验结合拉曼光谱、XRD、XPS 等手段系统分析了 Nd 掺杂 ZnO-rGO 异质结的缺陷声子响应与晶格畸变，对解释非线性光学响应机制起到了关键结构表征作用。"
+  },
+  {
+    "id": "p_c96073fecc1b",
+    "doi": "arXiv:2612.15039",
+    "url": "https://arxiv.org/abs/2612.15039",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-09",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 4.5,
+    "impactScore": 8.9,
+    "ramanRole": "mention",
+    "materialFormula": "T<sub>d</sub>-MoTe<sub>2</sub>",
+    "cmpCategories": [
+      "拓扑物态",
+      "声子与晶格动力学",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Interlayer phonons",
+      "Phonon modes",
+      "Electron-phonon coupling"
+    ],
+    "titleEn": "Fluence-Controlled Reversal of Coherent Interlayer Sliding in a Polar Weyl Semimetal",
+    "titleZh": "极性外尔半金属中光通量控制的相干层间滑动反转",
+    "authors": "Huimin Wang, et al., Michael A. Sentef*",
+    "firstAuthors": [
+      {
+        "name": "Huimin Wang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Michael A. Sentef",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文为强场超快晶格动力学理论预测，研究对象涵盖低频层间声子与电子-声子耦合，属于相干声子与超快光谱领域，未直接进行拉曼张量计算或拉曼实验测量。"
+  },
+  {
+    "id": "p_d9d8150c6b58",
+    "doi": "arXiv:2612.16301",
+    "url": "https://arxiv.org/abs/2612.16301",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-10",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "LaAlO<sub>3</sub>/KTaO<sub>3</sub>",
+    "cmpCategories": [
+      "超导",
+      "铁电与多铁材料"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Phonon modes",
+      "Electron-phonon coupling"
+    ],
+    "titleEn": "Orientation-dependent interfacial ferroelectricity coupled to superconductivity at LaAlO3/KTaO3 interfaces",
+    "titleZh": "LaAlO3/KTaO3 界面晶向依赖的界面铁电性及其与超导电性的耦合",
+    "authors": "M. D. Dong†, M. Qin†, et al., J. Wu*",
+    "firstAuthors": [
+      {
+        "name": "M. D. Dong",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": true
+      },
+      {
+        "name": "M. Qin",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": true
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "J. Wu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文利用二次谐波与压电响应显微镜探讨了 KTO 界面铁电与超导的耦合，虽提及极性声子背景，但未包含拉曼散射研究。"
+  },
+  {
+    "id": "p_1d98c5cafe99",
+    "doi": "arXiv:2612.13328",
+    "url": "https://arxiv.org/abs/2612.13328",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-08",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "Mg<sub>2</sub>RhH<sub>6</sub>",
+    "cmpCategories": [
+      "超导",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Electron-phonon coupling",
+      "Superconductivity",
+      "Path integral",
+      "Hydrides",
+      "Anharmonicity"
+    ],
+    "titleEn": "Stochastic path integral study of electron-phonon coupling and superconductivity in Mg$_2$RhH$_6$",
+    "titleZh": "Mg$_2$RhH$_6$中电子-声子耦合与超导电性的随机路径积分研究",
+    "authors": "Yucheng Ding, Junren Shi*",
+    "firstAuthors": [
+      {
+        "name": "Yucheng Ding",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Junren Shi",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文为高压/常压超导领域的理论物理计算，重点关注氢离子的量子涨落对超导T_c和电子-声子耦合的压制作用，未开展拉曼光谱相关的计算或实验。"
+  },
+  {
+    "id": "p_12383f34cfcd",
+    "doi": "arXiv:2612.16970",
+    "url": "https://arxiv.org/abs/2612.16970",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-10",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "Pt<sub>2</sub>HgSe<sub>3</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "拓扑物态",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "phonon Hall viscosity",
+      "surface acoustic waves"
+    ],
+    "titleEn": "Charge and spin Hall viscosities of light-driven monolayer jacutingaite Pt$_2$HgSe$_3$: Dirac-mass resolution beyond the Hall conductivity",
+    "titleZh": "光驱动单层Jacutingaite矿Pt2HgSe3的电荷与自旋霍尔粘度：超越霍尔电导率的狄拉克质量分辨",
+    "authors": "Tran C. Phong, Le T. T. Phuong*",
+    "firstAuthors": [
+      {
+        "name": "Tran C. Phong",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Le T. T. Phuong",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该文属于拓扑物态与声子霍尔效应理论推导工作，完全未开展拉曼实验或拉曼张量/声子光谱计算，故标记为mention，拉曼分数为3.0。"
+  },
+  {
+    "id": "p_d4d4f70ce036",
+    "doi": "arXiv:2612.13823",
+    "url": "https://arxiv.org/abs/2612.13823",
+    "archiveDate": "2026-12-12",
+    "date": "2026-12-09",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "Kagome Hubbard Model",
+    "cmpCategories": [
+      "电荷密度波",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Microscopic Origin of Loop Currents in the Kagome Hubbard Model",
+    "titleZh": "Kagome Hubbard 模型中环形电流的微观起源",
+    "authors": "Jun Wei Tan, et al., Lennart Klebl*",
+    "firstAuthors": [
+      {
+        "name": "Jun Wei Tan",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Lennart Klebl",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文探讨 Kagome 金属中的环形电流与电荷密度波微观理论，不涉及拉曼散射与光致响应相关内容。"
+  }
+]

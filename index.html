@@ -207,13 +207,28 @@
     <!-- 主容器 -->
     <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
 
-        <!-- 顶部数据源轻提示 -->
-        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50 text-xs text-sky-800 dark:text-sky-200">
-            <div class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span id="statusBannerText"><strong>每日自动雷达：</strong>聚焦 20 本重点同行评审期刊（已排除 arXiv），数据源采用 Crossref / OpenAlex / Europe PMC / 官方 RSS；支持历史归档切换与全历史跨期检索。</span>
+        <!-- 双频道切换栏与数据源说明（不挤占顶部导航栏，位于 KPI 条上方） -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2 rounded-2xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50 text-xs text-sky-800 dark:text-sky-200">
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- 双频道 Tab 切换组 -->
+                <div class="inline-flex items-center p-1 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-sky-200/80 dark:border-slate-700/80 shadow-xs" role="tablist" aria-label="文献频道切换">
+                    <button id="tabChannelJournals" type="button" data-channel="journals" role="tab" aria-selected="true"
+                        class="channel-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white shadow-xs transition-all cursor-pointer">
+                        <span>同行评审期刊 (20 刊)</span>
+                        <span id="badgeCountJournals" class="px-1.5 py-0.2 rounded-md text-[11px] font-mono font-bold bg-white/20 text-white">--</span>
+                    </button>
+                    <button id="tabChannelArxiv" type="button" data-channel="arxiv" role="tab" aria-selected="false"
+                        class="channel-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 transition-all cursor-pointer">
+                        <span>arXiv 预印本 (cond-mat)</span>
+                        <span id="badgeCountArxiv" class="px-1.5 py-0.2 rounded-md text-[11px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">--</span>
+                    </button>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs text-sky-800 dark:text-sky-200">
+                    <svg class="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span id="statusBannerText"><strong>期刊频道：</strong>聚焦 20 本重点同行评审期刊（不含 arXiv） · Crossref / OpenAlex / Europe PMC / RSS</span>
+                </div>
             </div>
-            <span id="syncBadgeText" class="font-mono text-[11px] text-sky-700 dark:text-sky-300">--</span>
+            <span id="syncBadgeText" class="font-mono text-[11px] text-sky-700 dark:text-sky-300 shrink-0">--</span>
         </div>
 
         <!-- 顶部 KPI 数据概览区 (紧凑单行展示) -->
@@ -226,7 +241,7 @@
                     </span>
                     <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">今日抓取</span>
                     <span id="kpiFetchedCount" class="text-base font-bold font-mono text-slate-900 dark:text-white">--</span>
-                    <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300 hidden xl:inline">20 刊 · Crossref/OpenAlex/RSS</span>
+                    <span id="kpiSourceHint" class="text-[11px] font-medium text-slate-600 dark:text-slate-300 hidden xl:inline">20 刊 · Crossref/OpenAlex/RSS</span>
                 </div>
 
                 <!-- KPI 2 -->
@@ -283,16 +298,16 @@
                         <button id="resetFiltersBtn" type="button" class="text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline">重置筛选</button>
                     </div>
 
-                    <!-- 1. 期刊筛选（20 本重点监控同行评审期刊，不含 arXiv） -->
+                    <!-- 1. 来源筛选（随频道自动切换：20 本同行评审期刊 / arXiv cond-mat 学科分类） -->
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">重点监控期刊 (20 刊)</label>
-                            <span class="text-[10px] font-medium text-slate-600 dark:text-slate-300">不含 arXiv</span>
+                            <label id="sourceFilterTitle" class="text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">重点监控期刊 (20 刊)</label>
+                            <span id="sourceFilterSubnote" class="text-[10px] font-medium text-slate-600 dark:text-slate-300">不含 arXiv</span>
                         </div>
                         <div id="journalFilters" class="flex flex-wrap gap-1.5">
-                            <!-- 由 JS 渲染出版商/期刊系列分组 -->
+                            <!-- 由 JS 渲染出版商/期刊系列分组或 arXiv 学科分类 -->
                         </div>
-                        <details class="group pt-1">
+                        <details id="exactJournalDetails" class="group pt-1">
                             <summary class="text-[11px] font-semibold text-sky-700 dark:text-sky-300 cursor-pointer select-none hover:underline list-none flex items-center gap-1">
                                 <svg class="w-3 h-3 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 <span>展开按单刊精确筛选 (20 本)</span>
@@ -532,6 +547,49 @@
             'ACS Photonics',
             'National Science Review'
         ];
+        const ARXIV_GROUPS = [
+            '全部',
+            'cond-mat.mtrl-sci',
+            'cond-mat.mes-hall',
+            'cond-mat.str-el',
+            'cond-mat.supr-con',
+            'cond-mat.other'
+        ];
+        const ARXIV_GROUP_DESCS = {
+            'cond-mat.mtrl-sci': '材料科学 (Materials Science)',
+            'cond-mat.mes-hall': '介观与霍尔物理 (Mesoscale & Nanoscale Physics)',
+            'cond-mat.str-el': '强关联电子体系 (Strongly Correlated Electrons)',
+            'cond-mat.supr-con': '超导物理 (Superconductivity)',
+            'cond-mat.other': '其他凝聚态物理 (Other Condensed Matter)'
+        };
+        const CHANNEL_CONFIG = {
+            journals: {
+                key: 'journals',
+                label: '同行评审期刊 (20 刊)',
+                latestUrl: './data/latest.json',
+                indexUrl: './data/index.json',
+                archivePrefix: './data/archive/',
+                catalogUrl: './data/catalog_light.json',
+                bannerHtml: '<strong>期刊频道：</strong>聚焦 20 本重点同行评审期刊（不含 arXiv） · Crossref / OpenAlex / Europe PMC / RSS',
+                kpiSourceHint: '20 刊 · Crossref/OpenAlex/RSS',
+                filterTitle: '重点监控期刊 (20 刊)',
+                filterSubnote: '不含 arXiv',
+                emptyLoadedHint: '请确认 data/latest.json 已生成，并通过本地 HTTP 服务或 GitHub Pages 访问。'
+            },
+            arxiv: {
+                key: 'arxiv',
+                label: 'arXiv 预印本 (cond-mat)',
+                latestUrl: './data/arxiv_latest.json',
+                indexUrl: './data/arxiv_index.json',
+                archivePrefix: './data/arxiv_archive/',
+                catalogUrl: './data/arxiv_catalog_light.json',
+                bannerHtml: '<strong>预印本频道：</strong>独立采集 arXiv 凝聚态 5 大子库（cond-mat.*） · 数据、归档与去重账本完全隔离',
+                kpiSourceHint: 'cond-mat 5 子库 · Atom API',
+                filterTitle: 'arXiv 学科分类',
+                filterSubnote: 'cond-mat 独立源',
+                emptyLoadedHint: '请运行 python scripts/run_pipeline.py --only-arxiv 生成 data/arxiv_latest.json 后刷新查看。'
+            }
+        };
         const CMP_CATEGORIES = [
             '二维材料与范德华异质结构',
             '莫尔超晶格',
@@ -567,8 +625,11 @@
         ];
 
         // ==========================================
-        // 2. 应用状态管理
+        // 2. 应用状态管理（支持双频道完全隔离缓存与切换）
         // ==========================================
+        const initialUrlParams = new URLSearchParams(window.location.search);
+        const initialChannel = initialUrlParams.get('channel') === 'arxiv' ? 'arxiv' : 'journals';
+
         let currentArchive = {
             date: '',
             syncLabel: '',
@@ -578,7 +639,13 @@
         let archiveIndex = { latestDate: '', dates: [] };
         let catalogLightCache = null;
 
+        const channelStore = {
+            journals: { latest: null, index: null, catalogLight: null, todayCount: null },
+            arxiv: { latest: null, index: null, catalogLight: null, todayCount: null }
+        };
+
         let state = {
+            channel: initialChannel,
             search: '',
             allHistory: false,
             activeArchiveDate: '',
@@ -675,6 +742,15 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
         // 4. DOM 元素引用
         // ==========================================
         const els = {
+            tabChannelJournals: document.getElementById('tabChannelJournals'),
+            tabChannelArxiv: document.getElementById('tabChannelArxiv'),
+            badgeCountJournals: document.getElementById('badgeCountJournals'),
+            badgeCountArxiv: document.getElementById('badgeCountArxiv'),
+            statusBannerText: document.getElementById('statusBannerText'),
+            kpiSourceHint: document.getElementById('kpiSourceHint'),
+            sourceFilterTitle: document.getElementById('sourceFilterTitle'),
+            sourceFilterSubnote: document.getElementById('sourceFilterSubnote'),
+            exactJournalDetails: document.getElementById('exactJournalDetails'),
             searchInput: document.getElementById('searchInput'),
             clearSearchBtn: document.getElementById('clearSearchBtn'),
             allHistoryToggle: document.getElementById('allHistoryToggle'),
@@ -756,9 +832,24 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
             return state.favorites.has(key) || (paper.id && state.favorites.has(paper.id));
         }
 
-        function buildDoiUrl(doi) {
-            if (!doi) return '#';
-            const cleaned = String(doi).trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
+        function buildDoiUrl(doiOrPaper, explicitUrl = '') {
+            let doi = '';
+            let url = explicitUrl || '';
+            if (doiOrPaper && typeof doiOrPaper === 'object') {
+                doi = String(doiOrPaper.doi || '').trim();
+                url = String(doiOrPaper.url || explicitUrl || '').trim();
+            } else {
+                doi = String(doiOrPaper || '').trim();
+            }
+            const arxivMatch = doi.match(/^(?:https?:\/\/(?:dx\.)?doi\.org\/)?(?:10\.48550\/)?arxiv[:./]\s*([0-9]{4}\.[0-9]{4,5}|[a-z\-]+(?:\.[a-z\-]+)?\/[0-9]{7})(?:v\d+)?$/i);
+            if (arxivMatch) {
+                return `https://arxiv.org/abs/${arxivMatch[1]}`;
+            }
+            if (url && /^https?:\/\/arxiv\.org\/abs\//i.test(url)) {
+                return url.replace(/^http:\/\//i, 'https://');
+            }
+            if (!doi) return url || '#';
+            const cleaned = doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
             return `https://doi.org/${encodeURI(cleaned)}`;
         }
 
@@ -843,8 +934,60 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
         }
 
         // ==========================================
-        // 6. 动态数据加载（latest.json / index.json / archive / catalog_light）
+        // 6. 动态数据加载（双频道隔离：latest / index / archive / catalog_light）
         // ==========================================
+        function getActiveChannelCfg() {
+            return CHANNEL_CONFIG[state.channel] || CHANNEL_CONFIG.journals;
+        }
+
+        function updateChannelTabsUI() {
+            const cfg = getActiveChannelCfg();
+            const isArxiv = state.channel === 'arxiv';
+
+            const activeTabClass = 'channel-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white shadow-xs transition-all cursor-pointer';
+            const inactiveTabClass = 'channel-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 transition-all cursor-pointer';
+            const activeBadgeClass = 'px-1.5 py-0.2 rounded-md text-[11px] font-mono font-bold bg-white/20 text-white';
+            const inactiveBadgeClass = 'px-1.5 py-0.2 rounded-md text-[11px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+
+            els.tabChannelJournals.className = !isArxiv ? activeTabClass : inactiveTabClass;
+            els.tabChannelJournals.setAttribute('aria-selected', String(!isArxiv));
+            els.badgeCountJournals.className = !isArxiv ? activeBadgeClass : inactiveBadgeClass;
+
+            els.tabChannelArxiv.className = isArxiv ? activeTabClass : inactiveTabClass;
+            els.tabChannelArxiv.setAttribute('aria-selected', String(isArxiv));
+            els.badgeCountArxiv.className = isArxiv ? activeBadgeClass : inactiveBadgeClass;
+
+            if (channelStore.journals.todayCount !== null) {
+                els.badgeCountJournals.textContent = channelStore.journals.todayCount;
+            }
+            if (channelStore.arxiv.todayCount !== null) {
+                els.badgeCountArxiv.textContent = channelStore.arxiv.todayCount;
+            }
+
+            els.statusBannerText.innerHTML = cfg.bannerHtml;
+            els.kpiSourceHint.textContent = cfg.kpiSourceHint;
+            els.sourceFilterTitle.textContent = cfg.filterTitle;
+            els.sourceFilterSubnote.textContent = cfg.filterSubnote;
+            els.exactJournalDetails.classList.toggle('hidden', isArxiv);
+        }
+
+        async function preloadOtherChannelCount(otherChannelKey) {
+            const store = channelStore[otherChannelKey];
+            if (!store || store.todayCount !== null) return;
+            try {
+                const data = await fetchJsonNoCache(CHANNEL_CONFIG[otherChannelKey].latestUrl);
+                if (data) {
+                    store.latest = data;
+                    const cnt = data.kpi?.selectedCount ?? (Array.isArray(data.papers) ? data.papers.length : 0);
+                    store.todayCount = cnt;
+                    updateChannelTabsUI();
+                }
+            } catch (err) {
+                store.todayCount = 0;
+                updateChannelTabsUI();
+            }
+        }
+
         async function fetchJsonNoCache(url) {
             const resp = await fetch(url, { cache: 'no-cache' });
             if (!resp.ok) throw new Error(`HTTP ${resp.status} (${url})`);
@@ -891,8 +1034,9 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
         }
 
         async function loadArchiveByDate(dateStr, openPaperDoiOrId = null) {
+            const cfg = getActiveChannelCfg();
             try {
-                const data = await fetchJsonNoCache(`./data/archive/${encodeURIComponent(dateStr)}.json`);
+                const data = await fetchJsonNoCache(`${cfg.archivePrefix}${encodeURIComponent(dateStr)}.json`);
                 currentArchive = data;
                 state.activeArchiveDate = data.date || dateStr;
                 if (els.archiveDateSelect.value !== state.activeArchiveDate) {
@@ -911,37 +1055,65 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
                     }
                 }
             } catch (err) {
-                showToast(`加载历史归档 ${dateStr} 失败`);
+                showToast(`加载 ${cfg.label} 历史归档 ${dateStr} 失败`);
             }
         }
 
         async function ensureCatalogLightLoaded() {
-            if (catalogLightCache !== null) return catalogLightCache;
+            const cfg = getActiveChannelCfg();
+            const store = channelStore[state.channel];
+            if (store.catalogLight !== null) {
+                catalogLightCache = store.catalogLight;
+                return catalogLightCache;
+            }
             try {
-                const data = await fetchJsonNoCache('./data/catalog_light.json');
-                catalogLightCache = Array.isArray(data) ? data : [];
+                const data = await fetchJsonNoCache(cfg.catalogUrl);
+                store.catalogLight = Array.isArray(data) ? data : [];
+                catalogLightCache = store.catalogLight;
                 return catalogLightCache;
             } catch (err) {
-                showToast('加载全历史索引 catalog_light.json 失败');
+                showToast(`加载全历史索引 ${cfg.catalogUrl} 失败`);
+                store.catalogLight = [];
                 catalogLightCache = [];
                 return catalogLightCache;
             }
         }
 
-        async function loadInitialData() {
+        async function loadChannelData(channelKey, options = {}) {
+            const cfg = CHANNEL_CONFIG[channelKey] || CHANNEL_CONFIG.journals;
+            const store = channelStore[channelKey];
+            const { queryDate = null, queryDoi = null } = options;
+
+            currentArchive = {
+                date: '',
+                syncLabel: '',
+                kpi: { fetchedCount: 0, selectedCount: 0, selectedRate: '0.0%', ramanCoreCount: 0, hotTopics: [] },
+                papers: []
+            };
+            archiveIndex = { latestDate: '', dates: [] };
+            catalogLightCache = store.catalogLight;
+
             try {
                 const [latestResult, indexResult] = await Promise.allSettled([
-                    fetchJsonNoCache('./data/latest.json'),
-                    fetchJsonNoCache('./data/index.json')
+                    store.latest ? Promise.resolve(store.latest) : fetchJsonNoCache(cfg.latestUrl),
+                    store.index ? Promise.resolve(store.index) : fetchJsonNoCache(cfg.indexUrl)
                 ]);
 
                 if (indexResult.status === 'fulfilled' && indexResult.value) {
+                    store.index = indexResult.value;
                     archiveIndex = indexResult.value;
                 }
+                if (latestResult.status === 'fulfilled' && latestResult.value) {
+                    store.latest = latestResult.value;
+                    store.todayCount = latestResult.value.kpi?.selectedCount ?? (latestResult.value.papers || []).length;
+                } else if (store.todayCount === null) {
+                    store.todayCount = 0;
+                }
+                updateChannelTabsUI();
 
-                const urlParams = new URLSearchParams(window.location.search);
-                const queryDate = urlParams.get('date');
-                const queryDoi = urlParams.get('doi');
+                if (state.allHistory) {
+                    await ensureCatalogLightLoaded();
+                }
 
                 if (queryDate) {
                     await loadArchiveByDate(queryDate, queryDoi);
@@ -949,8 +1121,8 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
                     return;
                 }
 
-                if (latestResult.status === 'fulfilled' && latestResult.value) {
-                    currentArchive = latestResult.value;
+                if (store.latest) {
+                    currentArchive = store.latest;
                     state.activeArchiveDate = currentArchive.date || archiveIndex.latestDate || '';
                     renderArchiveDateDropdown();
                     renderKpiBar();
@@ -965,8 +1137,9 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
                     renderArchiveDateDropdown();
                     renderKpiBar();
                     els.paperFeed.innerHTML = '';
-                    els.emptyStateTitle.textContent = '暂未加载到归档数据';
-                    els.emptyStateDesc.textContent = '请通过本地 HTTP 服务（如 python -m http.server 8000）或 GitHub Pages 打开，并确认 data/latest.json 已生成。';
+                    els.resultCount.textContent = '0';
+                    els.emptyStateTitle.textContent = `暂未加载到 ${cfg.label} 归档数据`;
+                    els.emptyStateDesc.textContent = cfg.emptyLoadedHint;
                     els.emptyState.classList.remove('hidden');
                 }
             } catch (err) {
@@ -974,6 +1147,45 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
                 els.emptyStateDesc.textContent = '请检查网络连接或本地 HTTP 服务状态。';
                 els.emptyState.classList.remove('hidden');
             }
+        }
+
+        async function switchChannel(targetChannel) {
+            if (!CHANNEL_CONFIG[targetChannel] || targetChannel === state.channel) return;
+            state.channel = targetChannel;
+            state.selectedJournals.clear();
+            state.selectedExactJournals.clear();
+            state.activeArchiveDate = '';
+            closeDrawer();
+
+            // 同步更新地址栏 ?channel= 参数，支持刷新或分享直达
+            const url = new URL(window.location.href);
+            if (targetChannel === 'arxiv') {
+                url.searchParams.set('channel', 'arxiv');
+            } else {
+                url.searchParams.delete('channel');
+            }
+            url.searchParams.delete('date');
+            url.searchParams.delete('doi');
+            window.history.replaceState({}, '', url.toString());
+
+            updateChannelTabsUI();
+            renderFilterPills();
+            await loadChannelData(targetChannel);
+
+            if (!els.briefModalOverlay.classList.contains('hidden')) {
+                renderBriefModal();
+            }
+        }
+
+        async function loadInitialData() {
+            updateChannelTabsUI();
+            const urlParams = new URLSearchParams(window.location.search);
+            const queryDate = urlParams.get('date');
+            const queryDoi = urlParams.get('doi');
+
+            await loadChannelData(state.channel, { queryDate, queryDoi });
+            const otherChannel = state.channel === 'arxiv' ? 'journals' : 'arxiv';
+            preloadOtherChannelCount(otherChannel);
         }
 
         // ==========================================
@@ -984,17 +1196,28 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
                 ? 'filter-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-600 text-white border border-sky-600 shadow-xs transition-all cursor-pointer'
                 : 'filter-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-sky-400 dark:hover:border-sky-500 transition-all cursor-pointer';
 
-            els.journalFilters.innerHTML = JOURNAL_GROUPS.map(g => {
-                const isActive = g === '全部'
-                    ? (state.selectedJournals.size === 0 && state.selectedExactJournals.size === 0)
-                    : state.selectedJournals.has(g);
-                return `<button type="button" class="${pillClass(isActive)}" data-type="journal" data-value="${g}">${g}</button>`;
-            }).join('');
+            if (state.channel === 'arxiv') {
+                els.journalFilters.innerHTML = ARXIV_GROUPS.map(g => {
+                    const isActive = g === '全部'
+                        ? state.selectedJournals.size === 0
+                        : state.selectedJournals.has(g);
+                    const desc = ARXIV_GROUP_DESCS[g] ? ` title="${ARXIV_GROUP_DESCS[g]}"` : '';
+                    return `<button type="button" class="${pillClass(isActive)}" data-type="journal" data-value="${g}"${desc}>${g}</button>`;
+                }).join('');
+                els.exactJournalFilters.innerHTML = '';
+            } else {
+                els.journalFilters.innerHTML = JOURNAL_GROUPS.map(g => {
+                    const isActive = g === '全部'
+                        ? (state.selectedJournals.size === 0 && state.selectedExactJournals.size === 0)
+                        : state.selectedJournals.has(g);
+                    return `<button type="button" class="${pillClass(isActive)}" data-type="journal" data-value="${g}">${g}</button>`;
+                }).join('');
 
-            els.exactJournalFilters.innerHTML = MONITORED_JOURNALS.map(j => {
-                const isActive = state.selectedExactJournals.has(j);
-                return `<button type="button" class="${pillClass(isActive)}" data-type="exactJournal" data-value="${j}">${j}</button>`;
-            }).join('');
+                els.exactJournalFilters.innerHTML = MONITORED_JOURNALS.map(j => {
+                    const isActive = state.selectedExactJournals.has(j);
+                    return `<button type="button" class="${pillClass(isActive)}" data-type="exactJournal" data-value="${j}">${j}</button>`;
+                }).join('');
+            }
 
             els.ramanRoleFilters.innerHTML = RAMAN_ROLES.map(r => {
                 const isActive = state.selectedRamanRoles.has(r.key);
@@ -1106,7 +1329,7 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
             const favKey = getPaperFavKey(p);
             const { primary, secondary } = getOrderedTitles(p);
             const roleMeta = getRamanRoleMeta(p.ramanRole);
-            const doiUrl = buildDoiUrl(p.doi);
+            const doiUrl = buildDoiUrl(p);
             const archDate = p.archiveDate || p.date || '';
 
             return `
@@ -1180,7 +1403,7 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
             const isCore = (p.ramanScore || 0) >= 8.5;
             const { primary, secondary } = getOrderedTitles(p);
             const roleMeta = getRamanRoleMeta(p.ramanRole);
-            const doiUrl = buildDoiUrl(p.doi);
+            const doiUrl = buildDoiUrl(p);
             const ramanSectionTitle = p.ramanRole === 'theoretical'
                 ? '【拉曼关键特征 · 理论计算】'
                 : '【拉曼关键特征 · 实验】';
@@ -1310,7 +1533,7 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
             state.activeDrawerPaperId = paperId;
             const { primary, secondary } = getOrderedTitles(p);
             const roleMeta = getRamanRoleMeta(p.ramanRole);
-            const doiUrl = buildDoiUrl(p.doi);
+            const doiUrl = buildDoiUrl(p);
             const deepDive = p.deepDive || {};
             const drawerRamanHtml = (p.ramanRole !== 'mention' && p.ramanFeature)
                 ? `
@@ -1406,13 +1629,15 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
         }
 
         function generateBriefMarkdown() {
+            const cfg = getActiveChannelCfg();
+            const channelSuffix = state.channel === 'arxiv' ? ' · arXiv 预印本 (cond-mat)' : '';
             const dateStr = currentArchive.date || '--';
             const kpi = currentArchive.kpi || {};
             const topPapers = getBriefTopPapers();
             const hotStr = (kpi.hotTopics || []).join(' · ') || '暂无';
-            let md = `# 🔬 RamanPulse 凝聚态与拉曼光谱晨报 (${dateStr})\n\n`;
+            let md = `# 🔬 RamanPulse 凝聚态与拉曼光谱晨报${channelSuffix} (${dateStr})\n\n`;
             md += `> 今日抓取 ${kpi.fetchedCount ?? 0} 篇 | 凝聚态精选 ${kpi.selectedCount ?? 0} 篇 | **拉曼核心必读 ${kpi.ramanCoreCount ?? 0} 篇**\n`;
-            md += `> 今日焦点：${hotStr}\n\n---\n\n`;
+            md += `> 频道：${cfg.label} ｜ 今日焦点：${hotStr}\n\n---\n\n`;
             topPapers.forEach((p, idx) => {
                 const { primary, secondary } = getOrderedTitles(p);
                 const roleLabel = getRamanRoleMeta(p.ramanRole).label;
@@ -1429,21 +1654,22 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
                 } else {
                     md += `- **拉曼相关性说明**：${stripHtml(p.ramanMentionNote || '仅在正文中讨论/提及拉曼，无拉曼实验或计算结果。')}\n`;
                 }
-                if (p.doi) md += `- **原文链接**：${buildDoiUrl(p.doi)}\n`;
+                if (p.doi || p.url) md += `- **原文链接**：${buildDoiUrl(p)}\n`;
                 md += `\n`;
             });
             return md.trim();
         }
 
         function renderBriefModal() {
+            const cfg = getActiveChannelCfg();
             const dateStr = currentArchive.date || '--';
             const kpi = currentArchive.kpi || {};
             const topPapers = getBriefTopPapers();
-            els.briefModalTitle.textContent = `今日晨报推送预览 (${dateStr})`;
+            els.briefModalTitle.textContent = `今日晨报推送预览 · ${cfg.label} (${dateStr})`;
             els.briefCardView.innerHTML = `
                 <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-xs">
                     <div class="bg-gradient-to-r from-sky-600 to-emerald-600 px-4 py-3 text-white">
-                        <div class="text-sm font-bold">🔬 RamanPulse 每日文献晨报 · ${dateStr}</div>
+                        <div class="text-sm font-bold">🔬 RamanPulse 每日文献晨报 · ${cfg.label} (${dateStr})</div>
                         <div class="text-[11px] opacity-90 mt-0.5">今日抓取 ${kpi.fetchedCount ?? 0} 篇 · 凝聚态精选 ${kpi.selectedCount ?? 0} 篇 · 拉曼核心必读 ${kpi.ramanCoreCount ?? 0} 篇</div>
                     </div>
                     <div class="p-4 space-y-3 divide-y divide-slate-100 dark:divide-slate-800">
@@ -1577,6 +1803,10 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
         }
 
         function bindEvents() {
+            // 双频道 Tab 切换
+            els.tabChannelJournals.addEventListener('click', () => switchChannel('journals'));
+            els.tabChannelArxiv.addEventListener('click', () => switchChannel('arxiv'));
+
             // 搜索
             els.searchInput.addEventListener('input', (e) => {
                 state.search = e.target.value;

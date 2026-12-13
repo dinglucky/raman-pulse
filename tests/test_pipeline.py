@@ -34,6 +34,7 @@ from analyze_gemini import (  # noqa: E402
     write_daily_archive,
 )
 from common import (  # noqa: E402
+    ARXIV_COND_MAT_CATEGORIES,
     CATALOG_LIGHT_PATH,
     DAILY_BRIEF_PATH,
     INDEX_PATH,
@@ -43,13 +44,27 @@ from common import (  # noqa: E402
     SEEN_PAPERS_PATH,
     UNCONFIRMED_CORRESPONDING_NOTE,
     build_journal_lookup,
+    build_paper_url,
     html_to_unicode_plain,
     is_arxiv_record,
     load_journals_config,
     load_json,
     make_title_fingerprint,
+    normalize_arxiv_id,
     normalize_doi,
+    normalize_pub_status,
     normalize_title,
+    parse_arxiv_id,
+    pub_status_rank,
+)
+from fetch_arxiv import (  # noqa: E402
+    apply_arxiv_silent_status_updates,
+    filter_and_deduplicate_arxiv,
+    fuse_arxiv_records,
+    parse_arxiv_atom_xml,
+    preselect_arxiv_candidates,
+    score_arxiv_candidate,
+    update_arxiv_seen_ledger,
 )
 from fetch_papers import (  # noqa: E402
     deduplicate_against_history,
@@ -65,9 +80,11 @@ from push_feishu_card import (  # noqa: E402
 from sync_feishu_bitable import (  # noqa: E402
     PROTECTED_USER_FIELDS,
     FeishuBitableClient,
+    build_arxiv_required_field_specs,
     build_required_field_specs,
     build_status_update_payload,
     paper_to_bitable_fields,
+    sync_arxiv_to_feishu_bitable,
     sync_to_feishu_bitable,
 )
 
@@ -513,6 +530,182 @@ class TestDataFilesIntegrity(unittest.TestCase):
         self.assertGreaterEqual(len(cat), len(latest["papers"]))
         self.assertTrue(DAILY_BRIEF_PATH.exists())
         self.assertIn("RamanPulse", DAILY_BRIEF_PATH.read_text(encoding="utf-8"))
+
+
+class TestArxivIsolatedChannel(unittest.TestCase):
+    def test_arxiv_id_url_and_version_helpers(self) -> None:
+        self.assertEqual(parse_arxiv_id("http://arxiv.org/abs/2612.05432v2"), ("2612.05432", 2))
+        self.assertEqual(parse_arxiv_id("arXiv:2612.05432v1"), ("2612.05432", 1))
+        self.assertEqual(normalize_arxiv_id("https://arxiv.org/pdf/2612.05432v3.pdf"), "2612.05432")
+        self.assertEqual(build_paper_url("arXiv:2612.05432"), "https://arxiv.org/abs/2612.05432")
+        self.assertEqual(build_paper_url("10.1038/s41563-026-01942-x"), "https://doi.org/10.1038/s41563-026-01942-x")
+        self.assertEqual(normalize_pub_status("预印本 v2"), "预印本 v2")
+        self.assertGreater(pub_status_rank("预印本 v2"), pub_status_rank("预印本 v1"))
+
+    def test_atom_xml_parsing_prescreening_and_v1_to_v2_silent_upgrade(self) -> None:
+        sample_xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+          <entry>
+            <id>http://arxiv.org/abs/2612.11111v2</id>
+            <updated>2026-12-12T08:00:00Z</updated>
+            <published>2026-12-10T08:00:00Z</published>
+            <title>Helicity-resolved Raman spectroscopy of chiral phonons in 3R-MoS2</title>
+            <summary>We report polarized low-frequency Raman scattering of interlayer shear modes in 3R-MoS2.</summary>
+            <author>
+              <name>Alice Wang</name>
+              <arxiv:affiliation>Peking University</arxiv:affiliation>
+            </author>
+            <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+            <category term="cond-mat.mtrl-sci"/>
+          </entry>
+          <entry>
+            <id>http://arxiv.org/abs/2612.22222v1</id>
+            <updated>2026-12-12T09:00:00Z</updated>
+            <published>2026-12-12T09:00:00Z</published>
+            <title>Fractional Chern insulators in twisted bilayer MoTe2</title>
+            <summary>We study topological flat bands in moire superlattices.</summary>
+            <author><name>Bob Li</name></author>
+            <arxiv:primary_category term="cond-mat.str-el"/>
+            <category term="cond-mat.str-el"/>
+          </entry>
+        </feed>"""
+
+        parsed = parse_arxiv_atom_xml(sample_xml)
+        self.assertEqual(len(parsed), 2)
+        fused = fuse_arxiv_records(parsed)
+        self.assertEqual(fused[0]["journal"], "arXiv · cond-mat.mtrl-sci")
+        self.assertEqual(fused[0]["journalGroup"], "cond-mat.mtrl-sci")
+        self.assertEqual(fused[0]["pubStatus"], "预印本 v2")
+        self.assertEqual(fused[0]["doi"], "arXiv:2612.11111")
+        self.assertEqual(fused[0]["url"], "https://arxiv.org/abs/2612.11111")
+        self.assertGreater(score_arxiv_candidate(fused[0]), score_arxiv_candidate(fused[1]))
+
+        # Simulate 2612.11111 already seen as v1 -> should emit silent status upgrade to v2 and NOT re-queue
+        arxiv_seen = {
+            "version": 1,
+            "byArxivId": {
+                "2612.11111": {
+                    "arxivId": "2612.11111",
+                    "doi": "arXiv:2612.11111",
+                    "version": 1,
+                    "pubStatus": "预印本 v1",
+                    "statusRank": 1,
+                    "archiveDate": "2026-12-10",
+                    "selected": True,
+                }
+            },
+        }
+        new_cands, status_updates, intercepted, _ = filter_and_deduplicate_arxiv(fused, arxiv_seen, days=3)
+        self.assertEqual(intercepted, 1)
+        self.assertEqual(len(new_cands), 1)
+        self.assertEqual(new_cands[0]["arxivId"], "2612.22222")
+        self.assertEqual(len(status_updates), 1)
+        self.assertEqual(status_updates[0]["oldStatus"], "预印本 v1")
+        self.assertEqual(status_updates[0]["newStatus"], "预印本 v2")
+
+        top1 = preselect_arxiv_candidates(parsed, arxiv_limit=1)
+        self.assertEqual(len(top1), 1)
+        self.assertEqual(top1[0]["arxivId"], "2612.11111")
+
+    def test_arxiv_postprocessing_bibtex_feishu_card_and_isolated_bitable(self) -> None:
+        raw_arxiv = {
+            "isArxiv": True,
+            "arxivId": "2612.33333",
+            "version": 1,
+            "doi": "arXiv:2612.33333",
+            "url": "https://arxiv.org/abs/2612.33333",
+            "journal": "arXiv · cond-mat.supr-con",
+            "journalGroup": "cond-mat.supr-con",
+            "date": "2026-12-12",
+            "pubStatus": "预印本 v1",
+            "authors": [{"name": "Ming Zhang", "affiliations": ["IOP CAS"], "isCorresponding": False}],
+        }
+        ai_out = {
+            "journal": "arXiv",
+            "journalGroup": "cond-mat.supr-con",
+            "date": "2026-12-12",
+            "pubStatus": "在线发表",  # Should be overridden by 预印本 v1!
+            "doi": "arXiv:2612.33333",
+            "ramanScore": 9.2,
+            "impactScore": 8.8,
+            "materialFormula": "La<sub>3</sub>Ni<sub>2</sub>O<sub>7</sub>",
+            "cmpCategories": ["超导"],
+            "ramanCategories": ["超导相关拉曼研究"],
+            "ramanRole": "experimental",
+            "ramanKeywords": ["Electronic Raman"],
+            "title_en": "Electronic Raman scattering of superconducting gap in La3Ni2O7",
+            "title_zh": "La<sub>3</sub>Ni<sub>2</sub>O<sub>7</sub> 超导能隙的电子拉曼散射研究",
+            "first_authors": [{"name": "Ming Zhang", "affiliation": "IOP CAS", "co_first": False}],
+            "corresponding_authors": [{"name": "Ming Zhang", "affiliation": "IOP CAS"}],
+            "mechanism": "揭示高压镍基超导配对对称性。",
+            "ramanFeature": "B1g 通道低频对破坏峰揭示能隙各向异性。",
+            "ramanMentionNote": None,
+            "reason": "高压超导电子拉曼直接证据。",
+            "deepDive": {"background": "背景", "method": "方法", "innovations": ["创新"], "limitations": "局限"},
+        }
+        paper = enforce_postprocessing(ai_out, raw_arxiv, {}, fallback_date="2026-12-12")
+        self.assertEqual(paper["journal"], "arXiv · cond-mat.supr-con")
+        self.assertEqual(paper["journalGroup"], "cond-mat.supr-con")
+        self.assertIn(paper["journalGroup"], ARXIV_COND_MAT_CATEGORIES)
+        self.assertEqual(paper["pubStatus"], "预印本 v1")
+        self.assertEqual(paper["doi"], "arXiv:2612.33333")
+        self.assertEqual(paper["url"], "https://arxiv.org/abs/2612.33333")
+        self.assertIn("eprint={2612.33333}", paper["bibtex"])
+        self.assertIn("archivePrefix={arXiv}", paper["bibtex"])
+
+        # Feishu card includes arXiv >= 8.5 block & ?channel=arxiv direct button
+        journal_arch = load_json(LATEST_PATH)
+        arxiv_arch = {"date": journal_arch["date"], "kpi": {}, "papers": [paper]}
+        card_payload = build_feishu_card_payload(
+            journal_arch,
+            site_url="https://example.github.io/raman-pulse/",
+            arxiv_archive_data=arxiv_arch,
+        )
+        card_str = json.dumps(card_payload, ensure_ascii=False)
+        self.assertIn("arXiv 拉曼预印本速递", card_str)
+        self.assertIn("?channel=arxiv", card_str)
+        self.assertIn("https://arxiv.org/abs/2612.33333", card_str)
+
+        # Isolated arXiv Bitable skips cleanly when FEISHU_BITABLE_ARXIV_TABLE_ID is blank
+        with patch.dict(os.environ, {"FEISHU_BITABLE_ARXIV_TABLE_ID": ""}, clear=False):
+            skip_res = sync_arxiv_to_feishu_bitable(arxiv_arch)
+            self.assertEqual(skip_res["skipped"], 1)
+
+        # Isolated arXiv Bitable schema & idempotent sync check
+        arxiv_specs = build_arxiv_required_field_specs()
+        self.assertEqual(len(arxiv_specs), 20)
+        self.assertEqual(arxiv_specs[0]["field_name"], "arXiv ID")
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            a_arch_dir = tmp / "arxiv_archive"
+            a_latest = tmp / "arxiv_latest.json"
+            a_index = tmp / "arxiv_index.json"
+            a_cat = tmp / "arxiv_catalog_light.json"
+            a_seen = tmp / "arxiv_seen.json"
+
+            write_daily_archive(
+                "2026-12-12",
+                [paper],
+                120,
+                archive_dir=a_arch_dir,
+                latest_path=a_latest,
+                index_path=a_index,
+                catalog_path=a_cat,
+                brief_path=None,
+                archive_rel_prefix="data/arxiv_archive",
+            )
+            update_arxiv_seen_ledger([paper], [], "2026-12-12", seen_path=a_seen)
+            patched = apply_arxiv_silent_status_updates(
+                [{"arxivId": "2612.33333", "archiveDate": "2026-12-12", "newStatus": "预印本 v2"}],
+                archive_dir=a_arch_dir,
+                seen_path=a_seen,
+                latest_path=a_latest,
+                catalog_path=a_cat,
+            )
+            self.assertEqual(patched, 1)
+            self.assertEqual(load_json(a_latest)["papers"][0]["pubStatus"], "预印本 v2")
+            self.assertEqual(load_json(a_index)["dates"][0]["file"], "data/arxiv_archive/2026-12-12.json")
 
 
 if __name__ == "__main__":

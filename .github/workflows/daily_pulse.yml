@@ -14,6 +14,15 @@ on:
         description: "调试限制最大候选数（0 为不限）"
         required: false
         default: "0"
+      arxiv_limit:
+        description: "arXiv 每日进入 Gemini 解析的精选上限"
+        required: false
+        default: "30"
+      skip_arxiv:
+        description: "跳过 arXiv 预印本频道"
+        required: false
+        type: boolean
+        default: false
       no_push:
         description: "跳过飞书晨报卡片推送"
         required: false
@@ -76,9 +85,13 @@ jobs:
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
           FEISHU_BITABLE_APP_TOKEN: ${{ secrets.FEISHU_BITABLE_APP_TOKEN }}
           FEISHU_BITABLE_TABLE_ID: ${{ secrets.FEISHU_BITABLE_TABLE_ID }}
+          FEISHU_BITABLE_ARXIV_TABLE_ID: ${{ secrets.FEISHU_BITABLE_ARXIV_TABLE_ID }}
           FEISHU_BITABLE_MIN_SCORE: ${{ vars.FEISHU_BITABLE_MIN_SCORE || '0' }}
         run: |
-          ARGS="--days ${{ inputs.days || '3' }} --limit ${{ inputs.limit || '0' }}"
+          ARGS="--days ${{ inputs.days || '3' }} --limit ${{ inputs.limit || '0' }} --arxiv-limit ${{ inputs.arxiv_limit || vars.ARXIV_LIMIT || '30' }}"
+          if [ "${{ inputs.skip_arxiv }}" = "true" ]; then
+            ARGS="$ARGS --skip-arxiv"
+          fi
           if [ "${{ inputs.no_push }}" = "true" ]; then
             ARGS="$ARGS --no-push"
           fi
@@ -88,7 +101,7 @@ jobs:
           python scripts/run_pipeline.py $ARGS
 
       - name: Remove temporary fetch cache
-        run: rm -f data/.tmp_fetched.json
+        run: rm -f data/.tmp_fetched.json data/.tmp_arxiv_fetched.json
 
       - name: Commit and push updated archives
         run: |
@@ -120,7 +133,7 @@ jobs:
           mkdir -p _site/data _site/config
           cp index.html _site/index.html
           cp -r data/* _site/data/
-          rm -f _site/data/.tmp_fetched.json
+          rm -f _site/data/.tmp_fetched.json _site/data/.tmp_arxiv_fetched.json
           cp config/journals.json _site/config/journals.json
           touch _site/.nojekyll
 

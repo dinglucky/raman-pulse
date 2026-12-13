@@ -31,8 +31,10 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from common import (  # noqa: E402
+    ARXIV_LATEST_PATH,
     LATEST_PATH,
     RAMAN_ROLE_LABELS,
+    build_paper_url,
     format_corresponding_authors_text,
     format_first_authors_text,
     html_to_unicode_plain,
@@ -78,6 +80,23 @@ def select_card_papers(papers: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return ordered[:3]
 
 
+def select_arxiv_card_papers(papers: list[dict[str, Any]], max_count: int = 5) -> list[dict[str, Any]]:
+    """Select ONLY ramanScore >= 8.5 arXiv preprints, capped at Top 5 by ramanScore."""
+    core = [p for p in (papers or []) if float(p.get("ramanScore") or 0.0) >= 8.5]
+    core.sort(
+        key=lambda p: (float(p.get("ramanScore") or 0.0), float(p.get("impactScore") or 0.0)),
+        reverse=True,
+    )
+    return core[:max_count]
+
+
+def _build_arxiv_channel_url(site_url: str) -> str:
+    if not site_url:
+        return ""
+    sep = "&" if "?" in site_url else "?"
+    return f"{site_url}{sep}channel=arxiv"
+
+
 def _render_paper_markdown(paper: dict[str, Any], idx: int, text_limit: int = 180) -> str:
     journal = paper.get("journal", "")
     pub_date = paper.get("date", "")
@@ -107,8 +126,12 @@ def _render_paper_markdown(paper: dict[str, Any], idx: int, text_limit: int = 18
         raman_feat = _truncate_text(paper.get("ramanFeature", ""), text_limit)
         lines.append(f"**{r_label}**{raman_feat}")
 
-    if doi:
-        lines.append(f"🔗 [原文 DOI: {doi}](https://doi.org/{doi})")
+    if doi or paper.get("url"):
+        paper_url = build_paper_url(doi, paper.get("url"))
+        if str(doi).lower().startswith("arxiv:") or "arxiv.org/" in paper_url.lower():
+            lines.append(f"🔗 [arXiv 预印本: {doi or paper_url}]({paper_url})")
+        elif doi:
+            lines.append(f"🔗 [原文 DOI: {doi}]({paper_url})")
 
     return "\n".join(lines)
 
@@ -119,9 +142,10 @@ def build_feishu_card_payload(
     secret: str = "",
     timestamp: int | None = None,
     max_bytes: int = MAX_CARD_BYTES,
+    arxiv_archive_data: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Construct complete Feishu interactive card webhook payload with optional signature and size guard."""
-    date_str = archive_data.get("date") or today_cn_str()
+    """Construct complete Feishu interactive card webhook payload with optional arXiv >=8.5 block & size guard."""
+    date_str = archive_data.get("date") or (arxiv_archive_data or {}).get("date") or today_cn_str()
     kpi = archive_data.get("kpi") or {}
     papers = archive_data.get("papers") or []
     fetched_count = int(kpi.get("fetchedCount") or 0)
@@ -129,9 +153,23 @@ def build_feishu_card_payload(
     core_count = int(kpi.get("ramanCoreCount") or sum(1 for p in papers if float(p.get("ramanScore") or 0) >= 8.5))
     hot_topics = kpi.get("hotTopics") or []
 
-    def _assemble(shown_papers: list[dict[str, Any]], truncated_count: int, text_limit: int) -> dict[str, Any]:
+    arxiv_papers_all = (arxiv_archive_data or {}).get("papers") or []
+    arxiv_core_all = select_arxiv_card_papers(arxiv_papers_all, max_count=5)
+
+    def _assemble(
+        shown_papers: list[dict[str, Any]],
+        truncated_count: int,
+        text_limit: int,
+        shown_arxiv: list[dict[str, Any]],
+        arxiv_text_limit: int,
+    ) -> dict[str, Any]:
         elements: list[dict[str, Any]] = []
         hot_line = f"\n**今日高频焦点**：{' · '.join(hot_topics)}" if hot_topics else ""
+        arxiv_summary_line = (
+            f"\n**arXiv 预印本速递**：今日另精选 {len(arxiv_core_all)} 篇高分拉曼预印本（≥8.5 分）"
+            if arxiv_core_all
+            else ""
+        )
         elements.append(
             {
                 "tag": "div",
@@ -139,7 +177,7 @@ def build_feishu_card_payload(
                     "tag": "lark_md",
                     "content": (
                         f"**今日抓取 {fetched_count} 篇 · 凝聚态精选 {selected_count} 篇 · 拉曼核心必读 {core_count} 篇**"
-                        f"{hot_line}"
+                        f"{hot_line}{arxiv_summary_line}"
                     ),
                 },
             }
@@ -186,25 +224,53 @@ def build_feishu_card_payload(
                     }
                 )
 
-        if site_url:
+        # Optional bottom section: arXiv 拉曼预印本速递 (ONLY when ramanScore >= 8.5 preprints exist)
+        if shown_arxiv:
+            elements.append({"tag": "hr"})
             elements.append(
                 {
-                    "tag": "action",
-                    "actions": [
-                        {
-                            "tag": "button",
-                            "text": {"tag": "plain_text", "content": "打开 RamanPulse 网页雷达"},
-                            "type": "primary",
-                            "url": site_url,
-                        }
-                    ],
+                    "tag": "div",
+                    "text": {
+                        "tag": "lark_md",
+                        "content": f"**📡 arXiv 拉曼预印本速递（cond-mat · ≥8.5 分 · Top {len(shown_arxiv)}）**",
+                    },
                 }
             )
+            for a_idx, ap in enumerate(shown_arxiv, start=1):
+                elements.append(
+                    {
+                        "tag": "div",
+                        "text": {
+                            "tag": "lark_md",
+                            "content": _render_paper_markdown(ap, a_idx, text_limit=arxiv_text_limit),
+                        },
+                    }
+                )
+
+        if site_url:
+            actions: list[dict[str, Any]] = [
+                {
+                    "tag": "button",
+                    "text": {"tag": "plain_text", "content": "打开 RamanPulse 网页雷达"},
+                    "type": "primary",
+                    "url": site_url,
+                }
+            ]
+            if arxiv_core_all:
+                actions.append(
+                    {
+                        "tag": "button",
+                        "text": {"tag": "plain_text", "content": "直达 arXiv 预印本频道"},
+                        "type": "default",
+                        "url": _build_arxiv_channel_url(site_url),
+                    }
+                )
+            elements.append({"tag": "action", "actions": actions})
 
         card: dict[str, Any] = {
             "config": {"wide_screen_mode": True, "enable_forward": True},
             "header": {
-                "template": "turquoise" if shown_papers else "blue",
+                "template": "turquoise" if (shown_papers or shown_arxiv) else "blue",
                 "title": {
                     "tag": "plain_text",
                     "content": f"🔬 RamanPulse 文献晨报 · {date_str}（精选 {selected_count} / 核心 {core_count}）",
@@ -222,24 +288,39 @@ def build_feishu_card_payload(
 
     selected = select_card_papers(papers)
     text_limit = 180
+    arxiv_text_limit = 150
     shown = list(selected)
+    shown_arxiv = list(arxiv_core_all)
     truncated = 0
 
-    payload = _assemble(shown, truncated, text_limit)
-    while len(json.dumps(payload, ensure_ascii=False).encode("utf-8")) > max_bytes and shown:
+    payload = _assemble(shown, truncated, text_limit, shown_arxiv, arxiv_text_limit)
+    while len(json.dumps(payload, ensure_ascii=False).encode("utf-8")) > max_bytes and (shown or shown_arxiv):
+        # Prioritize peer-reviewed journal core papers: compress/trim arXiv block first if oversize
+        if shown_arxiv and arxiv_text_limit > 95:
+            arxiv_text_limit = 95
+            payload = _assemble(shown, truncated, text_limit, shown_arxiv, arxiv_text_limit)
+            continue
+        if len(shown_arxiv) > 1:
+            shown_arxiv.pop()
+            payload = _assemble(shown, truncated, text_limit, shown_arxiv, arxiv_text_limit)
+            continue
         if text_limit > 110:
             text_limit = 110
-            payload = _assemble(shown, truncated, text_limit)
+            payload = _assemble(shown, truncated, text_limit, shown_arxiv, arxiv_text_limit)
+            continue
+        if shown_arxiv:
+            shown_arxiv.pop()
+            payload = _assemble(shown, truncated, text_limit, shown_arxiv, arxiv_text_limit)
             continue
         if len(shown) == 1:
             text_limit = max(60, text_limit - 20)
-            payload = _assemble(shown, truncated, text_limit)
+            payload = _assemble(shown, truncated, text_limit, shown_arxiv, arxiv_text_limit)
             if text_limit <= 60:
                 break
             continue
         shown.pop()
         truncated += 1
-        payload = _assemble(shown, truncated, text_limit)
+        payload = _assemble(shown, truncated, text_limit, shown_arxiv, arxiv_text_limit)
 
     return payload
 
@@ -247,6 +328,7 @@ def build_feishu_card_payload(
 def push_feishu_card(
     archive_data: dict[str, Any],
     dry_run: bool = False,
+    arxiv_archive_data: dict[str, Any] | None = None,
 ) -> bool:
     """Send interactive card to Feishu webhook. Returns True if sent (or dry-run), False if skipped."""
     load_env()
@@ -256,14 +338,20 @@ def push_feishu_card(
         return False
 
     papers = archive_data.get("papers") or []
+    arxiv_core = select_arxiv_card_papers((arxiv_archive_data or {}).get("papers") or [])
     push_on_empty = os.getenv("FEISHU_PUSH_ON_EMPTY", "true").strip().lower() not in ("0", "false", "no")
-    if not papers and not push_on_empty:
+    if not papers and not arxiv_core and not push_on_empty:
         logger.info("当日无新增精选论文且 FEISHU_PUSH_ON_EMPTY=false，静默跳过飞书晨报推送。")
         return False
 
     secret = os.getenv("FEISHU_WEBHOOK_SECRET", "").strip()
     site_url = os.getenv("SITE_URL", "").strip()
-    payload = build_feishu_card_payload(archive_data=archive_data, site_url=site_url, secret=secret)
+    payload = build_feishu_card_payload(
+        archive_data=archive_data,
+        site_url=site_url,
+        secret=secret,
+        arxiv_archive_data=arxiv_archive_data,
+    )
 
     byte_size = len(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
     logger.info("已构建飞书晨报交互卡片（体积 %d bytes，签名=%s）", byte_size, "开启" if secret else "未开启")
@@ -297,7 +385,13 @@ def push_feishu_card(
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="RamanPulse 飞书交互卡片晨报推送脚本")
-    parser.add_argument("--input", type=Path, default=LATEST_PATH, help="归档 JSON 路径（默认 data/latest.json）")
+    parser.add_argument("--input", type=Path, default=LATEST_PATH, help="期刊归档 JSON 路径（默认 data/latest.json）")
+    parser.add_argument(
+        "--arxiv-input",
+        type=Path,
+        default=ARXIV_LATEST_PATH,
+        help="可选：arXiv 归档 JSON 路径（默认 data/arxiv_latest.json）",
+    )
     parser.add_argument("--dry-run", action="store_true", help="仅构建并校验卡片，不实际发送请求")
     return parser.parse_args(argv)
 
@@ -308,7 +402,12 @@ def main(argv: list[str] | None = None) -> int:
     if not archive_data:
         logger.error("未找到归档数据：%s", args.input)
         return 1
-    push_feishu_card(archive_data, dry_run=args.dry_run)
+    arxiv_data = None
+    if args.arxiv_input and args.arxiv_input.exists():
+        cand = load_json(args.arxiv_input)
+        if isinstance(cand, dict) and cand.get("date") == archive_data.get("date"):
+            arxiv_data = cand
+    push_feishu_card(archive_data, dry_run=args.dry_run, arxiv_archive_data=arxiv_data)
     return 0
 
 

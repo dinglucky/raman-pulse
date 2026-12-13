@@ -8,10 +8,10 @@
    - 中文题目、【核心机制与创新】正文、【拉曼关键特征】正文、【推荐理由】正文在浅色模式下保持纯黑色（`text-black`）；【拉曼关键特征】不使用闪电图标和蓝色边框；默认标题顺序为英文在上、中文在下（`en-zh`）。
    - 所有中文内容（界面文案、分类名、AI 输出、飞书推送与多维表格内容）必须严格使用规范**简体中文**。
 
-2. **数据源与期刊白名单（严禁 arXiv）**：
-   - 仅监控以下 20 本同行评审期刊，**彻底排除 arXiv 预印本**：
+2. **双频道数据源隔离与期刊白名单（「同行评审期刊频道（20 刊）」严禁混入 arXiv）**：
+   - **「同行评审期刊频道（20 刊）」严禁混入 arXiv**：仅监控以下 20 本同行评审期刊，优先使用稳定公开接口（Crossref API、OpenAlex API、各期刊官方 RSS Feed、Europe PMC 及出版商公开元数据接口）：
      Nature, Science, Nature Physics, Nature Materials, Nature Nanotechnology, Nature Communications, Physical Review Letters, Physical Review X, Physical Review B, Physical Review Materials, Applied Physics Letters, Advanced Materials, Advanced Functional Materials, Nano Letters, ACS Nano, 2D Materials, npj 2D Materials and Applications, Journal of Raman Spectroscopy, ACS Photonics, National Science Review.
-   - 优先使用稳定、可持续访问的公开接口：Crossref API、OpenAlex API、各期刊官方 RSS Feed、Europe PMC（适用时）及出版商公开元数据接口。
+   - **允许在独立的「arXiv 预印本频道」中专门采集与展示 `cond-mat.*` 预印本**：使用官方 arXiv Atom API 或官方 RSS，聚焦 `cond-mat.mtrl-sci`、`cond-mat.mes-hall`、`cond-mat.str-el`、`cond-mat.supr-con`、`cond-mat.other`；两频道的数据文件（`data/arxiv_*`）、归档目录（`data/arxiv_archive/`）、去重账本（`data/arxiv_seen.json`）与多维表格（`FEISHU_BITABLE_ARXIV_TABLE_ID`）必须完全隔离，互不干扰。
 
 3. **四层去重与不可变云端归档硬约束**：
    - 必须通过 `data/seen_papers.json` 维护**双键去重指纹**：规范化 DOI（小写、去 URL 前缀）+ 规范化标题指纹（去标点/HTML 标签/空格 + 期刊名 + 一作姓氏）。

@@ -1,0 +1,18 @@
+{
+  "latestDate": "2026-12-12",
+  "updatedAt": "2026-12-12T16:50:12+08:00",
+  "dates": [
+    {
+      "date": "2026-12-12",
+      "file": "data/arxiv_archive/2026-12-12.json",
+      "fetchedCount": 213,
+      "selectedCount": 10,
+      "ramanCoreCount": 2,
+      "hotTopics": [
+        "二维材料拉曼光谱",
+        "声子与晶格动力学",
+        "二维材料与范德华异质结构"
+      ]
+    }
+  ]
+}

@@ -36,6 +36,14 @@ CATALOG_LIGHT_PATH = DATA_DIR / "catalog_light.json"
 DAILY_BRIEF_PATH = DATA_DIR / "daily_brief.md"
 TMP_FETCHED_PATH = DATA_DIR / ".tmp_fetched.json"
 
+# Isolated arXiv Channel Paths (strictly separated from 20-journal files)
+ARXIV_ARCHIVE_DIR = DATA_DIR / "arxiv_archive"
+ARXIV_SEEN_PATH = DATA_DIR / "arxiv_seen.json"
+ARXIV_LATEST_PATH = DATA_DIR / "arxiv_latest.json"
+ARXIV_INDEX_PATH = DATA_DIR / "arxiv_index.json"
+ARXIV_CATALOG_LIGHT_PATH = DATA_DIR / "arxiv_catalog_light.json"
+TMP_ARXIV_FETCHED_PATH = DATA_DIR / ".tmp_arxiv_fetched.json"
+
 
 # ==========================================
 # Timezone (UTC+8, Beijing Time)
@@ -66,6 +74,45 @@ JOURNAL_GROUPS: list[str] = [
     "Wiley 系列",
     "IOP / AIP 系列",
 ]
+
+ARXIV_COND_MAT_CATEGORIES: list[str] = [
+    "cond-mat.mtrl-sci",
+    "cond-mat.mes-hall",
+    "cond-mat.str-el",
+    "cond-mat.supr-con",
+    "cond-mat.other",
+]
+
+ARXIV_CATEGORY_LABELS: dict[str, str] = {
+    "cond-mat.mtrl-sci": "材料科学 (Materials Science)",
+    "cond-mat.mes-hall": "介观与霍尔物理 (Mesoscale & Nanoscale Physics)",
+    "cond-mat.str-el": "强关联电子体系 (Strongly Correlated Electrons)",
+    "cond-mat.supr-con": "超导物理 (Superconductivity)",
+    "cond-mat.other": "其他凝聚态物理 (Other Condensed Matter)",
+}
+
+ARXIV_CATEGORY_COLORS: dict[str, str] = {
+    "cond-mat.mtrl-sci": (
+        "bg-sky-50 text-sky-700 border-sky-200 "
+        "dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800"
+    ),
+    "cond-mat.mes-hall": (
+        "bg-indigo-50 text-indigo-700 border-indigo-200 "
+        "dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800"
+    ),
+    "cond-mat.str-el": (
+        "bg-purple-50 text-purple-700 border-purple-200 "
+        "dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800"
+    ),
+    "cond-mat.supr-con": (
+        "bg-emerald-50 text-emerald-700 border-emerald-200 "
+        "dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800"
+    ),
+    "cond-mat.other": (
+        "bg-amber-50 text-amber-700 border-amber-200 "
+        "dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800"
+    ),
+}
 
 CMP_CATEGORIES: list[str] = [
     "二维材料与范德华异质结构",
@@ -176,6 +223,57 @@ def normalize_doi(doi: str | None) -> str:
     cleaned = _DOI_PREFIX_RE.sub("", str(doi).strip())
     cleaned = cleaned.strip().rstrip(".,;)")
     return cleaned.lower()
+
+
+_ARXIV_ID_RE = re.compile(
+    r"(?:arxiv[:./]\s*|arxiv\.org/(?:abs|pdf)/)?((?:\d{4}\.\d{4,5}|[a-z\-]+(?:\.[a-z\-]+)?/\d{7}))(?:v(\d+))?(?:\.pdf)?$",
+    re.IGNORECASE,
+)
+_PREPRINT_STATUS_RE = re.compile(r"^(?:预印本\s*)?v(\d+)$", re.IGNORECASE)
+
+
+def parse_arxiv_id(raw: str | None) -> tuple[str, int]:
+    """Extract (versionless_arxiv_id, version_int) from arXiv URL, Atom ID, or arXiv:XXXX.XXXXX string."""
+    if not raw:
+        return "", 1
+    cleaned = str(raw).strip().rstrip(".,;)")
+    cleaned = re.sub(r"^https?://(?:dx\.)?doi\.org/10\.48550/", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"^10\.48550/", "", cleaned, flags=re.IGNORECASE)
+    m = _ARXIV_ID_RE.search(cleaned)
+    if not m:
+        return "", 1
+    base_id = m.group(1).lower()
+    ver = int(m.group(2)) if m.group(2) else 1
+    return base_id, max(1, ver)
+
+
+def normalize_arxiv_id(raw: str | None) -> str:
+    """Return versionless canonical arXiv ID (e.g. '2612.01234'), or empty string if invalid."""
+    base_id, _ = parse_arxiv_id(raw)
+    return base_id
+
+
+def format_arxiv_doi(base_id: str) -> str:
+    """Format canonical arXiv identifier stored in paper['doi'] (e.g. 'arXiv:2612.01234')."""
+    norm = normalize_arxiv_id(base_id) or str(base_id).strip()
+    return f"arXiv:{norm}" if norm else ""
+
+
+def build_paper_url(doi: str | None, url: str | None = None) -> str:
+    """Smartly resolve original paper URL: arXiv abstract page for arXiv IDs, doi.org for journal DOIs."""
+    raw_doi = str(doi or "").strip()
+    raw_url = str(url or "").strip()
+    if raw_doi.lower().startswith(("arxiv:", "10.48550/arxiv")) or "arxiv.org/" in raw_url.lower():
+        base_id = normalize_arxiv_id(raw_doi) or normalize_arxiv_id(raw_url)
+        if base_id:
+            return f"https://arxiv.org/abs/{base_id}"
+    if raw_url.startswith(("https://", "http://")):
+        if "arxiv.org/" in raw_url.lower():
+            return re.sub(r"^http://", "https://", raw_url, flags=re.IGNORECASE)
+    norm_d = normalize_doi(raw_doi)
+    if norm_d:
+        return f"https://doi.org/{norm_d}"
+    return raw_url or ""
 
 
 def is_arxiv_record(
@@ -297,11 +395,17 @@ def make_paper_id(doi: str | None, title: str = "") -> str:
 
 
 def normalize_pub_status(status: str | None) -> str:
-    """Normalize publication status string to one of the standard Simplified Chinese labels."""
+    """Normalize publication status string to standard Simplified Chinese journal or arXiv version labels."""
     if not status:
         return "在线发表"
     s = str(status).strip()
+    m_pre = _PREPRINT_STATUS_RE.match(s)
+    if m_pre:
+        return f"预印本 v{int(m_pre.group(1))}"
     low = s.lower()
+    if "预印本" in s:
+        m_v = re.search(r"v(\d+)", low)
+        return f"预印本 v{int(m_v.group(1))}" if m_v else "预印本 v1"
     if s in PUB_STATUS_RANKS:
         return s
     if any(k in low for k in ("just accepted", "accepted manuscript", "accepted", "新接收")):
@@ -316,7 +420,11 @@ def normalize_pub_status(status: str | None) -> str:
 
 
 def pub_status_rank(status: str | None) -> int:
-    return PUB_STATUS_RANKS.get(normalize_pub_status(status), 3)
+    norm = normalize_pub_status(status)
+    m_pre = _PREPRINT_STATUS_RE.match(norm)
+    if m_pre:
+        return int(m_pre.group(1))
+    return PUB_STATUS_RANKS.get(norm, 3)
 
 
 def format_authors_compact(
@@ -453,5 +561,28 @@ def load_seen_papers(path: Path = SEEN_PAPERS_PATH) -> dict[str, Any]:
 
 
 def save_seen_papers(data: dict[str, Any], path: Path = SEEN_PAPERS_PATH) -> None:
+    data["updatedAt"] = now_cn_iso()
+    save_json(path, data)
+
+
+def empty_arxiv_seen() -> dict[str, Any]:
+    return {
+        "version": 1,
+        "updatedAt": None,
+        "byArxivId": {},
+    }
+
+
+def load_arxiv_seen(path: Path = ARXIV_SEEN_PATH) -> dict[str, Any]:
+    data = load_json(path)
+    if not isinstance(data, dict):
+        return empty_arxiv_seen()
+    data.setdefault("version", 1)
+    data.setdefault("updatedAt", None)
+    data.setdefault("byArxivId", {})
+    return data
+
+
+def save_arxiv_seen(data: dict[str, Any], path: Path = ARXIV_SEEN_PATH) -> None:
     data["updatedAt"] = now_cn_iso()
     save_json(path, data)

@@ -31,20 +31,26 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from common import (  # noqa: E402
+    ARXIV_COND_MAT_CATEGORIES,
+    ARXIV_LATEST_PATH,
     CMP_CATEGORIES,
     LATEST_PATH,
     PUB_STATUS_RANKS,
     RAMAN_CATEGORIES,
     RAMAN_KEYWORDS_WHITELIST,
     RAMAN_ROLE_LABELS,
+    TMP_ARXIV_FETCHED_PATH,
     TMP_FETCHED_PATH,
     TZ_CN,
+    build_paper_url,
+    format_arxiv_doi,
     format_corresponding_authors_text,
     format_first_authors_text,
     html_to_unicode_plain,
     load_env,
     load_journals_config,
     load_json,
+    normalize_arxiv_id,
     normalize_doi,
     normalize_pub_status,
     pub_status_rank,
@@ -77,6 +83,57 @@ def build_required_field_specs() -> list[dict[str, Any]]:
             "type": 3,
             "ui_type": "SingleSelect",
             "property": _opts(["新接收", "ASAP 上线", "Early View", "在线发表", "正式刊出"]),
+        },
+        {"field_name": "拉曼相关度", "type": 2, "ui_type": "Number", "property": {"formatter": "0.0"}},
+        {
+            "field_name": "拉曼研究类型",
+            "type": 3,
+            "ui_type": "SingleSelect",
+            "property": _opts(["实验拉曼", "理论拉曼计算", "仅讨论/提及"]),
+        },
+        {"field_name": "英文标题", "type": 1, "ui_type": "Text"},
+        {"field_name": "中文标题", "type": 1, "ui_type": "Text"},
+        {"field_name": "材料体系", "type": 1, "ui_type": "Text"},
+        {"field_name": "A. 凝聚态分类", "type": 4, "ui_type": "MultiSelect", "property": _opts(CMP_CATEGORIES)},
+        {"field_name": "B. 拉曼重点分类", "type": 4, "ui_type": "MultiSelect", "property": _opts(RAMAN_CATEGORIES)},
+        {
+            "field_name": "拉曼英文关键词",
+            "type": 4,
+            "ui_type": "MultiSelect",
+            "property": _opts(RAMAN_KEYWORDS_WHITELIST),
+        },
+        {"field_name": "一作及机构", "type": 1, "ui_type": "Text"},
+        {"field_name": "通讯作者及机构", "type": 1, "ui_type": "Text"},
+        {"field_name": "核心机制与创新", "type": 1, "ui_type": "Text"},
+        {"field_name": "拉曼关键特征", "type": 1, "ui_type": "Text"},
+        {"field_name": "推荐理由", "type": 1, "ui_type": "Text"},
+        {"field_name": "原文链接", "type": 15, "ui_type": "Url"},
+        {
+            "field_name": "阅读状态",
+            "type": 3,
+            "ui_type": "SingleSelect",
+            "property": _opts(["未读", "精读中", "已精读", "拟复现"]),
+        },
+        {"field_name": "个人精读笔记", "type": 1, "ui_type": "Text"},
+    ]
+
+
+def build_arxiv_required_field_specs() -> list[dict[str, Any]]:
+    """Define the 20 columns required in the isolated arXiv Feishu Bitable table."""
+    arxiv_journals = [f"arXiv · {c}" for c in ARXIV_COND_MAT_CATEGORIES]
+
+    def _opts(names: list[str]) -> dict[str, Any]:
+        return {"options": [{"name": n} for n in names]}
+
+    return [
+        {"field_name": "arXiv ID", "type": 1, "ui_type": "Text"},
+        {"field_name": "抓取日期", "type": 5, "ui_type": "Date"},
+        {"field_name": "学科分类", "type": 3, "ui_type": "SingleSelect", "property": _opts(arxiv_journals)},
+        {
+            "field_name": "见刊状态",
+            "type": 3,
+            "ui_type": "SingleSelect",
+            "property": _opts(["预印本 v1", "预印本 v2", "预印本 v3", "预印本 v4", "预印本 v5"]),
         },
         {"field_name": "拉曼相关度", "type": 2, "ui_type": "Number", "property": {"formatter": "0.0"}},
         {
@@ -154,6 +211,47 @@ def paper_to_bitable_fields(paper: dict[str, Any], fetch_date: str) -> dict[str,
     }
     if doi:
         fields["原文链接"] = {"link": f"https://doi.org/{doi}", "text": f"https://doi.org/{doi}"}
+    return fields
+
+
+def arxiv_paper_to_bitable_fields(paper: dict[str, Any], fetch_date: str) -> dict[str, Any]:
+    """Convert an arXiv paper object into an isolated Feishu Bitable record fields dict (NEW rows only)."""
+    base_id = normalize_arxiv_id(paper.get("doi") or paper.get("url"))
+    arxiv_doi = format_arxiv_doi(base_id)
+    paper_url = build_paper_url(arxiv_doi, paper.get("url"))
+    role = paper.get("ramanRole", "mention")
+    role_label = RAMAN_ROLE_LABELS.get(role, "仅讨论/提及")
+    raman_feature_plain = (
+        html_to_unicode_plain(paper.get("ramanFeature"))
+        if role != "mention" and paper.get("ramanFeature")
+        else ""
+    )
+    pub_status = normalize_pub_status(paper.get("pubStatus") or "预印本 v1")
+    if not pub_status.startswith("预印本"):
+        pub_status = "预印本 v1"
+
+    fields: dict[str, Any] = {
+        "arXiv ID": arxiv_doi or base_id,
+        "抓取日期": date_str_to_ms(fetch_date),
+        "学科分类": paper.get("journal", ""),
+        "见刊状态": pub_status,
+        "拉曼相关度": round(float(paper.get("ramanScore") or 0.0), 1),
+        "拉曼研究类型": role_label,
+        "英文标题": html_to_unicode_plain(paper.get("titleEn", "")),
+        "中文标题": html_to_unicode_plain(paper.get("titleZh", "")),
+        "材料体系": html_to_unicode_plain(paper.get("materialFormula", "")),
+        "A. 凝聚态分类": list(paper.get("cmpCategories") or []),
+        "B. 拉曼重点分类": list(paper.get("ramanCategories") or []),
+        "拉曼英文关键词": list(paper.get("ramanKeywords") or []),
+        "一作及机构": html_to_unicode_plain(format_first_authors_text(paper.get("firstAuthors"))),
+        "通讯作者及机构": html_to_unicode_plain(format_corresponding_authors_text(paper.get("correspondingAuthors"))),
+        "核心机制与创新": html_to_unicode_plain(paper.get("mechanism", "")),
+        "拉曼关键特征": raman_feature_plain,
+        "推荐理由": html_to_unicode_plain(paper.get("reason", "")),
+        "阅读状态": "未读",
+    }
+    if paper_url:
+        fields["原文链接"] = {"link": paper_url, "text": paper_url}
     return fields
 
 
@@ -287,11 +385,12 @@ class FeishuBitableClient:
             page_token = payload.get("page_token")
         return fields
 
-    def ensure_schema(self) -> list[str]:
+    def ensure_schema(self, field_specs: list[dict[str, Any]] | None = None) -> list[str]:
         """Auto-check all 20 required fields and create any missing columns."""
+        specs = field_specs if field_specs is not None else build_required_field_specs()
         existing = self.list_fields()
         created: list[str] = []
-        for spec in build_required_field_specs():
+        for spec in specs:
             fname = spec["field_name"]
             if fname in existing:
                 continue
@@ -342,6 +441,37 @@ class FeishuBitableClient:
                 break
             page_token = payload.get("page_token")
         return doi_map
+
+    def list_existing_arxiv_ids(self) -> dict[str, dict[str, str]]:
+        """Paginated scan of arXiv table records -> {versionless_arxiv_id: {'record_id': ..., 'pub_status': ...}}."""
+        id_map: dict[str, dict[str, str]] = {}
+        page_token: str | None = None
+        while True:
+            params: dict[str, Any] = {"page_size": 500}
+            if page_token:
+                params["page_token"] = page_token
+            data = self._request(
+                "GET",
+                f"/bitable/v1/apps/{self.app_token}/tables/{self.table_id}/records",
+                params=params,
+            )
+            payload = data.get("data") or {}
+            for rec in payload.get("items") or []:
+                rec_id = rec.get("record_id") or ""
+                flds = rec.get("fields") or {}
+                raw_aid = flds.get("arXiv ID")
+                if isinstance(raw_aid, list):
+                    raw_aid = "".join(seg.get("text", "") if isinstance(seg, dict) else str(seg) for seg in raw_aid)
+                norm_aid = normalize_arxiv_id(str(raw_aid or ""))
+                if norm_aid and rec_id:
+                    id_map[norm_aid] = {
+                        "record_id": rec_id,
+                        "pub_status": normalize_pub_status(str(flds.get("见刊状态") or "预印本 v1")),
+                    }
+            if not payload.get("has_more"):
+                break
+            page_token = payload.get("page_token")
+        return id_map
 
     def batch_create_records(self, records_fields: list[dict[str, Any]], chunk_size: int = 100) -> int:
         created = 0
@@ -447,6 +577,104 @@ def sync_to_feishu_bitable(
         return {"created": 0, "updated": 0, "skipped": 0, "error": 1}
 
 
+def sync_arxiv_to_feishu_bitable(
+    arxiv_archive_data: dict[str, Any],
+    status_updates: list[dict[str, Any]] | None = None,
+    dry_run: bool = False,
+    client: FeishuBitableClient | None = None,
+) -> dict[str, int]:
+    """Synchronize arXiv preprints to an optional ISOLATED Feishu Bitable table (FEISHU_BITABLE_ARXIV_TABLE_ID).
+
+    - Deduplicates idempotently by versionless arXiv ID.
+    - Silently patches 见刊状态 on v1 -> v2 upgrades while NEVER touching 阅读状态 or 个人精读笔记.
+    - Gracefully skips when FEISHU_BITABLE_ARXIV_TABLE_ID is blank, never polluting the journal main table.
+    """
+    load_env()
+    status_updates = status_updates or []
+
+    if client is None:
+        arxiv_table_id = os.getenv("FEISHU_BITABLE_ARXIV_TABLE_ID", "").strip()
+        if not arxiv_table_id:
+            logger.info("未配置 FEISHU_BITABLE_ARXIV_TABLE_ID，优雅跳过 arXiv 多维表格同步（不写入期刊主表）。")
+            return {"created": 0, "updated": 0, "skipped": 1}
+
+        journal_table_id = os.getenv("FEISHU_BITABLE_TABLE_ID", "").strip()
+        if journal_table_id and arxiv_table_id == journal_table_id:
+            logger.warning("FEISHU_BITABLE_ARXIV_TABLE_ID 与期刊主表 ID 相同，已自动拦截以防污染期刊主表！")
+            return {"created": 0, "updated": 0, "skipped": 1}
+
+        app_id = os.getenv("FEISHU_APP_ID", "").strip()
+        app_secret = os.getenv("FEISHU_APP_SECRET", "").strip()
+        app_token = os.getenv("FEISHU_BITABLE_APP_TOKEN", "").strip()
+        if not all([app_id, app_secret, app_token]):
+            logger.info("未完整配置飞书多维表格应用凭证（FEISHU_APP_ID/SECRET/APP_TOKEN），优雅跳过 arXiv 表同步。")
+            return {"created": 0, "updated": 0, "skipped": 1}
+        client = FeishuBitableClient(app_id, app_secret, app_token, arxiv_table_id)
+
+    try:
+        min_score = float(os.getenv("FEISHU_BITABLE_MIN_SCORE", "0") or 0)
+    except ValueError:
+        min_score = 0.0
+
+    fetch_date = arxiv_archive_data.get("date") or ""
+    papers = arxiv_archive_data.get("papers") or []
+    eligible_papers = [
+        p
+        for p in papers
+        if float(p.get("ramanScore") or 0.0) >= min_score and normalize_arxiv_id(p.get("doi") or p.get("url"))
+    ]
+
+    if dry_run:
+        logger.info(
+            "[DRY-RUN] arXiv 独立多维表格待评估新增 %d 篇（阈值 >= %.1f），待静默升级版本 %d 篇",
+            len(eligible_papers),
+            min_score,
+            len(status_updates),
+        )
+        return {"created": len(eligible_papers), "updated": len(status_updates), "skipped": 0}
+
+    try:
+        created_cols = client.ensure_schema(field_specs=build_arxiv_required_field_specs())
+        if created_cols:
+            logger.info("arXiv 多维表格共自动补建 %d 列：%s", len(created_cols), "、".join(created_cols))
+
+        existing_ids = client.list_existing_arxiv_ids()
+        logger.info("arXiv 多维表格现有 arXiv ID 记录 %d 条", len(existing_ids))
+
+        to_insert: list[dict[str, Any]] = []
+        seen_batch_ids: set[str] = set()
+        for p in eligible_papers:
+            aid = normalize_arxiv_id(p.get("doi") or p.get("url"))
+            if not aid or aid in existing_ids or aid in seen_batch_ids:
+                continue
+            seen_batch_ids.add(aid)
+            to_insert.append(arxiv_paper_to_bitable_fields(p, fetch_date=fetch_date or p.get("date", "")))
+
+        created_count = 0
+        if to_insert:
+            created_count = client.batch_create_records(to_insert)
+            logger.info("arXiv 多维表格增量写入完成：新增 %d 条记录（阅读状态默认未读）", created_count)
+        else:
+            logger.info("arXiv 多维表格无新增 arXiv ID 需写入（已幂等去重）")
+
+        updated_count = 0
+        for upd in status_updates:
+            aid = normalize_arxiv_id(upd.get("arxivId") or upd.get("doi"))
+            new_st = normalize_pub_status(upd.get("newStatus"))
+            existing_rec = existing_ids.get(aid)
+            if not existing_rec:
+                continue
+            if pub_status_rank(new_st) > pub_status_rank(existing_rec.get("pub_status")):
+                client.update_record_status_only(existing_rec["record_id"], new_st)
+                updated_count += 1
+                logger.info("arXiv 多维表格静默升级预印本版本：%s (%s → %s)", aid, existing_rec.get("pub_status"), new_st)
+
+        return {"created": created_count, "updated": updated_count, "skipped": 0}
+    except Exception as exc:
+        logger.error("arXiv 飞书多维表格同步异常（不阻塞主归档流程）：%s", exc)
+        return {"created": 0, "updated": 0, "skipped": 0, "error": 1}
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="RamanPulse 飞书多维表格云端双备份同步脚本")
     parser.add_argument("--input", type=Path, default=LATEST_PATH, help="归档 JSON 路径（默认 data/latest.json）")
@@ -456,21 +684,29 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=TMP_FETCHED_PATH,
         help="可选：包含 statusUpdates 的抓取结果 JSON 路径",
     )
+    parser.add_argument("--arxiv", action="store_true", help="同步 arXiv 预印本归档至 FEISHU_BITABLE_ARXIV_TABLE_ID")
     parser.add_argument("--dry-run", action="store_true", help="试运行模式，不调用飞书写接口")
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    archive_data = load_json(args.input)
+    input_path = ARXIV_LATEST_PATH if (args.arxiv and args.input == LATEST_PATH) else args.input
+    fetched_path = TMP_ARXIV_FETCHED_PATH if (args.arxiv and args.fetched == TMP_FETCHED_PATH) else args.fetched
+
+    archive_data = load_json(input_path)
     if not archive_data:
-        logger.error("未找到归档数据：%s", args.input)
+        logger.error("未找到归档数据：%s", input_path)
         return 1
     status_updates: list[dict[str, Any]] = []
-    if args.fetched and args.fetched.exists():
-        fetched = load_json(args.fetched) or {}
+    if fetched_path and fetched_path.exists():
+        fetched = load_json(fetched_path) or {}
         status_updates = fetched.get("statusUpdates") or []
-    sync_to_feishu_bitable(archive_data, status_updates=status_updates, dry_run=args.dry_run)
+
+    if args.arxiv:
+        sync_arxiv_to_feishu_bitable(archive_data, status_updates=status_updates, dry_run=args.dry_run)
+    else:
+        sync_to_feishu_bitable(archive_data, status_updates=status_updates, dry_run=args.dry_run)
     return 0
 
 

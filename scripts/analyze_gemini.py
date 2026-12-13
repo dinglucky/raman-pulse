@@ -40,6 +40,8 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from common import (  # noqa: E402
     ARCHIVE_DIR,
+    ARXIV_CATEGORY_COLORS,
+    ARXIV_COND_MAT_CATEGORIES,
     CATALOG_LIGHT_PATH,
     CMP_CATEGORIES,
     DAILY_BRIEF_PATH,
@@ -53,7 +55,9 @@ from common import (  # noqa: E402
     TMP_FETCHED_PATH,
     UNCONFIRMED_CORRESPONDING_NOTE,
     build_journal_lookup,
+    build_paper_url,
     extract_first_author_lastname,
+    format_arxiv_doi,
     format_authors_compact,
     format_corresponding_authors_text,
     format_first_authors_text,
@@ -62,6 +66,7 @@ from common import (  # noqa: E402
     load_seen_papers,
     make_paper_id,
     make_title_fingerprint,
+    normalize_arxiv_id,
     normalize_doi,
     normalize_pub_status,
     normalize_title,
@@ -268,6 +273,33 @@ def generate_bibtex(paper: dict[str, Any], raw: dict[str, Any] | None = None) ->
     keyword = next((w for w in words if len(w) >= 4 and w not in _STOPWORDS), "raman")
     cite_key = f"{first_last}{year}{keyword}"
 
+    raw_doi_str = str(paper.get("doi") or raw.get("doi") or "").strip()
+    is_arxiv = bool(raw.get("isArxiv") or raw.get("arxivId")) or raw_doi_str.lower().startswith("arxiv:")
+    if is_arxiv:
+        arxiv_id = (
+            normalize_arxiv_id(raw.get("arxivId"))
+            or normalize_arxiv_id(raw_doi_str)
+            or normalize_arxiv_id(paper.get("url") or raw.get("url"))
+        )
+        primary_class = str(paper.get("journalGroup") or raw.get("journalGroup") or "cond-mat.mtrl-sci").strip()
+        abs_url = f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else (paper.get("url") or raw.get("url") or "")
+        lines = [
+            f"@misc{{{cite_key},",
+            f"  title={{{title_plain}}},",
+            f"  author={{{' and '.join(bib_authors) if bib_authors else 'Unknown'}}},",
+            f"  year={{{year}}},",
+        ]
+        if arxiv_id:
+            lines.append(f"  eprint={{{arxiv_id}}},")
+        lines.append("  archivePrefix={arXiv},")
+        lines.append(f"  primaryClass={{{primary_class}}},")
+        if abs_url:
+            lines.append(f"  url={{{abs_url}}}")
+        else:
+            lines[-1] = lines[-1].rstrip(",")
+        lines.append("}")
+        return "\n".join(lines)
+
     lines = [
         f"@article{{{cite_key},",
         f"  title={{{title_plain}}},",
@@ -300,16 +332,32 @@ def enforce_postprocessing(
 ) -> dict[str, Any]:
     """Validate and normalize Gemini output to exact frontend schema and AGENTS.md hard rules."""
     raw = raw or {}
-    doi = normalize_doi(analyzed.get("doi") or raw.get("doi"))
+    raw_doi_val = str(raw.get("doi") or analyzed.get("doi") or "").strip()
+    is_arxiv = bool(raw.get("isArxiv") or raw.get("arxivId")) or raw_doi_val.lower().startswith("arxiv:")
 
-    # Resolve canonical journal metadata
-    raw_journal_name = raw.get("journal") or analyzed.get("journal") or ""
-    j_meta = journal_by_name.get(raw_journal_name.strip().lower())
-    if not j_meta:
-        j_meta = journal_by_name.get((analyzed.get("journal") or "").strip().lower())
-    journal_name = j_meta["name"] if j_meta else raw_journal_name
-    journal_group = j_meta["journalGroup"] if j_meta else analyzed.get("journalGroup", "Nature / npj 系列")
-    journal_color = j_meta["journalColor"] if j_meta else DEFAULT_JOURNAL_COLOR
+    if is_arxiv:
+        base_arxiv_id = (
+            normalize_arxiv_id(raw.get("arxivId"))
+            or normalize_arxiv_id(raw_doi_val)
+            or normalize_arxiv_id(raw.get("url"))
+        )
+        doi = format_arxiv_doi(base_arxiv_id) if base_arxiv_id else raw_doi_val
+        cat = str(raw.get("journalGroup") or analyzed.get("journalGroup") or "cond-mat.other").strip()
+        if cat not in ARXIV_COND_MAT_CATEGORIES:
+            cat = "cond-mat.other"
+        journal_name = f"arXiv · {cat}"
+        journal_group = cat
+        journal_color = ARXIV_CATEGORY_COLORS.get(cat, DEFAULT_JOURNAL_COLOR)
+    else:
+        doi = normalize_doi(analyzed.get("doi") or raw.get("doi"))
+        # Resolve canonical journal metadata
+        raw_journal_name = raw.get("journal") or analyzed.get("journal") or ""
+        j_meta = journal_by_name.get(raw_journal_name.strip().lower())
+        if not j_meta:
+            j_meta = journal_by_name.get((analyzed.get("journal") or "").strip().lower())
+        journal_name = j_meta["name"] if j_meta else raw_journal_name
+        journal_group = j_meta["journalGroup"] if j_meta else analyzed.get("journalGroup", "Nature / npj 系列")
+        journal_color = j_meta["journalColor"] if j_meta else DEFAULT_JOURNAL_COLOR
 
     # Normalize Raman Role & Hard Redlines
     raman_role = str(analyzed.get("ramanRole") or "mention").strip().lower()
@@ -393,10 +441,15 @@ def enforce_postprocessing(
     title_en = str(analyzed.get("title_en") or analyzed.get("titleEn") or raw.get("title") or "").strip()
     title_zh = str(analyzed.get("title_zh") or analyzed.get("titleZh") or title_en).strip()
 
-    # Keep highest pubStatus between raw metadata and Gemini extraction
-    raw_status = normalize_pub_status(raw.get("pubStatus"))
-    ai_status = normalize_pub_status(analyzed.get("pubStatus"))
-    pub_status = raw_status if pub_status_rank(raw_status) >= pub_status_rank(ai_status) else ai_status
+    # Keep highest pubStatus between raw metadata and Gemini extraction (for arXiv, strictly trust versioned pubStatus)
+    if is_arxiv:
+        pub_status = normalize_pub_status(raw.get("pubStatus") or analyzed.get("pubStatus") or "预印本 v1")
+        if not pub_status.startswith("预印本"):
+            pub_status = "预印本 v1"
+    else:
+        raw_status = normalize_pub_status(raw.get("pubStatus"))
+        ai_status = normalize_pub_status(analyzed.get("pubStatus"))
+        pub_status = raw_status if pub_status_rank(raw_status) >= pub_status_rank(ai_status) else ai_status
 
     pub_date = str(raw.get("date") or analyzed.get("date") or fallback_date).strip()
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", pub_date):
@@ -410,6 +463,8 @@ def enforce_postprocessing(
         "limitations": str(deep_dive_in.get("limitations") or "").strip(),
     }
 
+    paper_url = build_paper_url(doi, raw.get("url"))
+
     paper: dict[str, Any] = {
         "id": make_paper_id(doi, title_en),
         "journal": journal_name,
@@ -418,6 +473,7 @@ def enforce_postprocessing(
         "date": pub_date,
         "pubStatus": pub_status,
         "doi": doi,
+        "url": paper_url,
         "ramanScore": raman_score,
         "impactScore": impact_score,
         "materialFormula": str(analyzed.get("materialFormula") or "待全文确认").strip(),
@@ -516,8 +572,9 @@ def generate_daily_brief_markdown(archive_data: dict[str, Any]) -> str:
         else:
             note = strip_html(p.get("ramanMentionNote") or "仅在正文中讨论/提及拉曼，无拉曼实验或计算结果。")
             lines.append(f"- **拉曼相关性说明**：{note}")
-        if doi:
-            lines.append(f"- **原文链接**：https://doi.org/{doi}")
+        paper_url = build_paper_url(doi, p.get("url"))
+        if paper_url:
+            lines.append(f"- **原文链接**：{paper_url}")
         lines.append("")
 
     return "\n".join(lines).strip() + "\n"
@@ -642,6 +699,8 @@ def analyze_papers_with_pro(
     journal_by_name: dict[str, dict[str, Any]],
     run_date: str,
     batch_size: int = 4,
+    system_prompt: str = GEMINI_SYSTEM_PROMPT,
+    channel_label: str = "同行评审期刊论文",
 ) -> list[dict[str, Any]]:
     """Stage 2: Deep physics + Raman analysis with Gemini Pro & Structured Outputs."""
     analyzed_papers: list[dict[str, Any]] = []
@@ -651,8 +710,11 @@ def analyze_papers_with_pro(
         raw_by_doi: dict[str, dict[str, Any]] = {}
         input_items = []
         for idx, c in enumerate(batch):
-            doi_key = normalize_doi(c.get("doi")) or f"nodoi_{start + idx}"
+            raw_d = str(c.get("doi") or "").strip()
+            doi_key = normalize_doi(raw_d) or f"nodoi_{start + idx}"
             raw_by_doi[doi_key] = c
+            if raw_d:
+                raw_by_doi[raw_d] = c
             authors_summary = [
                 {
                     "name": a.get("name", ""),
@@ -674,7 +736,7 @@ def analyze_papers_with_pro(
                 )
             input_items.append(
                 {
-                    "doi": doi_key,
+                    "doi": raw_d or doi_key,
                     "journal": c.get("journal", ""),
                     "journalGroup": c.get("journalGroup", ""),
                     "date": c.get("date") or run_date,
@@ -686,7 +748,7 @@ def analyze_papers_with_pro(
             )
 
         user_prompt = (
-            "请严格遵循系统提示词规范，对以下同行评审期刊论文逐篇进行深度物理剖析与拉曼角色三分类，输出严格 JSON：\n"
+            f"请严格遵循系统提示词规范，对以下{channel_label}逐篇进行深度物理剖析与拉曼角色三分类，输出严格 JSON：\n"
             + json.dumps(input_items, ensure_ascii=False, indent=2)
         )
         logger.info("阶段二 Pro 深度解析 [%s]：处理 %d–%d / %d...", pro_model, start + 1, start + len(batch), len(selected_candidates))
@@ -695,7 +757,7 @@ def analyze_papers_with_pro(
             res: ProBatchResponse = _call_structured_gemini(
                 client=client,
                 model_name=pro_model,
-                system_instruction=GEMINI_SYSTEM_PROMPT,
+                system_instruction=system_prompt,
                 user_content=user_prompt,
                 response_schema=ProBatchResponse,
             )
@@ -703,6 +765,10 @@ def analyze_papers_with_pro(
                 item_dict = item.model_dump()
                 norm_d = normalize_doi(item_dict.get("doi"))
                 raw_match = raw_by_doi.get(norm_d) or raw_by_doi.get(item_dict.get("doi", ""))
+                if raw_match is None and norm_d:
+                    arxiv_key = normalize_arxiv_id(norm_d)
+                    if arxiv_key:
+                        raw_match = raw_by_doi.get(f"arxiv:{arxiv_key}")
                 cleaned = enforce_postprocessing(item_dict, raw_match, journal_by_name, fallback_date=run_date)
                 analyzed_papers.append(cleaned)
         except Exception as exc:
@@ -797,9 +863,13 @@ def apply_silent_status_updates(
 
 
 def _to_catalog_light_item(paper: dict[str, Any], archive_date: str) -> dict[str, Any]:
+    raw_doi = str(paper.get("doi") or "").strip()
+    is_arxiv_doi = raw_doi.lower().startswith("arxiv:")
+    doi_out = format_arxiv_doi(raw_doi) if is_arxiv_doi else normalize_doi(raw_doi)
     return {
-        "id": paper.get("id") or make_paper_id(paper.get("doi"), paper.get("titleEn", "")),
-        "doi": normalize_doi(paper.get("doi")),
+        "id": paper.get("id") or make_paper_id(doi_out, paper.get("titleEn", "")),
+        "doi": doi_out,
+        "url": paper.get("url") or build_paper_url(doi_out),
         "archiveDate": archive_date,
         "date": paper.get("date") or archive_date,
         "pubStatus": paper.get("pubStatus", "在线发表"),
@@ -826,13 +896,15 @@ def rebuild_index_and_catalog(
     archive_dir: Path = ARCHIVE_DIR,
     index_path: Path = INDEX_PATH,
     catalog_path: Path = CATALOG_LIGHT_PATH,
+    archive_rel_prefix: str = "data/archive",
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """Rebuild data/index.json and data/catalog_light.json from all immutable daily archives."""
+    """Rebuild index.json and catalog_light.json from all immutable daily archives in archive_dir."""
     archive_dir.mkdir(parents=True, exist_ok=True)
     archive_files = sorted(archive_dir.glob("*.json"), reverse=True)
 
     dates_list: list[dict[str, Any]] = []
     catalog_by_key: dict[str, dict[str, Any]] = {}
+    rel_prefix = archive_rel_prefix.rstrip("/")
 
     for af in archive_files:
         if not re.match(r"^\d{4}-\d{2}-\d{2}\.json$", af.name):
@@ -846,7 +918,7 @@ def rebuild_index_and_catalog(
         dates_list.append(
             {
                 "date": arch_date,
-                "file": f"data/archive/{arch_date}.json",
+                "file": f"{rel_prefix}/{arch_date}.json",
                 "fetchedCount": int(kpi.get("fetchedCount") or len(papers)),
                 "selectedCount": int(kpi.get("selectedCount") or len(papers)),
                 "ramanCoreCount": int(kpi.get("ramanCoreCount") or 0),
@@ -950,7 +1022,8 @@ def write_daily_archive(
     latest_path: Path = LATEST_PATH,
     index_path: Path = INDEX_PATH,
     catalog_path: Path = CATALOG_LIGHT_PATH,
-    brief_path: Path = DAILY_BRIEF_PATH,
+    brief_path: Path | None = DAILY_BRIEF_PATH,
+    archive_rel_prefix: str = "data/archive",
 ) -> dict[str, Any]:
     """Write immutable daily archive (merging by DOI on same-day rerun; never overwriting past dates)."""
     archive_dir.mkdir(parents=True, exist_ok=True)
@@ -1005,12 +1078,20 @@ def write_daily_archive(
     if should_update_latest:
         save_json(latest_path, archive_obj)
 
-    rebuild_index_and_catalog(archive_dir=archive_dir, index_path=index_path, catalog_path=catalog_path)
+    rebuild_index_and_catalog(
+        archive_dir=archive_dir,
+        index_path=index_path,
+        catalog_path=catalog_path,
+        archive_rel_prefix=archive_rel_prefix,
+    )
 
-    brief_md = generate_daily_brief_markdown(archive_obj)
-    brief_path.parent.mkdir(parents=True, exist_ok=True)
-    brief_path.write_text(brief_md, encoding="utf-8")
-    logger.info("已更新 latest.json、index.json、catalog_light.json 与 daily_brief.md")
+    if brief_path is not None:
+        brief_md = generate_daily_brief_markdown(archive_obj)
+        brief_path.parent.mkdir(parents=True, exist_ok=True)
+        brief_path.write_text(brief_md, encoding="utf-8")
+        logger.info("已更新 %s、%s、%s 与 %s", latest_path.name, index_path.name, catalog_path.name, brief_path.name)
+    else:
+        logger.info("已更新 %s、%s 与 %s", latest_path.name, index_path.name, catalog_path.name)
 
     return archive_obj
 

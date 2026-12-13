@@ -15,8 +15,10 @@ env/
 
 # 临时抓取缓存与构建产物
 data/.tmp_fetched.json
+data/.tmp_arxiv_fetched.json
 data/*.tmp
 data/archive/*.tmp
+data/arxiv_archive/*.tmp
 _site/
 
 # 系统与编辑器文件
