@@ -1,7 +1,188 @@
 [
   {
+    "id": "p_281b927a4b41",
+    "doi": "10.1103/bngv-cnx5",
+    "url": "https://doi.org/10.1103/bngv-cnx5",
+    "archiveDate": "2026-12-14",
+    "date": "2026-12-10",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 9.2,
+    "impactScore": 8.5,
+    "ramanRole": "experimental",
+    "materialFormula": "PtBi<sub>2</sub>",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "拓扑物态",
+      "超导"
+    ],
+    "ramanCategories": [
+      "声子与电子-声子耦合",
+      "二维材料拉曼光谱",
+      "拉曼光谱新技术与仪器方法"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "Polarized Raman",
+      "Phonon modes",
+      "Raman tensor"
+    ],
+    "titleEn": "Lattice dynamics of $\\mathrm{PtB}{\\mathrm{i}}_{2}$ polymorphs",
+    "titleZh": "PtBi2 同素异形体的晶格动力学研究",
+    "authors": "Sandra Schiemenz, et al., Alexey A. Popov*",
+    "firstAuthors": [
+      {
+        "name": "Sandra Schiemenz",
+        "affiliation": "Leibniz Institute for Solid State and Materials Research",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Alexey A. Popov",
+        "affiliation": "Leibniz Institute for Solid State and Materials Research (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "该研究通过高精度偏振拉曼光谱结合理论计算，全面阐明了拓扑超导候选材料 PtBi2 同素异形体的晶格振动全貌与相变微观机制，是利用拉曼光谱剖析复杂相变与拓扑物态晶格动力学的典型范例。"
+  },
+  {
+    "id": "p_76042666d345",
+    "doi": "10.1021/acsphotonics.6c01893",
+    "url": "https://doi.org/10.1021/acsphotonics.6c01893",
+    "archiveDate": "2026-12-14",
+    "date": "2026-11-28",
+    "pubStatus": "ASAP 上线",
+    "journal": "ACS Photonics",
+    "journalGroup": "ACS 系列",
+    "journalColor": "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800",
+    "ramanScore": 8.8,
+    "impactScore": 8.5,
+    "ramanRole": "experimental",
+    "materialFormula": "C",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "声子与电子-声子耦合",
+      "拉曼光谱新技术与仪器方法"
+    ],
+    "ramanKeywords": [
+      "Stimulated Raman scattering",
+      "Coherent-phonon-enhanced four-wave mixing",
+      "Raman tensor",
+      "Stokes generation",
+      "Polarization-resolved Raman"
+    ],
+    "titleEn": "Nanosecond-Pulsed Stokes Generation via Coherent-Phonon-Enhanced Four-Wave Mixing in Diamond",
+    "titleZh": "金刚石中相干声子增强四波混频实现的纳秒脉冲斯托克斯光产生",
+    "authors": "Xiaobo Mi, et al., Yongsheng Hu*, Chongxin Shan*",
+    "firstAuthors": [
+      {
+        "name": "Xiaobo Mi",
+        "affiliation": "Zhengzhou University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yongsheng Hu",
+        "affiliation": "Zhengzhou University"
+      },
+      {
+        "name": "Chongxin Shan",
+        "affiliation": "Zhengzhou University"
+      }
+    ],
+    "reason": "该研究利用受激拉曼散射与四波混频的相干耦合机制，在金刚石中实现了低阈值、偏振可调控的受激斯托克斯光谱拓展，深入揭示了拉曼张量对相干声子场的调制规律，属于典型的实验拉曼非线性光学前沿成果。"
+  },
+  {
+    "id": "p_bf8cadb5cd74",
+    "doi": "10.1103/jppj-kdth",
+    "url": "https://doi.org/10.1103/jppj-kdth",
+    "archiveDate": "2026-12-14",
+    "date": "2026-12-10",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 4.0,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "CrCl<sub>3</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "electron-phonon coupling",
+      "phonon modes"
+    ],
+    "titleEn": "Broadband photoluminescence revealing polaronic excitations in ${\\mathrm{CrCl}}_{3}$: Implementation of Huang-Rhys theory",
+    "titleZh": "宽带光致发光揭示 CrCl3 中的极化子激发：黄昆-里斯理论的应用",
+    "authors": "Soumik Das, et al., Subhadeep Datta*",
+    "firstAuthors": [
+      {
+        "name": "Soumik Das",
+        "affiliation": "Indian Association for the Cultivation of Science",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Subhadeep Datta",
+        "affiliation": "Indian Association for the Cultivation of Science (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "论文利用变温光致发光结合黄昆-里斯理论和 Holstein 模型深入揭示了 CrCl3 中的强电子-声子耦合与极化子态，虽未直接测量拉曼光谱，但对范德华磁性材料的晶格动力学与激子-极化子物理具有重要学术价值。"
+  },
+  {
+    "id": "p_7f2574c0259f",
+    "doi": "10.1103/7fht-8g24",
+    "url": "https://doi.org/10.1103/7fht-8g24",
+    "archiveDate": "2026-12-14",
+    "date": "2026-12-11",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "Bi",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Raman spectroscopy"
+    ],
+    "titleEn": "Nonlinear optical absorption switching in bismuth nanostructures controlled by crystallinity: Role of topological edge states",
+    "titleZh": "晶体度调控铋纳米结构中的非线性光学吸收开关：拓扑边缘态的作用",
+    "authors": "Bingxue Li, et al., Hailing Tu*",
+    "firstAuthors": [
+      {
+        "name": "Bingxue Li",
+        "affiliation": "Changchun University of Science and Technology",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Hailing Tu",
+        "affiliation": "General Research Institute for Nonferrous Metals (China); State Key Laboratory of Advanced Materials for Smart Sensing（需全文确认（通常为末位作者））"
+      }
+    ],
+    "reason": "本文重点探讨铋纳米结构中结晶度与拓扑边缘态对非线性光吸收开关（SA/RSA）特性的调控机制，拉曼光谱仅用于物相结晶度与质量的日常表征，无拉曼动力学或拉曼散射物理响应研究。"
+  },
+  {
     "id": "p_a67e2286b773",
     "doi": "10.1103/65qp-7psc",
+    "url": "https://doi.org/10.1103/65qp-7psc",
     "archiveDate": "2026-12-12",
     "date": "2026-12-11",
     "pubStatus": "在线发表",
@@ -51,6 +232,7 @@
   {
     "id": "p_ea1bf02ea3ce",
     "doi": "10.1002/jrs.70246",
+    "url": "https://doi.org/10.1002/jrs.70246",
     "archiveDate": "2026-12-12",
     "date": "2026-12-09",
     "pubStatus": "Early View",
@@ -97,6 +279,7 @@
   {
     "id": "p_5aab6d142c70",
     "doi": "10.1038/s41567-026-03536-5",
+    "url": "https://doi.org/10.1038/s41567-026-03536-5",
     "archiveDate": "2026-12-12",
     "date": "2026-12-08",
     "pubStatus": "在线发表",
@@ -148,6 +331,7 @@
   {
     "id": "p_369d175c604c",
     "doi": "10.1103/1wfw-kl32",
+    "url": "https://doi.org/10.1103/1wfw-kl32",
     "archiveDate": "2026-12-12",
     "date": "2026-12-07",
     "pubStatus": "在线发表",
@@ -190,6 +374,7 @@
   {
     "id": "p_7683f89232d2",
     "doi": "10.1063/5.0332607",
+    "url": "https://doi.org/10.1063/5.0332607",
     "archiveDate": "2026-12-12",
     "date": "2026-12-11",
     "pubStatus": "在线发表",
@@ -230,6 +415,7 @@
   {
     "id": "p_2c493ecaed91",
     "doi": "10.1038/s41567-026-03457-3",
+    "url": "https://doi.org/10.1038/s41567-026-03457-3",
     "archiveDate": "2026-12-12",
     "date": "2026-12-08",
     "pubStatus": "在线发表",
@@ -268,6 +454,7 @@
   {
     "id": "p_7699dc6a973b",
     "doi": "10.1103/nbwq-sx6g",
+    "url": "https://doi.org/10.1103/nbwq-sx6g",
     "archiveDate": "2026-12-12",
     "date": "2026-12-09",
     "pubStatus": "在线发表",
@@ -315,6 +502,7 @@
   {
     "id": "p_f782a9cd819e",
     "doi": "10.1103/n2jv-x8j7",
+    "url": "https://doi.org/10.1103/n2jv-x8j7",
     "archiveDate": "2026-12-12",
     "date": "2026-12-08",
     "pubStatus": "在线发表",
@@ -358,6 +546,7 @@
   {
     "id": "p_a88301709d71",
     "doi": "10.1103/s4xx-lpx7",
+    "url": "https://doi.org/10.1103/s4xx-lpx7",
     "archiveDate": "2026-12-12",
     "date": "2026-12-07",
     "pubStatus": "在线发表",
@@ -395,6 +584,7 @@
   {
     "id": "p_b6e259522286",
     "doi": "10.1103/r4xl-j3fx",
+    "url": "https://doi.org/10.1103/r4xl-j3fx",
     "archiveDate": "2026-12-12",
     "date": "2026-12-07",
     "pubStatus": "在线发表",
@@ -433,6 +623,7 @@
   {
     "id": "p_2173f93b2a5a",
     "doi": "10.1063/5.0355706",
+    "url": "https://doi.org/10.1063/5.0355706",
     "archiveDate": "2026-12-12",
     "date": "2026-12-11",
     "pubStatus": "在线发表",
@@ -475,6 +666,7 @@
   {
     "id": "p_3ab976258381",
     "doi": "10.1063/5.0354732",
+    "url": "https://doi.org/10.1063/5.0354732",
     "archiveDate": "2026-12-12",
     "date": "2026-12-11",
     "pubStatus": "在线发表",
@@ -516,6 +708,7 @@
   {
     "id": "p_d432bcadeb67",
     "doi": "10.1103/1rvt-4vgs",
+    "url": "https://doi.org/10.1103/1rvt-4vgs",
     "archiveDate": "2026-12-12",
     "date": "2026-12-08",
     "pubStatus": "在线发表",
@@ -553,6 +746,7 @@
   {
     "id": "p_619c0d69b89a",
     "doi": "10.1103/31c3-873d",
+    "url": "https://doi.org/10.1103/31c3-873d",
     "archiveDate": "2026-12-12",
     "date": "2026-12-10",
     "pubStatus": "在线发表",
@@ -590,6 +784,7 @@
   {
     "id": "p_a1767316aaa3",
     "doi": "10.1038/s41567-026-03545-4",
+    "url": "https://doi.org/10.1038/s41567-026-03545-4",
     "archiveDate": "2026-12-12",
     "date": "2026-12-08",
     "pubStatus": "在线发表",
@@ -628,6 +823,7 @@
   {
     "id": "p_ca15651050cb",
     "doi": "10.1103/9fgl-n9b7",
+    "url": "https://doi.org/10.1103/9fgl-n9b7",
     "archiveDate": "2026-12-12",
     "date": "2026-12-09",
     "pubStatus": "在线发表",
@@ -665,6 +861,7 @@
   {
     "id": "p_e97bf83124c9",
     "doi": "10.1103/ldw6-pr9r",
+    "url": "https://doi.org/10.1103/ldw6-pr9r",
     "archiveDate": "2026-12-12",
     "date": "2026-12-08",
     "pubStatus": "在线发表",
@@ -702,6 +899,7 @@
   {
     "id": "p_2bfccea8b268",
     "doi": "10.1103/q39f-b32w",
+    "url": "https://doi.org/10.1103/q39f-b32w",
     "archiveDate": "2026-12-12",
     "date": "2026-12-10",
     "pubStatus": "在线发表",
@@ -740,6 +938,7 @@
   {
     "id": "p_d83be649ca67",
     "doi": "10.1103/c9dl-s57t",
+    "url": "https://doi.org/10.1103/c9dl-s57t",
     "archiveDate": "2026-12-12",
     "date": "2026-12-10",
     "pubStatus": "在线发表",
@@ -778,6 +977,7 @@
   {
     "id": "p_50c8644f022d",
     "doi": "10.1103/th22-7ycv",
+    "url": "https://doi.org/10.1103/th22-7ycv",
     "archiveDate": "2026-12-12",
     "date": "2026-12-10",
     "pubStatus": "在线发表",
@@ -816,6 +1016,7 @@
   {
     "id": "p_af509525819d",
     "doi": "10.1103/trrv-6mhy",
+    "url": "https://doi.org/10.1103/trrv-6mhy",
     "archiveDate": "2026-12-12",
     "date": "2026-12-07",
     "pubStatus": "在线发表",
@@ -853,6 +1054,7 @@
   {
     "id": "p_d8d0efc9a903",
     "doi": "10.1103/vc5h-sqhr",
+    "url": "https://doi.org/10.1103/vc5h-sqhr",
     "archiveDate": "2026-12-12",
     "date": "2026-12-11",
     "pubStatus": "在线发表",
@@ -890,6 +1092,7 @@
   {
     "id": "p_d88a8deca29f",
     "doi": "10.1103/rm4r-hz92",
+    "url": "https://doi.org/10.1103/rm4r-hz92",
     "archiveDate": "2026-12-12",
     "date": "2026-12-11",
     "pubStatus": "在线发表",
@@ -927,6 +1130,7 @@
   {
     "id": "p_799f19d9765d",
     "doi": "10.1103/kyc4-s1yx",
+    "url": "https://doi.org/10.1103/kyc4-s1yx",
     "archiveDate": "2026-12-12",
     "date": "2026-12-09",
     "pubStatus": "在线发表",
@@ -970,6 +1174,7 @@
   {
     "id": "p_108e290c4159",
     "doi": "10.1103/ryfm-yr5m",
+    "url": "https://doi.org/10.1103/ryfm-yr5m",
     "archiveDate": "2026-12-12",
     "date": "2026-12-07",
     "pubStatus": "在线发表",
@@ -1007,6 +1212,7 @@
   {
     "id": "p_8dd3215f4bea",
     "doi": "10.1103/25bn-x6hh",
+    "url": "https://doi.org/10.1103/25bn-x6hh",
     "archiveDate": "2026-12-12",
     "date": "2026-12-10",
     "pubStatus": "在线发表",
@@ -1043,6 +1249,7 @@
   {
     "id": "p_86d0eb8d7cba",
     "doi": "10.1103/4vsw-pcsm",
+    "url": "https://doi.org/10.1103/4vsw-pcsm",
     "archiveDate": "2026-12-12",
     "date": "2026-12-10",
     "pubStatus": "在线发表",
@@ -1079,6 +1286,7 @@
   {
     "id": "p_d7fc855ba80d",
     "doi": "10.1103/cj76-jc8c",
+    "url": "https://doi.org/10.1103/cj76-jc8c",
     "archiveDate": "2026-12-12",
     "date": "2026-12-10",
     "pubStatus": "在线发表",
@@ -1116,6 +1324,7 @@
   {
     "id": "p_36e536c34cff",
     "doi": "10.1103/x7xc-1m98",
+    "url": "https://doi.org/10.1103/x7xc-1m98",
     "archiveDate": "2026-12-12",
     "date": "2026-12-08",
     "pubStatus": "在线发表",
@@ -1153,6 +1362,7 @@
   {
     "id": "p_02c161f28ec8",
     "doi": "10.1103/4zmd-tdwg",
+    "url": "https://doi.org/10.1103/4zmd-tdwg",
     "archiveDate": "2026-12-12",
     "date": "2026-12-08",
     "pubStatus": "在线发表",
@@ -1190,6 +1400,7 @@
   {
     "id": "p_6d89b1a70acd",
     "doi": "10.1103/b6w8-hx9l",
+    "url": "https://doi.org/10.1103/b6w8-hx9l",
     "archiveDate": "2026-12-12",
     "date": "2026-12-09",
     "pubStatus": "在线发表",

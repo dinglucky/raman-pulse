@@ -32,8 +32,11 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from common import (  # noqa: E402
     ARXIV_LATEST_PATH,
+    HTTP_TIMEOUT_SECONDS,
     LATEST_PATH,
     RAMAN_ROLE_LABELS,
+    FatalPipelineError,
+    FeishuFatalError,
     build_paper_url,
     format_corresponding_authors_text,
     format_first_authors_text,
@@ -360,27 +363,48 @@ def push_feishu_card(
         logger.info("[DRY-RUN] 跳过实际推送，卡片标题：%s", payload["card"]["header"]["title"]["content"])
         return True
 
-    for attempt in range(1, 4):
+    total_attempts = 2  # initial attempt + at most 1 retry
+    last_error = "未知错误"
+    for attempt in range(1, total_attempts + 1):
         try:
             resp = requests.post(
                 webhook_url,
                 json=payload,
                 headers={"Content-Type": "application/json; charset=utf-8"},
-                timeout=20,
+                timeout=HTTP_TIMEOUT_SECONDS,
             )
             data = resp.json() if resp.content else {}
             code = data.get("code", data.get("StatusCode", -1))
             if resp.status_code == 200 and code == 0:
                 logger.info("飞书晨报卡片推送成功！")
                 return True
-            logger.warning("飞书卡片推送返回异常 (attempt %d/3): HTTP=%s, body=%s", attempt, resp.status_code, data)
-        except Exception as exc:
-            logger.warning("飞书卡片推送请求异常 (attempt %d/3): %s", attempt, exc)
-        if attempt < 3:
-            time.sleep(2 * attempt)
 
-    logger.error("飞书晨报卡片推送最终失败（不中断归档主流程）")
-    return False
+            last_error = f"HTTP={resp.status_code}, body={data}"
+            # Signature mismatch / invalid webhook token -> permanent auth/config error, fail immediately
+            if code in (19021, 9499, 19001, 19002):
+                raise FeishuFatalError(f"飞书机器人鉴权/签名校验或 Webhook 配置错误: {last_error}")
+
+            logger.warning(
+                "飞书卡片推送返回异常 (第 %d/%d 次尝试): %s",
+                attempt,
+                total_attempts,
+                last_error,
+            )
+        except FeishuFatalError:
+            raise
+        except Exception as exc:
+            last_error = str(exc)
+            logger.warning(
+                "飞书卡片推送请求超时或网络异常 (第 %d/%d 次尝试, timeout=%ds): %s",
+                attempt,
+                total_attempts,
+                HTTP_TIMEOUT_SECONDS,
+                exc,
+            )
+        if attempt < total_attempts:
+            time.sleep(2)
+
+    raise FeishuFatalError(f"飞书晨报卡片推送整体失败（已重试 {total_attempts - 1} 次）: {last_error}")
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -401,15 +425,19 @@ def main(argv: list[str] | None = None) -> int:
     archive_data = load_json(args.input)
     if not archive_data:
         logger.error("未找到归档数据：%s", args.input)
-        return 1
+        sys.exit(1)
     arxiv_data = None
     if args.arxiv_input and args.arxiv_input.exists():
         cand = load_json(args.arxiv_input)
         if isinstance(cand, dict) and cand.get("date") == archive_data.get("date"):
             arxiv_data = cand
-    push_feishu_card(archive_data, dry_run=args.dry_run, arxiv_archive_data=arxiv_data)
+    try:
+        push_feishu_card(archive_data, dry_run=args.dry_run, arxiv_archive_data=arxiv_data)
+    except FatalPipelineError as exc:
+        logger.error("[FATAL] %s", exc)
+        sys.exit(1)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

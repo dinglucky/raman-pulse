@@ -41,8 +41,11 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from common import (  # noqa: E402
+    HTTP_TIMEOUT_SECONDS,
     TMP_FETCHED_PATH,
     TZ_CN,
+    DataSourceFatalError,
+    FatalPipelineError,
     build_journal_lookup,
     extract_first_author_lastname,
     is_arxiv_record,
@@ -158,26 +161,80 @@ def request_with_retry(
     url: str,
     params: dict[str, Any] | None = None,
     headers: dict[str, str] | None = None,
-    timeout: int = 25,
-    max_retries: int = 3,
+    timeout: int = HTTP_TIMEOUT_SECONDS,
+    max_retries: int = 1,
+    source_label: str = "",
 ) -> requests.Response | None:
-    for attempt in range(1, max_retries + 1):
+    """Perform HTTP GET with forced 10s timeout and at most 1 retry; log [WARNING] and return None on single-source failure."""
+    effective_timeout = min(int(timeout), HTTP_TIMEOUT_SECONDS) if timeout else HTTP_TIMEOUT_SECONDS
+    total_attempts = 1 + max(0, int(max_retries))
+    tag = f" [{source_label}]" if source_label else ""
+
+    for attempt in range(1, total_attempts + 1):
         try:
-            resp = session.get(url, params=params, headers=headers, timeout=timeout)
+            resp = session.get(url, params=params, headers=headers, timeout=effective_timeout)
             if resp.status_code == 200:
                 return resp
             if resp.status_code in (429, 500, 502, 503, 504):
-                wait = min(2**attempt, 10)
-                logger.warning("HTTP %s on %s (attempt %d/%d), sleeping %ds", resp.status_code, url, attempt, max_retries, wait)
-                time.sleep(wait)
-                continue
-            logger.debug("HTTP %s on %s", resp.status_code, url)
+                if attempt < total_attempts:
+                    wait = min(2**attempt, 4)
+                    logger.warning(
+                        "数据源临时返回 HTTP %s%s (%s)，第 %d/%d 次尝试，%ds 后重试...",
+                        resp.status_code,
+                        tag,
+                        url,
+                        attempt,
+                        total_attempts,
+                        wait,
+                    )
+                    time.sleep(wait)
+                    continue
+                logger.warning(
+                    "数据源请求失败 HTTP %s%s (%s)，已跳过该单点源（次日滑动窗口将自动补抓）",
+                    resp.status_code,
+                    tag,
+                    url,
+                )
+                return None
+            logger.warning("数据源返回非 200 状态 HTTP %s%s (%s)，已跳过该单点源", resp.status_code, tag, url)
             return None
-        except requests.RequestException as exc:
-            if attempt < max_retries:
-                time.sleep(min(2**attempt, 8))
+        except requests.Timeout as exc:
+            if attempt < total_attempts:
+                logger.warning(
+                    "数据源请求超时 (timeout=%ds)%s (%s)，第 %d/%d 次尝试，准备重试...",
+                    effective_timeout,
+                    tag,
+                    url,
+                    attempt,
+                    total_attempts,
+                )
+                time.sleep(1.5)
             else:
-                logger.warning("Request failed for %s: %s", url, exc)
+                logger.warning(
+                    "数据源请求超时 (timeout=%ds)%s (%s): %s — 已跳过该单点源（次日滑动窗口将自动补抓）",
+                    effective_timeout,
+                    tag,
+                    url,
+                    exc,
+                )
+        except requests.RequestException as exc:
+            if attempt < total_attempts:
+                logger.warning(
+                    "数据源网络异常%s (%s): %s，第 %d/%d 次尝试，准备重试...",
+                    tag,
+                    url,
+                    exc,
+                    attempt,
+                    total_attempts,
+                )
+                time.sleep(1.5)
+            else:
+                logger.warning(
+                    "数据源请求失败%s (%s): %s — 已跳过该单点源（次日滑动窗口将自动补抓）",
+                    tag,
+                    url,
+                    exc,
+                )
     return None
 
 
@@ -252,6 +309,7 @@ def fetch_crossref_for_journal(
     mailto: str,
     max_rows: int = 100,
     min_pub_date: str = "",
+    health_stats: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     issns = journal_meta.get("issns") or []
@@ -265,12 +323,24 @@ def fetch_crossref_for_journal(
             "order": "desc",
             "mailto": mailto,
         }
-        resp = request_with_retry(session, CROSSREF_API, params=params)
+        if health_stats is not None:
+            health_stats["crossref_attempted"] = health_stats.get("crossref_attempted", 0) + 1
+        resp = request_with_retry(
+            session,
+            CROSSREF_API,
+            params=params,
+            timeout=HTTP_TIMEOUT_SECONDS,
+            max_retries=1,
+            source_label=f"Crossref:{journal_meta['name']}:{issn}",
+        )
         if not resp:
             continue
+        if health_stats is not None:
+            health_stats["crossref_ok"] = health_stats.get("crossref_ok", 0) + 1
         try:
             items = resp.json().get("message", {}).get("items", [])
-        except ValueError:
+        except ValueError as exc:
+            logger.warning("Crossref JSON 解析失败 [%s] (ISSN=%s): %s — 已跳过", journal_meta["name"], issn, exc)
             continue
 
         for item in items:
@@ -395,6 +465,7 @@ def fetch_rss_for_journal(
     session: requests.Session,
     journal_meta: dict[str, Any],
     cutoff_dt: datetime,
+    health_stats: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     rss_urls = journal_meta.get("rssUrls") or []
@@ -407,9 +478,20 @@ def fetch_rss_for_journal(
     }
 
     for rss_url in rss_urls:
-        resp = request_with_retry(session, rss_url, headers=rss_headers, timeout=20, max_retries=2)
+        if health_stats is not None:
+            health_stats["rss_attempted"] = health_stats.get("rss_attempted", 0) + 1
+        resp = request_with_retry(
+            session,
+            rss_url,
+            headers=rss_headers,
+            timeout=HTTP_TIMEOUT_SECONDS,
+            max_retries=1,
+            source_label=f"RSS:{journal_meta['name']}",
+        )
         if not resp:
             continue
+        if health_stats is not None:
+            health_stats["rss_ok"] = health_stats.get("rss_ok", 0) + 1
         parsed = feedparser.parse(resp.content)
         entries = parsed.get("entries") or []
         if not entries:
@@ -500,7 +582,14 @@ def enrich_with_openalex(
             "mailto": mailto,
             "select": "doi,title,abstract_inverted_index,authorships,publication_date,biblio,type",
         }
-        resp = request_with_retry(session, OPENALEX_API, params=params, timeout=25)
+        resp = request_with_retry(
+            session,
+            OPENALEX_API,
+            params=params,
+            timeout=HTTP_TIMEOUT_SECONDS,
+            max_retries=1,
+            source_label="OpenAlex",
+        )
         if not resp:
             continue
         try:
@@ -598,7 +687,14 @@ def enrich_with_epmc(
             "resultType": "core",
             "pageSize": 1,
         }
-        resp = request_with_retry(session, EPMC_API, params=params, timeout=15, max_retries=2)
+        resp = request_with_retry(
+            session,
+            EPMC_API,
+            params=params,
+            timeout=HTTP_TIMEOUT_SECONDS,
+            max_retries=1,
+            source_label=f"EuropePMC:{rec['journal']}",
+        )
         if not resp:
             continue
         try:
@@ -837,28 +933,43 @@ def fetch_and_deduplicate(
     session = build_http_session(mailto)
     raw_records: list[dict[str, Any]] = []
     source_stats = {"crossref": 0, "rss": 0, "openalexEnriched": 0, "epmcEnriched": 0}
+    health_stats = {"crossref_attempted": 0, "crossref_ok": 0, "rss_attempted": 0, "rss_ok": 0}
 
     logger.info(
-        "开始抓取 20 本重点监控期刊（窗口=%d 天，起始=%s，严格排除 arXiv）...",
+        "开始抓取 20 本重点监控期刊（窗口=%d 天，起始=%s，HTTP timeout=%ds，严格排除 arXiv）...",
         days,
         since_date_str,
+        HTTP_TIMEOUT_SECONDS,
     )
 
     for j_meta in journals:
         j_name = j_meta["name"]
         cr_recs = fetch_crossref_for_journal(
-            session, j_meta, since_date=since_date_str, mailto=mailto, min_pub_date=min_pub_date_str
+            session,
+            j_meta,
+            since_date=since_date_str,
+            mailto=mailto,
+            min_pub_date=min_pub_date_str,
+            health_stats=health_stats,
         )
         source_stats["crossref"] += len(cr_recs)
         raw_records.extend(cr_recs)
 
         rss_recs: list[dict[str, Any]] = []
         if use_rss:
-            rss_recs = fetch_rss_for_journal(session, j_meta, cutoff_dt=rss_cutoff_dt)
+            rss_recs = fetch_rss_for_journal(session, j_meta, cutoff_dt=rss_cutoff_dt, health_stats=health_stats)
             source_stats["rss"] += len(rss_recs)
             raw_records.extend(rss_recs)
 
         logger.debug("期刊 %-35s | Crossref=%d, RSS=%d", j_name, len(cr_recs), len(rss_recs))
+
+    total_attempted = health_stats["crossref_attempted"] + health_stats["rss_attempted"]
+    total_ok = health_stats["crossref_ok"] + health_stats["rss_ok"]
+    if total_attempted > 0 and total_ok == 0:
+        raise DataSourceFatalError(
+            f"20 刊频道所有数据源请求全部失败（Crossref 0/{health_stats['crossref_attempted']} 成功, "
+            f"RSS 0/{health_stats['rss_attempted']} 成功），请检查网络或上游接口状态！"
+        )
 
     # Layer (a): same-day cross-source fusion
     fused = fuse_same_day_records(raw_records)
@@ -940,17 +1051,21 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    fetch_and_deduplicate(
-        days=args.days,
-        limit=args.limit,
-        run_date=args.date,
-        use_rss=not args.no_rss,
-        use_openalex=not args.no_openalex,
-        use_epmc=not args.no_epmc,
-        output_path=args.output,
-    )
+    try:
+        fetch_and_deduplicate(
+            days=args.days,
+            limit=args.limit,
+            run_date=args.date,
+            use_rss=not args.no_rss,
+            use_openalex=not args.no_openalex,
+            use_epmc=not args.no_epmc,
+            output_path=args.output,
+        )
+    except FatalPipelineError as exc:
+        logger.error("[FATAL] %s", exc)
+        sys.exit(1)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

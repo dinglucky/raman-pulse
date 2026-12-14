@@ -19,8 +19,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import queue
 import re
 import sys
+import threading
 import time
 from collections import Counter
 from pathlib import Path
@@ -47,6 +49,8 @@ from common import (  # noqa: E402
     DAILY_BRIEF_PATH,
     DATA_DIR,
     DEFAULT_JOURNAL_COLOR,
+    GEMINI_MAX_RETRIES,
+    GEMINI_TIMEOUT_SECONDS,
     INDEX_PATH,
     LATEST_PATH,
     RAMAN_CATEGORIES,
@@ -54,6 +58,8 @@ from common import (  # noqa: E402
     SEEN_PAPERS_PATH,
     TMP_FETCHED_PATH,
     UNCONFIRMED_CORRESPONDING_NOTE,
+    FatalPipelineError,
+    GeminiFatalError,
     build_journal_lookup,
     build_paper_url,
     extract_first_author_lastname,
@@ -583,13 +589,89 @@ def generate_daily_brief_markdown(archive_data: dict[str, Any]) -> str:
 # ==========================================
 # Gemini API Calls (Stage 1 Flash + Stage 2 Pro)
 # ==========================================
-def _create_genai_client() -> Any:
+def _create_genai_client(timeout: int = GEMINI_TIMEOUT_SECONDS) -> Any:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
-        raise RuntimeError("未检测到环境变量 GEMINI_API_KEY，请在 .env 或系统环境中配置。")
+        raise GeminiFatalError("未检测到环境变量 GEMINI_API_KEY，请在 .env 或 GitHub Secrets 中配置。")
     from google import genai  # lazy import so unit tests run without live API
+    from google.genai import types
 
-    return genai.Client(api_key=api_key)
+    http_opts = types.HttpOptions(
+        timeout=int(timeout) * 1000,  # google-genai HttpOptions.timeout unit is milliseconds
+        retry_options=types.HttpRetryOptions(attempts=1),
+    )
+    return genai.Client(api_key=api_key, http_options=http_opts)
+
+
+def _invoke_with_hard_timeout(fn: Any, timeout_sec: int) -> Any:
+    """Execute blocking SDK call in a daemon worker thread with strict wall-clock timeout."""
+    result_queue: queue.Queue[tuple[bool, Any]] = queue.Queue(maxsize=1)
+
+    def _target() -> None:
+        try:
+            result_queue.put((True, fn()))
+        except BaseException as exc:  # noqa: BLE001
+            result_queue.put((False, exc))
+
+    worker = threading.Thread(target=_target, name="gemini-sdk-call", daemon=True)
+    worker.start()
+    try:
+        ok, payload = result_queue.get(timeout=timeout_sec)
+    except queue.Empty as exc:
+        raise TimeoutError(f"Gemini SDK 调用超时 (timeout={timeout_sec}s)") from exc
+    if ok:
+        return payload
+    raise payload
+
+
+def _classify_gemini_fatal_error(exc: BaseException, is_final_attempt: bool) -> GeminiFatalError | None:
+    """Return GeminiFatalError if the exception indicates invalid API key, auth failure, or exhausted quota."""
+    if isinstance(exc, GeminiFatalError):
+        return exc
+
+    code = getattr(exc, "code", None)
+    msg = str(exc)
+    msg_low = msg.lower()
+
+    # 1. Immediate auth / API key / invalid model errors (never retry)
+    auth_markers = (
+        "api_key_invalid",
+        "api key not valid",
+        "api key expired",
+        "invalid api key",
+        "unauthenticated",
+        "permission_denied",
+        "permission denied",
+        "api_key_service_blocked",
+    )
+    if code in (401, 403) or any(m in msg_low for m in auth_markers):
+        return GeminiFatalError(f"Gemini API Key 无效或无权限 (HTTP={code}): {msg}")
+
+    if code == 404 and ("models/" in msg_low or "not_found" in msg_low or "not found" in msg_low):
+        return GeminiFatalError(f"Gemini 模型名称无效或不可用 (HTTP=404): {msg}")
+
+    # 2. Daily quota / billing hard exhaustion (never recoverable within same run)
+    hard_quota_markers = (
+        "exceeded your current quota",
+        "billing",
+        "perday",
+        "daily limit",
+        "quota exceeded for quota metric",
+    )
+    if any(m in msg_low for m in hard_quota_markers):
+        return GeminiFatalError(f"Gemini API 额度或计费已耗尽 (HTTP={code}): {msg}")
+
+    # 3. Rate limit / resource exhausted (429): allow the 1 retry, then treat as fatal quota exhaustion
+    is_rate_or_quota = (
+        code == 429
+        or "resource_exhausted" in msg_low
+        or "quota" in msg_low
+        or "too many requests" in msg_low
+    )
+    if is_rate_or_quota and is_final_attempt:
+        return GeminiFatalError(f"Gemini API 额度耗尽或重试后仍触发 429 限流: {msg}")
+
+    return None
 
 
 def _call_structured_gemini(
@@ -598,22 +680,34 @@ def _call_structured_gemini(
     system_instruction: str,
     user_content: str,
     response_schema: type[BaseModel],
-    max_retries: int = 3,
+    timeout: int = GEMINI_TIMEOUT_SECONDS,
+    max_retries: int = GEMINI_MAX_RETRIES,
 ) -> Any:
     from google.genai import types
 
-    for attempt in range(1, max_retries + 1):
+    effective_timeout = int(timeout) if timeout and timeout > 0 else GEMINI_TIMEOUT_SECONDS
+    total_attempts = 1 + max(0, int(max_retries))
+    http_opts = types.HttpOptions(
+        timeout=effective_timeout * 1000,
+        retry_options=types.HttpRetryOptions(attempts=1),
+    )
+
+    for attempt in range(1, total_attempts + 1):
         try:
-            response = client.models.generate_content(
-                model=model_name,
-                contents=user_content,
-                config=types.GenerateContentConfig(
-                    system_instruction=system_instruction,
-                    response_mime_type="application/json",
-                    response_schema=response_schema,
-                    temperature=0.2,
-                ),
-            )
+            def _do_call() -> Any:
+                return client.models.generate_content(
+                    model=model_name,
+                    contents=user_content,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_instruction,
+                        response_mime_type="application/json",
+                        response_schema=response_schema,
+                        temperature=0.2,
+                        http_options=http_opts,
+                    ),
+                )
+
+            response = _invoke_with_hard_timeout(_do_call, timeout_sec=effective_timeout)
             if getattr(response, "parsed", None) is not None:
                 return response.parsed
             text = (getattr(response, "text", None) or "").strip()
@@ -621,9 +715,24 @@ def _call_structured_gemini(
                 raise ValueError("Empty response text from Gemini")
             return response_schema.model_validate_json(text)
         except Exception as exc:
-            if attempt < max_retries:
-                wait = min(3 * attempt, 12)
-                logger.warning("Gemini (%s) 调用失败 (%d/%d): %s，%ds 后重试...", model_name, attempt, max_retries, exc, wait)
+            is_final = attempt >= total_attempts
+            fatal_err = _classify_gemini_fatal_error(exc, is_final_attempt=is_final)
+            if fatal_err is not None:
+                raise fatal_err from exc
+
+            if not is_final:
+                is_429 = getattr(exc, "code", None) == 429 or "429" in str(exc)
+                wait = 5 if is_429 else 3
+                logger.warning(
+                    "Gemini (%s) 调用超时或异常 (第 %d/%d 次尝试，timeout=%ds): %s — %ds 后进行第 %d 次重试...",
+                    model_name,
+                    attempt,
+                    total_attempts,
+                    effective_timeout,
+                    exc,
+                    wait,
+                    attempt,
+                )
                 time.sleep(wait)
             else:
                 raise
@@ -633,9 +742,13 @@ def screen_candidates_with_flash(
     client: Any,
     candidates: list[dict[str, Any]],
     fast_model: str,
-    batch_size: int = 18,
+    batch_size: int = 15,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Stage 1: Screen candidates with Gemini Flash. Returns (kept, rejected)."""
+    """Stage 1: Screen candidates with Gemini Flash. Returns (kept, rejected).
+
+    Any candidate whose screening times out or is omitted is logged with [WARNING] and excluded
+    from BOTH kept and rejected so it is NEVER written to seen_papers.json / arxiv_seen.json.
+    """
     kept: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
 
@@ -665,11 +778,21 @@ def screen_candidates_with_flash(
                 system_instruction=FLASH_SCREENING_PROMPT,
                 user_content=user_prompt,
                 response_schema=ScreenBatchResponse,
+                timeout=GEMINI_TIMEOUT_SECONDS,
+                max_retries=GEMINI_MAX_RETRIES,
             )
             decision_map = {normalize_doi(d.doi) or d.doi: d for d in res.decisions}
             batch_failed = False
+        except GeminiFatalError:
+            raise
         except Exception as exc:
-            logger.error("Flash 初筛批次失败（%s），本批不写入历史黑名单，留待下次重试", exc)
+            logger.warning(
+                "Flash 初筛批次 (%d–%d) 超时或解析失败：%s — 已跳过该批 %d 篇论文（不写入已读账本，次日滑动窗口将自动补抓）",
+                start + 1,
+                start + len(batch),
+                exc,
+                len(batch),
+            )
             decision_map = {}
             batch_failed = True
 
@@ -686,10 +809,69 @@ def screen_candidates_with_flash(
                 else:
                     rejected.append(c)
             else:
-                rejected.append(c)
+                logger.warning(
+                    "Flash 初筛响应未包含论文 [%s] %s — 已跳过（不写入已读账本，次日滑动窗口将自动补抓）",
+                    key,
+                    (c.get("title") or "")[:80],
+                )
 
     logger.info("Flash 初筛完成：入选 %d 篇，剔除非相关 %d 篇", len(kept), len(rejected))
     return kept, rejected
+
+
+def _build_pro_prompt_payload(
+    sub_batch: list[dict[str, Any]],
+    start_offset: int,
+    run_date: str,
+    channel_label: str,
+) -> tuple[str, dict[str, dict[str, Any]], list[tuple[str, dict[str, Any]]]]:
+    raw_by_doi: dict[str, dict[str, Any]] = {}
+    ordered_keys: list[tuple[str, dict[str, Any]]] = []
+    input_items = []
+    for idx, c in enumerate(sub_batch):
+        raw_d = str(c.get("doi") or "").strip()
+        doi_key = normalize_doi(raw_d) or f"nodoi_{start_offset + idx}"
+        raw_by_doi[doi_key] = c
+        if raw_d:
+            raw_by_doi[raw_d] = c
+        ordered_keys.append((doi_key, c))
+
+        authors_summary = [
+            {
+                "name": a.get("name", ""),
+                "affiliations": (a.get("affiliations") or [])[:2],
+                "isCorresponding": bool(a.get("isCorresponding")),
+            }
+            for a in (c.get("authors") or [])[:15]
+        ]
+        if len(c.get("authors") or []) > 15:
+            last_a = c["authors"][-1]
+            authors_summary.append(
+                {
+                    "name": last_a.get("name", ""),
+                    "affiliations": (last_a.get("affiliations") or [])[:2],
+                    "isCorresponding": bool(last_a.get("isCorresponding")),
+                    "position": "last_author",
+                }
+            )
+        input_items.append(
+            {
+                "doi": raw_d or doi_key,
+                "journal": c.get("journal", ""),
+                "journalGroup": c.get("journalGroup", ""),
+                "date": c.get("date") or run_date,
+                "pubStatus": c.get("pubStatus", "在线发表"),
+                "title": c.get("title", ""),
+                "abstract": (c.get("abstract") or "（元数据未提供摘要，请仅基于标题与已知物理背景严谨分析，切勿编造实验数据）")[:3500],
+                "authors": authors_summary,
+            }
+        )
+
+    user_prompt = (
+        f"请严格遵循系统提示词规范，对以下{channel_label}逐篇进行深度物理剖析与拉曼角色三分类，输出严格 JSON：\n"
+        + json.dumps(input_items, ensure_ascii=False, indent=2)
+    )
+    return user_prompt, raw_by_doi, ordered_keys
 
 
 def analyze_papers_with_pro(
@@ -702,77 +884,110 @@ def analyze_papers_with_pro(
     system_prompt: str = GEMINI_SYSTEM_PROMPT,
     channel_label: str = "同行评审期刊论文",
 ) -> list[dict[str, Any]]:
-    """Stage 2: Deep physics + Raman analysis with Gemini Pro & Structured Outputs."""
+    """Stage 2: Deep physics + Raman analysis with Gemini Pro & Structured Outputs.
+
+    - Enforces 45s timeout and at most 1 retry per SDK call.
+    - Re-raises GeminiFatalError immediately (invalid API key / quota exhausted).
+    - Isolates single-paper timeouts: logs [WARNING] and skips failed papers so they are NEVER
+      recorded in seen_papers.json / arxiv_seen.json and will be re-fetched tomorrow.
+    """
     analyzed_papers: list[dict[str, Any]] = []
+
+    def _parse_sub_batch(
+        sub_batch: list[dict[str, Any]],
+        offset: int,
+        retries: int,
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        user_prompt, raw_by_doi, ordered_keys = _build_pro_prompt_payload(
+            sub_batch=sub_batch,
+            start_offset=offset,
+            run_date=run_date,
+            channel_label=channel_label,
+        )
+        res: ProBatchResponse = _call_structured_gemini(
+            client=client,
+            model_name=pro_model,
+            system_instruction=system_prompt,
+            user_content=user_prompt,
+            response_schema=ProBatchResponse,
+            timeout=GEMINI_TIMEOUT_SECONDS,
+            max_retries=retries,
+        )
+        batch_cleaned: list[dict[str, Any]] = []
+        matched_ids: set[int] = set()
+        for item in res.papers:
+            item_dict = item.model_dump()
+            norm_d = normalize_doi(item_dict.get("doi"))
+            raw_match = raw_by_doi.get(norm_d) or raw_by_doi.get(item_dict.get("doi", ""))
+            if raw_match is None and norm_d:
+                arxiv_key = normalize_arxiv_id(norm_d)
+                if arxiv_key:
+                    raw_match = raw_by_doi.get(f"arxiv:{arxiv_key}")
+            if raw_match is None and len(sub_batch) == 1 and len(res.papers) == 1:
+                raw_match = sub_batch[0]
+            if raw_match is not None:
+                matched_ids.add(id(raw_match))
+            cleaned = enforce_postprocessing(item_dict, raw_match, journal_by_name, fallback_date=run_date)
+            batch_cleaned.append(cleaned)
+
+        missing = [cand for _, cand in ordered_keys if id(cand) not in matched_ids]
+        return batch_cleaned, missing
 
     for start in range(0, len(selected_candidates), batch_size):
         batch = selected_candidates[start : start + batch_size]
-        raw_by_doi: dict[str, dict[str, Any]] = {}
-        input_items = []
-        for idx, c in enumerate(batch):
-            raw_d = str(c.get("doi") or "").strip()
-            doi_key = normalize_doi(raw_d) or f"nodoi_{start + idx}"
-            raw_by_doi[doi_key] = c
-            if raw_d:
-                raw_by_doi[raw_d] = c
-            authors_summary = [
-                {
-                    "name": a.get("name", ""),
-                    "affiliations": (a.get("affiliations") or [])[:2],
-                    "isCorresponding": bool(a.get("isCorresponding")),
-                }
-                for a in (c.get("authors") or [])[:15]
-            ]
-            # Always include the last author if author list > 15 (often corresponding)
-            if len(c.get("authors") or []) > 15:
-                last_a = c["authors"][-1]
-                authors_summary.append(
-                    {
-                        "name": last_a.get("name", ""),
-                        "affiliations": (last_a.get("affiliations") or [])[:2],
-                        "isCorresponding": bool(last_a.get("isCorresponding")),
-                        "position": "last_author",
-                    }
-                )
-            input_items.append(
-                {
-                    "doi": raw_d or doi_key,
-                    "journal": c.get("journal", ""),
-                    "journalGroup": c.get("journalGroup", ""),
-                    "date": c.get("date") or run_date,
-                    "pubStatus": c.get("pubStatus", "在线发表"),
-                    "title": c.get("title", ""),
-                    "abstract": (c.get("abstract") or "（元数据未提供摘要，请仅基于标题与已知物理背景严谨分析，切勿编造实验数据）")[:3500],
-                    "authors": authors_summary,
-                }
-            )
-
-        user_prompt = (
-            f"请严格遵循系统提示词规范，对以下{channel_label}逐篇进行深度物理剖析与拉曼角色三分类，输出严格 JSON：\n"
-            + json.dumps(input_items, ensure_ascii=False, indent=2)
-        )
         logger.info("阶段二 Pro 深度解析 [%s]：处理 %d–%d / %d...", pro_model, start + 1, start + len(batch), len(selected_candidates))
 
         try:
-            res: ProBatchResponse = _call_structured_gemini(
-                client=client,
-                model_name=pro_model,
-                system_instruction=system_prompt,
-                user_content=user_prompt,
-                response_schema=ProBatchResponse,
-            )
-            for item in res.papers:
-                item_dict = item.model_dump()
-                norm_d = normalize_doi(item_dict.get("doi"))
-                raw_match = raw_by_doi.get(norm_d) or raw_by_doi.get(item_dict.get("doi", ""))
-                if raw_match is None and norm_d:
-                    arxiv_key = normalize_arxiv_id(norm_d)
-                    if arxiv_key:
-                        raw_match = raw_by_doi.get(f"arxiv:{arxiv_key}")
-                cleaned = enforce_postprocessing(item_dict, raw_match, journal_by_name, fallback_date=run_date)
-                analyzed_papers.append(cleaned)
+            cleaned_list, missing_cands = _parse_sub_batch(batch, offset=start, retries=GEMINI_MAX_RETRIES)
+            analyzed_papers.extend(cleaned_list)
+            for mc in missing_cands:
+                logger.warning(
+                    "单篇论文 Pro 解析结果缺失，已跳过（严禁写入已读账本，次日滑动窗口将自动补抓）[%s] %s",
+                    mc.get("doi") or "no-doi",
+                    (mc.get("title") or "")[:90],
+                )
+        except GeminiFatalError:
+            raise
         except Exception as exc:
-            logger.error("Pro 深度解析批次 %d–%d 失败：%s", start + 1, start + len(batch), exc)
+            is_503_overload = (
+                getattr(exc, "code", None) == 503
+                or "503" in str(exc)
+                or "unavailable" in str(exc).lower()
+            )
+            if len(batch) > 1 and not is_503_overload:
+                logger.warning(
+                    "Pro 深度解析批次 (%d–%d) 超时或解析异常 (%s)，降级为单篇逐一解析以隔离故障论文...",
+                    start + 1,
+                    start + len(batch),
+                    exc,
+                )
+                for sub_idx, single_cand in enumerate(batch):
+                    try:
+                        sub_cleaned, sub_missing = _parse_sub_batch([single_cand], offset=start + sub_idx, retries=0)
+                        analyzed_papers.extend(sub_cleaned)
+                        for mc in sub_missing:
+                            logger.warning(
+                                "单篇论文 Pro 解析结果缺失，已跳过（严禁写入已读账本，次日滑动窗口将自动补抓）[%s] %s",
+                                mc.get("doi") or "no-doi",
+                                (mc.get("title") or "")[:90],
+                            )
+                    except GeminiFatalError:
+                        raise
+                    except Exception as single_exc:
+                        logger.warning(
+                            "单篇论文解析超时或失败，已跳过（严禁写入已读账本，次日滑动窗口将自动补抓）[%s] %s: %s",
+                            single_cand.get("doi") or "no-doi",
+                            (single_cand.get("title") or "")[:90],
+                            single_exc,
+                        )
+            else:
+                for skipped_cand in batch:
+                    logger.warning(
+                        "单篇论文解析超时或失败，已跳过（严禁写入已读账本，次日滑动窗口将自动补抓）[%s] %s: %s",
+                        skipped_cand.get("doi") or "no-doi",
+                        (skipped_cand.get("title") or "")[:90],
+                        exc,
+                    )
 
     analyzed_papers.sort(key=lambda p: (float(p.get("ramanScore") or 0), float(p.get("impactScore") or 0)), reverse=True)
     return analyzed_papers
@@ -953,8 +1168,13 @@ def update_seen_ledger(
     rejected_candidates: list[dict[str, Any]],
     archive_date: str,
     seen_path: Path = SEEN_PAPERS_PATH,
+    failed_dois: set[str] | None = None,
 ) -> None:
-    """Record both selected and rejected papers in data/seen_papers.json to prevent duplicate processing."""
+    """Record ONLY successfully parsed or explicitly rejected papers in data/seen_papers.json.
+
+    Papers in failed_dois (timed out or failed parsing) are strictly forbidden from entering seen_papers.json.
+    """
+    blocked_dois = {normalize_doi(d) for d in (failed_dois or set()) if normalize_doi(d)}
     seen = load_seen_papers(seen_path)
     by_doi = seen["byDoi"]
     by_fp = seen["byFingerprint"]
@@ -962,6 +1182,8 @@ def update_seen_ledger(
 
     for p in selected_papers:
         doi = normalize_doi(p.get("doi"))
+        if doi and doi in blocked_dois:
+            continue
         title = p.get("titleEn", "")
         journal = p.get("journal", "")
         norm_title = normalize_title(title)
@@ -987,6 +1209,8 @@ def update_seen_ledger(
 
     for c in rejected_candidates:
         doi = normalize_doi(c.get("doi"))
+        if doi and doi in blocked_dois:
+            continue
         title = c.get("title", "")
         journal = c.get("journal", "")
         norm_title = normalize_title(title)
@@ -1140,15 +1364,31 @@ def run_analysis_and_archive(
                 journal_by_name=journal_by_name,
                 run_date=run_date,
             )
+
+        succeeded_dois = {normalize_doi(p.get("doi")) for p in analyzed_papers if normalize_doi(p.get("doi"))}
+        rejected_dois = {normalize_doi(c.get("doi")) for c in rejected_candidates if normalize_doi(c.get("doi"))}
+        failed_dois = {
+            normalize_doi(c.get("doi"))
+            for c in new_candidates
+            if normalize_doi(c.get("doi")) and normalize_doi(c.get("doi")) not in (succeeded_dois | rejected_dois)
+        }
+        skipped_count = len(new_candidates) - len(analyzed_papers) - len(rejected_candidates)
+        if skipped_count > 0:
+            logger.warning(
+                "20 刊频道共有 %d 篇候选因单点解析超时/异常被跳过，已严格排除在 seen_papers.json 之外（次日 3 天滑动窗口自动补抓）",
+                skipped_count,
+            )
     else:
+        failed_dois = set()
         logger.info("当日无新增候选论文，跳过 Gemini 解析")
 
-    # Update seen_papers.json ledger
+    # Update seen_papers.json ledger (strictly excluding failed_dois)
     if analyzed_papers or rejected_candidates:
         update_seen_ledger(
             selected_papers=analyzed_papers,
             rejected_candidates=rejected_candidates,
             archive_date=run_date,
+            failed_dois=failed_dois,
         )
 
     # Write immutable archive & derived files
@@ -1177,10 +1417,14 @@ def main(argv: list[str] | None = None) -> int:
     fetched = load_json(args.input)
     if not fetched:
         logger.error("未找到抓取结果文件：%s，请先运行 fetch_papers.py", args.input)
-        return 1
-    run_analysis_and_archive(fetched_payload=fetched, limit=args.limit)
+        sys.exit(1)
+    try:
+        run_analysis_and_archive(fetched_payload=fetched, limit=args.limit)
+    except FatalPipelineError as exc:
+        logger.error("[FATAL] %s", exc)
+        sys.exit(1)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

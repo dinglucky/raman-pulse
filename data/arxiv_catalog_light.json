@@ -1,5 +1,81 @@
 [
   {
+    "id": "p_96bef8926ed6",
+    "doi": "arXiv:2610.41161",
+    "url": "https://arxiv.org/abs/2610.41161",
+    "archiveDate": "2026-12-14",
+    "date": "2026-12-14",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "CsV<sub>3</sub>Sb<sub>5</sub>",
+    "cmpCategories": [
+      "超导",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Multiple-Charge Coherent Phases from Phase Fluctuations of Cooper Pairs in Kagome Lattice Systems",
+    "titleZh": "笼目晶格体系中库珀对相波动诱导的多重电荷相干相",
+    "authors": "Tong-Yu Lin, Guang-Ming Zhang*",
+    "firstAuthors": [
+      {
+        "name": "Tong-Yu Lin",
+        "affiliation": "需全文确认（通常为第一作者所在单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Guang-Ming Zhang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文属于强关联超导理论与张量网络计算论文，未涉及拉曼光谱，标记为 mention 角色。"
+  },
+  {
+    "id": "p_6652826a0eb4",
+    "doi": "arXiv:2606.07740",
+    "url": "https://arxiv.org/abs/2606.07740",
+    "archiveDate": "2026-12-14",
+    "date": "2026-12-14",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 0.0,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "S<sup>3</sup> Topological Magnets",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Phase diagram of magnetic $S^3$ skyrmions on three-dimensional lattices and the toroidal antiskyrmion",
+    "titleZh": "三维晶格上磁性 S³ 斯天明与环形反斯天明的相图研究",
+    "authors": "Niccolò Francini, et al., Roberto Menta*",
+    "firstAuthors": [
+      {
+        "name": "Niccolò Francini",
+        "affiliation": "需全文确认（通常为第一作者所在单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Roberto Menta",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文属于凝聚态拓扑磁性理论研究，未涉及拉曼光谱实验或计算，标记为 mention 角色。"
+  },
+  {
     "id": "p_d5886814a50e",
     "doi": "arXiv:2612.08789",
     "url": "https://arxiv.org/abs/2612.08789",

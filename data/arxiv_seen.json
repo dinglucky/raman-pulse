@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T16:50:12+08:00",
+  "updatedAt": "2026-12-14T17:06:07+08:00",
   "byArxivId": {
     "2612.08789": {
       "arxivId": "2612.08789",
@@ -131,6 +131,45 @@
       "archiveDate": "2026-12-12",
       "firstSeenAt": "2026-12-12T16:50:12+08:00",
       "selected": true
+    },
+    "2610.41161": {
+      "arxivId": "2610.41161",
+      "doi": "arXiv:2610.41161",
+      "version": 2,
+      "pubStatus": "预印本 v2",
+      "statusRank": 2,
+      "titleNormalized": "multiplechargecoherentphasesfromphasefluctuationsofcooperpairsinkagomelatticesystems",
+      "journal": "arXiv · cond-mat.str-el",
+      "journalGroup": "cond-mat.str-el",
+      "archiveDate": "2026-12-14",
+      "firstSeenAt": "2026-12-14T17:06:07+08:00",
+      "selected": true
+    },
+    "2606.07740": {
+      "arxivId": "2606.07740",
+      "doi": "arXiv:2606.07740",
+      "version": 2,
+      "pubStatus": "预印本 v2",
+      "statusRank": 2,
+      "titleNormalized": "phasediagramofmagnetics3skyrmionsonthreedimensionallatticesandthetoroidalantiskyrmion",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "archiveDate": "2026-12-14",
+      "firstSeenAt": "2026-12-14T17:06:07+08:00",
+      "selected": true
+    },
+    "2603.03554": {
+      "arxivId": "2603.03554",
+      "doi": "arXiv:2603.03554",
+      "version": 4,
+      "pubStatus": "预印本 v4",
+      "statusRank": 4,
+      "titleNormalized": "graphenezerobiassubterahertzturnkeydetectorwithabove43ghzbandwidth",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "archiveDate": "",
+      "firstSeenAt": "2026-12-14T17:06:07+08:00",
+      "selected": false
     }
   }
 }

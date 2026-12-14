@@ -51,8 +51,11 @@ from common import (  # noqa: E402
     ARXIV_LATEST_PATH,
     ARXIV_SEEN_PATH,
     DEFAULT_JOURNAL_COLOR,
+    HTTP_TIMEOUT_SECONDS,
     TMP_ARXIV_FETCHED_PATH,
     TZ_CN,
+    DataSourceFatalError,
+    FatalPipelineError,
     extract_first_author_lastname,
     format_arxiv_doi,
     load_arxiv_seen,
@@ -425,13 +428,14 @@ def parse_arxiv_atom_xml(xml_bytes: bytes | str) -> list[dict[str, Any]]:
 def fetch_arxiv_atom_batches(
     session: requests.Session,
     days: int = 3,
+    health_stats: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     """Query official arXiv Atom API for recent cond-mat submissions + targeted Raman/phonon updates."""
     cat_clause = " OR ".join(f"cat:{c}" for c in ARXIV_COND_MAT_CATEGORIES)
     records: list[dict[str, Any]] = []
 
-    # Batch 1: Broad recent submissions across the 5 cond-mat categories
-    max_broad = 250 if days <= 4 else 400
+    # Batch 1: Broad recent submissions across the 5 cond-mat categories (sized to respond well within 10s)
+    max_broad = 180 if days <= 4 else 250
     params_broad = {
         "search_query": f"({cat_clause})",
         "sortBy": "submittedDate",
@@ -439,8 +443,19 @@ def fetch_arxiv_atom_batches(
         "start": 0,
         "max_results": max_broad,
     }
-    resp1 = request_with_retry(session, ARXIV_ATOM_API, params=params_broad, timeout=35, max_retries=3)
+    if health_stats is not None:
+        health_stats["atom_attempted"] = health_stats.get("atom_attempted", 0) + 1
+    resp1 = request_with_retry(
+        session,
+        ARXIV_ATOM_API,
+        params=params_broad,
+        timeout=HTTP_TIMEOUT_SECONDS,
+        max_retries=1,
+        source_label="arXiv:Atom:Broad",
+    )
     if resp1 and resp1.content:
+        if health_stats is not None:
+            health_stats["atom_ok"] = health_stats.get("atom_ok", 0) + 1
         batch1 = parse_arxiv_atom_xml(resp1.content)
         records.extend(batch1)
         logger.info("arXiv Atom 主查询返回 %d 条凝聚态预印本记录", len(batch1))
@@ -458,10 +473,21 @@ def fetch_arxiv_atom_batches(
         "sortBy": "lastUpdatedDate",
         "sortOrder": "descending",
         "start": 0,
-        "max_results": 120,
+        "max_results": 100,
     }
-    resp2 = request_with_retry(session, ARXIV_ATOM_API, params=params_targeted, timeout=30, max_retries=3)
+    if health_stats is not None:
+        health_stats["atom_attempted"] = health_stats.get("atom_attempted", 0) + 1
+    resp2 = request_with_retry(
+        session,
+        ARXIV_ATOM_API,
+        params=params_targeted,
+        timeout=HTTP_TIMEOUT_SECONDS,
+        max_retries=1,
+        source_label="arXiv:Atom:RamanTargeted",
+    )
     if resp2 and resp2.content:
+        if health_stats is not None:
+            health_stats["atom_ok"] = health_stats.get("atom_ok", 0) + 1
         batch2 = parse_arxiv_atom_xml(resp2.content)
         records.extend(batch2)
         logger.info("arXiv Atom 拉曼/声子专项与版本更新查询返回 %d 条记录", len(batch2))
@@ -469,13 +495,26 @@ def fetch_arxiv_atom_batches(
     return records
 
 
-def fetch_arxiv_rss(session: requests.Session) -> list[dict[str, Any]]:
+def fetch_arxiv_rss(
+    session: requests.Session,
+    health_stats: dict[str, int] | None = None,
+) -> list[dict[str, Any]]:
     """Optional supplementary fetch from official daily arXiv RSS feed."""
     if feedparser is None:
         return []
-    resp = request_with_retry(session, ARXIV_RSS_URL, timeout=20, max_retries=2)
+    if health_stats is not None:
+        health_stats["rss_attempted"] = health_stats.get("rss_attempted", 0) + 1
+    resp = request_with_retry(
+        session,
+        ARXIV_RSS_URL,
+        timeout=HTTP_TIMEOUT_SECONDS,
+        max_retries=1,
+        source_label="arXiv:RSS",
+    )
     if not resp or not resp.content:
         return []
+    if health_stats is not None:
+        health_stats["rss_ok"] = health_stats.get("rss_ok", 0) + 1
     parsed = feedparser.parse(resp.content)
     entries = parsed.get("entries") or []
     records: list[dict[str, Any]] = []
@@ -785,15 +824,17 @@ def update_arxiv_seen_ledger(
     rejected_candidates: list[dict[str, Any]],
     archive_date: str,
     seen_path: Path = ARXIV_SEEN_PATH,
+    failed_arxiv_ids: set[str] | None = None,
 ) -> None:
-    """Record Gemini-processed arXiv papers by versionless arXiv ID in data/arxiv_seen.json."""
+    """Record ONLY successfully Gemini-processed or explicitly rejected arXiv papers in data/arxiv_seen.json."""
+    blocked_ids = {normalize_arxiv_id(a) for a in (failed_arxiv_ids or set()) if normalize_arxiv_id(a)}
     arxiv_seen = load_arxiv_seen(seen_path)
     by_id = arxiv_seen["byArxivId"]
     now_str = now_cn_iso()
 
     for p in selected_papers:
         aid = normalize_arxiv_id(p.get("doi") or p.get("url"))
-        if not aid:
+        if not aid or aid in blocked_ids:
             continue
         pub_status = normalize_pub_status(p.get("pubStatus") or "预印本 v1")
         ver = pub_status_rank(pub_status)
@@ -813,7 +854,7 @@ def update_arxiv_seen_ledger(
 
     for c in rejected_candidates:
         aid = normalize_arxiv_id(c.get("arxivId") or c.get("doi") or c.get("url"))
-        if not aid:
+        if not aid or aid in blocked_ids:
             continue
         if aid in by_id and by_id[aid].get("selected"):
             continue
@@ -853,14 +894,25 @@ def fetch_and_deduplicate_arxiv(
     mailto = os.getenv("CROSSREF_MAILTO", "ramanpulse@example.com").strip() or "ramanpulse@example.com"
 
     session = build_http_session(mailto)
+    health_stats = {"atom_attempted": 0, "atom_ok": 0, "rss_attempted": 0, "rss_ok": 0}
     logger.info(
-        "开始抓取 arXiv 凝聚态预印本频道（分类=%s，窗口=%d 天）...",
+        "开始抓取 arXiv 凝聚态预印本频道（分类=%s，窗口=%d 天，HTTP timeout=%ds）...",
         ", ".join(ARXIV_COND_MAT_CATEGORIES),
         days,
+        HTTP_TIMEOUT_SECONDS,
     )
 
-    atom_records = fetch_arxiv_atom_batches(session, days=days)
-    rss_records = fetch_arxiv_rss(session) if use_rss else []
+    atom_records = fetch_arxiv_atom_batches(session, days=days, health_stats=health_stats)
+    rss_records = fetch_arxiv_rss(session, health_stats=health_stats) if use_rss else []
+
+    total_attempted = health_stats["atom_attempted"] + health_stats["rss_attempted"]
+    total_ok = health_stats["atom_ok"] + health_stats["rss_ok"]
+    if total_attempted > 0 and total_ok == 0:
+        raise DataSourceFatalError(
+            f"arXiv 频道所有数据源请求全部失败（Atom 0/{health_stats['atom_attempted']} 成功, "
+            f"RSS 0/{health_stats['rss_attempted']} 成功）！"
+        )
+
     fused = fuse_arxiv_records(atom_records + rss_records)
 
     arxiv_seen = load_arxiv_seen()
@@ -954,7 +1006,31 @@ def run_arxiv_analysis_and_archive(
                 system_prompt=ARXIV_GEMINI_SYSTEM_PROMPT,
                 channel_label="arXiv 凝聚态预印本",
             )
+
+        succeeded_ids = {
+            normalize_arxiv_id(p.get("doi") or p.get("url"))
+            for p in analyzed_papers
+            if normalize_arxiv_id(p.get("doi") or p.get("url"))
+        }
+        rejected_ids = {
+            normalize_arxiv_id(c.get("arxivId") or c.get("doi") or c.get("url"))
+            for c in rejected_candidates
+            if normalize_arxiv_id(c.get("arxivId") or c.get("doi") or c.get("url"))
+        }
+        failed_arxiv_ids = {
+            normalize_arxiv_id(c.get("arxivId") or c.get("doi") or c.get("url"))
+            for c in candidates
+            if normalize_arxiv_id(c.get("arxivId") or c.get("doi") or c.get("url"))
+            and normalize_arxiv_id(c.get("arxivId") or c.get("doi") or c.get("url")) not in (succeeded_ids | rejected_ids)
+        }
+        skipped_count = len(candidates) - len(analyzed_papers) - len(rejected_candidates)
+        if skipped_count > 0:
+            logger.warning(
+                "arXiv 频道共有 %d 篇候选因单点解析超时/异常被跳过，已严格排除在 arxiv_seen.json 之外（次日滑动窗口自动补抓）",
+                skipped_count,
+            )
     else:
+        failed_arxiv_ids = set()
         logger.info("当日无新增待解析 arXiv 预印本候选，跳过 Gemini 解析")
 
     if analyzed_papers or rejected_candidates:
@@ -962,6 +1038,7 @@ def run_arxiv_analysis_and_archive(
             selected_papers=analyzed_papers,
             rejected_candidates=rejected_candidates,
             archive_date=run_date,
+            failed_arxiv_ids=failed_arxiv_ids,
         )
 
     archive_obj = write_daily_archive(
@@ -1034,27 +1111,31 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    if args.fetch_only:
-        fetch_and_deduplicate_arxiv(
+    try:
+        if args.fetch_only:
+            fetch_and_deduplicate_arxiv(
+                days=args.days,
+                arxiv_limit=args.arxiv_limit,
+                limit=args.limit,
+                run_date=args.date,
+                use_rss=not args.no_rss,
+                output_path=args.output,
+            )
+            return 0
+
+        run_arxiv_pipeline(
             days=args.days,
             arxiv_limit=args.arxiv_limit,
             limit=args.limit,
             run_date=args.date,
             use_rss=not args.no_rss,
-            output_path=args.output,
+            skip_fetch=args.skip_fetch,
         )
-        return 0
-
-    run_arxiv_pipeline(
-        days=args.days,
-        arxiv_limit=args.arxiv_limit,
-        limit=args.limit,
-        run_date=args.date,
-        use_rss=not args.no_rss,
-        skip_fetch=args.skip_fetch,
-    )
+    except (FatalPipelineError, FileNotFoundError) as exc:
+        logger.error("[FATAL] %s", exc)
+        sys.exit(1)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

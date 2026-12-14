@@ -1,0 +1,250 @@
+{
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T17:16:38+08:00",
+  "syncLabel": "2026-12-14 · 17:16 自动同步",
+  "kpi": {
+    "fetchedCount": 166,
+    "selectedCount": 4,
+    "selectedRate": "2.4%",
+    "ramanCoreCount": 2,
+    "hotTopics": [
+      "声子与电子-声子耦合",
+      "拉曼光谱新技术与仪器方法",
+      "声子与晶格动力学"
+    ]
+  },
+  "papers": [
+    {
+      "id": "p_281b927a4b41",
+      "journal": "Physical Review B",
+      "journalGroup": "APS 系列",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-10",
+      "pubStatus": "在线发表",
+      "doi": "10.1103/bngv-cnx5",
+      "url": "https://doi.org/10.1103/bngv-cnx5",
+      "ramanScore": 9.2,
+      "impactScore": 8.5,
+      "materialFormula": "PtBi<sub>2</sub>",
+      "cmpCategories": [
+        "声子与晶格动力学",
+        "拓扑物态",
+        "超导"
+      ],
+      "ramanCategories": [
+        "声子与电子-声子耦合",
+        "二维材料拉曼光谱",
+        "拉曼光谱新技术与仪器方法"
+      ],
+      "ramanRole": "experimental",
+      "ramanKeywords": [
+        "Raman spectroscopy",
+        "Polarized Raman",
+        "Phonon modes",
+        "Raman tensor"
+      ],
+      "titleEn": "Lattice dynamics of $\\mathrm{PtB}{\\mathrm{i}}_{2}$ polymorphs",
+      "titleZh": "PtBi2 同素异形体的晶格动力学研究",
+      "firstAuthors": [
+        {
+          "name": "Sandra Schiemenz",
+          "affiliation": "Leibniz Institute for Solid State and Materials Research",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Alexey A. Popov",
+          "affiliation": "Leibniz Institute for Solid State and Materials Research (需全文确认（通常为末位作者）)"
+        }
+      ],
+      "authors": "Sandra Schiemenz, et al., Alexey A. Popov*",
+      "mechanism": "本文系统探究了结合拓扑特征与超导特性的 PtBi2 多形体（立方相与三角相）的晶格动力学。通过多晶面角分辨偏振拉曼光谱测量结合群论对称性分析和 DFT 理论计算，完全归属了各相的拉曼活性振动模式。采用振动投影技术建立了中心对称 1T-PtBi2 相与拓扑表面超导体 γ-PtBi2 相（两者由 3×3 超晶格重构与 30° 胞旋转关联）之间的定量声子遗传关系，证明了 1T-PtBi2 的 K 点声学声子在驱动两相结构转变中的微观作用路径。",
+      "ramanFeature": "研究对立方相和三角相 PtBi2 晶体的不同解理面进行了详细的偏振拉曼光谱测量，依据选择定则与 DFT 算出的拉曼张量精确指认了所有拉曼活性声子模（如 Eg 和 A1g 模式）。结合振动投影分析，定量揭示了 1T 相与 γ 相之间的声子模式遗传特性，并证实 1T-PtBi2 的 K 点声学声子模是介导相变与结构重构的关键微观振动，反映了拓扑相变背景下强非谐性与晶格不稳定性。",
+      "ramanMentionNote": null,
+      "reason": "该研究通过高精度偏振拉曼光谱结合理论计算，全面阐明了拓扑超导候选材料 PtBi2 同素异形体的晶格振动全貌与相变微观机制，是利用拉曼光谱剖析复杂相变与拓扑物态晶格动力学的典型范例。",
+      "deepDive": {
+        "background": "PtBi2 具有丰富的多形体结构（如立方相、1T 三角相及 γ 相），在拓扑态与超导态交融调控方面备受关注，但不同相之间的晶格动力学及相变微观路径一直未被清晰解明。",
+        "method": "结合多晶面角分辨偏振拉曼光谱测量、群论选择定则分析、第一性原理（DFT）声子谱计算以及振动投影技术（vibrational projection technique）。",
+        "innovations": [
+          "实验上完整指认并归属了立方相与三角相 PtBi2 的全部拉曼活性振动模式",
+          "定量构建了中心对称 1T-PtBi2 与拓扑表面超导 γ-PtBi2 之间的声子模遗传联系",
+          "阐明了由 1T-PtBi2 的 K 点声学声子驱动两相结构转变与 3×3 超晶格重构的微观机制"
+        ],
+        "limitations": "尚未开展变温/变压拉曼光谱以直接捕捉 K 点声学声子软化过程及其与超导电子配对的直接耦合关系。"
+      },
+      "bibtex": "@article{schiemenz2026lattice,\n  title={Lattice dynamics of $\\mathrm{PtB}{\\mathrm{i}}_{2}$ polymorphs},\n  author={Sandra Schiemenz and Catherine Witteveen and Luminita Harnagea and Garima and Thomas Böhm and Christian Blum and Bernd Büchner and S. Wurmehl and Stanislav M. Avdoshenko and Alexey A. Popov},\n  journal={Physical Review B},\n  volume={114},\n  number={32},\n  pages={324303},\n  year={2026},\n  doi={10.1103/bngv-cnx5}\n}"
+    },
+    {
+      "id": "p_76042666d345",
+      "journal": "ACS Photonics",
+      "journalGroup": "ACS 系列",
+      "journalColor": "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800",
+      "date": "2026-11-28",
+      "pubStatus": "ASAP 上线",
+      "doi": "10.1021/acsphotonics.6c01893",
+      "url": "https://doi.org/10.1021/acsphotonics.6c01893",
+      "ramanScore": 8.8,
+      "impactScore": 8.5,
+      "materialFormula": "C",
+      "cmpCategories": [
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [
+        "声子与电子-声子耦合",
+        "拉曼光谱新技术与仪器方法"
+      ],
+      "ramanRole": "experimental",
+      "ramanKeywords": [
+        "Stimulated Raman scattering",
+        "Coherent-phonon-enhanced four-wave mixing",
+        "Raman tensor",
+        "Stokes generation",
+        "Polarization-resolved Raman"
+      ],
+      "titleEn": "Nanosecond-Pulsed Stokes Generation via Coherent-Phonon-Enhanced Four-Wave Mixing in Diamond",
+      "titleZh": "金刚石中相干声子增强四波混频实现的纳秒脉冲斯托克斯光产生",
+      "firstAuthors": [
+        {
+          "name": "Xiaobo Mi",
+          "affiliation": "Zhengzhou University",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Yongsheng Hu",
+          "affiliation": "Zhengzhou University"
+        },
+        {
+          "name": "Chongxin Shan",
+          "affiliation": "Zhengzhou University"
+        }
+      ],
+      "authors": "Xiaobo Mi, et al., Yongsheng Hu*, Chongxin Shan*",
+      "mechanism": "金刚石中通过两束驱动光（1064 nm与1240 nm）相干激发建立高密度相干声子场，利用相干声子增强的四波混频（CPE-FWM）非线性过程，引导第三束1316 nm读取光在仅0.06 mJ（~0.75 MW/cm<sup>2</sup>）的极低泵浦阈值下高效产生1595 nm斯托克斯光。偏振解析实验与拉曼张量模型表明，拉曼张量介导了相干声子场的相干写入与读取效率，进而调控了系统的有效三阶非线性光响应。",
+      "ramanFeature": "论文关注金刚石中1332 cm<sup>-1</sup>高频三重简并光学声子模（F<sub>2g</sub>）。在双波相干驱动下，1332 cm<sup>-1</sup>振动模被大幅相干激发；偏振依赖测量显示，输入光的偏振配置对生成的1595 nm斯托克斯信号的输出能量及偏振态具有决定性调制作用。该变化揭示了晶体各向异性拉曼张量对相干声子叠加态的选择性激发机制，相干声子场作为可控中间态，消除了对高强度自发拉曼散射噪光的依赖，实现了极化工程化的低阈值受激拉曼变频。",
+      "ramanMentionNote": null,
+      "reason": "该研究利用受激拉曼散射与四波混频的相干耦合机制，在金刚石中实现了低阈值、偏振可调控的受激斯托克斯光谱拓展，深入揭示了拉曼张量对相干声子场的调制规律，属于典型的实验拉曼非线性光学前沿成果。",
+      "deepDive": {
+        "background": "传统基于受激拉曼散射（SRS）的拉曼激光器高度依赖高强度泵浦从自发拉曼散射噪光中累积斯托克斯场，在弱泵浦或低亮度光场条件下的产生阈值极高，限制了其向长波长频段的有效拓展与偏振调控。",
+        "method": "采用1064 nm与1240 nm纳秒脉冲双波光在单晶金刚石中相干建立1332 cm<sup>-1</sup>相干声子场，并引入1316 nm第三束光进行受激读出；结合偏振解析非线性光谱测量与基于拉曼张量的四波混频（FWM）极化率张量建模。",
+        "innovations": [
+          "首次在金刚石中实现了纳秒脉冲相干声子增强四波混频（CPE-FWM），将1595 nm斯托克斯光产生阈值大幅降低至0.06 mJ",
+          "证实了相干声子场在非线性光学变频中的可控中间态作用，无相干声子协助时即使将读取光能量提高至0.5 mJ也无法检测到斯托克斯信号",
+          "建立拉曼张量介导的偏振模型，实现了输出斯托克斯光强度与偏振态的精细工程化控制"
+        ],
+        "limitations": "实验系统依赖多束波长严格匹配的高精度同步纳秒脉冲光束，且转换效率受限于金刚石晶体的光学损伤阈值及相位匹配条件。"
+      },
+      "bibtex": "@article{mi2026nanosecond,\n  title={Nanosecond-Pulsed Stokes Generation via Coherent-Phonon-Enhanced Four-Wave Mixing in Diamond},\n  author={Xiaobo Mi and Fengying Ma and Houjie Ma and Jinhao Zang and Xun Yang and Yongsheng Hu and Chongxin Shan and Lijun Wang},\n  journal={ACS Photonics},\n  year={2026},\n  doi={10.1021/acsphotonics.6c01893}\n}"
+    },
+    {
+      "id": "p_bf8cadb5cd74",
+      "journal": "Physical Review B",
+      "journalGroup": "APS 系列",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-10",
+      "pubStatus": "在线发表",
+      "doi": "10.1103/jppj-kdth",
+      "url": "https://doi.org/10.1103/jppj-kdth",
+      "ramanScore": 4.0,
+      "impactScore": 8.2,
+      "materialFormula": "CrCl<sub>3</sub>",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "声子与晶格动力学",
+        "磁性与自旋电子学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "electron-phonon coupling",
+        "phonon modes"
+      ],
+      "titleEn": "Broadband photoluminescence revealing polaronic excitations in ${\\mathrm{CrCl}}_{3}$: Implementation of Huang-Rhys theory",
+      "titleZh": "宽带光致发光揭示 CrCl3 中的极化子激发：黄昆-里斯理论的应用",
+      "firstAuthors": [
+        {
+          "name": "Soumik Das",
+          "affiliation": "Indian Association for the Cultivation of Science",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Subhadeep Datta",
+          "affiliation": "Indian Association for the Cultivation of Science (需全文确认（通常为末位作者）)"
+        }
+      ],
+      "authors": "Soumik Das, et al., Subhadeep Datta*",
+      "mechanism": "本文阐明了范德华磁性半导体 CrCl3 中局域 d-d 跃迁（4T2 → 4A2）与晶格变形之间的强电子-声子耦合机制。基于黄昆-里斯（Huang-Rhys）理论分析变温宽带光致发光光谱，测得约 266 meV 的显著斯托克斯位移，并定量提取出黄昆-里斯因子 S ≈ 4.5 及有效声子能量 ℏΩph ≈ 29 meV。结合 Holstein 模型计算得到约 0.13 eV 的极化子结合能，首次确立了 CrCl3 作为强耦合激子-极化子体系的微观物理图景。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文主要通过宽带光致发光（PL）光谱与第一性原理计算研究 CrCl3 中的强电子-声子耦合与极化子效应，未开展拉曼光谱实验或拉曼张量计算。",
+      "reason": "论文利用变温光致发光结合黄昆-里斯理论和 Holstein 模型深入揭示了 CrCl3 中的强电子-声子耦合与极化子态，虽未直接测量拉曼光谱，但对范德华磁性材料的晶格动力学与激子-极化子物理具有重要学术价值。",
+      "deepDive": {
+        "background": "范德华铬三卤化物（如 CrCl3）具有独特的磁学与光电性质，然而其光激发态下电子与晶格（声子）之间的强烈相互作用及极化子形成机制此前缺乏定量光谱学表征。",
+        "method": "结合变温宽带光致发光（PL）光谱实验、黄昆-里斯理论拟合、第一性原理（DFT）声子谱计算以及 Holstein 模型分析极化子结合能。",
+        "innovations": [
+          "首次定量测定了 CrCl3 中 4T2 → 4A2 跃迁的黄昆-里斯因子 S ≈ 4.5 与斯托克斯位移（~266 meV）",
+          "确定了主导激子弛豫过程的有效声子模能量（~29 meV）",
+          "结合 Holstein 模型论证了 CrCl3 中存在结合能达 ~0.13 eV 的强极化子激发"
+        ],
+        "limitations": "未开展低频/变偏振拉曼光谱测量以直接捕获与自旋-声子耦合相关的极化子特定声子模式。"
+      },
+      "bibtex": "@article{das2026broadband,\n  title={Broadband photoluminescence revealing polaronic excitations in ${\\mathrm{CrCl}}_{3}$: Implementation of Huang-Rhys theory},\n  author={Soumik Das and Swapnil S. Deshpande and Sudip Chakraborty and Subhadeep Datta},\n  journal={Physical Review B},\n  volume={114},\n  number={31},\n  pages={314305},\n  year={2026},\n  doi={10.1103/jppj-kdth}\n}"
+    },
+    {
+      "id": "p_7f2574c0259f",
+      "journal": "Physical Review B",
+      "journalGroup": "APS 系列",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-11",
+      "pubStatus": "在线发表",
+      "doi": "10.1103/7fht-8g24",
+      "url": "https://doi.org/10.1103/7fht-8g24",
+      "ramanScore": 3.0,
+      "impactScore": 8.2,
+      "materialFormula": "Bi",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "拓扑物态"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "Raman spectroscopy"
+      ],
+      "titleEn": "Nonlinear optical absorption switching in bismuth nanostructures controlled by crystallinity: Role of topological edge states",
+      "titleZh": "晶体度调控铋纳米结构中的非线性光学吸收开关：拓扑边缘态的作用",
+      "firstAuthors": [
+        {
+          "name": "Bingxue Li",
+          "affiliation": "Changchun University of Science and Technology",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Hailing Tu",
+          "affiliation": "General Research Institute for Nonferrous Metals (China); State Key Laboratory of Advanced Materials for Smart Sensing（需全文确认（通常为末位作者））"
+        }
+      ],
+      "authors": "Bingxue Li, et al., Hailing Tu*",
+      "mechanism": "通过电化学剥离过程中的溶剂介导作用，成功调控制备了无定形纳米颗粒、多晶纳米颗粒和高结晶度单层铋烯。无定形与多晶样品在强光下表现出反饱和吸收（RSA），而高结晶度单层铋烯展现出饱和吸收（SA）。第一性原理计算与实验揭示，RSA源于晶体缺陷、表面氧化引起的局域态及多光子吸收，而SA来源于高结晶度下的态填充效应以及单层铋烯拓扑边缘态提供的快速载流子弛豫通道。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文仅在微观结构表征部分联合拉曼光谱与XPS验证了电化学剥离制备的无定形、多晶及单层铋烯纳米颗粒的晶体完整度与表面氧化程度，未开展拉曼光谱物理与动力学研究。",
+      "reason": "本文重点探讨铋纳米结构中结晶度与拓扑边缘态对非线性光吸收开关（SA/RSA）特性的调控机制，拉曼光谱仅用于物相结晶度与质量的日常表征，无拉曼动力学或拉曼散射物理响应研究。",
+      "deepDive": {
+        "background": "具有可调控饱和吸收（SA）和反饱和吸收（RSA）特性的非线性光学材料在超快锁模激光、全光开关及光限制器件中具有重要应用，但传统材料的非线性吸收响应往往是固定的，缺乏系统调控手段。",
+        "method": "采用电化学剥离结合溶剂调制技术合成不同结晶度的铋纳米结构；利用Z-扫描技术测量非线性光吸收特性；结合Raman、XPS和HRTEM进行微观表征，并运用第一性原理计算解析能带结构与拓扑边缘态。",
+        "innovations": [
+          "实现了仅凭结晶度与维度调控即可在铋纳米结构中切换SA和RSA非线性光吸收响应",
+          "结合第一性原理计算指出单层铋烯中的拓扑边缘态为光生载流子提供了额外的弛豫通道，对促进SA响应起到了关键作用",
+          "为全光开关和可重构非线性光子器件的设计开辟了基于结晶度与拓扑物态工程的新途径"
+        ],
+        "limitations": "拓扑边缘态对载流子超快弛豫动力学的精确贡献尚缺少高时间分辨的超快泵浦-探测光谱数据的直接观测。"
+      },
+      "bibtex": "@article{li2026nonlinear,\n  title={Nonlinear optical absorption switching in bismuth nanostructures controlled by crystallinity: Role of topological edge states},\n  author={Bingxue Li and Hao Yan and Zhan Yanyan and Xuan Fang and Fujun Liu and Dan Fang and Zhi Xu and Chundong Wang and Dengkui Wang and Junjie Pan and Haiyan Tao and Yong Wang},\n  journal={Physical Review B},\n  volume={114},\n  number={33},\n  pages={334104},\n  year={2026},\n  doi={10.1103/7fht-8g24}\n}"
+    }
+  ]
+}

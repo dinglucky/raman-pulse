@@ -23,6 +23,9 @@ from common import (  # noqa: E402
     ARXIV_LATEST_PATH,
     LATEST_PATH,
     TMP_FETCHED_PATH,
+    DataSourceFatalError,
+    FatalPipelineError,
+    FeishuFatalError,
     load_env,
     load_json,
     setup_logging,
@@ -68,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.only_journals and args.only_arxiv:
         logger.error("--only-journals 与 --only-arxiv 不能同时指定。")
-        return 2
+        sys.exit(2)
 
     run_journals = not args.only_arxiv
     run_arxiv = (not args.only_journals) and (not args.skip_arxiv)
@@ -87,107 +90,138 @@ def main(argv: list[str] | None = None) -> int:
     arxiv_new_papers: list[dict[str, Any]] = []
     arxiv_status_updates: list[dict[str, Any]] = []
 
-    # ==========================================
-    # Channel 1: 20 Peer-Reviewed Journals Pipeline
-    # ==========================================
-    if run_journals:
-        if args.skip_fetch:
-            fetched_payload = load_json(TMP_FETCHED_PATH)
-            if not fetched_payload:
-                logger.error("--skip-fetch 指定但未找到缓存文件：%s", TMP_FETCHED_PATH)
-                return 1
-            logger.info("已复用 20 刊抓取缓存：%s", TMP_FETCHED_PATH)
+    try:
+        # ==========================================
+        # Channel 1: 20 Peer-Reviewed Journals Pipeline
+        # ==========================================
+        if run_journals:
+            if args.skip_fetch:
+                fetched_payload = load_json(TMP_FETCHED_PATH)
+                if not fetched_payload:
+                    logger.error("--skip-fetch 指定但未找到缓存文件：%s", TMP_FETCHED_PATH)
+                    sys.exit(1)
+                logger.info("已复用 20 刊抓取缓存：%s", TMP_FETCHED_PATH)
+            else:
+                fetched_payload = fetch_and_deduplicate(
+                    days=args.days,
+                    limit=args.limit,
+                    run_date=args.date,
+                    use_rss=not args.no_rss,
+                    use_openalex=not args.no_openalex,
+                    use_epmc=not args.no_epmc,
+                    output_path=TMP_FETCHED_PATH,
+                )
+
+            j_result = run_analysis_and_archive(fetched_payload=fetched_payload, limit=args.limit)
+            journal_archive = j_result["archive"]
+            journal_new_papers = j_result["newPapers"]
+            journal_status_updates = j_result["statusUpdates"]
+
+        # ==========================================
+        # Channel 2: Isolated arXiv (cond-mat.*) Pipeline
+        # ==========================================
+        if run_arxiv:
+            try:
+                a_result = run_arxiv_pipeline(
+                    days=args.days,
+                    arxiv_limit=args.arxiv_limit,
+                    limit=args.limit,
+                    run_date=args.date,
+                    use_rss=not args.no_rss,
+                    skip_fetch=args.skip_fetch,
+                )
+                arxiv_archive = a_result["archive"]
+                arxiv_new_papers = a_result["newPapers"]
+                arxiv_status_updates = a_result["statusUpdates"]
+            except DataSourceFatalError as exc:
+                if not run_journals:
+                    raise
+                logger.warning(
+                    "arXiv 频道上游接口全部超时或暂不可用 (%s)，已跳过今日 arXiv 更新以确保 20 刊晨报准时送达（未写入 arxiv_seen.json，次日自动补抓）",
+                    exc,
+                )
+            except FileNotFoundError as exc:
+                logger.error("[FATAL] %s", exc)
+                sys.exit(1)
+
+        feishu_fatal_errors: list[str] = []
+
+        # ==========================================
+        # Stage 3: Feishu Bitable Cloud Backup (Strictly Isolated Tables)
+        # ==========================================
+        if args.no_bitable:
+            logger.info("已通过 --no-bitable 跳过飞书多维表格同步。")
         else:
-            fetched_payload = fetch_and_deduplicate(
-                days=args.days,
-                limit=args.limit,
-                run_date=args.date,
-                use_rss=not args.no_rss,
-                use_openalex=not args.no_openalex,
-                use_epmc=not args.no_epmc,
-                output_path=TMP_FETCHED_PATH,
-            )
+            if run_journals and journal_archive is not None:
+                try:
+                    sync_to_feishu_bitable(
+                        archive_data=journal_archive,
+                        status_updates=journal_status_updates,
+                        dry_run=args.dry_run,
+                    )
+                except FeishuFatalError as exc:
+                    logger.error("[FATAL] 20 刊飞书多维表格同步失败：%s", exc)
+                    feishu_fatal_errors.append(f"20刊多维表格: {exc}")
+            if run_arxiv and arxiv_archive is not None:
+                try:
+                    sync_arxiv_to_feishu_bitable(
+                        arxiv_archive_data=arxiv_archive,
+                        status_updates=arxiv_status_updates,
+                        dry_run=args.dry_run,
+                    )
+                except FeishuFatalError as exc:
+                    logger.error("[FATAL] arXiv 飞书多维表格同步失败：%s", exc)
+                    feishu_fatal_errors.append(f"arXiv多维表格: {exc}")
 
-        j_result = run_analysis_and_archive(fetched_payload=fetched_payload, limit=args.limit)
-        journal_archive = j_result["archive"]
-        journal_new_papers = j_result["newPapers"]
-        journal_status_updates = j_result["statusUpdates"]
-
-    # ==========================================
-    # Channel 2: Isolated arXiv (cond-mat.*) Pipeline
-    # ==========================================
-    if run_arxiv:
-        try:
-            a_result = run_arxiv_pipeline(
-                days=args.days,
-                arxiv_limit=args.arxiv_limit,
-                limit=args.limit,
-                run_date=args.date,
-                use_rss=not args.no_rss,
-                skip_fetch=args.skip_fetch,
-            )
-            arxiv_archive = a_result["archive"]
-            arxiv_new_papers = a_result["newPapers"]
-            arxiv_status_updates = a_result["statusUpdates"]
-        except FileNotFoundError as exc:
-            logger.error("%s", exc)
-            return 1
-
-    # ==========================================
-    # Stage 3: Feishu Bitable Cloud Backup (Strictly Isolated Tables)
-    # ==========================================
-    if args.no_bitable:
-        logger.info("已通过 --no-bitable 跳过飞书多维表格同步。")
-    else:
-        if run_journals and journal_archive is not None:
-            sync_to_feishu_bitable(
-                archive_data=journal_archive,
-                status_updates=journal_status_updates,
-                dry_run=args.dry_run,
-            )
-        if run_arxiv and arxiv_archive is not None:
-            sync_arxiv_to_feishu_bitable(
-                arxiv_archive_data=arxiv_archive,
-                status_updates=arxiv_status_updates,
-                dry_run=args.dry_run,
-            )
-
-    # ==========================================
-    # Stage 4: Feishu Interactive Morning Card Push
-    # ==========================================
-    if args.no_push:
-        logger.info("已通过 --no-push 跳过飞书晨报卡片推送。")
-    else:
-        target_date = (
-            (journal_archive or {}).get("date")
-            or (arxiv_archive or {}).get("date")
-            or args.date
-            or today_cn_str()
-        )
-        card_journal_data = journal_archive
-        if card_journal_data is None and LATEST_PATH.exists():
-            cand_j = load_json(LATEST_PATH)
-            if isinstance(cand_j, dict) and cand_j.get("date") == target_date:
-                card_journal_data = cand_j
-        if card_journal_data is None:
-            card_journal_data = {"date": target_date, "kpi": {}, "papers": []}
-
-        card_arxiv_data = arxiv_archive
-        if card_arxiv_data is None and run_arxiv is False and ARXIV_LATEST_PATH.exists():
-            cand_a = load_json(ARXIV_LATEST_PATH)
-            if isinstance(cand_a, dict) and cand_a.get("date") == target_date:
-                card_arxiv_data = cand_a
-
-        total_existing = len(card_journal_data.get("papers") or []) + len((card_arxiv_data or {}).get("papers") or [])
-        has_any_new = bool(journal_new_papers or arxiv_new_papers)
-        if not has_any_new and total_existing > 0:
-            logger.info("本次同日重跑无新增精选文献（当日已有 %d 篇且仅有状态静默更新），跳过重复推送晨报。", total_existing)
+        # ==========================================
+        # Stage 4: Feishu Interactive Morning Card Push
+        # ==========================================
+        if args.no_push:
+            logger.info("已通过 --no-push 跳过飞书晨报卡片推送。")
         else:
-            push_feishu_card(
-                archive_data=card_journal_data,
-                dry_run=args.dry_run,
-                arxiv_archive_data=card_arxiv_data,
+            target_date = (
+                (journal_archive or {}).get("date")
+                or (arxiv_archive or {}).get("date")
+                or args.date
+                or today_cn_str()
             )
+            card_journal_data = journal_archive
+            if card_journal_data is None and LATEST_PATH.exists():
+                cand_j = load_json(LATEST_PATH)
+                if isinstance(cand_j, dict) and cand_j.get("date") == target_date:
+                    card_journal_data = cand_j
+            if card_journal_data is None:
+                card_journal_data = {"date": target_date, "kpi": {}, "papers": []}
+
+            card_arxiv_data = arxiv_archive
+            if card_arxiv_data is None and run_arxiv is False and ARXIV_LATEST_PATH.exists():
+                cand_a = load_json(ARXIV_LATEST_PATH)
+                if isinstance(cand_a, dict) and cand_a.get("date") == target_date:
+                    card_arxiv_data = cand_a
+
+            total_existing = len(card_journal_data.get("papers") or []) + len((card_arxiv_data or {}).get("papers") or [])
+            has_any_new = bool(journal_new_papers or arxiv_new_papers)
+            if not has_any_new and total_existing > 0:
+                logger.info("本次同日重跑无新增精选文献（当日已有 %d 篇且仅有状态静默更新），跳过重复推送晨报。", total_existing)
+            else:
+                try:
+                    push_feishu_card(
+                        archive_data=card_journal_data,
+                        dry_run=args.dry_run,
+                        arxiv_archive_data=card_arxiv_data,
+                    )
+                except FeishuFatalError as exc:
+                    logger.error("[FATAL] 飞书晨报卡片推送失败：%s", exc)
+                    feishu_fatal_errors.append(f"飞书卡片推送: {exc}")
+
+        if feishu_fatal_errors:
+            raise FeishuFatalError("；".join(feishu_fatal_errors))
+    except FatalPipelineError as exc:
+        logger.error("[FATAL] 全局致命错误，管线终止退出：%s", exc)
+        sys.exit(1)
+    except Exception as exc:
+        logger.exception("[FATAL] 未预期致命异常，管线终止退出：%s", exc)
+        sys.exit(1)
 
     if journal_archive is not None:
         jkpi = journal_archive.get("kpi") or {}
@@ -215,4 +249,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

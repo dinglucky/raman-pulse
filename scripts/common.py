@@ -180,6 +180,30 @@ UNCONFIRMED_CORRESPONDING_NOTE = "需全文确认（通常为末位作者）"
 
 
 # ==========================================
+# Network Timeouts & Tiered Error Hierarchy
+# ==========================================
+HTTP_TIMEOUT_SECONDS: int = 10
+GEMINI_TIMEOUT_SECONDS: int = 45
+GEMINI_MAX_RETRIES: int = 1
+
+
+class FatalPipelineError(RuntimeError):
+    """Global fatal error that must abort the pipeline with a non-zero exit code (sys.exit(1))."""
+
+
+class DataSourceFatalError(FatalPipelineError):
+    """Raised when all upstream data sources fail completely."""
+
+
+class GeminiFatalError(FatalPipelineError):
+    """Raised when Gemini API key is missing/invalid or quota/billing is exhausted."""
+
+
+class FeishuFatalError(FatalPipelineError):
+    """Raised when Feishu authentication or overall card/Bitable write fails."""
+
+
+# ==========================================
 # Logging & Env Setup
 # ==========================================
 def load_env() -> None:

@@ -24,12 +24,15 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from analyze_gemini import (  # noqa: E402
+    _classify_gemini_fatal_error,
+    analyze_papers_with_pro,
     apply_silent_status_updates,
     compute_kpi,
     enforce_postprocessing,
     generate_bibtex,
     generate_daily_brief_markdown,
     rebuild_index_and_catalog,
+    screen_candidates_with_flash,
     update_seen_ledger,
     write_daily_archive,
 )
@@ -37,12 +40,18 @@ from common import (  # noqa: E402
     ARXIV_COND_MAT_CATEGORIES,
     CATALOG_LIGHT_PATH,
     DAILY_BRIEF_PATH,
+    GEMINI_MAX_RETRIES,
+    GEMINI_TIMEOUT_SECONDS,
+    HTTP_TIMEOUT_SECONDS,
     INDEX_PATH,
     JOURNAL_GROUPS,
     JOURNALS_CONFIG_PATH,
     LATEST_PATH,
     SEEN_PAPERS_PATH,
     UNCONFIRMED_CORRESPONDING_NOTE,
+    DataSourceFatalError,
+    FeishuFatalError,
+    GeminiFatalError,
     build_journal_lookup,
     build_paper_url,
     html_to_unicode_plain,
@@ -706,6 +715,139 @@ class TestArxivIsolatedChannel(unittest.TestCase):
             self.assertEqual(patched, 1)
             self.assertEqual(load_json(a_latest)["papers"][0]["pubStatus"], "预印本 v2")
             self.assertEqual(load_json(a_index)["dates"][0]["file"], "data/arxiv_archive/2026-12-12.json")
+
+
+class TestTimeoutsAndTieredErrorHandling(unittest.TestCase):
+    def test_timeout_constants(self) -> None:
+        self.assertEqual(HTTP_TIMEOUT_SECONDS, 10)
+        self.assertEqual(GEMINI_TIMEOUT_SECONDS, 45)
+        self.assertEqual(GEMINI_MAX_RETRIES, 1)
+
+    def test_gemini_fatal_vs_transient_classification(self) -> None:
+        class FakeApiErr(Exception):
+            def __init__(self, code: int, msg: str) -> None:
+                super().__init__(msg)
+                self.code = code
+
+        # 401/403 or invalid key -> immediately fatal even on attempt 1
+        self.assertIsInstance(
+            _classify_gemini_fatal_error(FakeApiErr(400, "API_KEY_INVALID: API key not valid"), is_final_attempt=False),
+            GeminiFatalError,
+        )
+        self.assertIsInstance(
+            _classify_gemini_fatal_error(FakeApiErr(403, "PERMISSION_DENIED"), is_final_attempt=False),
+            GeminiFatalError,
+        )
+        # 429 -> retryable on attempt 1, fatal on final attempt (after 1 retry)
+        self.assertIsNone(
+            _classify_gemini_fatal_error(FakeApiErr(429, "RESOURCE_EXHAUSTED: rate limit"), is_final_attempt=False)
+        )
+        self.assertIsInstance(
+            _classify_gemini_fatal_error(FakeApiErr(429, "RESOURCE_EXHAUSTED: rate limit"), is_final_attempt=True),
+            GeminiFatalError,
+        )
+        # TimeoutError -> local single-point non-fatal even on final attempt
+        self.assertIsNone(_classify_gemini_fatal_error(TimeoutError("Gemini SDK 调用超时 (timeout=45s)"), is_final_attempt=True))
+
+    def test_single_paper_timeout_skipped_and_never_written_to_seen(self) -> None:
+        journal_by_name, _ = build_journal_lookup()
+        cand_ok = {
+            "doi": "10.1038/s41563-026-11111-x",
+            "journal": "Nature Materials",
+            "journalGroup": "Nature / npj 系列",
+            "date": "2026-12-14",
+            "pubStatus": "在线发表",
+            "title": "Valid Raman study of 3R-MoS2",
+            "abstract": "Polarized Raman scattering reveals interlayer shear modes.",
+            "authors": [{"name": "A. Chen", "affiliations": ["THU"], "isCorresponding": True}],
+        }
+        cand_timeout = {
+            "doi": "10.1103/physrevlett.137.888888",
+            "journal": "Physical Review Letters",
+            "journalGroup": "APS 系列",
+            "date": "2026-12-14",
+            "pubStatus": "在线发表",
+            "title": "Slow paper that times out during Pro parsing",
+            "abstract": "Long complex abstract...",
+            "authors": [{"name": "B. Li", "affiliations": ["PKU"], "isCorresponding": True}],
+        }
+
+        def fake_call_gemini(client: Any, model_name: str, system_instruction: str, user_content: str, response_schema: Any, **kwargs: Any) -> Any:
+            if "10.1103/physrevlett.137.888888" in user_content:
+                raise TimeoutError("Gemini SDK 调用超时 (timeout=45s)")
+            return response_schema.model_validate(
+                {
+                    "papers": [
+                        {
+                            "journal": "Nature Materials",
+                            "journalGroup": "Nature / npj 系列",
+                            "date": "2026-12-14",
+                            "pubStatus": "在线发表",
+                            "doi": "10.1038/s41563-026-11111-x",
+                            "ramanScore": 9.3,
+                            "impactScore": 9.5,
+                            "materialFormula": "3R-MoS<sub>2</sub>",
+                            "cmpCategories": ["二维材料与范德华异质结构"],
+                            "ramanCategories": ["二维材料拉曼光谱"],
+                            "ramanRole": "experimental",
+                            "ramanKeywords": ["Polarized Raman"],
+                            "title_en": "Valid Raman study of 3R-MoS2",
+                            "title_zh": "3R-MoS2 的偏振拉曼研究",
+                            "first_authors": [{"name": "A. Chen", "affiliation": "THU", "co_first": False}],
+                            "corresponding_authors": [{"name": "A. Chen", "affiliation": "THU"}],
+                            "mechanism": "揭示层间声子耦合机理。",
+                            "ramanFeature": "23 cm-1 剪切模随堆垛滑移显著劈裂。",
+                            "ramanMentionNote": None,
+                            "reason": "高质量实验拉曼工作。",
+                            "deepDive": {"background": "b", "method": "m", "innovations": ["i"], "limitations": "l"},
+                        }
+                    ]
+                }
+            )
+
+        with patch("analyze_gemini._call_structured_gemini", side_effect=fake_call_gemini):
+            analyzed = analyze_papers_with_pro(
+                client=object(),
+                selected_candidates=[cand_ok, cand_timeout],
+                pro_model="gemini-3.5-flash",
+                journal_by_name=journal_by_name,
+                run_date="2026-12-14",
+                batch_size=2,
+            )
+
+        self.assertEqual(len(analyzed), 1)
+        self.assertEqual(analyzed[0]["doi"], "10.1038/s41563-026-11111-x")
+
+        with tempfile.TemporaryDirectory() as td:
+            seen_p = Path(td) / "seen_papers.json"
+            update_seen_ledger(
+                selected_papers=analyzed,
+                rejected_candidates=[],
+                archive_date="2026-12-14",
+                seen_path=seen_p,
+                failed_dois={"10.1103/physrevlett.137.888888"},
+            )
+            seen_data = load_json(seen_p)
+            self.assertIn("10.1038/s41563-026-11111-x", seen_data["byDoi"])
+            self.assertNotIn("10.1103/physrevlett.137.888888", seen_data["byDoi"])
+
+    def test_feishu_failures_raise_fatal_error(self) -> None:
+        arch = load_json(LATEST_PATH)
+        with patch.dict(os.environ, {"FEISHU_WEBHOOK_URL": "https://open.feishu.cn/open-apis/bot/v2/hook/fake"}, clear=False):
+            with patch("push_feishu_card.requests.post", side_effect=Exception("connection refused")):
+                with patch("push_feishu_card.time.sleep"):
+                    with self.assertRaises(FeishuFatalError):
+                        push_feishu_card(arch, dry_run=False)
+
+        class BrokenBitableClient(FeishuBitableClient):
+            def __init__(self) -> None:
+                pass
+
+            def ensure_schema(self, field_specs: Any = None) -> list[str]:
+                raise FeishuFatalError("Feishu API 鉴权失败")
+
+        with self.assertRaises(FeishuFatalError):
+            sync_to_feishu_bitable(arch, client=BrokenBitableClient())
 
 
 if __name__ == "__main__":

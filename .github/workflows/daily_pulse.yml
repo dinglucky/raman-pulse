@@ -2,8 +2,8 @@ name: RamanPulse Daily Radar & Pages Deploy
 
 on:
   schedule:
-    # 每日 UTC 23:00 运行（北京时间 07:00）
-    - cron: "0 23 * * *"
+    # 每日 UTC 23:15 运行（北京时间 07:15，避开整点高峰排队）
+    - cron: '15 23 * * *'
   workflow_dispatch:
     inputs:
       days:
@@ -47,13 +47,14 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "ramanpulse-pages"
-  cancel-in-progress: false
+  group: "ramanpulse-${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
 
 jobs:
   run-pipeline:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -119,6 +120,7 @@ jobs:
     needs: run-pipeline
     if: always() && (needs.run-pipeline.result == 'success' || needs.run-pipeline.result == 'skipped')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

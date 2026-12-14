@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T17:06:07+08:00",
+  "syncLabel": "2026-12-14 · 17:06 自动同步",
+  "kpi": {
+    "fetchedCount": 97,
+    "selectedCount": 2,
+    "selectedRate": "2.1%",
+    "ramanCoreCount": 0,
+    "hotTopics": [
+      "拓扑物态",
+      "超导",
+      "磁性与自旋电子学"
+    ]
+  },
+  "papers": [
+    {
+      "id": "p_96bef8926ed6",
+      "journal": "arXiv · cond-mat.str-el",
+      "journalGroup": "cond-mat.str-el",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-14",
+      "pubStatus": "预印本 v2",
+      "doi": "arXiv:2610.41161",
+      "url": "https://arxiv.org/abs/2610.41161",
+      "ramanScore": 0.0,
+      "impactScore": 8.5,
+      "materialFormula": "CsV<sub>3</sub>Sb<sub>5</sub>",
+      "cmpCategories": [
+        "超导",
+        "拓扑物态"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Multiple-Charge Coherent Phases from Phase Fluctuations of Cooper Pairs in Kagome Lattice Systems",
+      "titleZh": "笼目晶格体系中库珀对相波动诱导的多重电荷相干相",
+      "firstAuthors": [
+        {
+          "name": "Tong-Yu Lin",
+          "affiliation": "需全文确认（通常为第一作者所在单位）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Guang-Ming Zhang",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Tong-Yu Lin, Guang-Ming Zhang*",
+      "mechanism": "针对笼目超导体 CsV₃Sb₅ 中观察到的 h/4e 与 h/6e 分数磁通量子化现象，作者提出了基于笼目晶格上库珀对相波动的受阻 XY 自旋模型。通过理论分析与张量网络计算，发现阻尼与二次/四次相互作用的竞争在相波动区诱导出了电荷-4e、电荷-6e 以及高度简并点处涌现的电荷-12e 准长程有序超导相，揭示了多重电荷库珀对凝聚的几何阻尼微观机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该预印本研究笼目超导体中多重电荷库珀对相变与超导理论，正文未涉及拉曼光谱表征或理论计算。",
+      "reason": "本文属于强关联超导理论与张量网络计算论文，未涉及拉曼光谱，标记为 mention 角色。",
+      "deepDive": {
+        "background": "近来在 Kagome 超导体 CsV₃Sb₅ 中实验观测到了 h/4e 和 h/6e 分数磁通量子化信号，挑战了传统 h/2e 库珀对凝聚图像，亟需阐明多电子凝聚态在阻尼晶格中的形成机制。",
+        "method": "构建包含最近邻二次项 J 和四次项 K 的 Kagome 晶格受阻 XY 模型，运用高精度张量网络方法（Tensor-Network Methods）计算有限温度相图。",
+        "innovations": [
+          "在统一模型中阐明了电荷-4e 与电荷-6e 超导相的竞争与共存机制。",
+          "发现当 K/J=1/9 简并点处存在 1/6 分数涡旋激发，并在此区域涌现出全新的电荷-12e 准长程有序超导相。",
+          "提出了通过库珀对相位涨落驱动多重电荷超导态的新物理机制。"
+        ],
+        "limitations": "模型主要考虑相位涨落与几何阻尼的效应，未来需进一步结合实际材料的电子能带结构与电荷密度波（CDW）耦合进行定量对比。"
+      },
+      "bibtex": "@misc{lin2026multiple,\n  title={Multiple-Charge Coherent Phases from Phase Fluctuations of Cooper Pairs in Kagome Lattice Systems},\n  author={Tong-Yu Lin and Guang-Ming Zhang},\n  year={2026},\n  eprint={2610.41161},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.str-el},\n  url={https://arxiv.org/abs/2610.41161}\n}"
+    },
+    {
+      "id": "p_6652826a0eb4",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+      "date": "2026-12-14",
+      "pubStatus": "预印本 v2",
+      "doi": "arXiv:2606.07740",
+      "url": "https://arxiv.org/abs/2606.07740",
+      "ramanScore": 0.0,
+      "impactScore": 7.8,
+      "materialFormula": "S<sup>3</sup> Topological Magnets",
+      "cmpCategories": [
+        "磁性与自旋电子学",
+        "拓扑物态"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Phase diagram of magnetic $S^3$ skyrmions on three-dimensional lattices and the toroidal antiskyrmion",
+      "titleZh": "三维晶格上磁性 S³ 斯天明与环形反斯天明的相图研究",
+      "firstAuthors": [
+        {
+          "name": "Niccolò Francini",
+          "affiliation": "需全文确认（通常为第一作者所在单位）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Roberto Menta",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Niccolò Francini, et al., Roberto Menta*",
+      "mechanism": "本论文探讨了从三维空间映射到四分量磁化向量 S³ 阶参数流形的拓扑磁结构。作者引入两种SO(3)不变的广义Dzyaloshinskii-Moriya相互作用（α项与Γ项），建立了描述三维拓扑磁态的三次晶格离散化模型。通过蒙特卡洛模拟，首次发现了由单位拓扑数构成的环形反孤子晶格相，并成功构建了包含自旋螺旋、磁绳晶格、斯天明及反斯天明晶格的完整三维拓扑相图。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该预印本专注于三维 S³ 拓扑磁构型的理论模型构建与蒙特卡洛模拟，未包含拉曼光谱相关内容。",
+      "reason": "本文属于凝聚态拓扑磁性理论研究，未涉及拉曼光谱实验或计算，标记为 mention 角色。",
+      "deepDive": {
+        "background": "常规磁斯天明多存在于二维或准二维手性磁体中，其磁矩分布映射到 S² 空间。研究映射到更高维阶参数空间 S³ 的三维拓扑磁结构是凝聚态物理与场论交叉的前沿方向。",
+        "method": "结合场论连续体模型推导与三次晶格离散化方法，使用有限温度 Monte Carlo 模拟对广义 DM 相互作用系统进行全相图求解。",
+        "innovations": [
+          "提出了描述 S³ 磁斯天明的三维晶格离散化理论框架。",
+          "首次在三维空间中数值发现了单位拓扑数环形反孤子（Toroidal Antiskyrmion）晶格相。",
+          "揭示了磁绳弯曲处局域化分数 S³ 拓扑电荷的混合拓扑相。"
+        ],
+        "limitations": "目前处于纯理论与数值模拟阶段，需要在真实具有高维阶参数的强自旋轨道耦合三维磁性材料中寻找实验载体。"
+      },
+      "bibtex": "@misc{francini2026phase,\n  title={Phase diagram of magnetic $S^3$ skyrmions on three-dimensional lattices and the toroidal antiskyrmion},\n  author={Niccol\\`o Francini and Stefano Bolognesi and Sven Bjarke Gudnason and Roberto Menta},\n  year={2026},\n  eprint={2606.07740},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mes-hall},\n  url={https://arxiv.org/abs/2606.07740}\n}"
+    }
+  ]
+}

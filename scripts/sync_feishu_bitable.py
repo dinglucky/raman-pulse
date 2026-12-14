@@ -34,6 +34,7 @@ from common import (  # noqa: E402
     ARXIV_COND_MAT_CATEGORIES,
     ARXIV_LATEST_PATH,
     CMP_CATEGORIES,
+    HTTP_TIMEOUT_SECONDS,
     LATEST_PATH,
     PUB_STATUS_RANKS,
     RAMAN_CATEGORIES,
@@ -42,6 +43,8 @@ from common import (  # noqa: E402
     TMP_ARXIV_FETCHED_PATH,
     TMP_FETCHED_PATH,
     TZ_CN,
+    FatalPipelineError,
+    FeishuFatalError,
     build_paper_url,
     format_arxiv_doi,
     format_corresponding_authors_text,
@@ -288,7 +291,7 @@ class FeishuBitableClient:
         params: dict[str, Any] | None = None,
         json_body: dict[str, Any] | None = None,
         need_auth: bool = True,
-        max_retries: int = 4,
+        max_retries: int = 1,
     ) -> dict[str, Any]:
         url = f"{self.api_base}{path}"
         headers = {"Content-Type": "application/json; charset=utf-8"}
@@ -297,7 +300,10 @@ class FeishuBitableClient:
                 self.authenticate()
             headers["Authorization"] = f"Bearer {self._token}"
 
-        for attempt in range(1, max_retries + 1):
+        total_attempts = 1 + max(0, int(max_retries))
+        reauthed = False
+
+        for attempt in range(1, total_attempts + 1):
             try:
                 resp = self.session.request(
                     method=method,
@@ -305,21 +311,34 @@ class FeishuBitableClient:
                     params=params,
                     json=json_body,
                     headers=headers,
-                    timeout=25,
+                    timeout=HTTP_TIMEOUT_SECONDS,
                 )
                 data = resp.json() if resp.content else {}
                 code = data.get("code", -1)
                 if resp.status_code == 200 and code == 0:
                     return data
 
-                # Token expired -> re-auth once
-                if code in (99991663, 99991664) and need_auth and attempt < max_retries:
+                # Token expired -> re-auth once without consuming retry budget
+                if code in (99991663, 99991664) and need_auth and not reauthed:
+                    reauthed = True
                     self.authenticate()
                     headers["Authorization"] = f"Bearer {self._token}"
-                    continue
+                    resp_retry = self.session.request(
+                        method=method,
+                        url=url,
+                        params=params,
+                        json=json_body,
+                        headers=headers,
+                        timeout=HTTP_TIMEOUT_SECONDS,
+                    )
+                    data_retry = resp_retry.json() if resp_retry.content else {}
+                    if resp_retry.status_code == 200 and data_retry.get("code", -1) == 0:
+                        return data_retry
+                    data = data_retry
+                    code = data.get("code", -1)
 
-                if resp.status_code in (429, 500, 502, 503, 504) or code in RATE_LIMIT_CODES:
-                    wait = min(2**attempt, 16)
+                if (resp.status_code in (429, 500, 502, 503, 504) or code in RATE_LIMIT_CODES) and attempt < total_attempts:
+                    wait = min(2**attempt, 6)
                     logger.warning(
                         "飞书 API 限流或临时错误 (%s %s, HTTP=%s, code=%s)，%ds 后重试 (%d/%d)...",
                         method,
@@ -328,27 +347,38 @@ class FeishuBitableClient:
                         code,
                         wait,
                         attempt,
-                        max_retries,
+                        total_attempts,
                     )
                     time.sleep(wait)
                     continue
 
                 if code == 21001:
-                    raise RuntimeError(
+                    raise FeishuFatalError(
                         "Feishu API error 21001 (Access denied due to platform policy): "
                         "请检查 (1) 飞书开放平台自建应用是否已「发布版本」并开通多维表格权限；"
                         "(2) 是否开启了全局 VPN/海外代理出口触发飞书平台风控；"
                         "(3) 国际版 Lark 请配置 FEISHU_API_BASE=https://open.larksuite.com/open-apis。"
                     )
 
-                raise RuntimeError(f"Feishu API error {method} {path}: HTTP={resp.status_code}, resp={data}")
+                raise FeishuFatalError(f"Feishu API 鉴权或写入失败 ({method} {path}): HTTP={resp.status_code}, resp={data}")
             except requests.RequestException as exc:
-                if attempt < max_retries:
-                    time.sleep(min(2**attempt, 10))
+                if attempt < total_attempts:
+                    logger.warning(
+                        "飞书 API 请求超时或网络异常 (%s %s, timeout=%ds): %s — 正在重试 (%d/%d)...",
+                        method,
+                        path,
+                        HTTP_TIMEOUT_SECONDS,
+                        exc,
+                        attempt,
+                        total_attempts,
+                    )
+                    time.sleep(2)
                 else:
-                    raise RuntimeError(f"Feishu API request exception {method} {path}: {exc}") from exc
+                    raise FeishuFatalError(
+                        f"Feishu API 请求超时或连接失败 ({method} {path}, timeout={HTTP_TIMEOUT_SECONDS}s): {exc}"
+                    ) from exc
 
-        raise RuntimeError(f"Feishu API exhausted retries for {method} {path}")
+        raise FeishuFatalError(f"Feishu API 重试耗尽 ({method} {path})")
 
     def authenticate(self) -> str:
         data = self._request(
@@ -359,7 +389,7 @@ class FeishuBitableClient:
         )
         token = data.get("tenant_access_token", "")
         if not token:
-            raise RuntimeError(f"Failed to acquire tenant_access_token: {data}")
+            raise FeishuFatalError(f"飞书鉴权失败，未获取到 tenant_access_token: {data}")
         self._token = token
         return token
 
@@ -534,47 +564,53 @@ def sync_to_feishu_bitable(
         )
         return {"created": len(eligible_papers), "updated": len(status_updates), "skipped": 0}
 
-    try:
-        created_cols = client.ensure_schema()
-        if created_cols:
-            logger.info("多维表格共自动补建 %d 列：%s", len(created_cols), "、".join(created_cols))
+    created_cols = client.ensure_schema()
+    if created_cols:
+        logger.info("多维表格共自动补建 %d 列：%s", len(created_cols), "、".join(created_cols))
 
-        existing_dois = client.list_existing_dois()
-        logger.info("多维表格现有 DOI 记录 %d 条", len(existing_dois))
+    existing_dois = client.list_existing_dois()
+    logger.info("多维表格现有 DOI 记录 %d 条", len(existing_dois))
 
-        to_insert: list[dict[str, Any]] = []
-        seen_batch_dois: set[str] = set()
-        for p in eligible_papers:
-            d = normalize_doi(p.get("doi"))
-            if not d or d in existing_dois or d in seen_batch_dois:
-                continue
-            seen_batch_dois.add(d)
-            to_insert.append(paper_to_bitable_fields(p, fetch_date=fetch_date or p.get("date", "")))
+    to_insert: list[dict[str, Any]] = []
+    seen_batch_dois: set[str] = set()
+    for p in eligible_papers:
+        d = normalize_doi(p.get("doi"))
+        if not d or d in existing_dois or d in seen_batch_dois:
+            continue
+        seen_batch_dois.add(d)
+        to_insert.append(paper_to_bitable_fields(p, fetch_date=fetch_date or p.get("date", "")))
 
-        created_count = 0
-        if to_insert:
-            created_count = client.batch_create_records(to_insert)
-            logger.info("多维表格增量写入完成：新增 %d 条记录（阅读状态默认未读）", created_count)
-        else:
-            logger.info("多维表格无新增 DOI 需写入（已幂等去重）")
+    created_count = 0
+    if to_insert:
+        created_count = client.batch_create_records(to_insert)
+        logger.info("多维表格增量写入完成：新增 %d 条记录（阅读状态默认未读）", created_count)
+    else:
+        logger.info("多维表格无新增 DOI 需写入（已幂等去重）")
 
-        # Silent status upgrades ONLY for DOIs in status_updates (never overwrite 阅读状态 / 个人精读笔记)
-        updated_count = 0
-        for upd in status_updates:
-            d = normalize_doi(upd.get("doi"))
-            new_st = normalize_pub_status(upd.get("newStatus"))
-            existing_rec = existing_dois.get(d)
-            if not existing_rec:
-                continue
-            if pub_status_rank(new_st) > pub_status_rank(existing_rec.get("pub_status")):
+    # Silent status upgrades ONLY for DOIs in status_updates (never overwrite 阅读状态 / 个人精读笔记)
+    updated_count = 0
+    status_attempted = 0
+    last_status_err: Exception | None = None
+    for upd in status_updates:
+        d = normalize_doi(upd.get("doi"))
+        new_st = normalize_pub_status(upd.get("newStatus"))
+        existing_rec = existing_dois.get(d)
+        if not existing_rec:
+            continue
+        if pub_status_rank(new_st) > pub_status_rank(existing_rec.get("pub_status")):
+            status_attempted += 1
+            try:
                 client.update_record_status_only(existing_rec["record_id"], new_st)
                 updated_count += 1
                 logger.info("多维表格静默升级见刊状态：%s (%s → %s)", d, existing_rec.get("pub_status"), new_st)
+            except Exception as exc:
+                last_status_err = exc
+                logger.warning("多维表格单条状态升级失败，已跳过 [%s]: %s", d, exc)
 
-        return {"created": created_count, "updated": updated_count, "skipped": 0}
-    except Exception as exc:
-        logger.error("飞书多维表格同步异常（不阻塞主归档流程）：%s", exc)
-        return {"created": 0, "updated": 0, "skipped": 0, "error": 1}
+    if status_attempted > 0 and updated_count == 0 and created_count == 0 and last_status_err is not None:
+        raise FeishuFatalError(f"飞书多维表格写入整体失败: {last_status_err}") from last_status_err
+
+    return {"created": created_count, "updated": updated_count, "skipped": 0}
 
 
 def sync_arxiv_to_feishu_bitable(
@@ -633,46 +669,52 @@ def sync_arxiv_to_feishu_bitable(
         )
         return {"created": len(eligible_papers), "updated": len(status_updates), "skipped": 0}
 
-    try:
-        created_cols = client.ensure_schema(field_specs=build_arxiv_required_field_specs())
-        if created_cols:
-            logger.info("arXiv 多维表格共自动补建 %d 列：%s", len(created_cols), "、".join(created_cols))
+    created_cols = client.ensure_schema(field_specs=build_arxiv_required_field_specs())
+    if created_cols:
+        logger.info("arXiv 多维表格共自动补建 %d 列：%s", len(created_cols), "、".join(created_cols))
 
-        existing_ids = client.list_existing_arxiv_ids()
-        logger.info("arXiv 多维表格现有 arXiv ID 记录 %d 条", len(existing_ids))
+    existing_ids = client.list_existing_arxiv_ids()
+    logger.info("arXiv 多维表格现有 arXiv ID 记录 %d 条", len(existing_ids))
 
-        to_insert: list[dict[str, Any]] = []
-        seen_batch_ids: set[str] = set()
-        for p in eligible_papers:
-            aid = normalize_arxiv_id(p.get("doi") or p.get("url"))
-            if not aid or aid in existing_ids or aid in seen_batch_ids:
-                continue
-            seen_batch_ids.add(aid)
-            to_insert.append(arxiv_paper_to_bitable_fields(p, fetch_date=fetch_date or p.get("date", "")))
+    to_insert: list[dict[str, Any]] = []
+    seen_batch_ids: set[str] = set()
+    for p in eligible_papers:
+        aid = normalize_arxiv_id(p.get("doi") or p.get("url"))
+        if not aid or aid in existing_ids or aid in seen_batch_ids:
+            continue
+        seen_batch_ids.add(aid)
+        to_insert.append(arxiv_paper_to_bitable_fields(p, fetch_date=fetch_date or p.get("date", "")))
 
-        created_count = 0
-        if to_insert:
-            created_count = client.batch_create_records(to_insert)
-            logger.info("arXiv 多维表格增量写入完成：新增 %d 条记录（阅读状态默认未读）", created_count)
-        else:
-            logger.info("arXiv 多维表格无新增 arXiv ID 需写入（已幂等去重）")
+    created_count = 0
+    if to_insert:
+        created_count = client.batch_create_records(to_insert)
+        logger.info("arXiv 多维表格增量写入完成：新增 %d 条记录（阅读状态默认未读）", created_count)
+    else:
+        logger.info("arXiv 多维表格无新增 arXiv ID 需写入（已幂等去重）")
 
-        updated_count = 0
-        for upd in status_updates:
-            aid = normalize_arxiv_id(upd.get("arxivId") or upd.get("doi"))
-            new_st = normalize_pub_status(upd.get("newStatus"))
-            existing_rec = existing_ids.get(aid)
-            if not existing_rec:
-                continue
-            if pub_status_rank(new_st) > pub_status_rank(existing_rec.get("pub_status")):
+    updated_count = 0
+    status_attempted = 0
+    last_status_err: Exception | None = None
+    for upd in status_updates:
+        aid = normalize_arxiv_id(upd.get("arxivId") or upd.get("doi"))
+        new_st = normalize_pub_status(upd.get("newStatus"))
+        existing_rec = existing_ids.get(aid)
+        if not existing_rec:
+            continue
+        if pub_status_rank(new_st) > pub_status_rank(existing_rec.get("pub_status")):
+            status_attempted += 1
+            try:
                 client.update_record_status_only(existing_rec["record_id"], new_st)
                 updated_count += 1
                 logger.info("arXiv 多维表格静默升级预印本版本：%s (%s → %s)", aid, existing_rec.get("pub_status"), new_st)
+            except Exception as exc:
+                last_status_err = exc
+                logger.warning("arXiv 多维表格单条版本升级失败，已跳过 [%s]: %s", aid, exc)
 
-        return {"created": created_count, "updated": updated_count, "skipped": 0}
-    except Exception as exc:
-        logger.error("arXiv 飞书多维表格同步异常（不阻塞主归档流程）：%s", exc)
-        return {"created": 0, "updated": 0, "skipped": 0, "error": 1}
+    if status_attempted > 0 and updated_count == 0 and created_count == 0 and last_status_err is not None:
+        raise FeishuFatalError(f"arXiv 飞书多维表格写入整体失败: {last_status_err}") from last_status_err
+
+    return {"created": created_count, "updated": updated_count, "skipped": 0}
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -703,12 +745,16 @@ def main(argv: list[str] | None = None) -> int:
         fetched = load_json(fetched_path) or {}
         status_updates = fetched.get("statusUpdates") or []
 
-    if args.arxiv:
-        sync_arxiv_to_feishu_bitable(archive_data, status_updates=status_updates, dry_run=args.dry_run)
-    else:
-        sync_to_feishu_bitable(archive_data, status_updates=status_updates, dry_run=args.dry_run)
+    try:
+        if args.arxiv:
+            sync_arxiv_to_feishu_bitable(archive_data, status_updates=status_updates, dry_run=args.dry_run)
+        else:
+            sync_to_feishu_bitable(archive_data, status_updates=status_updates, dry_run=args.dry_run)
+    except FatalPipelineError as exc:
+        logger.error("[FATAL] %s", exc)
+        sys.exit(1)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

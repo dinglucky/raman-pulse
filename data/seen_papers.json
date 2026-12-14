@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T16:13:19+08:00",
+  "updatedAt": "2026-12-14T17:03:03+08:00",
   "byDoi": {
     "10.1103/65qp-7psc": {
       "doi": "10.1103/65qp-7psc",
@@ -421,6 +421,66 @@
       "archiveDate": "",
       "firstSeenAt": "2026-12-12T16:13:19+08:00",
       "selected": false
+    },
+    "10.1103/bngv-cnx5": {
+      "doi": "10.1103/bngv-cnx5",
+      "titleNormalized": "latticedynamicsofmathrmptbmathrmi2polymorphs",
+      "titleFingerprint": "latticedynamicsofmathrmptbmathrmi2polymorphs|physicalreviewb|schiemenz",
+      "journal": "Physical Review B",
+      "firstAuthorLastName": "schiemenz",
+      "pubStatus": "在线发表",
+      "statusRank": 3,
+      "archiveDate": "2026-12-14",
+      "firstSeenAt": "2026-12-14T17:03:03+08:00",
+      "selected": true
+    },
+    "10.1021/acsphotonics.6c01893": {
+      "doi": "10.1021/acsphotonics.6c01893",
+      "titleNormalized": "nanosecondpulsedstokesgenerationviacoherentphononenhancedfourwavemixingindiamond",
+      "titleFingerprint": "nanosecondpulsedstokesgenerationviacoherentphononenhancedfourwavemixingindiamond|acsphotonics|mi",
+      "journal": "ACS Photonics",
+      "firstAuthorLastName": "mi",
+      "pubStatus": "ASAP 上线",
+      "statusRank": 2,
+      "archiveDate": "2026-12-14",
+      "firstSeenAt": "2026-12-14T17:03:03+08:00",
+      "selected": true
+    },
+    "10.1103/jppj-kdth": {
+      "doi": "10.1103/jppj-kdth",
+      "titleNormalized": "broadbandphotoluminescencerevealingpolaronicexcitationsinmathrmcrcl3implementationofhuangrhystheory",
+      "titleFingerprint": "broadbandphotoluminescencerevealingpolaronicexcitationsinmathrmcrcl3implementationofhuangrhystheory|physicalreviewb|das",
+      "journal": "Physical Review B",
+      "firstAuthorLastName": "das",
+      "pubStatus": "在线发表",
+      "statusRank": 3,
+      "archiveDate": "2026-12-14",
+      "firstSeenAt": "2026-12-14T17:03:03+08:00",
+      "selected": true
+    },
+    "10.1103/7fht-8g24": {
+      "doi": "10.1103/7fht-8g24",
+      "titleNormalized": "nonlinearopticalabsorptionswitchinginbismuthnanostructurescontrolledbycrystallinityroleoftopologicaledgestates",
+      "titleFingerprint": "nonlinearopticalabsorptionswitchinginbismuthnanostructurescontrolledbycrystallinityroleoftopologicaledgestates|physicalreviewb|li",
+      "journal": "Physical Review B",
+      "firstAuthorLastName": "li",
+      "pubStatus": "在线发表",
+      "statusRank": 3,
+      "archiveDate": "2026-12-14",
+      "firstSeenAt": "2026-12-14T17:03:03+08:00",
+      "selected": true
+    },
+    "10.1002/adfm.80064": {
+      "doi": "10.1002/adfm.80064",
+      "titleNormalized": "ultrathinsulfonatedcofgrapheneheterointerfacesdirectconfinedzn002depositionforultrastabledendritefreezincmetalanodes",
+      "titleFingerprint": "ultrathinsulfonatedcofgrapheneheterointerfacesdirectconfinedzn002depositionforultrastabledendritefreezincmetalanodes|advancedfunctionalmaterials|yu",
+      "journal": "Advanced Functional Materials",
+      "firstAuthorLastName": "yu",
+      "pubStatus": "Early View",
+      "statusRank": 2,
+      "archiveDate": "",
+      "firstSeenAt": "2026-12-14T17:03:03+08:00",
+      "selected": false
     }
   },
   "byFingerprint": {
@@ -458,6 +518,11 @@
     "excitonplasmoncouplinginbnqdsagnphybridsforefficientphotoelectrochemicalwatersplittingandphotodetectorresponse|appliedphysicsletters|待补充": "10.1063/5.0332607",
     "gateadjustablemote2bi2te3heterojunctionphotodetectors|appliedphysicsletters|待补充": "10.1063/5.0355706",
     "laserinducedmicrobubblemediatedselfdiffractionfromopticallytrappedmos2particles|appliedphysicsletters|待补充": "10.1063/5.0354732",
-    "atwostagegrapheneoxidecompositemembranesystemforrecyclinglithiumfromspentlithiumironphosphate|advancedfunctionalmaterials|wang": "10.1002/adfm.79729"
+    "atwostagegrapheneoxidecompositemembranesystemforrecyclinglithiumfromspentlithiumironphosphate|advancedfunctionalmaterials|wang": "10.1002/adfm.79729",
+    "latticedynamicsofmathrmptbmathrmi2polymorphs|physicalreviewb|schiemenz": "10.1103/bngv-cnx5",
+    "nanosecondpulsedstokesgenerationviacoherentphononenhancedfourwavemixingindiamond|acsphotonics|mi": "10.1021/acsphotonics.6c01893",
+    "broadbandphotoluminescencerevealingpolaronicexcitationsinmathrmcrcl3implementationofhuangrhystheory|physicalreviewb|das": "10.1103/jppj-kdth",
+    "nonlinearopticalabsorptionswitchinginbismuthnanostructurescontrolledbycrystallinityroleoftopologicaledgestates|physicalreviewb|li": "10.1103/7fht-8g24",
+    "ultrathinsulfonatedcofgrapheneheterointerfacesdirectconfinedzn002depositionforultrastabledendritefreezincmetalanodes|advancedfunctionalmaterials|yu": "10.1002/adfm.80064"
   }
 }
