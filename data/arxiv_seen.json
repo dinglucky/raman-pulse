@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T16:50:12+08:00",
+  "updatedAt": "2026-12-14T18:44:55+08:00",
   "byArxivId": {
     "2612.08789": {
       "arxivId": "2612.08789",
@@ -131,6 +131,19 @@
       "archiveDate": "2026-12-12",
       "firstSeenAt": "2026-12-12T16:50:12+08:00",
       "selected": true
+    },
+    "2612.18262": {
+      "arxivId": "2612.18262",
+      "doi": "arXiv:2612.18262",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "controllednucleationandgrowthofburiedferroelectricdomainsusingsiliconcompatibletechnology",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "",
+      "firstSeenAt": "2026-12-14T18:44:55+08:00",
+      "selected": false
     }
   }
 }

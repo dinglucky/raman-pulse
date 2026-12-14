@@ -1,7 +1,15 @@
 {
-  "latestDate": "2026-12-12",
-  "updatedAt": "2026-12-12T16:50:12+08:00",
+  "latestDate": "2026-12-14",
+  "updatedAt": "2026-12-14T18:44:55+08:00",
   "dates": [
+    {
+      "date": "2026-12-14",
+      "file": "data/arxiv_archive/2026-12-14.json",
+      "fetchedCount": 172,
+      "selectedCount": 0,
+      "ramanCoreCount": 0,
+      "hotTopics": []
+    },
     {
       "date": "2026-12-12",
       "file": "data/arxiv_archive/2026-12-12.json",
