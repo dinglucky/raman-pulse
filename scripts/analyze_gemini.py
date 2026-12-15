@@ -589,6 +589,99 @@ def generate_daily_brief_markdown(archive_data: dict[str, Any]) -> str:
 # ==========================================
 # Gemini API Calls (Stage 1 Flash + Stage 2 Pro)
 # ==========================================
+FLASH_SCREEN_BATCH_SIZE = 40
+GEMINI_MIN_CALL_INTERVAL_SECONDS = 4.5
+GEMINI_429_MAX_RETRIES = 3
+GEMINI_429_RETRY_WAIT_SECONDS = 35
+
+_GEMINI_RATE_LOCK = threading.Lock()
+_LAST_GEMINI_CALL_TS: float = 0.0
+
+_LOCAL_PREFILTER_RE = re.compile(
+    r"(?:"
+    r"\bquantum\b"
+    r"|\b(?:meta)?materials?\b"
+    r"|crystal\w*"
+    r"|lattice\w*"
+    r"|phonon\w*"
+    r"|\braman\b"
+    r"|superconduct\w*"
+    r"|\b(?:ferro|antiferro|alter|para|dia|heli|micro|nano)?magnet\w*"
+    r"|\b(?:spin|spins|spintronic\w*|spinor\w*)\b"
+    r"|\btopolog\w*"
+    r"|\b(?:anti)?ferroelectric\w*|\bmultiferroic\w*|\bpiezoelectric\w*|\bparaelectric\w*"
+    r"|\bmoir[eé]\b"
+    r"|\bmonolayers?\b|\b(?:homo|hetero)?bilayers?\b|\btrilayers?\b|\bmultilayers?\b|\bfew[- ]layers?\b"
+    r"|\bvan\s+der\s+waals\b|\bvdw\b"
+    r"|graphene\w*"
+    r"|\btmdcs?\b|\btmds?\b|\b(?:di)?chalcogenide\w*"
+    r"|semiconduct\w*|\bsemimetal\w*|\b(?:inter)?metallic\b|\binsulator\w*"
+    r"|\b(?:bi)?exciton\w*|\btrions?\b|\bpolariton\w*|\bplasmon\w*|\bpolaron\w*|\bmagnon\w*|\bskyrmion\w*|\bmerons?\b"
+    r"|\b(?:charge|spin)[- ]density[- ]waves?\b|\bcdw\b|\bsdw\b"
+    r"|\bstm\b|\bsts\b|\bscanning\s+tunnel+ing\b"
+    r"|\barpes\b|\bphotoemission\b"
+    r"|\bsers\b|\bters\b|\bspectroscop\w*|\bphotoluminescen\w*|\bbrillouin\b|\bwavenumbers?\b|\banti[- ]stokes\b"
+    r"|\bsecond[- ]harmonic\b|\bshg\b|\banharmonic\w*|\bvibrational\b|\bdavydov\b"
+    r"|\bheterostructur\w*|\bheterojunction\w*|\bsuperlattice\w*|\bthin[- ]films?\b|\bepitax\w*"
+    r"|\bnanotub\w*|\bnanowir\w*|\bnanoribbon\w*|\bnanosheet\w*|\bnanoflak\w*|\bnanocrystal\w*"
+    r"|\b2d\b|\btwo[- ]dimensional\b|\binterlayer\b|\btwist[- ]angle\b"
+    r"|\bmxenes?\b|\bphosphorene\b|\bboron\s+nitride\b|\bh-?bn\b"
+    r"|\bdirac\b|\bweyl\b|\bmajorana\b|\bberry\b|\bchern\b|\bkondo\b|\bhubbard\b|\bmott\b|\bkitaev\b|\bkagome\b"
+    r"|\bjosephson\b|\bcooper\s+pairs?\b|\bpseudogap\b|\bqubit\w*|\bvalleytronic\w*"
+    r"|\bband\s*gaps?\b|\bband\s+structur\w*|\belectronic\s+structur\w*"
+    r"|\bfermi\b|\blandau\b|\bhall\b|\bzeeman\b|\brashba\b|\bshubnikov\b"
+    r"|\btight[- ]binding\b|\bwannier\b|\bfirst[- ]principles\b|\bab\s+initio\b|\bdft\b|\bdfpt\b"
+    r"|\bperovskit\w*|\bcuprat\w*|\bnickelat\w*|\bdielectric\w*"
+    r"|\btellurid\w*|\bselenid\w*|\bsulfid\w*|\barsenid\w*|\bphosphid\w*|\bantimonid\w*|\bpnictid\w*|\bborid\w*"
+    r"|\bterahertz\b|\bthz\b|\bmetasurfac\w*|\bphotonic\w*|\boptoelectronic\w*|\bmicrocavit\w*|\bwaveguid\w*"
+    r"|\b(?:MoS2|WS2|MoSe2|WSe2|MoTe2|WTe2|NbSe2|TaS2|TaSe2|Bi2Se3|Bi2Te3|CrI3|CrSBr|Fe3GeTe2|SrTiO3|BaTiO3|BiFeO3|CsV3Sb5|KV3Sb5|RbV3Sb5|La3Ni2O7|UTe2)\b"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def _passes_local_physics_prefilter(candidate: dict[str, Any]) -> bool:
+    """Permissive zero-API local pre-filter on title + abstract for CMP/materials/spectroscopy."""
+    journal_low = str(candidate.get("journal") or "").strip().lower()
+    if "raman" in journal_low:
+        return True
+    title_text = strip_html(str(candidate.get("title") or ""))
+    abstract_text = strip_html(str(candidate.get("abstract") or ""))
+    combined = f"{title_text} {abstract_text}".strip()
+    if not combined:
+        return True
+    return bool(_LOCAL_PREFILTER_RE.search(combined))
+
+
+def _pace_gemini_call(min_interval: float = GEMINI_MIN_CALL_INTERVAL_SECONDS) -> None:
+    """Enforce global minimum interval between Gemini API calls (<= ~13 RPM, strictly under 15 RPM)."""
+    global _LAST_GEMINI_CALL_TS
+    with _GEMINI_RATE_LOCK:
+        now = time.monotonic()
+        if _LAST_GEMINI_CALL_TS > 0.0:
+            elapsed = now - _LAST_GEMINI_CALL_TS
+            if elapsed < min_interval:
+                time.sleep(min_interval - elapsed)
+                now = time.monotonic()
+        _LAST_GEMINI_CALL_TS = now
+
+
+def _is_rate_limit_429(exc: BaseException) -> bool:
+    """Detect HTTP 429 / RESOURCE_EXHAUSTED rate-limit or quota-throttling responses."""
+    code = getattr(exc, "code", None)
+    status = str(getattr(exc, "status", "") or "").lower()
+    msg_low = str(exc).lower()
+    return (
+        code == 429
+        or "resource_exhausted" in status
+        or "429" in msg_low
+        or "resource_exhausted" in msg_low
+        or "too many requests" in msg_low
+        or "rate limit" in msg_low
+        or "quota" in msg_low
+    )
+
+
 def _create_genai_client(timeout: int = GEMINI_TIMEOUT_SECONDS) -> Any:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -625,7 +718,7 @@ def _invoke_with_hard_timeout(fn: Any, timeout_sec: int) -> Any:
 
 
 def _classify_gemini_fatal_error(exc: BaseException, is_final_attempt: bool) -> GeminiFatalError | None:
-    """Return GeminiFatalError if the exception indicates invalid API key, auth failure, or exhausted quota."""
+    """Return GeminiFatalError if the exception indicates invalid API key, auth failure, or exhausted 429 retries."""
     if isinstance(exc, GeminiFatalError):
         return exc
 
@@ -650,26 +743,12 @@ def _classify_gemini_fatal_error(exc: BaseException, is_final_attempt: bool) -> 
     if code == 404 and ("models/" in msg_low or "not_found" in msg_low or "not found" in msg_low):
         return GeminiFatalError(f"Gemini 模型名称无效或不可用 (HTTP=404): {msg}")
 
-    # 2. Daily quota / billing hard exhaustion (never recoverable within same run)
-    hard_quota_markers = (
-        "exceeded your current quota",
-        "billing",
-        "perday",
-        "daily limit",
-        "quota exceeded for quota metric",
-    )
-    if any(m in msg_low for m in hard_quota_markers):
-        return GeminiFatalError(f"Gemini API 额度或计费已耗尽 (HTTP={code}): {msg}")
-
-    # 3. Rate limit / resource exhausted (429): allow the 1 retry, then treat as fatal quota exhaustion
-    is_rate_or_quota = (
-        code == 429
-        or "resource_exhausted" in msg_low
-        or "quota" in msg_low
-        or "too many requests" in msg_low
-    )
-    if is_rate_or_quota and is_final_attempt:
-        return GeminiFatalError(f"Gemini API 额度耗尽或重试后仍触发 429 限流: {msg}")
+    # 2. Rate limit / resource exhausted (429): DO NOT fail immediately on boilerplate "exceeded your current quota";
+    #    only trigger fatal quota protection after all 3 consecutive 35s retries are exhausted.
+    if _is_rate_limit_429(exc) and is_final_attempt:
+        return GeminiFatalError(
+            f"Gemini API 连续重试 {GEMINI_429_MAX_RETRIES} 次后仍触发 429/RESOURCE_EXHAUSTED，触发配额耗尽保护: {msg}"
+        )
 
     return None
 
@@ -686,13 +765,17 @@ def _call_structured_gemini(
     from google.genai import types
 
     effective_timeout = int(timeout) if timeout and timeout > 0 else GEMINI_TIMEOUT_SECONDS
-    total_attempts = 1 + max(0, int(max_retries))
+    max_general_retries = max(0, int(max_retries))
+    max_429_retries = max(0, int(GEMINI_429_MAX_RETRIES))
+    general_retries = 0
+    rate_limit_retries = 0
     http_opts = types.HttpOptions(
         timeout=effective_timeout * 1000,
         retry_options=types.HttpRetryOptions(attempts=1),
     )
 
-    for attempt in range(1, total_attempts + 1):
+    while True:
+        _pace_gemini_call()
         try:
             def _do_call() -> Any:
                 return client.models.generate_content(
@@ -715,23 +798,36 @@ def _call_structured_gemini(
                 raise ValueError("Empty response text from Gemini")
             return response_schema.model_validate_json(text)
         except Exception as exc:
-            is_final = attempt >= total_attempts
+            is_429 = _is_rate_limit_429(exc)
+            is_final = (rate_limit_retries >= max_429_retries) if is_429 else (general_retries >= max_general_retries)
+
             fatal_err = _classify_gemini_fatal_error(exc, is_final_attempt=is_final)
             if fatal_err is not None:
                 raise fatal_err from exc
 
-            if not is_final:
-                is_429 = getattr(exc, "code", None) == 429 or "429" in str(exc)
-                wait = 5 if is_429 else 3
+            if is_429:
+                rate_limit_retries += 1
+                wait = GEMINI_429_RETRY_WAIT_SECONDS
                 logger.warning(
-                    "Gemini (%s) 调用超时或异常 (第 %d/%d 次尝试，timeout=%ds): %s — %ds 后进行第 %d 次重试...",
+                    "Gemini (%s) 触发 429/RESOURCE_EXHAUSTED 限流 (第 %d/%d 次等待重试): %s — 自动等待 %ds 后重试...",
                     model_name,
-                    attempt,
-                    total_attempts,
+                    rate_limit_retries,
+                    max_429_retries,
+                    exc,
+                    wait,
+                )
+                time.sleep(wait)
+            elif not is_final:
+                general_retries += 1
+                wait = 3
+                logger.warning(
+                    "Gemini (%s) 调用超时或异常 (第 %d/%d 次重试，timeout=%ds): %s — %ds 后重试...",
+                    model_name,
+                    general_retries,
+                    max_general_retries,
                     effective_timeout,
                     exc,
                     wait,
-                    attempt,
                 )
                 time.sleep(wait)
             else:
@@ -742,22 +838,46 @@ def screen_candidates_with_flash(
     client: Any,
     candidates: list[dict[str, Any]],
     fast_model: str,
-    batch_size: int = 15,
+    batch_size: int = FLASH_SCREEN_BATCH_SIZE,
     kept_sink: list[dict[str, Any]] | None = None,
     rejected_sink: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Stage 1: Screen candidates with Gemini Flash. Returns (kept, rejected).
+    """Stage 1: Pre-filter locally with CMP/materials/spectroscopy keywords, then screen with Gemini Flash.
 
-    Any candidate whose screening times out or is omitted is logged with [WARNING] and excluded
+    Any candidate whose Flash screening times out or is omitted is logged with [WARNING] and excluded
     from BOTH kept and rejected so it is NEVER written to seen_papers.json / arxiv_seen.json.
-    If kept_sink / rejected_sink are provided, completed batches are incrementally recorded into
-    them so already-screened results are preserved even if a later batch hits GeminiFatalError.
+    If kept_sink / rejected_sink are provided, locally rejected papers and completed batches are
+    incrementally recorded into them so already-screened results are preserved even on GeminiFatalError.
     """
     kept: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
+    prefiltered_candidates: list[dict[str, Any]] = []
+    local_rejected_count = 0
 
-    for start in range(0, len(candidates), batch_size):
-        batch = candidates[start : start + batch_size]
+    for c in candidates:
+        if _passes_local_physics_prefilter(c):
+            prefiltered_candidates.append(c)
+        else:
+            local_rejected_count += 1
+            rejected.append(c)
+            if rejected_sink is not None:
+                rejected_sink.append(c)
+
+    if local_rejected_count > 0:
+        logger.info(
+            "阶段一前本地物理关键词预过滤：保留 %d 篇进入 Flash 初筛，提前剔除明显无关学科 %d 篇（零 API 消耗）",
+            len(prefiltered_candidates),
+            local_rejected_count,
+        )
+
+    if not prefiltered_candidates:
+        logger.info("本地预过滤后无需调用 Flash API：入选 0 篇，剔除非相关 %d 篇", len(rejected))
+        return kept, rejected
+
+    flash_timeout = max(int(GEMINI_TIMEOUT_SECONDS), 90)
+
+    for start in range(0, len(prefiltered_candidates), batch_size):
+        batch = prefiltered_candidates[start : start + batch_size]
         payload_items = []
         for idx, c in enumerate(batch):
             key = c.get("doi") or f"nodoi_{start + idx}"
@@ -774,7 +894,13 @@ def screen_candidates_with_flash(
             "请对以下候选论文进行凝聚态物理与拉曼光谱相关性初筛，严格按 JSON 返回每篇的判定：\n"
             + json.dumps(payload_items, ensure_ascii=False, indent=2)
         )
-        logger.info("阶段一 Flash 初筛 [%s]：处理 %d–%d / %d...", fast_model, start + 1, start + len(batch), len(candidates))
+        logger.info(
+            "阶段一 Flash 初筛 [%s]：处理 %d–%d / %d...",
+            fast_model,
+            start + 1,
+            start + len(batch),
+            len(prefiltered_candidates),
+        )
         try:
             res: ScreenBatchResponse = _call_structured_gemini(
                 client=client,
@@ -782,7 +908,7 @@ def screen_candidates_with_flash(
                 system_instruction=FLASH_SCREENING_PROMPT,
                 user_content=user_prompt,
                 response_schema=ScreenBatchResponse,
-                timeout=GEMINI_TIMEOUT_SECONDS,
+                timeout=flash_timeout,
                 max_retries=GEMINI_MAX_RETRIES,
             )
             decision_map = {normalize_doi(d.doi) or d.doi: d for d in res.decisions}
@@ -823,7 +949,12 @@ def screen_candidates_with_flash(
                     (c.get("title") or "")[:80],
                 )
 
-    logger.info("Flash 初筛完成：入选 %d 篇，剔除非相关 %d 篇", len(kept), len(rejected))
+    logger.info(
+        "Flash 初筛完成：入选 %d 篇，总剔除非相关 %d 篇（含本地预筛 %d 篇）",
+        len(kept),
+        len(rejected),
+        local_rejected_count,
+    )
     return kept, rejected
 
 
