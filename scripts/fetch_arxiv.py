@@ -85,7 +85,20 @@ ARXIV_RSS_URL = "https://rss.arxiv.org/rss/" + "+".join(ARXIV_COND_MAT_CATEGORIE
 ATOM_NS = "{http://www.w3.org/2005/Atom}"
 ARXIV_NS = "{http://arxiv.org/schemas/atom}"
 
-DEFAULT_ARXIV_LIMIT = 30
+def _resolve_default_arxiv_limit() -> int:
+    load_env()
+    raw = os.getenv("ARXIV_LIMIT", "").strip()
+    if raw:
+        try:
+            val = int(raw)
+            if val > 0:
+                return val
+        except ValueError:
+            pass
+    return 12
+
+
+DEFAULT_ARXIV_LIMIT = _resolve_default_arxiv_limit()
 
 # ==========================================
 # Gemini System Prompt for arXiv Channel (100% aligned with A/B categories & Raman 3-role redlines)

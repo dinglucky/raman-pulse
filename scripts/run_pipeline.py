@@ -3,8 +3,7 @@
 Pipeline stages:
   1. Peer-reviewed 20-journal pipeline (fetch_papers.py -> analyze_gemini.py -> data/archive/)
   2. Isolated arXiv cond-mat pipeline (fetch_arxiv.py -> data/arxiv_archive/)
-  3. Feishu Bitable cloud backup (journal main table + optional isolated arXiv table FEISHU_BITABLE_ARXIV_TABLE_ID)
-  4. Feishu interactive morning card push (journal core top section + arXiv >=8.5 bottom block)
+  3. Feishu interactive morning card push (journal core top section + arXiv >=8.5 bottom block)
 """
 
 from __future__ import annotations
@@ -35,14 +34,13 @@ from common import (  # noqa: E402
 from fetch_arxiv import DEFAULT_ARXIV_LIMIT, run_arxiv_pipeline  # noqa: E402
 from fetch_papers import fetch_and_deduplicate  # noqa: E402
 from push_feishu_card import push_feishu_card  # noqa: E402
-from sync_feishu_bitable import sync_arxiv_to_feishu_bitable, sync_to_feishu_bitable  # noqa: E402
 
 logger = setup_logging("ramanpulse.pipeline")
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="RamanPulse 全自动每日文献雷达总控入口（20 刊管线 + 独立 arXiv cond-mat 管线 -> 飞书多维表格 -> 飞书晨报）"
+        description="RamanPulse 全自动每日文献雷达总控入口（20 刊管线 + 独立 arXiv cond-mat 管线 -> 飞书晨报卡片 -> GitHub Pages）"
     )
     parser.add_argument("--days", type=int, default=3, help="多源抓取回溯天数（默认 3）")
     parser.add_argument("--limit", type=int, default=0, help="调试限制最大新增候选篇数（0 表示不限）")
@@ -57,12 +55,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--only-arxiv", action="store_true", help="仅运行独立 arXiv 预印本 (cond-mat) 管线")
     parser.add_argument("--skip-arxiv", action="store_true", help="跳过 arXiv 预印本管线（仅运行 20 刊管线）")
     parser.add_argument("--no-push", action="store_true", help="跳过飞书晨报卡片推送")
-    parser.add_argument("--no-bitable", action="store_true", help="跳过飞书多维表格同步")
     parser.add_argument("--no-rss", action="store_true", help="禁用官方 RSS 抓取")
     parser.add_argument("--no-openalex", action="store_true", help="禁用 OpenAlex 补全")
     parser.add_argument("--no-epmc", action="store_true", help="禁用 Europe PMC 补全")
     parser.add_argument("--skip-fetch", action="store_true", help="复用已有抓取缓存跳过网络抓取阶段")
-    parser.add_argument("--dry-run", action="store_true", help="试运行：飞书推送与多维表格仅打印摘要不实际写入")
+    parser.add_argument("--dry-run", action="store_true", help="试运行：飞书晨报卡片仅打印摘要不实际发送")
     return parser.parse_args(argv)
 
 
@@ -168,34 +165,7 @@ def main(argv: list[str] | None = None) -> int:
                     sys.exit(1)
 
         # ==========================================
-        # Stage 3: Feishu Bitable Cloud Backup (Strictly Isolated Tables)
-        # ==========================================
-        if args.no_bitable:
-            logger.info("已通过 --no-bitable 跳过飞书多维表格同步。")
-        else:
-            if run_journals and journal_archive is not None:
-                try:
-                    sync_to_feishu_bitable(
-                        archive_data=journal_archive,
-                        status_updates=journal_status_updates,
-                        dry_run=args.dry_run,
-                    )
-                except FeishuFatalError as exc:
-                    logger.error("[FATAL] 20 刊飞书多维表格同步失败：%s", exc)
-                    pipeline_fatal_errors.append(f"20刊多维表格: {exc}")
-            if run_arxiv and arxiv_archive is not None:
-                try:
-                    sync_arxiv_to_feishu_bitable(
-                        arxiv_archive_data=arxiv_archive,
-                        status_updates=arxiv_status_updates,
-                        dry_run=args.dry_run,
-                    )
-                except FeishuFatalError as exc:
-                    logger.error("[FATAL] arXiv 飞书多维表格同步失败：%s", exc)
-                    pipeline_fatal_errors.append(f"arXiv多维表格: {exc}")
-
-        # ==========================================
-        # Stage 4: Feishu Interactive Morning Card Push
+        # Stage 3: Feishu Interactive Morning Card Push
         # ==========================================
         if args.no_push:
             logger.info("已通过 --no-push 跳过飞书晨报卡片推送。")

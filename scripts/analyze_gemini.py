@@ -3,7 +3,7 @@
 Uses official `google-genai` SDK with Structured Outputs (Pydantic schema):
   - Stage 1 (GEMINI_FAST_MODEL, default gemini-2.5-flash): condensed matter & Raman relevance screening
   - Stage 2 (GEMINI_PRO_MODEL, default gemini-2.5-pro): full structured physics & Raman parsing using
-    the exact prompt specification from reference_ui.html
+    the exact prompt specification aligned with index.html
 
 Hard guardrails enforced in post-processing:
   - ramanRole == "mention" => ramanFeature = None, ramanCategories = [], ramanScore <= 5.0
@@ -90,7 +90,7 @@ logger = setup_logging("ramanpulse.analyze")
 
 
 # ==========================================
-# Exact Prompt Specification (aligned with reference_ui.html)
+# Exact Prompt Specification (aligned with index.html)
 # ==========================================
 GEMINI_SYSTEM_PROMPT = """你是一位顶级的凝聚态物理与拉曼光谱（Raman Spectroscopy）科研文献分类与深度解析专家。
 你的任务是每天早上 07:00 读取自动化采集管线抓取的最新同行评审期刊论文元数据（标题、作者、出版状态、摘要/全文片段），完成精准分类、拉曼研究类型判定、深度物理剖析与打分，并输出严格的 JSON 结构化数据供前端雷达面板（RamanPulse）展示。
@@ -925,6 +925,11 @@ def analyze_papers_with_pro(
         )
         batch_cleaned: list[dict[str, Any]] = []
         matched_ids: set[int] = set()
+        raw_by_title = {
+            normalize_title(cand.get("title", "")): cand
+            for _, cand in ordered_keys
+            if normalize_title(cand.get("title", ""))
+        }
         for item in res.papers:
             item_dict = item.model_dump()
             norm_d = normalize_doi(item_dict.get("doi"))
@@ -933,10 +938,15 @@ def analyze_papers_with_pro(
                 arxiv_key = normalize_arxiv_id(norm_d)
                 if arxiv_key:
                     raw_match = raw_by_doi.get(f"arxiv:{arxiv_key}")
+            if raw_match is None:
+                norm_item_title = normalize_title(item_dict.get("title_en", ""))
+                if norm_item_title:
+                    raw_match = raw_by_title.get(norm_item_title)
             if raw_match is None and len(sub_batch) == 1 and len(res.papers) == 1:
                 raw_match = sub_batch[0]
-            if raw_match is not None:
-                matched_ids.add(id(raw_match))
+            if raw_match is None:
+                continue
+            matched_ids.add(id(raw_match))
             cleaned = enforce_postprocessing(item_dict, raw_match, journal_by_name, fallback_date=run_date)
             batch_cleaned.append(cleaned)
 
@@ -1183,12 +1193,15 @@ def update_seen_ledger(
     archive_date: str,
     seen_path: Path = SEEN_PAPERS_PATH,
     failed_dois: set[str] | None = None,
+    failed_fingerprints: set[str] | None = None,
 ) -> None:
     """Record ONLY successfully parsed or explicitly rejected papers in data/seen_papers.json.
 
-    Papers in failed_dois (timed out or failed parsing) are strictly forbidden from entering seen_papers.json.
+    Papers in failed_dois / failed_fingerprints (timed out, 429-interrupted, or truncated)
+    are strictly forbidden from entering seen_papers.json.
     """
     blocked_dois = {normalize_doi(d) for d in (failed_dois or set()) if normalize_doi(d)}
+    blocked_fps = {str(fp).strip() for fp in (failed_fingerprints or set()) if str(fp).strip()}
     seen = load_seen_papers(seen_path)
     by_doi = seen["byDoi"]
     by_fp = seen["byFingerprint"]
@@ -1203,6 +1216,8 @@ def update_seen_ledger(
         norm_title = normalize_title(title)
         first_last = extract_first_author_lastname(p.get("firstAuthors"))
         fp = make_title_fingerprint(title, journal, first_last)
+        if fp and fp in blocked_fps:
+            continue
         key = doi or f"fp:{fp}"
         pub_status = normalize_pub_status(p.get("pubStatus"))
 
@@ -1230,6 +1245,8 @@ def update_seen_ledger(
         norm_title = normalize_title(title)
         first_last = extract_first_author_lastname(c.get("authors"))
         fp = make_title_fingerprint(title, journal, first_last)
+        if fp and fp in blocked_fps:
+            continue
         key = doi or f"fp:{fp}"
         if key in by_doi and by_doi[key].get("selected"):
             continue
@@ -1346,10 +1363,27 @@ def run_analysis_and_archive(
     run_date = fetched_payload.get("date") or today_cn_str()
     fetched_total = int(fetched_payload.get("fetchedTotal") or 0)
     status_updates = fetched_payload.get("statusUpdates") or []
-    new_candidates = list(fetched_payload.get("newCandidates") or [])
+    raw_candidates_in = list(fetched_payload.get("newCandidates") or [])
+    truncated_dois: set[str] = {
+        normalize_doi(d) for d in (fetched_payload.get("truncatedDeferredDois") or []) if normalize_doi(d)
+    }
+    truncated_fps: set[str] = set()
 
-    if limit and limit > 0 and len(new_candidates) > limit:
-        new_candidates = new_candidates[:limit]
+    if limit and limit > 0 and len(raw_candidates_in) > limit:
+        new_candidates = raw_candidates_in[:limit]
+        for dropped in raw_candidates_in[limit:]:
+            d_drop = normalize_doi(dropped.get("doi"))
+            if d_drop:
+                truncated_dois.add(d_drop)
+            fp_drop = dropped.get("titleFingerprint") or make_title_fingerprint(
+                dropped.get("title", ""),
+                dropped.get("journal", ""),
+                extract_first_author_lastname(dropped.get("authors")),
+            )
+            if fp_drop:
+                truncated_fps.add(fp_drop)
+    else:
+        new_candidates = raw_candidates_in
 
     # Step 1: Silently apply status upgrades (NO Gemini call, NO duplicate push)
     if status_updates:
@@ -1402,11 +1436,28 @@ def run_analysis_and_archive(
 
         succeeded_dois = {normalize_doi(p.get("doi")) for p in analyzed_papers if normalize_doi(p.get("doi"))}
         rejected_dois = {normalize_doi(c.get("doi")) for c in rejected_candidates if normalize_doi(c.get("doi"))}
-        failed_dois = {
-            normalize_doi(c.get("doi"))
-            for c in new_candidates
-            if normalize_doi(c.get("doi")) and normalize_doi(c.get("doi")) not in (succeeded_dois | rejected_dois)
-        }
+        succeeded_titles = {normalize_title(p.get("titleEn", "")) for p in analyzed_papers if normalize_title(p.get("titleEn", ""))}
+        rejected_titles = {normalize_title(c.get("title", "")) for c in rejected_candidates if normalize_title(c.get("title", ""))}
+
+        failed_dois = set(truncated_dois)
+        failed_fps = set(truncated_fps)
+        for c in new_candidates:
+            c_doi = normalize_doi(c.get("doi"))
+            c_nt = normalize_title(c.get("title", ""))
+            is_done = (c_doi and c_doi in (succeeded_dois | rejected_dois)) or (
+                not c_doi and c_nt and c_nt in (succeeded_titles | rejected_titles)
+            )
+            if not is_done:
+                if c_doi:
+                    failed_dois.add(c_doi)
+                c_fp = c.get("titleFingerprint") or make_title_fingerprint(
+                    c.get("title", ""),
+                    c.get("journal", ""),
+                    extract_first_author_lastname(c.get("authors")),
+                )
+                if c_fp:
+                    failed_fps.add(c_fp)
+
         skipped_count = len(new_candidates) - len(analyzed_papers) - len(rejected_candidates)
         if skipped_count > 0:
             logger.warning(
@@ -1414,16 +1465,18 @@ def run_analysis_and_archive(
                 skipped_count,
             )
     else:
-        failed_dois = set()
+        failed_dois = set(truncated_dois)
+        failed_fps = set(truncated_fps)
         logger.info("当日无新增候选论文，跳过 Gemini 解析")
 
-    # Update seen_papers.json ledger (strictly excluding failed_dois)
+    # Update seen_papers.json ledger (strictly excluding failed_dois & failed_fps)
     if analyzed_papers or rejected_candidates:
         update_seen_ledger(
             selected_papers=analyzed_papers,
             rejected_candidates=rejected_candidates,
             archive_date=run_date,
             failed_dois=failed_dois,
+            failed_fingerprints=failed_fps,
         )
 
     # Write immutable archive & derived files (on fatal error, only write if at least 1 paper was rescued

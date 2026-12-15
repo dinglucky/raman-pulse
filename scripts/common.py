@@ -64,7 +64,7 @@ def now_cn_iso() -> str:
 
 
 # ==========================================
-# Domain Constants (aligned with reference_ui.html)
+# Domain Constants (aligned with index.html)
 # ==========================================
 JOURNAL_GROUPS: list[str] = [
     "Nature / npj 系列",
@@ -200,7 +200,7 @@ class GeminiFatalError(FatalPipelineError):
 
 
 class FeishuFatalError(FatalPipelineError):
-    """Raised when Feishu authentication or overall card/Bitable write fails."""
+    """Raised when Feishu webhook authentication/signature or card push fails."""
 
 
 # ==========================================

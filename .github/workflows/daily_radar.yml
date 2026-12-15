@@ -17,7 +17,7 @@ on:
       arxiv_limit:
         description: "arXiv 每日进入 Gemini 解析的精选上限"
         required: false
-        default: "30"
+        default: "12"
       skip_arxiv:
         description: "跳过 arXiv 预印本频道"
         required: false
@@ -25,11 +25,6 @@ on:
         default: false
       no_push:
         description: "跳过飞书晨报卡片推送"
-        required: false
-        type: boolean
-        default: false
-      no_bitable:
-        description: "跳过飞书多维表格同步"
         required: false
         type: boolean
         default: false
@@ -79,27 +74,19 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_FAST_MODEL: ${{ vars.GEMINI_FAST_MODEL || 'gemini-3.5-flash-lite' }}
           GEMINI_PRO_MODEL: ${{ vars.GEMINI_PRO_MODEL || 'gemini-3.5-flash' }}
+          ARXIV_LIMIT: ${{ vars.ARXIV_LIMIT || '12' }}
           CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO || vars.CROSSREF_MAILTO || 'ramanpulse@users.noreply.github.com' }}
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
           FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
           FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
           FEISHU_PUSH_ON_EMPTY: ${{ vars.FEISHU_PUSH_ON_EMPTY || 'true' }}
-          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
-          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
-          FEISHU_BITABLE_APP_TOKEN: ${{ secrets.FEISHU_BITABLE_APP_TOKEN }}
-          FEISHU_BITABLE_TABLE_ID: ${{ secrets.FEISHU_BITABLE_TABLE_ID }}
-          FEISHU_BITABLE_ARXIV_TABLE_ID: ${{ secrets.FEISHU_BITABLE_ARXIV_TABLE_ID }}
-          FEISHU_BITABLE_MIN_SCORE: ${{ vars.FEISHU_BITABLE_MIN_SCORE || '0' }}
         run: |
-          ARGS="--days ${{ inputs.days || '3' }} --limit ${{ inputs.limit || '0' }} --arxiv-limit ${{ inputs.arxiv_limit || vars.ARXIV_LIMIT || '30' }}"
+          ARGS="--days ${{ inputs.days || '3' }} --limit ${{ inputs.limit || '0' }} --arxiv-limit ${{ inputs.arxiv_limit || vars.ARXIV_LIMIT || '12' }}"
           if [ "${{ inputs.skip_arxiv }}" = "true" ]; then
             ARGS="$ARGS --skip-arxiv"
           fi
           if [ "${{ inputs.no_push }}" = "true" ]; then
             ARGS="$ARGS --no-push"
-          fi
-          if [ "${{ inputs.no_bitable }}" = "true" ]; then
-            ARGS="$ARGS --no-bitable"
           fi
           python scripts/run_pipeline.py $ARGS
 

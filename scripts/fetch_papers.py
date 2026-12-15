@@ -990,7 +990,9 @@ def fetch_and_deduplicate(
         len(new_candidates),
     )
 
-    # Apply debug limit before enrichment (prioritize Raman/condensed-matter hits across journals)
+    # Apply debug limit before enrichment (prioritize Raman/condensed-matter hits across journals;
+    # truncated candidates are NEVER written to seen_papers.json so the 3-day window catches them next run)
+    truncated_dois: list[str] = []
     if limit and limit > 0 and len(new_candidates) > limit:
         _debug_priority_re = re.compile(
             r"\b(raman|phonon|moir[eé]|2d\s+material|van\s+der\s+waals|superconduct|ferroelectr|"
@@ -1006,7 +1008,17 @@ def fetch_and_deduplicate(
             return (is_jrs, kw_hits, rec.get("date") or "")
 
         new_candidates.sort(key=_debug_rank, reverse=True)
-        logger.info("调试参数 --limit=%d 生效，按拉曼/凝聚态相关性优先截断新增候选（%d → %d）", limit, len(new_candidates), limit)
+        for dropped in new_candidates[limit:]:
+            d_norm = normalize_doi(dropped.get("doi"))
+            if d_norm:
+                truncated_dois.append(d_norm)
+        logger.info(
+            "调试参数 --limit=%d 生效，按拉曼/凝聚态相关性优先截取新增候选（%d → %d；其余 %d 篇未入围不写 seen_papers.json）",
+            limit,
+            len(new_candidates),
+            limit,
+            len(new_candidates) - limit,
+        )
         new_candidates = new_candidates[:limit]
 
     # Enrich remaining new candidates via OpenAlex & Europe PMC
@@ -1025,6 +1037,7 @@ def fetch_and_deduplicate(
         "days": days,
         "fetchedTotal": len(fused),
         "interceptedCount": intercepted,
+        "truncatedDeferredDois": truncated_dois,
         "sourceStats": source_stats,
         "statusUpdates": status_updates,
         "newCandidates": new_candidates,

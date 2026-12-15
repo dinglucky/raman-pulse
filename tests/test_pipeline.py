@@ -89,16 +89,6 @@ from push_feishu_card import (  # noqa: E402
     generate_feishu_sign,
     push_feishu_card,
 )
-from sync_feishu_bitable import (  # noqa: E402
-    PROTECTED_USER_FIELDS,
-    FeishuBitableClient,
-    build_arxiv_required_field_specs,
-    build_required_field_specs,
-    build_status_update_payload,
-    paper_to_bitable_fields,
-    sync_arxiv_to_feishu_bitable,
-    sync_to_feishu_bitable,
-)
 
 
 EXPECTED_20_JOURNALS = {
@@ -434,90 +424,10 @@ class TestFeishuIntegrations(unittest.TestCase):
         self.assertIn("受卡片长度限制", small_text)
 
     def test_feishu_card_graceful_skip_without_webhook(self) -> None:
+        self.assertEqual(html_to_unicode_plain("3R-MoS<sub>2</sub> (~23.5 cm<sup>-1</sup>)"), "3R-MoS₂ (~23.5 cm⁻¹)")
         arch = load_json(LATEST_PATH)
         with patch.dict(os.environ, {"FEISHU_WEBHOOK_URL": ""}, clear=False):
             self.assertFalse(push_feishu_card(arch))
-
-    def test_feishu_bitable_20_columns_idempotent_and_user_notes_protected(self) -> None:
-        specs = build_required_field_specs()
-        self.assertEqual(len(specs), 20)
-        expected_cols = {
-            "DOI", "抓取日期", "期刊", "见刊状态", "拉曼相关度", "拉曼研究类型",
-            "英文标题", "中文标题", "材料体系", "A. 凝聚态分类", "B. 拉曼重点分类",
-            "拉曼英文关键词", "一作及机构", "通讯作者及机构", "核心机制与创新",
-            "拉曼关键特征", "推荐理由", "原文链接", "阅读状态", "个人精读笔记",
-        }
-        self.assertEqual({s["field_name"] for s in specs}, expected_cols)
-
-        # HTML subscript cleaning check
-        self.assertEqual(html_to_unicode_plain("3R-MoS<sub>2</sub> (~23.5 cm<sup>-1</sup>)"), "3R-MoS₂ (~23.5 cm⁻¹)")
-
-        arch = load_json(LATEST_PATH)
-        first_doi = normalize_doi(arch["papers"][0]["doi"])
-
-        # Mock client to verify schema creation, idempotent DOI dedup, and STRICT note protection
-        class FakeBitableClient(FeishuBitableClient):
-            def __init__(self) -> None:
-                self.created_fields: list[str] = []
-                self.created_records: list[dict[str, Any]] = []
-                self.updated_records: list[tuple[str, dict[str, Any]]] = []
-
-            def ensure_schema(self) -> list[str]:
-                self.created_fields = ["拉曼英文关键词", "个人精读笔记"]
-                return self.created_fields
-
-            def list_existing_dois(self) -> dict[str, dict[str, str]]:
-                return {
-                    first_doi: {
-                        "record_id": "rec_existing_1",
-                        "pub_status": "新接收",
-                    }
-                }
-
-            def batch_create_records(self, records_fields: list[dict[str, Any]], chunk_size: int = 100) -> int:
-                self.created_records.extend(records_fields)
-                return len(records_fields)
-
-            def update_record_status_only(self, record_id: str, new_status: str) -> None:
-                payload = build_status_update_payload(new_status)
-                self.updated_records.append((record_id, payload))
-
-        fake = FakeBitableClient()
-        res = sync_to_feishu_bitable(
-            archive_data=arch,
-            status_updates=[
-                {"doi": first_doi, "newStatus": "正式刊出"},
-            ],
-            client=fake,
-        )
-        # 1 existing DOI skipped, remaining papers created
-        self.assertEqual(res["created"], len(arch["papers"]) - 1)
-        self.assertEqual(res["updated"], 1)
-        # Newly inserted records have 阅读状态="未读" and cleaned Unicode subscripts
-        for rec in fake.created_records:
-            self.assertEqual(rec["阅读状态"], "未读")
-            self.assertNotIn("<sub>", rec["材料体系"])
-            self.assertNotIn("<sup>", rec["拉曼关键特征"])
-        # Updated record MUST ONLY contain 见刊状态 and NEVER touch 阅读状态 or 个人精读笔记
-        rec_id, upd_payload = fake.updated_records[0]
-        self.assertEqual(rec_id, "rec_existing_1")
-        self.assertEqual(upd_payload, {"见刊状态": "正式刊出"})
-        self.assertTrue(PROTECTED_USER_FIELDS.isdisjoint(upd_payload.keys()))
-
-    def test_feishu_bitable_graceful_skip_without_creds(self) -> None:
-        arch = load_json(LATEST_PATH)
-        with patch.dict(
-            os.environ,
-            {
-                "FEISHU_APP_ID": "",
-                "FEISHU_APP_SECRET": "",
-                "FEISHU_BITABLE_APP_TOKEN": "",
-                "FEISHU_BITABLE_TABLE_ID": "",
-            },
-            clear=False,
-        ):
-            res = sync_to_feishu_bitable(arch)
-            self.assertEqual(res["skipped"], 1)
 
 
 class TestDataFilesIntegrity(unittest.TestCase):
@@ -619,7 +529,7 @@ class TestArxivIsolatedChannel(unittest.TestCase):
         self.assertEqual(len(top1), 1)
         self.assertEqual(top1[0]["arxivId"], "2612.11111")
 
-    def test_arxiv_postprocessing_bibtex_feishu_card_and_isolated_bitable(self) -> None:
+    def test_arxiv_postprocessing_bibtex_feishu_card_and_isolated_archive(self) -> None:
         raw_arxiv = {
             "isArxiv": True,
             "arxivId": "2612.33333",
@@ -677,16 +587,6 @@ class TestArxivIsolatedChannel(unittest.TestCase):
         self.assertIn("arXiv 拉曼预印本速递", card_str)
         self.assertIn("?channel=arxiv", card_str)
         self.assertIn("https://arxiv.org/abs/2612.33333", card_str)
-
-        # Isolated arXiv Bitable skips cleanly when FEISHU_BITABLE_ARXIV_TABLE_ID is blank
-        with patch.dict(os.environ, {"FEISHU_BITABLE_ARXIV_TABLE_ID": ""}, clear=False):
-            skip_res = sync_arxiv_to_feishu_bitable(arxiv_arch)
-            self.assertEqual(skip_res["skipped"], 1)
-
-        # Isolated arXiv Bitable schema & idempotent sync check
-        arxiv_specs = build_arxiv_required_field_specs()
-        self.assertEqual(len(arxiv_specs), 20)
-        self.assertEqual(arxiv_specs[0]["field_name"], "arXiv ID")
 
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
@@ -937,16 +837,6 @@ class TestTimeoutsAndTieredErrorHandling(unittest.TestCase):
                 with patch("push_feishu_card.time.sleep"):
                     with self.assertRaises(FeishuFatalError):
                         push_feishu_card(arch, dry_run=False)
-
-        class BrokenBitableClient(FeishuBitableClient):
-            def __init__(self) -> None:
-                pass
-
-            def ensure_schema(self, field_specs: Any = None) -> list[str]:
-                raise FeishuFatalError("Feishu API 鉴权失败")
-
-        with self.assertRaises(FeishuFatalError):
-            sync_to_feishu_bitable(arch, client=BrokenBitableClient())
 
     def test_partial_gemini_batches_rescued_and_archived_before_quota_exit(self) -> None:
         cand1 = {
