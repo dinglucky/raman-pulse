@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-14",
-  "updatedAt": "2026-12-14T17:16:38+08:00",
+  "latestDate": "2026-12-15",
+  "updatedAt": "2026-12-15T16:58:42+08:00",
   "dates": [
+    {
+      "date": "2026-12-15",
+      "file": "data/archive/2026-12-15.json",
+      "fetchedCount": 296,
+      "selectedCount": 9,
+      "ramanCoreCount": 0,
+      "hotTopics": [
+        "磁性与自旋电子学",
+        "二维材料与范德华异质结构",
+        "量子输运与STM"
+      ]
+    },
     {
       "date": "2026-12-14",
       "file": "data/archive/2026-12-14.json",

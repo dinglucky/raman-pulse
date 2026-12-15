@@ -1,5 +1,376 @@
 [
   {
+    "id": "p_0ce3416eaed5",
+    "doi": "10.1038/s41565-026-02338-3",
+    "url": "https://doi.org/10.1038/s41565-026-02338-3",
+    "archiveDate": "2026-12-15",
+    "date": "2026-12-14",
+    "pubStatus": "在线发表",
+    "journal": "Nature Nanotechnology",
+    "journalGroup": "Nature / npj 系列",
+    "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+    "ramanScore": 3.5,
+    "impactScore": 9.5,
+    "ramanRole": "mention",
+    "materialFormula": "hBN",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Phonon polaritons",
+      "Near-field imaging",
+      "Hexagonal boron nitride"
+    ],
+    "titleEn": "Near-field imaging of hyperbolic whispering-gallery modes in boron nitride nanocavities",
+    "titleZh": "氮化硼纳米腔中双曲回廊式声子极化激元的近场成像研究",
+    "authors": "Bogdan Borodin, et al., Petr Stepanov*",
+    "firstAuthors": [
+      {
+        "name": "Bogdan Borodin",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Petr Stepanov",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文聚焦于六方氮化硼中的双曲声子极化激元近场成像，主要研究中红外近场响应与极化激元模式局域性，不属于拉曼光谱核心课题，故认定为 mention。"
+  },
+  {
+    "id": "p_39cf19b47248",
+    "doi": "10.1103/9355-lx9k",
+    "url": "https://doi.org/10.1103/9355-lx9k",
+    "archiveDate": "2026-12-15",
+    "date": "2026-12-14",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.0,
+    "impactScore": 7.5,
+    "ramanRole": "mention",
+    "materialFormula": "CrPS<sub>4</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "magnon spin transport",
+      "van der Waals antiferromagnet",
+      "CrPS4",
+      "anisotropy",
+      "spin diffusion length"
+    ],
+    "titleEn": "Anisotropic magnon spin transport in CrPS4",
+    "titleZh": "CrPS4中各向异性的磁子自旋输运",
+    "authors": "Krishnaraajan Sundararajan*, et al.",
+    "firstAuthors": [
+      {
+        "name": "Krishnaraajan Sundararajan",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Krishnaraajan Sundararajan",
+        "affiliation": "需全文确认"
+      }
+    ],
+    "reason": "论文深入揭示了范德华反铁磁体中晶体各向异性对磁子自旋输运的强调制作用，提出了可靠提取磁子输运参数的物理边界，属于凝聚态磁学前沿，但未应用拉曼光谱。"
+  },
+  {
+    "id": "p_ff15be99ec61",
+    "doi": "10.1103/r38s-c7ff",
+    "url": "https://doi.org/10.1103/r38s-c7ff",
+    "archiveDate": "2026-12-15",
+    "date": "2026-12-14",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.5,
+    "impactScore": 7.4,
+    "ramanRole": "mention",
+    "materialFormula": "Janus Mn<sub>2</sub>BrI",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "fully compensated ferrimagnet",
+      "Janus monolayer",
+      "spontaneous spin splitting",
+      "valley polarization",
+      "piezomagnetism"
+    ],
+    "titleEn": "Spontaneous spin splitting and tunable valley polarization in a two-dimensional fully compensated ferrimagnet",
+    "titleZh": "二维完全补偿亚铁磁体中的自发自旋分裂与可调谷极化",
+    "authors": "Hongyan Lv*, et al.",
+    "firstAuthors": [
+      {
+        "name": "Hongyan Lv",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Hongyan Lv",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文理论预测了一类具有破缺PT对称性的完全补偿亚铁磁单层，为无净磁化强度下的谷电子学应用提供了新平台，但未计算或讨论拉曼光谱。"
+  },
+  {
+    "id": "p_3d00bc6cce1c",
+    "doi": "10.1103/x1m5-zysf",
+    "url": "https://doi.org/10.1103/x1m5-zysf",
+    "archiveDate": "2026-12-15",
+    "date": "2026-12-14",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.5,
+    "impactScore": 7.3,
+    "ramanRole": "mention",
+    "materialFormula": "CeVSb<sub>3</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "CeVSb3",
+      "heavy fermion",
+      "anisotropic magnetotransport",
+      "Kondo scattering",
+      "skew scattering"
+    ],
+    "titleEn": "Anisotropic magnetotransport and extrinsic anomalous Hall effect in the correlated ferromagnet CeVSb3",
+    "titleZh": "强关联铁磁体CeVSb3中的各向异性磁输运与外因反常霍尔效应",
+    "authors": "Jing Wang*, et al.",
+    "firstAuthors": [
+      {
+        "name": "Jing Wang",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Jing Wang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文系统揭示了CeVSb3中各向异性磁阻与外因反常霍尔效应的物理起源，深化了对稀土基强关联铁磁体系中f电子与巡游电子相互作用的理解，但不涉及拉曼光谱。"
+  },
+  {
+    "id": "p_70a106606ab9",
+    "doi": "10.1103/2tlc-bvw4",
+    "url": "https://doi.org/10.1103/2tlc-bvw4",
+    "archiveDate": "2026-12-15",
+    "date": "2026-12-10",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review X",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 2.0,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "Rydberg Atom Array / t-J Model",
+    "cmpCategories": [
+      "量子输运与STM",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Rydberg tweezer array",
+      "spectral function",
+      "magnetic polaron",
+      "t-J model"
+    ],
+    "titleEn": "Measuring Spectral Functions of Doped Magnets with Rydberg Tweezer Arrays",
+    "titleZh": "利用里德堡光镊阵列测量掺杂磁体中的单粒子谱函数",
+    "authors": "Romain Martin†, Mu Qiao†, et al., Antoine Browaeys*",
+    "firstAuthors": [
+      {
+        "name": "Romain Martin",
+        "affiliation": "Centre National de la Recherche Scientifique, Université Paris-Saclay",
+        "coFirst": true
+      },
+      {
+        "name": "Mu Qiao",
+        "affiliation": "Centre National de la Recherche Scientifique, Université Paris-Saclay",
+        "coFirst": true
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Antoine Browaeys",
+        "affiliation": "Centre National de la Recherche Scientifique, Université Paris-Saclay (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "论文发表于顶刊PRX，利用原子光镊技术在强关联量子模拟领域取得了重大突破，成功模拟了STM的谱函数测量与实空间成像，但未包含拉曼光谱相关内容。"
+  },
+  {
+    "id": "p_a11eb1d8bf38",
+    "doi": "10.1103/hz1m-d9pf",
+    "url": "https://doi.org/10.1103/hz1m-d9pf",
+    "archiveDate": "2026-12-15",
+    "date": "2026-12-14",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Fe(Se,Te)",
+    "cmpCategories": [
+      "超导",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Atomic-scale shot-noise spectroscopy of near-zero energy Yu-Shiba-Rusinov states",
+    "titleZh": "近零能Yu-Shiba-Rusinov态的原子尺度散粒噪声谱学研究",
+    "authors": "A. Maiti, et al., Freek Massee*",
+    "firstAuthors": [
+      {
+        "name": "A. Maiti",
+        "affiliation": "Laboratoire de physique des Solides",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Freek Massee",
+        "affiliation": "Laboratoire de physique des Solides (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "本文属于高水平超导与扫描探针显微技术（STM/散粒噪声）前沿研究，不涉及拉曼光谱学，故判定为mention。"
+  },
+  {
+    "id": "p_88bd304fe66b",
+    "doi": "10.1103/gz45-y91m",
+    "url": "https://doi.org/10.1103/gz45-y91m",
+    "archiveDate": "2026-12-15",
+    "date": "2026-12-14",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "Artificial Spin Ice",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Exotic thermal behavior in three-dimensional artificial spin ices based on the Platonic and Archimedean solids",
+    "titleZh": "基于柏拉图与阿基米德多面体的三维人工自旋冰的奇异热行为",
+    "authors": "Gavin M. Macauley, et al., Laura J. Heyderman*",
+    "firstAuthors": [
+      {
+        "name": "Gavin M. Macauley",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Laura J. Heyderman",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章研究几何阻尼自旋冰的磁性理论与数值模拟，属于凝聚态磁性领域，未涉及拉曼光谱表征或计算，故判定为mention。"
+  },
+  {
+    "id": "p_2714e0d49452",
+    "doi": "10.1103/rwmj-9v1p",
+    "url": "https://doi.org/10.1103/rwmj-9v1p",
+    "archiveDate": "2026-12-15",
+    "date": "2026-12-14",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.4,
+    "ramanRole": "mention",
+    "materialFormula": "FM/HM Multilayers",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Giant diffusion and ballistic thermal motion of racetrack skyrmions",
+    "titleZh": "赛道磁天体（Skyrmion）的巨扩散与弹道热运动",
+    "authors": "Fernando A. F. Santana, et al., Clécio C. de Souza Silva*",
+    "firstAuthors": [
+      {
+        "name": "Fernando A. F. Santana",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Clécio C. de Souza Silva",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章探讨磁天体在纳米赛道中的受限热扩散与相干动力学，属于磁性自旋电子学理论/模拟范畴，未涉及拉曼光谱，标记为mention。"
+  },
+  {
+    "id": "p_74266e4e61f6",
+    "doi": "10.1103/r1sc-cbbv",
+    "url": "https://doi.org/10.1103/r1sc-cbbv",
+    "archiveDate": "2026-12-15",
+    "date": "2026-12-14",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.3,
+    "ramanRole": "mention",
+    "materialFormula": "YIG",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Scattering-singularity transition mediated by synthetic bound states in the continuum",
+    "titleZh": "由人工连续体束缚态介导的散射奇异性转变",
+    "authors": "Youcai Han, et al., Zhenghua An*",
+    "firstAuthors": [
+      {
+        "name": "Youcai Han",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Zhenghua An",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "研究集中于微波频段的磁子-光子强耦合与非赫米特拓扑，未涉及拉曼散射与光声子过程，故判定为mention。"
+  },
+  {
     "id": "p_281b927a4b41",
     "doi": "10.1103/bngv-cnx5",
     "url": "https://doi.org/10.1103/bngv-cnx5",
