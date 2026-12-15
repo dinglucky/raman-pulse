@@ -14,6 +14,7 @@ import re
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -49,6 +50,7 @@ from common import (  # noqa: E402
     JOURNALS_CONFIG_PATH,
     LATEST_PATH,
     SEEN_PAPERS_PATH,
+    TZ_CN,
     UNCONFIRMED_CORRESPONDING_NOTE,
     DataSourceFatalError,
     FeishuFatalError,
@@ -716,6 +718,102 @@ class TestArxivIsolatedChannel(unittest.TestCase):
             self.assertEqual(patched, 1)
             self.assertEqual(load_json(a_latest)["papers"][0]["pubStatus"], "预印本 v2")
             self.assertEqual(load_json(a_index)["dates"][0]["file"], "data/arxiv_archive/2026-12-12.json")
+
+    def test_tuesday_peak_truncated_candidates_never_seen_and_caught_up_wednesday(self) -> None:
+        # Friday 15:00 EST = Saturday 04:00 BJT (2026-12-11T20:00:00Z), announced in Tuesday's peak batch!
+        tuesday_xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+          <entry>
+            <id>http://arxiv.org/abs/2612.90001v1</id>
+            <updated>2026-12-14T16:00:00Z</updated>
+            <published>2026-12-14T16:00:00Z</published>
+            <title>Polarized Raman scattering of chiral phonons and interlayer shear modes in 3R-MoS2</title>
+            <summary>Resonance Raman spectroscopy and Raman tensor analysis of Davydov splitting in 3R-MoS2.</summary>
+            <author><name>Author One</name></author>
+            <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+            <category term="cond-mat.mtrl-sci"/>
+          </entry>
+          <entry>
+            <id>http://arxiv.org/abs/2612.90002v1</id>
+            <updated>2026-12-13T12:00:00Z</updated>
+            <published>2026-12-13T12:00:00Z</published>
+            <title>Low-frequency Raman spectroscopy of spin-phonon coupling in CrSBr</title>
+            <summary>Magneto-Raman scattering reveals magnon-phonon hybridization in 2D CrSBr.</summary>
+            <author><name>Author Two</name></author>
+            <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+            <category term="cond-mat.mtrl-sci"/>
+          </entry>
+          <entry>
+            <id>http://arxiv.org/abs/2612.90003v1</id>
+            <updated>2026-12-11T20:00:00Z</updated>
+            <published>2026-12-11T20:00:00Z</published>
+            <title>Raman study of charge density wave soft mode in Kagome CsV3Sb5</title>
+            <summary>We measure phonon modes in Kagome superconductor CsV3Sb5.</summary>
+            <author><name>Author Three</name></author>
+            <arxiv:primary_category term="cond-mat.supr-con"/>
+            <category term="cond-mat.supr-con"/>
+          </entry>
+        </feed>"""
+
+        parsed = parse_arxiv_atom_xml(tuesday_xml)
+        fused = fuse_arxiv_records(parsed)
+
+        with tempfile.TemporaryDirectory() as td:
+            seen_p = Path(td) / "arxiv_seen.json"
+
+            # 1. Tuesday run (2026-12-15, weekday=1) with ARXIV_LIMIT=2:
+            tue_now = datetime(2026, 12, 15, 9, 30, tzinfo=TZ_CN)
+            with patch("fetch_arxiv.now_cn", return_value=tue_now):
+                tue_cands, _, tue_intercepted, _ = filter_and_deduplicate_arxiv(
+                    fused_records=fused,
+                    arxiv_seen={"version": 1, "byArxivId": {}},
+                    days=3,
+                )
+            self.assertEqual(tue_intercepted, 0)
+            self.assertEqual(len(tue_cands), 3)
+
+            tue_top2 = preselect_arxiv_candidates(tue_cands, arxiv_limit=2)
+            self.assertEqual(len(tue_top2), 2)
+            tue_top2_ids = {c["arxivId"] for c in tue_top2}
+            self.assertEqual(tue_top2_ids, {"2612.90001", "2612.90002"})
+            self.assertNotIn("2612.90003", tue_top2_ids)
+
+            # Simulate Tuesday archiving: ONLY Top 2 are processed & written to arxiv_seen.json
+            update_arxiv_seen_ledger(
+                selected_papers=[{"doi": "arXiv:2612.90001", "pubStatus": "预印本 v1", "titleEn": "T1"}],
+                rejected_candidates=[tue_top2[1]],
+                archive_date="2026-12-15",
+                seen_path=seen_p,
+                failed_arxiv_ids={"2612.90003"},
+            )
+            seen_after_tue = load_json(seen_p)
+            self.assertIn("2612.90001", seen_after_tue["byArxivId"])
+            self.assertIn("2612.90002", seen_after_tue["byArxivId"])
+            # Truncated candidate MUST NEVER be in arxiv_seen.json!
+            self.assertNotIn("2612.90003", seen_after_tue["byArxivId"])
+
+            # 2. Wednesday morning 07:15 BJT run (2026-12-16, weekday=2) with --days 3:
+            wed_now = datetime(2026, 12, 16, 7, 15, tzinfo=TZ_CN)
+            with patch("fetch_arxiv.now_cn", return_value=wed_now):
+                wed_cands, _, wed_intercepted, _ = filter_and_deduplicate_arxiv(
+                    fused_records=fused,
+                    arxiv_seen=seen_after_tue,
+                    days=3,
+                )
+            self.assertEqual(wed_intercepted, 2)
+            self.assertEqual([c["arxivId"] for c in wed_cands], ["2612.90003"])
+            wed_preselected = preselect_arxiv_candidates(wed_cands, arxiv_limit=2)
+            self.assertEqual([c["arxivId"] for c in wed_preselected], ["2612.90003"])
+
+            # 3. Also verify Thursday 07:15 BJT (2026-12-17, weekday=3) still keeps Fri-night EST submission in --days 3!
+            thu_now = datetime(2026, 12, 17, 7, 15, tzinfo=TZ_CN)
+            with patch("fetch_arxiv.now_cn", return_value=thu_now):
+                thu_cands, _, _, _ = filter_and_deduplicate_arxiv(
+                    fused_records=fused,
+                    arxiv_seen=seen_after_tue,
+                    days=3,
+                )
+            self.assertEqual([c["arxivId"] for c in thu_cands], ["2612.90003"])
 
 
 class TestTimeoutsAndTieredErrorHandling(unittest.TestCase):

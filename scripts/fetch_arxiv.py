@@ -292,12 +292,15 @@ def preselect_arxiv_candidates(
 
     effective_cap = debug_limit if (debug_limit and debug_limit > 0) else arxiv_limit
     if effective_cap and effective_cap > 0 and len(pool) > effective_cap:
+        deferred_count = len(pool) - effective_cap
         raman_hits = sum(1 for c in pool[:effective_cap] if float(c.get("_preScore") or 0.0) >= 14.0)
         logger.info(
-            "arXiv 关键词防爆量预筛：%d 篇新增候选 -> 保留 Top %d 篇高相关候选（其中高权重拉曼/声子命中 %d 篇）",
+            "arXiv 关键词防爆量预筛：%d 篇新增候选 -> 保留 Top %d 篇送审（高权重拉曼/声子命中 %d 篇）；"
+            "其余 %d 篇未入围候选不写入 arxiv_seen.json，留待次日滑动窗口自动补抓",
             len(candidates),
             effective_cap,
             raman_hits,
+            deferred_count,
         )
         return pool[:effective_cap]
 
@@ -435,31 +438,46 @@ def fetch_arxiv_atom_batches(
     cat_clause = " OR ".join(f"cat:{c}" for c in ARXIV_COND_MAT_CATEGORIES)
     records: list[dict[str, Any]] = []
 
-    # Batch 1: Broad recent submissions across the 5 cond-mat categories (sized to respond well within 10s)
-    max_broad = 180 if days <= 4 else 250
-    params_broad = {
-        "search_query": f"({cat_clause})",
-        "sortBy": "submittedDate",
-        "sortOrder": "descending",
-        "start": 0,
-        "max_results": max_broad,
-    }
-    if health_stats is not None:
-        health_stats["atom_attempted"] = health_stats.get("atom_attempted", 0) + 1
-    resp1 = request_with_retry(
-        session,
-        ARXIV_ATOM_API,
-        params=params_broad,
-        timeout=HTTP_TIMEOUT_SECONDS,
-        max_retries=1,
-        source_label="arXiv:Atom:Broad",
-    )
-    if resp1 and resp1.content:
+    # Batch 1: Broad recent submissions across the 5 cond-mat categories.
+    # Paginate up to 2 pages x 180 (= 360 entries, ~3s per page << 10s timeout) so Wednesday's
+    # submissions never push Tuesday's giant weekend-accumulated batch off the page boundary.
+    page_size = 180
+    max_pages = 1 if days <= 1 else 2
+    early_stop_cutoff = now_cn() - timedelta(days=max(days, 1) + 4)
+
+    for page_idx in range(max_pages):
+        params_broad = {
+            "search_query": f"({cat_clause})",
+            "sortBy": "submittedDate",
+            "sortOrder": "descending",
+            "start": page_idx * page_size,
+            "max_results": page_size,
+        }
+        if health_stats is not None:
+            health_stats["atom_attempted"] = health_stats.get("atom_attempted", 0) + 1
+        resp_page = request_with_retry(
+            session,
+            ARXIV_ATOM_API,
+            params=params_broad,
+            timeout=HTTP_TIMEOUT_SECONDS,
+            max_retries=1,
+            source_label=f"arXiv:Atom:Broad:p{page_idx + 1}",
+        )
+        if not resp_page or not resp_page.content:
+            break
         if health_stats is not None:
             health_stats["atom_ok"] = health_stats.get("atom_ok", 0) + 1
-        batch1 = parse_arxiv_atom_xml(resp1.content)
-        records.extend(batch1)
-        logger.info("arXiv Atom 主查询返回 %d 条凝聚态预印本记录", len(batch1))
+        batch_page = parse_arxiv_atom_xml(resp_page.content)
+        records.extend(batch_page)
+        logger.info("arXiv Atom 主查询 (第 %d 页) 返回 %d 条凝聚态预印本记录", page_idx + 1, len(batch_page))
+
+        if len(batch_page) < page_size // 2:
+            break
+        page_pub_dts = [r["_publishedDt"] for r in batch_page if isinstance(r.get("_publishedDt"), datetime)]
+        if page_pub_dts and min(page_pub_dts) < early_stop_cutoff:
+            break
+        if page_idx + 1 < max_pages:
+            time.sleep(3.0)
 
     # Polite 3-second pause recommended by arXiv API Terms of Use
     time.sleep(3.0)
@@ -673,7 +691,12 @@ def filter_and_deduplicate_arxiv(
     else:
         anchor_dt = local_now
 
-    weekend_grace = 1 if anchor_dt.weekday() in (5, 6, 0) else 0
+    # arXiv Atom <published>/<updated> stores the author's UTC submission time, NOT the announcement date.
+    # Tuesday's peak batch announces submissions from Fri 14:00 EST (Sat 03:00 BJT) -> Mon 14:00 EST (Tue 03:00 BJT),
+    # which are already 3-5+ calendar days old when Tuesday/Wednesday/Thursday 07:15 BJT crons run (--days 3).
+    # Grant +3 grace days on Mon-Thu (spanning the 3-day Fri->Mon announcement freeze) and +2 on Fri-Sun
+    # so papers truncated by ARXIV_LIMIT on Tuesday peak remain inside the window on Wednesday/Thursday catch-up.
+    weekend_grace = 3 if anchor_dt.weekday() in (0, 1, 2, 3) else 2
     cutoff_dt = anchor_dt - timedelta(days=max(days, 1) + weekend_grace)
     max_age_new_submission_dt = anchor_dt - timedelta(days=max(days, 1) + weekend_grace + 10)
 
@@ -928,14 +951,26 @@ def fetch_and_deduplicate_arxiv(
         arxiv_limit=arxiv_limit,
         debug_limit=limit,
     )
+    preselected_ids = {
+        normalize_arxiv_id(c.get("arxivId") or c.get("doi") or c.get("url"))
+        for c in preselected
+        if normalize_arxiv_id(c.get("arxivId") or c.get("doi") or c.get("url"))
+    }
+    truncated_ids = [
+        normalize_arxiv_id(c.get("arxivId") or c.get("doi") or c.get("url"))
+        for c in raw_new_candidates
+        if normalize_arxiv_id(c.get("arxivId") or c.get("doi") or c.get("url"))
+        and normalize_arxiv_id(c.get("arxivId") or c.get("doi") or c.get("url")) not in preselected_ids
+    ]
 
     fetched_total = max(in_window_total, len(raw_new_candidates) + intercepted, len(preselected))
     logger.info(
-        "arXiv 抓取与去重完成：窗口内共 %d 篇 | 历史拦截 %d 篇 | 版本静默升级 %d 篇 | 预筛送审 %d 篇",
+        "arXiv 抓取与去重完成：窗口内共 %d 篇 | 历史拦截 %d 篇 | 版本静默升级 %d 篇 | 预筛送审 %d 篇 | 超限顺延次日 %d 篇",
         fetched_total,
         intercepted,
         len(status_updates),
         len(preselected),
+        len(truncated_ids),
     )
 
     payload = {
@@ -947,6 +982,7 @@ def fetch_and_deduplicate_arxiv(
         "fetchedTotal": fetched_total,
         "unscreenedNewCount": len(raw_new_candidates),
         "interceptedCount": intercepted,
+        "truncatedDeferredIds": truncated_ids,
         "sourceStats": {
             "arxivAtom": len(atom_records),
             "arxivRss": len(rss_records),
@@ -973,11 +1009,20 @@ def run_arxiv_analysis_and_archive(
     run_date = fetched_payload.get("date") or today_cn_str()
     fetched_total = int(fetched_payload.get("fetchedTotal") or 0)
     status_updates = fetched_payload.get("statusUpdates") or []
-    candidates = list(fetched_payload.get("newCandidates") or [])
+    raw_candidates_in = list(fetched_payload.get("newCandidates") or [])
+    truncated_from_fetch = {
+        normalize_arxiv_id(x) for x in (fetched_payload.get("truncatedDeferredIds") or []) if normalize_arxiv_id(x)
+    }
 
     effective_cap = limit if (limit and limit > 0) else arxiv_limit
-    if effective_cap and effective_cap > 0 and len(candidates) > effective_cap:
-        candidates = candidates[:effective_cap]
+    if effective_cap and effective_cap > 0 and len(raw_candidates_in) > effective_cap:
+        candidates = raw_candidates_in[:effective_cap]
+        for dropped in raw_candidates_in[effective_cap:]:
+            did = normalize_arxiv_id(dropped.get("arxivId") or dropped.get("doi") or dropped.get("url"))
+            if did:
+                truncated_from_fetch.add(did)
+    else:
+        candidates = raw_candidates_in
 
     # Step 1: Silently apply v1 -> v2 status upgrades
     if status_updates:
@@ -1060,7 +1105,7 @@ def run_arxiv_analysis_and_archive(
             selected_papers=analyzed_papers,
             rejected_candidates=rejected_candidates,
             archive_date=run_date,
-            failed_arxiv_ids=failed_arxiv_ids,
+            failed_arxiv_ids=failed_arxiv_ids | truncated_from_fetch,
         )
 
     archive_obj: dict[str, Any] | None = None
