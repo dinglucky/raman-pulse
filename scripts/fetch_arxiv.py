@@ -56,6 +56,7 @@ from common import (  # noqa: E402
     TZ_CN,
     DataSourceFatalError,
     FatalPipelineError,
+    GeminiFatalError,
     extract_first_author_lastname,
     format_arxiv_doi,
     load_arxiv_seen,
@@ -985,26 +986,47 @@ def run_arxiv_analysis_and_archive(
 
     analyzed_papers: list[dict[str, Any]] = []
     rejected_candidates: list[dict[str, Any]] = []
+    deferred_fatal: GeminiFatalError | None = None
 
     if candidates:
         fast_model = os.getenv("GEMINI_FAST_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
         pro_model = os.getenv("GEMINI_PRO_MODEL", "gemini-3.5-flash").strip() or "gemini-3.5-flash"
-        client = _create_genai_client()
-
-        kept_candidates, rejected_candidates = screen_candidates_with_flash(
-            client=client,
-            candidates=candidates,
-            fast_model=fast_model,
-        )
-        if kept_candidates:
-            analyzed_papers = analyze_papers_with_pro(
+        kept_partial: list[dict[str, Any]] = []
+        rejected_partial: list[dict[str, Any]] = []
+        analyzed_partial: list[dict[str, Any]] = []
+        try:
+            client = _create_genai_client()
+            kept_candidates, rejected_candidates = screen_candidates_with_flash(
                 client=client,
-                selected_candidates=kept_candidates,
-                pro_model=pro_model,
-                journal_by_name={},
-                run_date=run_date,
-                system_prompt=ARXIV_GEMINI_SYSTEM_PROMPT,
-                channel_label="arXiv 凝聚态预印本",
+                candidates=candidates,
+                fast_model=fast_model,
+                kept_sink=kept_partial,
+                rejected_sink=rejected_partial,
+            )
+            if kept_candidates:
+                analyzed_papers = analyze_papers_with_pro(
+                    client=client,
+                    selected_candidates=kept_candidates,
+                    pro_model=pro_model,
+                    journal_by_name={},
+                    run_date=run_date,
+                    system_prompt=ARXIV_GEMINI_SYSTEM_PROMPT,
+                    channel_label="arXiv 凝聚态预印本",
+                    partial_sink=analyzed_partial,
+                )
+        except GeminiFatalError as exc:
+            deferred_fatal = exc
+            rejected_candidates = rejected_partial
+            analyzed_partial.sort(
+                key=lambda p: (float(p.get("ramanScore") or 0), float(p.get("impactScore") or 0)),
+                reverse=True,
+            )
+            analyzed_papers = analyzed_partial
+            logger.error(
+                "[FATAL] arXiv 频道遇到 Gemini 配额/鉴权错误，正在优先抢救保存已完成的 %d 篇精选解析与 %d 篇初筛记录（其余未解析候选保留至次日补抓）：%s",
+                len(analyzed_papers),
+                len(rejected_candidates),
+                exc,
             )
 
         succeeded_ids = {
@@ -1026,7 +1048,7 @@ def run_arxiv_analysis_and_archive(
         skipped_count = len(candidates) - len(analyzed_papers) - len(rejected_candidates)
         if skipped_count > 0:
             logger.warning(
-                "arXiv 频道共有 %d 篇候选因单点解析超时/异常被跳过，已严格排除在 arxiv_seen.json 之外（次日滑动窗口自动补抓）",
+                "arXiv 频道共有 %d 篇候选未完成解析，已严格排除在 arxiv_seen.json 之外（次日滑动窗口自动补抓）",
                 skipped_count,
             )
     else:
@@ -1041,24 +1063,31 @@ def run_arxiv_analysis_and_archive(
             failed_arxiv_ids=failed_arxiv_ids,
         )
 
-    archive_obj = write_daily_archive(
-        run_date=run_date,
-        new_papers=analyzed_papers,
-        fetched_total=fetched_total,
-        archive_dir=ARXIV_ARCHIVE_DIR,
-        latest_path=ARXIV_LATEST_PATH,
-        index_path=ARXIV_INDEX_PATH,
-        catalog_path=ARXIV_CATALOG_LIGHT_PATH,
-        brief_path=None,
-        archive_rel_prefix="data/arxiv_archive",
-    )
+    archive_obj: dict[str, Any] | None = None
+    if deferred_fatal is None or analyzed_papers:
+        archive_obj = write_daily_archive(
+            run_date=run_date,
+            new_papers=analyzed_papers,
+            fetched_total=fetched_total,
+            archive_dir=ARXIV_ARCHIVE_DIR,
+            latest_path=ARXIV_LATEST_PATH,
+            index_path=ARXIV_INDEX_PATH,
+            catalog_path=ARXIV_CATALOG_LIGHT_PATH,
+            brief_path=None,
+            archive_rel_prefix="data/arxiv_archive",
+        )
 
-    return {
+    result_bundle = {
         "archive": archive_obj,
         "newPapers": analyzed_papers,
         "statusUpdates": status_updates,
         "rejectedCount": len(rejected_candidates),
     }
+    if deferred_fatal is not None:
+        deferred_fatal.partial_result = result_bundle  # type: ignore[attr-defined]
+        raise deferred_fatal
+
+    return result_bundle
 
 
 def run_arxiv_pipeline(

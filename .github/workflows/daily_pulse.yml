@@ -55,6 +55,8 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      data_committed: ${{ steps.commit_data.outputs.committed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -102,23 +104,29 @@ jobs:
           python scripts/run_pipeline.py $ARGS
 
       - name: Remove temporary fetch cache
+        if: always()
         run: rm -f data/.tmp_fetched.json data/.tmp_arxiv_fetched.json
 
-      - name: Commit and push updated archives
+      - name: Commit and push updated archives (including rescued partial runs)
+        id: commit_data
+        if: success() || failure()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           if git diff --cached --quiet; then
             echo "No data changes to commit."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore(data): daily RamanPulse archive update ($(TZ=Asia/Shanghai date +%Y-%m-%d))"
+            git pull --rebase origin main
             git push
+            echo "committed=true" >> "$GITHUB_OUTPUT"
           fi
 
   deploy-pages:
     needs: run-pipeline
-    if: always() && (needs.run-pipeline.result == 'success' || needs.run-pipeline.result == 'skipped')
+    if: always() && (needs.run-pipeline.result == 'success' || needs.run-pipeline.result == 'skipped' || needs.run-pipeline.outputs.data_committed == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:

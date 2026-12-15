@@ -743,11 +743,15 @@ def screen_candidates_with_flash(
     candidates: list[dict[str, Any]],
     fast_model: str,
     batch_size: int = 15,
+    kept_sink: list[dict[str, Any]] | None = None,
+    rejected_sink: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Stage 1: Screen candidates with Gemini Flash. Returns (kept, rejected).
 
     Any candidate whose screening times out or is omitted is logged with [WARNING] and excluded
     from BOTH kept and rejected so it is NEVER written to seen_papers.json / arxiv_seen.json.
+    If kept_sink / rejected_sink are provided, completed batches are incrementally recorded into
+    them so already-screened results are preserved even if a later batch hits GeminiFatalError.
     """
     kept: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
@@ -806,8 +810,12 @@ def screen_candidates_with_flash(
                 if dec.keep:
                     c["_likelyRaman"] = dec.likely_raman
                     kept.append(c)
+                    if kept_sink is not None:
+                        kept_sink.append(c)
                 else:
                     rejected.append(c)
+                    if rejected_sink is not None:
+                        rejected_sink.append(c)
             else:
                 logger.warning(
                     "Flash 初筛响应未包含论文 [%s] %s — 已跳过（不写入已读账本，次日滑动窗口将自动补抓）",
@@ -883,11 +891,13 @@ def analyze_papers_with_pro(
     batch_size: int = 4,
     system_prompt: str = GEMINI_SYSTEM_PROMPT,
     channel_label: str = "同行评审期刊论文",
+    partial_sink: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Stage 2: Deep physics + Raman analysis with Gemini Pro & Structured Outputs.
 
     - Enforces 45s timeout and at most 1 retry per SDK call.
-    - Re-raises GeminiFatalError immediately (invalid API key / quota exhausted).
+    - Re-raises GeminiFatalError immediately (invalid API key / quota exhausted), while incrementally
+      recording already-parsed batches into partial_sink so completed work is never lost.
     - Isolates single-paper timeouts: logs [WARNING] and skips failed papers so they are NEVER
       recorded in seen_papers.json / arxiv_seen.json and will be re-fetched tomorrow.
     """
@@ -940,6 +950,8 @@ def analyze_papers_with_pro(
         try:
             cleaned_list, missing_cands = _parse_sub_batch(batch, offset=start, retries=GEMINI_MAX_RETRIES)
             analyzed_papers.extend(cleaned_list)
+            if partial_sink is not None:
+                partial_sink.extend(cleaned_list)
             for mc in missing_cands:
                 logger.warning(
                     "单篇论文 Pro 解析结果缺失，已跳过（严禁写入已读账本，次日滑动窗口将自动补抓）[%s] %s",
@@ -965,6 +977,8 @@ def analyze_papers_with_pro(
                     try:
                         sub_cleaned, sub_missing = _parse_sub_batch([single_cand], offset=start + sub_idx, retries=0)
                         analyzed_papers.extend(sub_cleaned)
+                        if partial_sink is not None:
+                            partial_sink.extend(sub_cleaned)
                         for mc in sub_missing:
                             logger.warning(
                                 "单篇论文 Pro 解析结果缺失，已跳过（严禁写入已读账本，次日滑动窗口将自动补抓）[%s] %s",
@@ -1345,24 +1359,45 @@ def run_analysis_and_archive(
     journal_by_name, _ = build_journal_lookup()
     analyzed_papers: list[dict[str, Any]] = []
     rejected_candidates: list[dict[str, Any]] = []
+    deferred_fatal: GeminiFatalError | None = None
 
     if new_candidates:
         fast_model = os.getenv("GEMINI_FAST_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
         pro_model = os.getenv("GEMINI_PRO_MODEL", "gemini-3.5-flash").strip() or "gemini-3.5-flash"
-        client = _create_genai_client()
-
-        kept_candidates, rejected_candidates = screen_candidates_with_flash(
-            client=client,
-            candidates=new_candidates,
-            fast_model=fast_model,
-        )
-        if kept_candidates:
-            analyzed_papers = analyze_papers_with_pro(
+        kept_partial: list[dict[str, Any]] = []
+        rejected_partial: list[dict[str, Any]] = []
+        analyzed_partial: list[dict[str, Any]] = []
+        try:
+            client = _create_genai_client()
+            kept_candidates, rejected_candidates = screen_candidates_with_flash(
                 client=client,
-                selected_candidates=kept_candidates,
-                pro_model=pro_model,
-                journal_by_name=journal_by_name,
-                run_date=run_date,
+                candidates=new_candidates,
+                fast_model=fast_model,
+                kept_sink=kept_partial,
+                rejected_sink=rejected_partial,
+            )
+            if kept_candidates:
+                analyzed_papers = analyze_papers_with_pro(
+                    client=client,
+                    selected_candidates=kept_candidates,
+                    pro_model=pro_model,
+                    journal_by_name=journal_by_name,
+                    run_date=run_date,
+                    partial_sink=analyzed_partial,
+                )
+        except GeminiFatalError as exc:
+            deferred_fatal = exc
+            rejected_candidates = rejected_partial
+            analyzed_partial.sort(
+                key=lambda p: (float(p.get("ramanScore") or 0), float(p.get("impactScore") or 0)),
+                reverse=True,
+            )
+            analyzed_papers = analyzed_partial
+            logger.error(
+                "[FATAL] 20 刊频道遇到 Gemini 配额/鉴权错误，正在优先抢救保存已完成的 %d 篇精选解析与 %d 篇初筛记录（其余未解析候选保留至次日补抓）：%s",
+                len(analyzed_papers),
+                len(rejected_candidates),
+                exc,
             )
 
         succeeded_dois = {normalize_doi(p.get("doi")) for p in analyzed_papers if normalize_doi(p.get("doi"))}
@@ -1375,7 +1410,7 @@ def run_analysis_and_archive(
         skipped_count = len(new_candidates) - len(analyzed_papers) - len(rejected_candidates)
         if skipped_count > 0:
             logger.warning(
-                "20 刊频道共有 %d 篇候选因单点解析超时/异常被跳过，已严格排除在 seen_papers.json 之外（次日 3 天滑动窗口自动补抓）",
+                "20 刊频道共有 %d 篇候选未完成解析，已严格排除在 seen_papers.json 之外（次日 3 天滑动窗口自动补抓）",
                 skipped_count,
             )
     else:
@@ -1391,18 +1426,27 @@ def run_analysis_and_archive(
             failed_dois=failed_dois,
         )
 
-    # Write immutable archive & derived files
-    archive_obj = write_daily_archive(
-        run_date=run_date,
-        new_papers=analyzed_papers,
-        fetched_total=fetched_total,
-    )
-    return {
+    # Write immutable archive & derived files (on fatal error, only write if at least 1 paper was rescued
+    # so we never overwrite latest.json with an empty archive when the very first API call failed)
+    archive_obj: dict[str, Any] | None = None
+    if deferred_fatal is None or analyzed_papers:
+        archive_obj = write_daily_archive(
+            run_date=run_date,
+            new_papers=analyzed_papers,
+            fetched_total=fetched_total,
+        )
+
+    result_bundle = {
         "archive": archive_obj,
         "newPapers": analyzed_papers,
         "statusUpdates": status_updates,
         "rejectedCount": len(rejected_candidates),
     }
+    if deferred_fatal is not None:
+        deferred_fatal.partial_result = result_bundle  # type: ignore[attr-defined]
+        raise deferred_fatal
+
+    return result_bundle
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

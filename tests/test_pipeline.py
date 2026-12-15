@@ -32,6 +32,7 @@ from analyze_gemini import (  # noqa: E402
     generate_bibtex,
     generate_daily_brief_markdown,
     rebuild_index_and_catalog,
+    run_analysis_and_archive,
     screen_candidates_with_flash,
     update_seen_ledger,
     write_daily_archive,
@@ -848,6 +849,113 @@ class TestTimeoutsAndTieredErrorHandling(unittest.TestCase):
 
         with self.assertRaises(FeishuFatalError):
             sync_to_feishu_bitable(arch, client=BrokenBitableClient())
+
+    def test_partial_gemini_batches_rescued_and_archived_before_quota_exit(self) -> None:
+        cand1 = {
+            "doi": "10.1038/s41563-026-55555-1",
+            "journal": "Nature Materials",
+            "journalGroup": "Nature / npj 系列",
+            "date": "2026-12-15",
+            "pubStatus": "在线发表",
+            "title": "Batch 1 paper rescued before 429",
+            "abstract": "Polarized Raman study of 3R-MoS2.",
+            "authors": [{"name": "A. Chen", "affiliations": ["THU"], "isCorresponding": True}],
+        }
+        cand2 = {
+            "doi": "10.1103/physrevlett.137.555552",
+            "journal": "Physical Review Letters",
+            "journalGroup": "APS 系列",
+            "date": "2026-12-15",
+            "pubStatus": "在线发表",
+            "title": "Batch 2 paper hitting 429 Free Tier daily limit",
+            "abstract": "Chiral phonon Raman scattering.",
+            "authors": [{"name": "B. Li", "affiliations": ["PKU"], "isCorresponding": True}],
+        }
+        fetched_payload = {
+            "date": "2026-12-15",
+            "fetchedTotal": 42,
+            "statusUpdates": [],
+            "newCandidates": [cand1, cand2],
+        }
+
+        def fake_screen(client: Any, candidates: list[dict[str, Any]], fast_model: str, **kwargs: Any) -> Any:
+            if kwargs.get("kept_sink") is not None:
+                kwargs["kept_sink"].extend(candidates)
+            return list(candidates), []
+
+        def fake_pro(client: Any, selected_candidates: list[dict[str, Any]], pro_model: str, journal_by_name: Any, run_date: str, **kwargs: Any) -> Any:
+            rescued_paper = {
+                "id": "p_rescued1",
+                "doi": "10.1038/s41563-026-55555-1",
+                "url": "https://doi.org/10.1038/s41563-026-55555-1",
+                "journal": "Nature Materials",
+                "journalGroup": "Nature / npj 系列",
+                "journalColor": "rose",
+                "date": "2026-12-15",
+                "pubStatus": "在线发表",
+                "ramanScore": 9.4,
+                "impactScore": 9.5,
+                "materialFormula": "3R-MoS<sub>2</sub>",
+                "cmpCategories": ["二维材料与范德华异质结构"],
+                "ramanCategories": ["二维材料拉曼光谱"],
+                "ramanRole": "experimental",
+                "ramanKeywords": ["Polarized Raman"],
+                "titleEn": "Batch 1 paper rescued before 429",
+                "titleZh": "配额耗尽前成功抢救的第一批论文",
+                "firstAuthors": [{"name": "A. Chen", "affiliation": "THU", "coFirst": False}],
+                "correspondingAuthors": [{"name": "A. Chen", "affiliation": "THU"}],
+                "authors": "A. Chen*",
+                "mechanism": "机制分析。",
+                "ramanFeature": "拉曼特征分析。",
+                "ramanMentionNote": None,
+                "reason": "推荐理由。",
+                "bibtex": "@article{chen2026batch1}",
+                "deepDive": {"background": "", "method": "", "innovations": [], "limitations": ""},
+            }
+            if kwargs.get("partial_sink") is not None:
+                kwargs["partial_sink"].append(rescued_paper)
+            raise GeminiFatalError("Gemini API 额度或计费已耗尽 (HTTP=429): Free Tier 20 RPD exceeded")
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            arch_dir = tmp / "archive"
+            latest_p = tmp / "latest.json"
+            index_p = tmp / "index.json"
+            cat_p = tmp / "catalog_light.json"
+            seen_p = tmp / "seen_papers.json"
+            brief_p = tmp / "daily_brief.md"
+
+            def fake_update_seen(selected_papers: Any, rejected_candidates: Any, archive_date: str, **kw: Any) -> None:
+                update_seen_ledger(selected_papers, rejected_candidates, archive_date, seen_path=seen_p, failed_dois=kw.get("failed_dois"))
+
+            def fake_write_arch(run_date: str, new_papers: Any, fetched_total: int, **kw: Any) -> dict[str, Any]:
+                return write_daily_archive(run_date, new_papers, fetched_total, arch_dir, latest_p, index_p, cat_p, brief_p)
+
+            with (
+                patch("analyze_gemini._create_genai_client", return_value=object()),
+                patch("analyze_gemini.screen_candidates_with_flash", side_effect=fake_screen),
+                patch("analyze_gemini.analyze_papers_with_pro", side_effect=fake_pro),
+                patch("analyze_gemini.update_seen_ledger", side_effect=fake_update_seen),
+                patch("analyze_gemini.write_daily_archive", side_effect=fake_write_arch),
+            ):
+                with self.assertRaises(GeminiFatalError) as ctx:
+                    run_analysis_and_archive(fetched_payload)
+
+            # 1. Fatal error carries rescued partial_result
+            partial = getattr(ctx.exception, "partial_result", None)
+            self.assertIsNotNone(partial)
+            self.assertEqual(len(partial["newPapers"]), 1)
+            self.assertEqual(partial["newPapers"][0]["doi"], "10.1038/s41563-026-55555-1")
+
+            # 2. Archive file IS written on disk with rescued Batch 1 paper!
+            self.assertTrue((arch_dir / "2026-12-15.json").exists())
+            saved_arch = load_json(arch_dir / "2026-12-15.json")
+            self.assertEqual(len(saved_arch["papers"]), 1)
+
+            # 3. Rescued paper IS in seen_papers.json, unparsed Batch 2 paper is NOT in seen_papers.json!
+            saved_seen = load_json(seen_p)
+            self.assertIn("10.1038/s41563-026-55555-1", saved_seen["byDoi"])
+            self.assertNotIn("10.1103/physrevlett.137.555552", saved_seen["byDoi"])
 
 
 if __name__ == "__main__":
