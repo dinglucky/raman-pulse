@@ -1,5 +1,85 @@
 [
   {
+    "id": "p_76c1bd699191",
+    "doi": "10.1038/s41565-026-02352-5",
+    "url": "https://doi.org/10.1038/s41565-026-02352-5",
+    "archiveDate": "2026-12-16",
+    "date": "2026-12-14",
+    "pubStatus": "在线发表",
+    "journal": "Nature Nanotechnology",
+    "journalGroup": "Nature / npj 系列",
+    "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+    "ramanScore": 3.8,
+    "impactScore": 9.6,
+    "ramanRole": "mention",
+    "materialFormula": "h-BN",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Near-field microscopy",
+      "Phonon polaritons",
+      "Hexagonal boron nitride",
+      "Nanocavities"
+    ],
+    "titleEn": "Ultramicroscopy of superconfined photonic modes in 2D materials",
+    "titleZh": "二维材料中超束缚光子模的超显微成像",
+    "authors": "Slava V. Rotkin*",
+    "firstAuthors": [
+      {
+        "name": "Slava V. Rotkin",
+        "affiliation": "Pennsylvania State University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Slava V. Rotkin",
+        "affiliation": "Pennsylvania State University"
+      }
+    ],
+    "reason": "文章发表于 Nature Nanotechnology 顶刊，深入剖析了 h-BN 纳米腔内声子极化激元的强局域化物理。尽管属于二维材料与声子动力学前沿领域，但主要表征手段为散射式近场光学显微术（s-SNOM），正文并未使用拉曼光谱进行实测，故标记为 mention 角色。"
+  },
+  {
+    "id": "p_5681f1584554",
+    "doi": "10.1103/2hcb-wyvc",
+    "url": "https://doi.org/10.1103/2hcb-wyvc",
+    "archiveDate": "2026-12-16",
+    "date": "2026-12-14",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review Letters",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Au",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Topology-Controlled Breakdown of Mechanical Isotropy in Nanoporous Metals",
+    "titleZh": "纳米多孔金属中拓扑调控的力学各向同性破缺",
+    "authors": "Carlos J. Ruestes, Javier Segurado*",
+    "firstAuthors": [
+      {
+        "name": "Carlos J. Ruestes",
+        "affiliation": "IMDEA Materials Institute, Spain",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Javier Segurado",
+        "affiliation": "IMDEA Materials Institute, Spain（需全文确认（通常为末位作者））"
+      }
+    ],
+    "reason": "该文探讨了无序结构体系中晶体学各向异性向宏观各向异性演化的微观物理机制，属于典型凝聚态材料物理与晶格应变响应研究，但未采用拉曼光谱分析手段，故分类为 mention 并给出客观评估。"
+  },
+  {
     "id": "p_0ce3416eaed5",
     "doi": "10.1038/s41565-026-02338-3",
     "url": "https://doi.org/10.1038/s41565-026-02338-3",

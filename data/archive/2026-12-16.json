@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T18:33:19+08:00",
+  "syncLabel": "2026-12-16 · 18:33 自动同步",
+  "kpi": {
+    "fetchedCount": 382,
+    "selectedCount": 2,
+    "selectedRate": "0.5%",
+    "ramanCoreCount": 0,
+    "hotTopics": [
+      "声子与晶格动力学",
+      "二维材料与范德华异质结构"
+    ]
+  },
+  "papers": [
+    {
+      "id": "p_76c1bd699191",
+      "journal": "Nature Nanotechnology",
+      "journalGroup": "Nature / npj 系列",
+      "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+      "date": "2026-12-14",
+      "pubStatus": "在线发表",
+      "doi": "10.1038/s41565-026-02352-5",
+      "url": "https://doi.org/10.1038/s41565-026-02352-5",
+      "ramanScore": 3.8,
+      "impactScore": 9.6,
+      "materialFormula": "h-BN",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "Near-field microscopy",
+        "Phonon polaritons",
+        "Hexagonal boron nitride",
+        "Nanocavities"
+      ],
+      "titleEn": "Ultramicroscopy of superconfined photonic modes in 2D materials",
+      "titleZh": "二维材料中超束缚光子模的超显微成像",
+      "firstAuthors": [
+        {
+          "name": "Slava V. Rotkin",
+          "affiliation": "Pennsylvania State University",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Slava V. Rotkin",
+          "affiliation": "Pennsylvania State University"
+        }
+      ],
+      "authors": "Slava V. Rotkin*",
+      "mechanism": "该研究开发了一种无针尖依赖的亚波长近场显微成像技术，成功揭示了六方氮化硼（h-BN）纳米腔中高动量极化激元的极度光子束缚效应。通过突破经典探针扰动对局域光子态密度的调制局限，实现了对二维范德华材料中强受限声子极化激元空间局域化与各向异性色散关系的超高分辨率光学探测。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文聚焦于亚波长近场显微成像探测六方氮化硼中的强受限声子极化激元，未开展拉曼散射光谱实验或拉曼光谱理论计算。",
+      "reason": "文章发表于 Nature Nanotechnology 顶刊，深入剖析了 h-BN 纳米腔内声子极化激元的强局域化物理。尽管属于二维材料与声子动力学前沿领域，但主要表征手段为散射式近场光学显微术（s-SNOM），正文并未使用拉曼光谱进行实测，故标记为 mention 角色。",
+      "deepDive": {
+        "background": "在二维范德华材料（如六方氮化硼 h-BN）中，各向异性的晶格振动赋予其双曲声子极化激元特性，能将光场束缚在远小于自由空间波长的纳米尺度内。然而，传统的近场显微探测技术（如探针增强光学显微术）中，金属性或介电探针本身会对超局域光子模式产生严重的散射扰动，阻碍了对高动量本征极化激元模式的精确实空间观测。",
+        "method": "作者提出了无探针扰动依赖的亚波长近场显微成像策略，利用精心设计的 h-BN 纳米腔结构结合亚波长近场光学探测，精确量化了高动量声子极化激元在纳米尺度下的超束缚空间分布、色散曲线及局域光子态密度。",
+        "innovations": [
+          "提出了消除探针扰动影响的亚波长近场显微成像新方法，真实还原了纳米腔内的本征极化激元光场",
+          "在六方氮化硼纳米腔中观察到高动量声子极化激元极限光束缚状态下的空间分布特征",
+          "为范德华异质结构中纳米光子器件设计、声子极化激元调控及纳米热辐射控制提供了重要的实验基础"
+        ],
+        "limitations": "研究主要侧重于 h-BN 中声子极化激元的光学近场成像，尚未将该技术拓展至原位超快泵浦-探测或与低频拉曼光谱结合来阐明声子非谐衰减通道。"
+      },
+      "bibtex": "@article{rotkin2026ultramicroscopy,\n  title={Ultramicroscopy of superconfined photonic modes in 2D materials},\n  author={Slava V. Rotkin and Tetyana Ignatova},\n  journal={Nature Nanotechnology},\n  year={2026},\n  doi={10.1038/s41565-026-02352-5}\n}"
+    },
+    {
+      "id": "p_5681f1584554",
+      "journal": "Physical Review Letters",
+      "journalGroup": "APS 系列",
+      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+      "date": "2026-12-14",
+      "pubStatus": "在线发表",
+      "doi": "10.1103/2hcb-wyvc",
+      "url": "https://doi.org/10.1103/2hcb-wyvc",
+      "ramanScore": 1.5,
+      "impactScore": 8.8,
+      "materialFormula": "Au",
+      "cmpCategories": [
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Topology-Controlled Breakdown of Mechanical Isotropy in Nanoporous Metals",
+      "titleZh": "纳米多孔金属中拓扑调控的力学各向同性破缺",
+      "firstAuthors": [
+        {
+          "name": "Carlos J. Ruestes",
+          "affiliation": "IMDEA Materials Institute, Spain",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Javier Segurado",
+          "affiliation": "IMDEA Materials Institute, Spain（需全文确认（通常为末位作者））"
+        }
+      ],
+      "authors": "Carlos J. Ruestes, Javier Segurado*",
+      "mechanism": "本研究揭示了无序纳米多孔金属在相容体积分数（ϕ）升高时宏观力学各向同性失效的拓扑控制机制。常规观点认为随机纳米多孔金属在低体积分数下表现出宏观各向同性，但研究发现当体积分数超过临界交叉点（ϕ = 0.45 ~ 0.5）时，网络拓扑结构的配位数及高价接头密度显著增加，使得单晶原有的晶体学各向异性更有效地传递至宏观尺度；载荷传递形式由弯曲主导向轴向拉压主导转变，从而打破了传统的各向同性假定。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文为纳米多孔金属力学性能与晶体塑性均匀化模拟的前沿凝聚态物理/材料物理研究，正文及摘要中均未涉及拉曼光谱实验或理论计算。",
+      "reason": "该文探讨了无序结构体系中晶体学各向异性向宏观各向异性演化的微观物理机制，属于典型凝聚态材料物理与晶格应变响应研究，但未采用拉曼光谱分析手段，故分类为 mention 并给出客观评估。",
+      "deepDive": {
+        "background": "纳米多孔金属传统上被假设为具有宏观力学各向同性，然而这一假设绝大多数仅在低体积分数区域得到验证。在高体积分数下，网络拓扑连通度增加对单晶微观各向异性向宏观传递的调控规律此前尚不明确。",
+        "method": "采用了基于晶体塑性的快傅里叶变换（FFT）均匀化数值模拟方法，对单轴与多轴载荷作用下的纳米多孔金（nanoporous Au）进行了跨尺度力学响应计算。",
+        "innovations": [
+          "首次确定了纳米多孔金属中力学各向同性破缺的临界体积分数区间（ϕ = 0.45 ~ 0.5）。",
+          "阐明了高配位数接头在将微观单晶各向异性放大至宏观模量与屈服强度中的关键作用。",
+          "揭示了由弯曲主导向轴向载荷主导传递的拓扑转变物理图像。"
+        ],
+        "limitations": "研究主要基于傅里叶均匀化数值模拟，尚需更高精度的单晶纳米多孔试样原位力学测试及实验验证。"
+      },
+      "bibtex": "@article{ruestes2026topology,\n  title={Topology-Controlled Breakdown of Mechanical Isotropy in Nanoporous Metals},\n  author={Carlos J. Ruestes and Javier Segurado},\n  journal={Physical Review Letters},\n  volume={137},\n  number={25},\n  pages={256102},\n  year={2026},\n  doi={10.1103/2hcb-wyvc}\n}"
+    }
+  ]
+}
