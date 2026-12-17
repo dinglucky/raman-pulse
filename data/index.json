@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-16",
-  "updatedAt": "2026-12-16T18:33:19+08:00",
+  "latestDate": "2026-12-17",
+  "updatedAt": "2026-12-17T11:27:09+08:00",
   "dates": [
+    {
+      "date": "2026-12-17",
+      "file": "data/archive/2026-12-17.json",
+      "fetchedCount": 430,
+      "selectedCount": 4,
+      "ramanCoreCount": 0,
+      "hotTopics": [
+        "超导",
+        "磁性与自旋电子学",
+        "量子输运与STM"
+      ]
+    },
     {
       "date": "2026-12-16",
       "file": "data/archive/2026-12-16.json",

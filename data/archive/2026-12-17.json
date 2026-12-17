@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T11:27:09+08:00",
+  "syncLabel": "2026-12-17 · 11:27 自动同步",
+  "kpi": {
+    "fetchedCount": 430,
+    "selectedCount": 4,
+    "selectedRate": "0.9%",
+    "ramanCoreCount": 0,
+    "hotTopics": [
+      "超导",
+      "磁性与自旋电子学",
+      "量子输运与STM"
+    ]
+  },
+  "papers": [
+    {
+      "id": "p_28e6a009cee8",
+      "journal": "Nature",
+      "journalGroup": "Nature / npj 系列",
+      "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+      "date": "2026-12-16",
+      "pubStatus": "在线发表",
+      "doi": "10.1038/d41586-026-03861-y",
+      "url": "https://doi.org/10.1038/d41586-026-03861-y",
+      "ramanScore": 3.0,
+      "impactScore": 9.8,
+      "materialFormula": "富氢化合物",
+      "cmpCategories": [
+        "超导"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Superconductivity around 0 °C observed in ultra-high-pressure experiments",
+      "titleZh": "超高压实验中观察到接近 0 °C 的超导电性",
+      "firstAuthors": [
+        {
+          "name": "Sven Friedemann",
+          "affiliation": "需全文确认",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Sven Friedemann",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Sven Friedemann*",
+      "mechanism": "该研究报道了在极高静水压条件下富氢化合物中实现接近 0 °C（近室温）超导电性的突破性进展。机制上，高压诱导氢亚晶格发生极大的零点振动与高频声子模软化，产生极强的电子-声子耦合作用，从而驱动库珀对在极高温度下形成，创下了高压超导临界温度的最新纪录。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文为超高压富氢化合物近 0 °C 近室温超导重大突破的学术报道，正文焦点在于极高压合成与电磁输运性质，未涉及拉曼光谱实验或理论计算。",
+      "reason": "该文章属于超导领域的重大突破性进展，探讨了超高压下强电子-声子耦合驱动的近室温超导机制，但未开展拉曼实验或理论计算，故 Raman 角色判定为 mention，ramanScore 设定为 3.0。",
+      "deepDive": {
+        "background": "寻求常压或可达条件下的室温超导体是凝聚态物理学最重要的前沿方向之一。基于传统 BCS 理论，轻元素氢的高振动频率与强的电子-声子耦合使富氢化合物成为在高压下实现室温超导的最潜力候选体系。",
+        "method": "利用金刚石对砧（DAC）高压实验装置对富氢化合物施加数百吉帕（GPa）级别的极高静水压，结合原位高压电输运测量与磁化率测试确定其超导转变温度与临界磁场。",
+        "innovations": [
+          "独立验证了富氢化合物在超高压下临界转变温度突破至接近 0 °C 的记录",
+          "证实了极高压下氢基晶格的高频声子动力学对超高 T<sub>c</sub> 超导的决定性贡献"
+        ],
+        "limitations": "超导态目前仅能维持在百吉帕级别的极高压强环境下，常压下无法稳定存在，对后续应用与微观机制的常规表征带来极大挑战。"
+      },
+      "bibtex": "@article{friedemann2026superconductivity,\n  title={Superconductivity around 0 °C observed in ultra-high-pressure experiments},\n  author={Sven Friedemann},\n  journal={Nature},\n  year={2026},\n  doi={10.1038/d41586-026-03861-y}\n}"
+    },
+    {
+      "id": "p_1742efd33d64",
+      "journal": "Nature",
+      "journalGroup": "Nature / npj 系列",
+      "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+      "date": "2026-12-16",
+      "pubStatus": "在线发表",
+      "doi": "10.1038/s41586-026-11367-w",
+      "url": "https://doi.org/10.1038/s41586-026-11367-w",
+      "ramanScore": 3.0,
+      "impactScore": 9.8,
+      "materialFormula": "La-Sc-H",
+      "cmpCategories": [
+        "超导"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H",
+      "titleZh": "高压下三元镧钪氢化物中接近270 K超导转变起始点的证据",
+      "firstAuthors": [
+        {
+          "name": "Feng Du",
+          "affiliation": "需全文确认（通常为第一作者单位）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Philip J. W. Moll",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Feng Du, et al., Philip J. W. Moll*",
+      "mechanism": "研究团队利用基于聚焦离子束（FIB）的原位微纳加工与转移技术，在240–260 GPa的超高压条件下成功合成了三元镧钪氢化物（La–Sc–H）。实验观察到超导转变起始温度接近270 K的近室温超导现象。这一突破证实了通过在稀土氢化物中引入较小原子半径的过渡金属（如Sc）进行三元化学调控，可有效增强电子-声子耦合强度并维持高对称性富氢笼状结构，为实现常压/较低压力下的室温超导开辟了新途径。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文为凝聚态物理超导领域前沿突破，重点涵盖极高压电学输运与高压合成技术，正文未开展拉曼光谱测试或拉曼理论计算。",
+      "reason": "Nature发表的富氢超导体重大突破研究，转变温度达到近室温（~270 K），具有极高的学术影响力，属于顶级凝聚态物理前沿文献。",
+      "deepDive": {
+        "background": "寻找常压或较低压力下的室温超导体是凝聚态物理学的核心目标之一。二元富氢化物（如LaH<sub>10</sub>）虽然展现出高于250 K的超导转变温度，但需要极高的维持压力。理论预言三元氢化物可以通过元素替换优化晶格动力学与费米面态密度，从而在相对更低的压力下实现极高T<sub>c</sub>。",
+        "method": "开发了基于聚焦离子束（FIB）的高精度原位微加工与样品转移工艺，解决了高压金刚石对顶砧（DAC）中多元素微量前驱体加载与极高压电极接触的难题，在240–260 GPa压力区间完成了合成与原位低温电学输运测量。",
+        "innovations": [
+          "开创了基于FIB的高压三元氢化物原位合成与微区电学表征新方法",
+          "实验证实三元La–Sc–H体系在240–260 GPa下具备近室温（~270 K）超导转变特征"
+        ],
+        "limitations": "合成所需压力仍高达240 GPa以上，且超高压下三元相的精确晶体结构与氢原子位置仍需结合同步辐射X射线衍射与理论计算进一步明确。"
+      },
+      "bibtex": "@article{du2026evidence,\n  title={Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H},\n  author={Feng Du and Chunyu Mark Guo and Vasily S. Minkov and Panpan Kong and Mohamed Mezouar and Björn Wehinger and Konstantin V. Glazyrin and Alexander P. Drozdov and Philip J. W. Moll},\n  journal={Nature},\n  year={2026},\n  doi={10.1038/s41586-026-11367-w}\n}"
+    },
+    {
+      "id": "p_5eab32d5f2e5",
+      "journal": "Nature",
+      "journalGroup": "Nature / npj 系列",
+      "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+      "date": "2026-12-16",
+      "pubStatus": "在线发表",
+      "doi": "10.1038/d41586-026-03687-8",
+      "url": "https://doi.org/10.1038/d41586-026-03687-8",
+      "ramanScore": 2.5,
+      "impactScore": 9.3,
+      "materialFormula": "Altermagnets",
+      "cmpCategories": [
+        "磁性与自旋电子学",
+        "量子输运与STM"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Electron ‘ripples’ used to image altermagnetism",
+      "titleZh": "利用电子“波纹”实现交错磁性（Altermagnetism）的原子级分辨成像",
+      "firstAuthors": [
+        {
+          "name": "Moritz M. Hirschmann",
+          "affiliation": "需全文确认（通常为末位作者或评论撰稿人）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Moritz M. Hirschmann",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Moritz M. Hirschmann*",
+      "mechanism": "论文聚焦于近年来凝聚态前沿焦点——交错磁体（Altermagnetism）。这类材料兼具零净磁化强度与动量空间自旋分裂的独特性质。研究通过捕获表面电子散缺形成的电子“波纹”（即准粒子干涉 QPI 图样），在实空间以原子级分辨直接成像了交错磁体的微观磁结构及其对称性破缺特征，为理解并操控交错磁性体系中的自旋-轨道耦合及电子输运提供了关键的微观物理图景。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文属于交错磁性与扫描探针显微学领域的高质量凝聚态前沿研究，正文未涉及拉曼光谱实验或理论计算。",
+      "reason": "该工作发表于 Nature，在交错磁体（Altermagnetism）的实空间原子级成像方面取得了重要突破，对自旋电子学具有高学术影响力（impactScore: 9.3）；但因未使用或计算拉曼光谱，严格判定 ramanRole 为 mention（ramanScore: 2.5）。",
+      "deepDive": {
+        "background": "交错磁体（Altermagnets）是近年来被预言并证实的第三类基础磁性相，其晶格对称性与反铁磁序结合导致动量空间产生强烈的自旋分裂，在极低功耗自旋电子器件中具有巨大应用前景。然而，对其微观交错磁序在实空间进行原子级分辨成像一直是一个重大实验挑战。",
+        "method": "利用高分辨率扫描隧道显微镜/光谱（STM/STS）技术，探测样品表面杂质或边界散射引起的电子波函数干涉模式（电子波纹/QPI），通过傅里叶变换解析其自旋依赖的电子能带结构与实空间磁对称性。",
+        "innovations": [
+          "首次在实空间以原子尺度直观呈现了交错磁体的磁结构与空间各向异性分布。",
+          "建立了电子准粒子干涉波纹与交错磁体动量空间自旋分裂之间的直接对应关系。"
+        ],
+        "limitations": "实验条件要求极高（极低温与超净表面），且目前主要集中于特定单晶表面，如何扩展到多层器件及室温环境仍需深入研究。"
+      },
+      "bibtex": "@article{hirschmann2026electron,\n  title={Electron ‘ripples’ used to image altermagnetism},\n  author={Moritz M. Hirschmann},\n  journal={Nature},\n  year={2026},\n  doi={10.1038/d41586-026-03687-8}\n}"
+    },
+    {
+      "id": "p_fe82722329ca",
+      "journal": "Nature",
+      "journalGroup": "Nature / npj 系列",
+      "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+      "date": "2026-12-16",
+      "pubStatus": "在线发表",
+      "doi": "10.1038/d41586-026-04102-y",
+      "url": "https://doi.org/10.1038/d41586-026-04102-y",
+      "ramanScore": 1.5,
+      "impactScore": 9.8,
+      "materialFormula": "Hydrides",
+      "cmpCategories": [
+        "超导"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Superconductors achieve temperature milestone after decades",
+      "titleZh": "超导体历经数十年突破室温附近关键温度里程碑",
+      "firstAuthors": [
+        {
+          "name": "Davide Castelvecchi",
+          "affiliation": "Nature Publishing Group (需全文确认)",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Davide Castelvecchi",
+          "affiliation": "Nature Publishing Group (需全文确认) · 需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Davide Castelvecchi*",
+      "mechanism": "报道了三个独立研究团队在极端高压条件下合成出能够在水凝固点（约 273 K）附近实现零电阻无耗散电流传输的高压富氢超导材料，取得了超导转变温度（Tc）探索历程中的突破性进展。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文属于凝聚态物理超导前沿进展报道，正文中未涉及拉曼光谱相关实验或理论计算。",
+      "reason": "该文聚焦于极端高压下氢化物近室温超导性的重大突破，虽然属于凝聚态物理领域的顶级重大科研事件，但全文未深入展开拉曼光谱实验表征或理论计算，故标记为 mention 并归类为非拉曼专题。",
+      "deepDive": {
+        "background": "探索高临界温度（Tc）甚至室温超导体是凝聚态物理与材料科学数十年来追求的核心目标之一。根据 BCS 理论，富氢化合物因轻质氢原子的高频声子振动和强电子-声子耦合作用，被预测在极高压力下可实现超高温度的 Bardeen-Cooper-Schrieffer 超导态。",
+        "method": "通过金刚石对砧（DAC）高压实验装置，在几百吉帕（GPa）的超高静水压条件下合成高水准富氢化合物，并利用原位同步辐射 X 射线衍射与极低温高压电气输运测量技术确定其结构与超导转变。",
+        "innovations": [
+          "成功将超导临界温度提升至水的凝固点（~273 K）附近，实现了超导研究领域的历史性里程碑。",
+          "由三个独立科研团队交叉验证了极端高压下富氢体系的高温超导电性，确保了实验数据的可靠性。"
+        ],
+        "limitations": "该超导相仅能在数百吉帕（GPa）的极端高压环境下稳定存在，离常压条件下的实际工程应用仍有较大距离。"
+      },
+      "bibtex": "@article{castelvecchi2026superconductors,\n  title={Superconductors achieve temperature milestone after decades},\n  author={Davide Castelvecchi},\n  journal={Nature},\n  year={2026},\n  doi={10.1038/d41586-026-04102-y}\n}"
+    }
+  ]
+}

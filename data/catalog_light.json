@@ -1,5 +1,154 @@
 [
   {
+    "id": "p_28e6a009cee8",
+    "doi": "10.1038/d41586-026-03861-y",
+    "url": "https://doi.org/10.1038/d41586-026-03861-y",
+    "archiveDate": "2026-12-17",
+    "date": "2026-12-16",
+    "pubStatus": "在线发表",
+    "journal": "Nature",
+    "journalGroup": "Nature / npj 系列",
+    "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+    "ramanScore": 3.0,
+    "impactScore": 9.8,
+    "ramanRole": "mention",
+    "materialFormula": "富氢化合物",
+    "cmpCategories": [
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Superconductivity around 0 °C observed in ultra-high-pressure experiments",
+    "titleZh": "超高压实验中观察到接近 0 °C 的超导电性",
+    "authors": "Sven Friedemann*",
+    "firstAuthors": [
+      {
+        "name": "Sven Friedemann",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Sven Friedemann",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该文章属于超导领域的重大突破性进展，探讨了超高压下强电子-声子耦合驱动的近室温超导机制，但未开展拉曼实验或理论计算，故 Raman 角色判定为 mention，ramanScore 设定为 3.0。"
+  },
+  {
+    "id": "p_1742efd33d64",
+    "doi": "10.1038/s41586-026-11367-w",
+    "url": "https://doi.org/10.1038/s41586-026-11367-w",
+    "archiveDate": "2026-12-17",
+    "date": "2026-12-16",
+    "pubStatus": "在线发表",
+    "journal": "Nature",
+    "journalGroup": "Nature / npj 系列",
+    "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+    "ramanScore": 3.0,
+    "impactScore": 9.8,
+    "ramanRole": "mention",
+    "materialFormula": "La-Sc-H",
+    "cmpCategories": [
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H",
+    "titleZh": "高压下三元镧钪氢化物中接近270 K超导转变起始点的证据",
+    "authors": "Feng Du, et al., Philip J. W. Moll*",
+    "firstAuthors": [
+      {
+        "name": "Feng Du",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Philip J. W. Moll",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "Nature发表的富氢超导体重大突破研究，转变温度达到近室温（~270 K），具有极高的学术影响力，属于顶级凝聚态物理前沿文献。"
+  },
+  {
+    "id": "p_5eab32d5f2e5",
+    "doi": "10.1038/d41586-026-03687-8",
+    "url": "https://doi.org/10.1038/d41586-026-03687-8",
+    "archiveDate": "2026-12-17",
+    "date": "2026-12-16",
+    "pubStatus": "在线发表",
+    "journal": "Nature",
+    "journalGroup": "Nature / npj 系列",
+    "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+    "ramanScore": 2.5,
+    "impactScore": 9.3,
+    "ramanRole": "mention",
+    "materialFormula": "Altermagnets",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Electron ‘ripples’ used to image altermagnetism",
+    "titleZh": "利用电子“波纹”实现交错磁性（Altermagnetism）的原子级分辨成像",
+    "authors": "Moritz M. Hirschmann*",
+    "firstAuthors": [
+      {
+        "name": "Moritz M. Hirschmann",
+        "affiliation": "需全文确认（通常为末位作者或评论撰稿人）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Moritz M. Hirschmann",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该工作发表于 Nature，在交错磁体（Altermagnetism）的实空间原子级成像方面取得了重要突破，对自旋电子学具有高学术影响力（impactScore: 9.3）；但因未使用或计算拉曼光谱，严格判定 ramanRole 为 mention（ramanScore: 2.5）。"
+  },
+  {
+    "id": "p_fe82722329ca",
+    "doi": "10.1038/d41586-026-04102-y",
+    "url": "https://doi.org/10.1038/d41586-026-04102-y",
+    "archiveDate": "2026-12-17",
+    "date": "2026-12-16",
+    "pubStatus": "在线发表",
+    "journal": "Nature",
+    "journalGroup": "Nature / npj 系列",
+    "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+    "ramanScore": 1.5,
+    "impactScore": 9.8,
+    "ramanRole": "mention",
+    "materialFormula": "Hydrides",
+    "cmpCategories": [
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Superconductors achieve temperature milestone after decades",
+    "titleZh": "超导体历经数十年突破室温附近关键温度里程碑",
+    "authors": "Davide Castelvecchi*",
+    "firstAuthors": [
+      {
+        "name": "Davide Castelvecchi",
+        "affiliation": "Nature Publishing Group (需全文确认)",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Davide Castelvecchi",
+        "affiliation": "Nature Publishing Group (需全文确认) · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该文聚焦于极端高压下氢化物近室温超导性的重大突破，虽然属于凝聚态物理领域的顶级重大科研事件，但全文未深入展开拉曼光谱实验表征或理论计算，故标记为 mention 并归类为非拉曼专题。"
+  },
+  {
     "id": "p_76c1bd699191",
     "doi": "10.1038/s41565-026-02352-5",
     "url": "https://doi.org/10.1038/s41565-026-02352-5",
