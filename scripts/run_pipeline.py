@@ -9,6 +9,7 @@ Pipeline stages:
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -17,7 +18,12 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from analyze_gemini import run_analysis_and_archive  # noqa: E402
+from analyze_gemini import (  # noqa: E402
+    DEFAULT_GEMINI_FAST_MODEL,
+    DEFAULT_GEMINI_PRO_MODEL,
+    STAGE2_MODEL_FALLBACK_CHAIN,
+    run_analysis_and_archive,
+)
 from common import (  # noqa: E402
     ARXIV_LATEST_PATH,
     LATEST_PATH,
@@ -65,6 +71,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     load_env()
+    if not os.getenv("GEMINI_FAST_MODEL", "").strip():
+        os.environ["GEMINI_FAST_MODEL"] = DEFAULT_GEMINI_FAST_MODEL
+    if not os.getenv("GEMINI_PRO_MODEL", "").strip():
+        os.environ["GEMINI_PRO_MODEL"] = DEFAULT_GEMINI_PRO_MODEL
+
     args = parse_args(argv)
 
     if args.only_journals and args.only_arxiv:
@@ -75,9 +86,12 @@ def main(argv: list[str] | None = None) -> int:
     run_arxiv = (not args.only_journals) and (not args.skip_arxiv)
 
     logger.info(
-        "========== RamanPulse 自动化管线启动（20 刊=%s | arXiv=%s）==========",
+        "========== RamanPulse 自动化管线启动（20 刊=%s | arXiv=%s | Stage1=%s | Stage2=%s | 接力链=%s）==========",
         "开启" if run_journals else "跳过",
         "开启" if run_arxiv else "跳过",
+        os.getenv("GEMINI_FAST_MODEL", DEFAULT_GEMINI_FAST_MODEL),
+        os.getenv("GEMINI_PRO_MODEL", DEFAULT_GEMINI_PRO_MODEL),
+        " -> ".join(STAGE2_MODEL_FALLBACK_CHAIN),
     )
 
     journal_archive: dict[str, Any] | None = None
@@ -90,79 +104,91 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         pipeline_fatal_errors: list[str] = []
-        gemini_halted = False
 
         # ==========================================
-        # Channel 1: 20 Peer-Reviewed Journals Pipeline
+        # Channel 1: 20 Peer-Reviewed Journals Pipeline (Strictly isolated from arXiv)
         # ==========================================
         if run_journals:
-            if args.skip_fetch:
-                fetched_payload = load_json(TMP_FETCHED_PATH)
-                if not fetched_payload:
-                    logger.error("--skip-fetch 指定但未找到缓存文件：%s", TMP_FETCHED_PATH)
-                    sys.exit(1)
-                logger.info("已复用 20 刊抓取缓存：%s", TMP_FETCHED_PATH)
-            else:
-                fetched_payload = fetch_and_deduplicate(
-                    days=args.days,
-                    limit=args.limit,
-                    run_date=args.date,
-                    use_rss=not args.no_rss,
-                    use_openalex=not args.no_openalex,
-                    use_epmc=not args.no_epmc,
-                    output_path=TMP_FETCHED_PATH,
-                )
-
             try:
+                if args.skip_fetch:
+                    fetched_payload = load_json(TMP_FETCHED_PATH)
+                    if not fetched_payload:
+                        raise FileNotFoundError(f"--skip-fetch 指定但未找到缓存文件：{TMP_FETCHED_PATH}")
+                    logger.info("已复用 20 刊抓取缓存：%s", TMP_FETCHED_PATH)
+                else:
+                    fetched_payload = fetch_and_deduplicate(
+                        days=args.days,
+                        limit=args.limit,
+                        run_date=args.date,
+                        use_rss=not args.no_rss,
+                        use_openalex=not args.no_openalex,
+                        use_epmc=not args.no_epmc,
+                        output_path=TMP_FETCHED_PATH,
+                    )
+
                 j_result = run_analysis_and_archive(fetched_payload=fetched_payload, limit=args.limit)
                 journal_archive = j_result["archive"]
                 journal_new_papers = j_result["newPapers"]
                 journal_status_updates = j_result["statusUpdates"]
             except GeminiFatalError as exc:
-                gemini_halted = True
                 partial = getattr(exc, "partial_result", None) or {}
                 journal_archive = partial.get("archive")
                 journal_new_papers = partial.get("newPapers") or []
                 journal_status_updates = partial.get("statusUpdates") or []
                 pipeline_fatal_errors.append(f"20刊 Gemini: {exc}")
+                if run_arxiv:
+                    logger.warning(
+                        "20 刊频道部分或全部受限（已独立抢救归档 %d 篇精选，未完成候选绝不写入 seen_papers.json），继续独立执行 arXiv 频道...",
+                        len(journal_new_papers),
+                    )
+            except FileNotFoundError as exc:
+                logger.error("[FATAL] %s", exc)
+                if not run_arxiv:
+                    sys.exit(1)
+                pipeline_fatal_errors.append(f"20刊缓存缺失: {exc}")
+            except Exception as exc:
+                logger.exception("20 刊频道执行异常（未完成论文绝不写入 seen_papers.json）：%s", exc)
+                pipeline_fatal_errors.append(f"20刊管线: {exc}")
+                if run_arxiv:
+                    logger.warning("20 刊频道异常已隔离，继续独立执行 arXiv 频道...")
 
         # ==========================================
-        # Channel 2: Isolated arXiv (cond-mat.*) Pipeline
+        # Channel 2: Isolated arXiv (cond-mat.*) Pipeline (NEVER skipped due to 20-journal throttling)
         # ==========================================
         if run_arxiv:
-            if gemini_halted:
-                logger.warning(
-                    "因 20 刊阶段已触发 Gemini 配额耗尽或鉴权错误，跳过今日 arXiv 解析以保护已抢救归档（次日自动补抓）"
+            try:
+                a_result = run_arxiv_pipeline(
+                    days=args.days,
+                    arxiv_limit=args.arxiv_limit,
+                    limit=args.limit,
+                    run_date=args.date,
+                    use_rss=not args.no_rss,
+                    skip_fetch=args.skip_fetch,
                 )
-            else:
-                try:
-                    a_result = run_arxiv_pipeline(
-                        days=args.days,
-                        arxiv_limit=args.arxiv_limit,
-                        limit=args.limit,
-                        run_date=args.date,
-                        use_rss=not args.no_rss,
-                        skip_fetch=args.skip_fetch,
-                    )
-                    arxiv_archive = a_result["archive"]
-                    arxiv_new_papers = a_result["newPapers"]
-                    arxiv_status_updates = a_result["statusUpdates"]
-                except GeminiFatalError as exc:
-                    partial = getattr(exc, "partial_result", None) or {}
-                    arxiv_archive = partial.get("archive")
-                    arxiv_new_papers = partial.get("newPapers") or []
-                    arxiv_status_updates = partial.get("statusUpdates") or []
-                    pipeline_fatal_errors.append(f"arXiv Gemini: {exc}")
-                except DataSourceFatalError as exc:
-                    if not run_journals:
-                        raise
-                    logger.warning(
-                        "arXiv 频道上游接口全部超时或暂不可用 (%s)，已跳过今日 arXiv 更新以确保 20 刊晨报准时送达（未写入 arxiv_seen.json，次日自动补抓）",
-                        exc,
-                    )
-                except FileNotFoundError as exc:
-                    logger.error("[FATAL] %s", exc)
+                arxiv_archive = a_result["archive"]
+                arxiv_new_papers = a_result["newPapers"]
+                arxiv_status_updates = a_result["statusUpdates"]
+            except GeminiFatalError as exc:
+                partial = getattr(exc, "partial_result", None) or {}
+                arxiv_archive = partial.get("archive")
+                arxiv_new_papers = partial.get("newPapers") or []
+                arxiv_status_updates = partial.get("statusUpdates") or []
+                pipeline_fatal_errors.append(f"arXiv Gemini: {exc}")
+            except DataSourceFatalError as exc:
+                if not run_journals:
+                    raise
+                logger.warning(
+                    "arXiv 频道上游接口全部超时或暂不可用 (%s)，已跳过今日 arXiv 更新以确保 20 刊晨报准时送达（未写入 arxiv_seen.json，次日自动补抓）",
+                    exc,
+                )
+            except FileNotFoundError as exc:
+                logger.error("[FATAL] %s", exc)
+                if not run_journals:
                     sys.exit(1)
+                pipeline_fatal_errors.append(f"arXiv 缓存缺失: {exc}")
+            except Exception as exc:
+                logger.exception("arXiv 频道执行异常（未完成论文绝不写入 arxiv_seen.json）：%s", exc)
+                pipeline_fatal_errors.append(f"arXiv 管线: {exc}")
 
         # ==========================================
         # Stage 3: Feishu Interactive Morning Card Push
@@ -189,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
                     card_journal_data = {"date": target_date, "kpi": {}, "papers": []}
 
                 card_arxiv_data = arxiv_archive
-                if card_arxiv_data is None and run_arxiv is False and ARXIV_LATEST_PATH.exists():
+                if card_arxiv_data is None and ARXIV_LATEST_PATH.exists():
                     cand_a = load_json(ARXIV_LATEST_PATH)
                     if isinstance(cand_a, dict) and cand_a.get("date") == target_date:
                         card_arxiv_data = cand_a

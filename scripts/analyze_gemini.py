@@ -1,9 +1,9 @@
-"""Gemini dual-stage literature analysis (Flash screening -> Pro deep analysis) and immutable archiving.
+"""Gemini dual-stage literature analysis (Flash-Lite screening -> 3-model RPD relay deep analysis) and immutable archiving.
 
 Uses official `google-genai` SDK with Structured Outputs (Pydantic schema):
-  - Stage 1 (GEMINI_FAST_MODEL, default gemini-2.5-flash): condensed matter & Raman relevance screening
-  - Stage 2 (GEMINI_PRO_MODEL, default gemini-2.5-pro): full structured physics & Raman parsing using
-    the exact prompt specification aligned with index.html
+  - Stage 1 (GEMINI_FAST_MODEL, default gemini-3.5-flash-lite): condensed matter & Raman relevance screening
+  - Stage 2 (GEMINI_PRO_MODEL, default gemini-3.8-flash, auto-fallback gemini-3.8-flash -> gemini-3.6-flash -> gemini-3.5-flash-lite):
+    batched (5 papers/request) full structured physics & Raman parsing aligned with index.html
 
 Hard guardrails enforced in post-processing:
   - ramanRole == "mention" => ramanFeature = None, ramanCategories = [], ramanScore <= 5.0
@@ -157,14 +157,16 @@ Raman spectroscopy、Raman scattering、Resonance Raman、Polarized Raman、Low-
 """
 
 FLASH_SCREENING_PROMPT = """你是凝聚态物理与拉曼光谱文献初筛专家。
-请根据每篇论文的标题、期刊和摘要，判断其是否属于【凝聚态物理核心前沿】或【拉曼光谱/声子物理/SERS/TERS 专题】。
+请根据每篇论文的标题、期刊和摘要，严格判断其是否属于【凝聚态物理核心前沿】或【拉曼光谱/声子物理/SERS/TERS 专题】。
 
-保留标准（keep = true）：
-- 涵盖以下任一凝聚态方向：二维材料与范德华异质结构、莫尔超晶格、声子与晶格动力学、磁性与自旋电子学、超导、拓扑物态、电荷密度波、铁电与多铁材料、激子绝缘体、量子输运与 STM；
-- 或任何涉及拉曼光谱、拉曼散射、低频层间声子、手性声子、自旋/电声耦合拉曼、SERS、TERS 或拉曼仪器新方法的研究论文（包括理论计算与实验）。
+保留标准（keep = true，必须明确属于以下核心范围之一）：
+1. 核心凝聚态物理实验或理论前沿：二维材料与范德华异质结构、莫尔超晶格、声子与晶格动力学、磁性与自旋电子学（含交错磁体/磁振子/斯格明子）、超导、拓扑物态、电荷密度波（CDW/SDW）、铁电与多铁材料、激子绝缘体/激子物理、量子输运与 STM/ARPES；
+2. 拉曼光谱专题（最高优先级保留）：任何实际使用拉曼光谱、拉曼散射、低频层间声子、手性声子、自旋-声子/电-声耦合拉曼、共振/偏振拉曼、受激/相干拉曼、SERS、TERS、布里渊散射或拉曼仪器新方法的研究论文（含实验与第一性原理理论拉曼计算）。
 
-剔除标准（keep = false）：
-- 纯生物医学、临床、细胞/基因/蛋白质、生态农业、天体物理、高能粒子物理、纯有机合成、电池/电催化工程（无凝聚态物理机理或拉曼光谱核心创新）、社会科学或纯新闻评论。
+严格剔除标准（keep = false，避免非核心文章挤占深度精读配额）：
+- 纯生物医学、临床医学、细胞/基因/蛋白质、药物递送、水凝胶创面修复、生态农业（除非论文核心表征或核心创新点本身是拉曼光谱 / SERS / TERS！）；
+- 锂/钠/锌离子电池充放电工程、电催化（HER/OER/ORR/CO2RR）、光催化、超级电容器、气体传感器、钙钛矿太阳能电池/LED 器件效率工程（无凝聚态基态/声子/激子物理新机制且无拉曼核心表征）；
+- 经典几何/通信光学工程（普通波导、激光器封装、经典成像透镜/天线）、宏观力学/流体、常规高分子与结构冶金、纯有机合成、天体/高能粒子物理、纯抽象量子算法电路（无凝聚态固体体系）、社会科学或新闻评论。
 
 请严格按 JSON Schema 返回每篇候选的筛选判定。"""
 
@@ -587,20 +589,111 @@ def generate_daily_brief_markdown(archive_data: dict[str, Any]) -> str:
 
 
 # ==========================================
-# Gemini API Calls (Stage 1 Flash + Stage 2 Pro)
+# Gemini API Calls (Stage 1 Flash-Lite + Stage 2 Batched 3-Model Relay)
 # ==========================================
-FLASH_SCREEN_BATCH_SIZE = 40
+DEFAULT_GEMINI_FAST_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI_PRO_MODEL = "gemini-3.8-flash"
+STAGE2_MODEL_FALLBACK_CHAIN: tuple[str, ...] = (
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+)
+STAGE1_MODEL_FALLBACK_CHAIN: tuple[str, ...] = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+)
+
+FLASH_SCREEN_BATCH_SIZE = 35
+STAGE2_PRO_BATCH_SIZE = 5
+GEMINI_HARD_TIMEOUT_SECONDS = 60
 GEMINI_MIN_CALL_INTERVAL_SECONDS = 4.5
-GEMINI_429_MAX_RETRIES = 3
-GEMINI_429_RETRY_WAIT_SECONDS = 35
+GEMINI_429_MAX_RETRIES = 2
+GEMINI_429_RETRY_WAIT_SECONDS = 25
+GEMINI_PER_DAY_RETRY_DELAY_THRESHOLD_SECONDS = 120.0
 
 _GEMINI_RATE_LOCK = threading.Lock()
 _LAST_GEMINI_CALL_TS: float = 0.0
+_RPD_EXHAUSTED_MODELS: set[str] = set()
+_LAST_STAGE1_FUNNEL: dict[str, Any] = {"logged": True}
+
+
+class GeminiModelRPDExhaustedError(GeminiFatalError):
+    """Raised immediately (0 retries) when a model hits its PerDay (RPD) quota."""
+
+    def __init__(self, message: str, model_name: str = "", retry_delay: float | None = None) -> None:
+        super().__init__(message)
+        self.model_name = model_name
+        self.retry_delay = retry_delay
+
+
+def _is_model_rpd_exhausted(model_name: str) -> bool:
+    with _GEMINI_RATE_LOCK:
+        return model_name.strip() in _RPD_EXHAUSTED_MODELS
+
+
+def _mark_model_rpd_exhausted(model_name: str) -> None:
+    clean = model_name.strip()
+    if clean:
+        with _GEMINI_RATE_LOCK:
+            _RPD_EXHAUSTED_MODELS.add(clean)
+
+
+def _build_stage2_model_chain(primary_model: str) -> list[str]:
+    chain: list[str] = []
+    for m in (primary_model, *STAGE2_MODEL_FALLBACK_CHAIN):
+        clean = (m or "").strip()
+        if clean and clean not in chain:
+            chain.append(clean)
+    return chain
+
+
+def _build_stage1_model_chain(fast_model: str) -> list[str]:
+    chain: list[str] = []
+    for m in (fast_model, *STAGE1_MODEL_FALLBACK_CHAIN):
+        clean = (m or "").strip()
+        if clean and clean not in chain:
+            chain.append(clean)
+    return chain
+
+
+_RAMAN_PRIORITY_RE = re.compile(
+    r"(?:\braman\b|\bsers\b|\bters\b|\bbrillouin\b|\bdavydov\b|\banti[- ]stokes\b"
+    r"|\bchiral\s+phonons?\b|\binterlayer\s+phonons?\b|\bphonon\s+modes?\b|\bwavenumbers?\b)",
+    re.IGNORECASE,
+)
+
+_CORE_CMP_GUARD_RE = re.compile(
+    r"(?:"
+    r"\braman\b|\bsers\b|\bters\b|\bbrillouin\b|\bdavydov\b|\banti[- ]stokes\b|phonon\w*"
+    r"|\bmoir[eé]\b|superconduct\w*|\btopolog\w*"
+    r"|\b(?:ferro|antiferro|alter|heli)magnet\w*|\bspintronic\w*|\bmagnon\w*|\bskyrmion\w*|\bmerons?\b"
+    r"|\b(?:anti)?ferroelectric\w*|\bmultiferroic\w*"
+    r"|\b(?:charge|spin)[- ]density[- ]waves?\b|\bcdw\b|\bsdw\b"
+    r"|\bexciton\s+insulator\w*|\b(?:bi)?exciton\w*|\btrions?\b|\bpolariton\w*"
+    r"|\bstm\b|\bsts\b|\bscanning\s+tunnel+ing\b|\barpes\b|\bphotoemission\b"
+    r"|\bdirac\b|\bweyl\b|\bmajorana\b|\bberry\b|\bchern\b|\bkondo\b|\bhubbard\b|\bmott\b|\bkitaev\b|\bkagome\b"
+    r"|\bjosephson\b|\bcooper\s+pairs?\b|\bpseudogap\b|\bquantum\s+hall\b|\bshubnikov\b|\blandau\b|\bvalleytronic\w*"
+    r"|graphene\w*|\btmdcs?\b|\btmds?\b|\bvan\s+der\s+waals\b|\bvdw\b"
+    r"|\b(?:MoS2|WS2|MoSe2|WSe2|MoTe2|WTe2|NbSe2|TaS2|TaSe2|Bi2Se3|Bi2Te3|CrI3|CrSBr|Fe3GeTe2|SrTiO3|BaTiO3|BiFeO3|CsV3Sb5|KV3Sb5|RbV3Sb5|La3Ni2O7|UTe2)\b"
+    r")",
+    re.IGNORECASE,
+)
+
+_NON_CMP_APPLIED_EXCLUDE_RE = re.compile(
+    r"(?:"
+    r"\b(?:in\s+vivo|in\s+vitro|clinical\s+trial\w*|patient\w*|mice|mouse|tumor\w*|cancer\w*|carcinoma|chemotherapy|immunotherapy|wound\s+healing|drug\s+delivery|antibacterial|antimicrobial|cell\s+viability)\b"
+    r"|\b(?:lithium[- ]ion\s+batter\w*|sodium[- ]ion\s+batter\w*|zinc[- ]ion\s+batter\w*|li[- ]s\s+batter\w*|anode\s+material\w*|cathode\s+material\w*|coulombic\s+efficiency)\b"
+    r"|\b(?:electrocataly\w*|photocataly\w*|oxygen\s+evolution\s+reaction|hydrogen\s+evolution\s+reaction|oxygen\s+reduction\s+reaction|water\s+splitting|faradaic\s+efficiency|overpotential\w*)\b"
+    r"|\b(?:power\s+conversion\s+efficiency|solar\s+cells?|open[- ]circuit\s+voltage)\b"
+    r")",
+    re.IGNORECASE,
+)
 
 _LOCAL_PREFILTER_RE = re.compile(
     r"(?:"
     r"\bquantum\b"
-    r"|\b(?:meta)?materials?\b"
+    r"|\bmetamaterials?\b|\b(?:2d|two[- ]dimensional|van\s+der\s+waals|topological|correlated|layered|quantum|ferroic)\s+materials?\b"
     r"|crystal\w*"
     r"|lattice\w*"
     r"|phonon\w*"
@@ -615,25 +708,24 @@ _LOCAL_PREFILTER_RE = re.compile(
     r"|\bvan\s+der\s+waals\b|\bvdw\b"
     r"|graphene\w*"
     r"|\btmdcs?\b|\btmds?\b|\b(?:di)?chalcogenide\w*"
-    r"|semiconduct\w*|\bsemimetal\w*|\b(?:inter)?metallic\b|\binsulator\w*"
+    r"|\bsemiconduct(?:or|ors|ing)\b|\bsemimetal\w*|\b(?:inter)?metallic\b|\binsulator\w*"
     r"|\b(?:bi)?exciton\w*|\btrions?\b|\bpolariton\w*|\bplasmon\w*|\bpolaron\w*|\bmagnon\w*|\bskyrmion\w*|\bmerons?\b"
     r"|\b(?:charge|spin)[- ]density[- ]waves?\b|\bcdw\b|\bsdw\b"
     r"|\bstm\b|\bsts\b|\bscanning\s+tunnel+ing\b"
     r"|\barpes\b|\bphotoemission\b"
-    r"|\bsers\b|\bters\b|\bspectroscop\w*|\bphotoluminescen\w*|\bbrillouin\b|\bwavenumbers?\b|\banti[- ]stokes\b"
+    r"|\bsers\b|\bters\b|\b(?:optical|vibrational|ultrafast|terahertz|infrared|reflectance|absorption|magneto[- ]optical|time[- ]resolved|pump[- ]probe)\s+spectroscop\w*|\bphotoluminescen\w*|\bbrillouin\b|\bwavenumbers?\b|\banti[- ]stokes\b"
     r"|\bsecond[- ]harmonic\b|\bshg\b|\banharmonic\w*|\bvibrational\b|\bdavydov\b"
-    r"|\bheterostructur\w*|\bheterojunction\w*|\bsuperlattice\w*|\bthin[- ]films?\b|\bepitax\w*"
-    r"|\bnanotub\w*|\bnanowir\w*|\bnanoribbon\w*|\bnanosheet\w*|\bnanoflak\w*|\bnanocrystal\w*"
-    r"|\b2d\b|\btwo[- ]dimensional\b|\binterlayer\b|\btwist[- ]angle\b"
+    r"|\bheterostructur\w*|\bsuperlattice\w*|\bepitax\w*"
+    r"|\bnanotub\w*|\bnanoribbon\w*"
+    r"|\b2d\b|\btwo[- ]dimensional\b|\binterlayer\b|\btwist[- ]angle\b|\btwisted\b"
     r"|\bmxenes?\b|\bphosphorene\b|\bboron\s+nitride\b|\bh-?bn\b"
     r"|\bdirac\b|\bweyl\b|\bmajorana\b|\bberry\b|\bchern\b|\bkondo\b|\bhubbard\b|\bmott\b|\bkitaev\b|\bkagome\b"
-    r"|\bjosephson\b|\bcooper\s+pairs?\b|\bpseudogap\b|\bqubit\w*|\bvalleytronic\w*"
+    r"|\bjosephson\b|\bcooper\s+pairs?\b|\bpseudogap\b|\bvalleytronic\w*"
     r"|\bband\s*gaps?\b|\bband\s+structur\w*|\belectronic\s+structur\w*"
     r"|\bfermi\b|\blandau\b|\bhall\b|\bzeeman\b|\brashba\b|\bshubnikov\b"
     r"|\btight[- ]binding\b|\bwannier\b|\bfirst[- ]principles\b|\bab\s+initio\b|\bdft\b|\bdfpt\b"
-    r"|\bperovskit\w*|\bcuprat\w*|\bnickelat\w*|\bdielectric\w*"
-    r"|\btellurid\w*|\bselenid\w*|\bsulfid\w*|\barsenid\w*|\bphosphid\w*|\bantimonid\w*|\bpnictid\w*|\bborid\w*"
-    r"|\bterahertz\b|\bthz\b|\bmetasurfac\w*|\bphotonic\w*|\boptoelectronic\w*|\bmicrocavit\w*|\bwaveguid\w*"
+    r"|\bcuprat\w*|\bnickelat\w*|\bpnictid\w*|\btellurid\w*|\bselenid\w*|\bantimonid\w*"
+    r"|\bterahertz\b|\bthz\b|\bmicrocavit\w*"
     r"|\b(?:MoS2|WS2|MoSe2|WSe2|MoTe2|WTe2|NbSe2|TaS2|TaSe2|Bi2Se3|Bi2Te3|CrI3|CrSBr|Fe3GeTe2|SrTiO3|BaTiO3|BiFeO3|CsV3Sb5|KV3Sb5|RbV3Sb5|La3Ni2O7|UTe2)\b"
     r")",
     re.IGNORECASE,
@@ -641,7 +733,7 @@ _LOCAL_PREFILTER_RE = re.compile(
 
 
 def _passes_local_physics_prefilter(candidate: dict[str, Any]) -> bool:
-    """Permissive zero-API local pre-filter on title + abstract for CMP/materials/spectroscopy."""
+    """Zero-API local pre-filter on title + abstract for CMP/phonon/Raman spectroscopy."""
     journal_low = str(candidate.get("journal") or "").strip().lower()
     if "raman" in journal_low:
         return True
@@ -650,7 +742,19 @@ def _passes_local_physics_prefilter(candidate: dict[str, Any]) -> bool:
     combined = f"{title_text} {abstract_text}".strip()
     if not combined:
         return True
-    return bool(_LOCAL_PREFILTER_RE.search(combined))
+    if not _LOCAL_PREFILTER_RE.search(combined):
+        return False
+    if _NON_CMP_APPLIED_EXCLUDE_RE.search(combined) and not _CORE_CMP_GUARD_RE.search(combined):
+        return False
+    return True
+
+
+def _stage2_candidate_priority_key(candidate: dict[str, Any]) -> tuple[int, int]:
+    """Prioritize likely-Raman & explicit Raman/phonon papers first in Stage 2 batches."""
+    likely_raman = 0 if candidate.get("_likelyRaman") else 1
+    text = f"{candidate.get('title') or ''} {candidate.get('abstract') or ''} {candidate.get('journal') or ''}"
+    has_raman_kw = 0 if _RAMAN_PRIORITY_RE.search(text) else 1
+    return (likely_raman, has_raman_kw)
 
 
 def _pace_gemini_call(min_interval: float = GEMINI_MIN_CALL_INTERVAL_SECONDS) -> None:
@@ -666,11 +770,28 @@ def _pace_gemini_call(min_interval: float = GEMINI_MIN_CALL_INTERVAL_SECONDS) ->
         _LAST_GEMINI_CALL_TS = now
 
 
+def _format_exception_full_text(exc: BaseException) -> str:
+    """Combine exception message and structured google-genai details payload for reliable quota inspection."""
+    parts = [str(exc)]
+    msg_attr = getattr(exc, "message", None)
+    if msg_attr and str(msg_attr) not in parts[0]:
+        parts.append(str(msg_attr))
+    details_attr = getattr(exc, "details", None)
+    if details_attr is not None:
+        try:
+            details_str = json.dumps(details_attr, ensure_ascii=False, default=str)
+        except Exception:  # noqa: BLE001
+            details_str = str(details_attr)
+        if details_str not in parts[0]:
+            parts.append(details_str)
+    return " | ".join(parts)
+
+
 def _is_rate_limit_429(exc: BaseException) -> bool:
     """Detect HTTP 429 / RESOURCE_EXHAUSTED rate-limit or quota-throttling responses."""
     code = getattr(exc, "code", None)
     status = str(getattr(exc, "status", "") or "").lower()
-    msg_low = str(exc).lower()
+    msg_low = _format_exception_full_text(exc).lower()
     return (
         code == 429
         or "resource_exhausted" in status
@@ -682,15 +803,110 @@ def _is_rate_limit_429(exc: BaseException) -> bool:
     )
 
 
-def _create_genai_client(timeout: int = GEMINI_TIMEOUT_SECONDS) -> Any:
+def _is_transient_503(exc: BaseException) -> bool:
+    """Detect HTTP 503 / UNAVAILABLE transient model overload errors."""
+    code = getattr(exc, "code", None)
+    status = str(getattr(exc, "status", "") or "").lower()
+    msg_low = _format_exception_full_text(exc).lower()
+    return (
+        code == 503
+        or "unavailable" in status
+        or "503" in msg_low
+        or "service unavailable" in msg_low
+        or "overloaded" in msg_low
+    )
+
+
+_DURATION_TOKEN_RE = re.compile(
+    r"^(?:(?P<h>\d+(?:\.\d+)?)h)?(?:(?P<m>\d+(?:\.\d+)?)m)?(?:(?P<s>\d+(?:\.\d+)?)s?)?$",
+    re.IGNORECASE,
+)
+
+
+def _parse_duration_seconds(token: str) -> float | None:
+    clean = token.strip()
+    if not clean:
+        return None
+    if re.match(r"^\d+(?:\.\d+)?$", clean):
+        val = float(clean)
+        return val if val >= 0 else None
+    m = _DURATION_TOKEN_RE.match(clean)
+    if not m:
+        return None
+    h, mins, secs = m.group("h"), m.group("m"), m.group("s")
+    if h is None and mins is None and secs is None:
+        return None
+    total = float(h or 0.0) * 3600.0 + float(mins or 0.0) * 60.0 + float(secs or 0.0)
+    return total if total >= 0 else None
+
+
+def _extract_retry_delay_seconds(exc: BaseException) -> float | None:
+    """Parse retryDelay (in seconds) from Google RPC RetryInfo or error message text."""
+    full_text = _format_exception_full_text(exc)
+    candidates: list[float] = []
+
+    patterns = (
+        r"""retry[_-]?delay['"\s:=]+['"]?([0-9]+(?:\.[0-9]+)?[hms](?:[0-9]+(?:\.[0-9]+)?[ms])*|[0-9]+(?:\.[0-9]+)?)['"]?""",
+        r"""retry\s+in\s+([0-9]+(?:\.[0-9]+)?)\s*(?:s|sec|secs|seconds)?\b""",
+        r"""retry[_-]?after['"\s:=]+['"]?([0-9]+(?:\.[0-9]+)?)['"]?""",
+    )
+    for pat in patterns:
+        for match in re.finditer(pat, full_text, flags=re.IGNORECASE):
+            parsed = _parse_duration_seconds(match.group(1))
+            if parsed is not None and parsed > 0:
+                candidates.append(parsed)
+
+    return max(candidates) if candidates else None
+
+
+def _is_per_day_quota_exhausted(exc: BaseException, retry_delay: float | None = None) -> bool:
+    """Distinguish PerDay (RPD) exhaustion from transient PerMinute (RPM) 429 throttling.
+
+    Immediately returns True when 429 text contains PerDay / GenerateRequestsPerDay or retryDelay > 120s.
+    """
+    if not _is_rate_limit_429(exc):
+        return False
+    full_low = _format_exception_full_text(exc).lower()
+    if (
+        "perday" in full_low
+        or "generaterequestsperday" in full_low
+        or "per_day" in full_low
+        or "requests_per_day" in full_low
+    ):
+        return True
+    delay = _extract_retry_delay_seconds(exc) if retry_delay is None else retry_delay
+    if delay is not None and delay > GEMINI_PER_DAY_RETRY_DELAY_THRESHOLD_SECONDS:
+        return True
+    return False
+
+
+def _is_auth_fatal_error(exc: BaseException) -> bool:
+    code = getattr(exc, "code", None)
+    msg_low = _format_exception_full_text(exc).lower()
+    auth_markers = (
+        "api_key_invalid",
+        "api key not valid",
+        "api key expired",
+        "invalid api key",
+        "unauthenticated",
+        "permission_denied",
+        "permission denied",
+        "api_key_service_blocked",
+        "未检测到环境变量 gemini_api_key",
+    )
+    return code in (401, 403) or any(m in msg_low for m in auth_markers)
+
+
+def _create_genai_client(timeout: int = GEMINI_HARD_TIMEOUT_SECONDS) -> Any:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise GeminiFatalError("未检测到环境变量 GEMINI_API_KEY，请在 .env 或 GitHub Secrets 中配置。")
     from google import genai  # lazy import so unit tests run without live API
     from google.genai import types
 
+    effective_timeout = int(timeout) if (timeout and int(timeout) > 0) else GEMINI_HARD_TIMEOUT_SECONDS
     http_opts = types.HttpOptions(
-        timeout=int(timeout) * 1000,  # google-genai HttpOptions.timeout unit is milliseconds
+        timeout=effective_timeout * 1000,  # google-genai HttpOptions.timeout unit is milliseconds
         retry_options=types.HttpRetryOptions(attempts=1),
     )
     return genai.Client(api_key=api_key, http_options=http_opts)
@@ -717,37 +933,41 @@ def _invoke_with_hard_timeout(fn: Any, timeout_sec: int) -> Any:
     raise payload
 
 
-def _classify_gemini_fatal_error(exc: BaseException, is_final_attempt: bool) -> GeminiFatalError | None:
-    """Return GeminiFatalError if the exception indicates invalid API key, auth failure, or exhausted 429 retries."""
+def _classify_gemini_fatal_error(
+    exc: BaseException,
+    is_final_attempt: bool,
+    model_name: str = "",
+) -> GeminiFatalError | None:
+    """Return GeminiFatalError if exception indicates invalid API key, PerDay exhaustion, or exhausted 429 retries."""
     if isinstance(exc, GeminiFatalError):
         return exc
 
     code = getattr(exc, "code", None)
-    msg = str(exc)
+    msg = _format_exception_full_text(exc)
     msg_low = msg.lower()
 
     # 1. Immediate auth / API key / invalid model errors (never retry)
-    auth_markers = (
-        "api_key_invalid",
-        "api key not valid",
-        "api key expired",
-        "invalid api key",
-        "unauthenticated",
-        "permission_denied",
-        "permission denied",
-        "api_key_service_blocked",
-    )
-    if code in (401, 403) or any(m in msg_low for m in auth_markers):
+    if _is_auth_fatal_error(exc):
         return GeminiFatalError(f"Gemini API Key 无效或无权限 (HTTP={code}): {msg}")
 
     if code == 404 and ("models/" in msg_low or "not_found" in msg_low or "not found" in msg_low):
-        return GeminiFatalError(f"Gemini 模型名称无效或不可用 (HTTP=404): {msg}")
+        return GeminiFatalError(f"Gemini 模型名称无效或不可用 (HTTP=404, model={model_name}): {msg}")
 
-    # 2. Rate limit / resource exhausted (429): DO NOT fail immediately on boilerplate "exceeded your current quota";
-    #    only trigger fatal quota protection after all 3 consecutive 35s retries are exhausted.
+    # 2. Immediate PerDay (RPD) quota exhaustion: NEVER wait/retry on this model!
+    retry_delay = _extract_retry_delay_seconds(exc)
+    if _is_per_day_quota_exhausted(exc, retry_delay=retry_delay):
+        if model_name:
+            _mark_model_rpd_exhausted(model_name)
+        return GeminiModelRPDExhaustedError(
+            f"Gemini 模型 [{model_name or 'unknown'}] 今日 PerDay 配额耗尽 (retryDelay={retry_delay}s): {msg}",
+            model_name=model_name,
+            retry_delay=retry_delay,
+        )
+
+    # 3. Non-PerDay 429 rate limit: only fatal after bounded retries are exhausted.
     if _is_rate_limit_429(exc) and is_final_attempt:
         return GeminiFatalError(
-            f"Gemini API 连续重试 {GEMINI_429_MAX_RETRIES} 次后仍触发 429/RESOURCE_EXHAUSTED，触发配额耗尽保护: {msg}"
+            f"Gemini API ({model_name or 'unknown'}) 非 PerDay 429 连续重试 {GEMINI_429_MAX_RETRIES} 次后仍限流: {msg}"
         )
 
     return None
@@ -759,16 +979,17 @@ def _call_structured_gemini(
     system_instruction: str,
     user_content: str,
     response_schema: type[BaseModel],
-    timeout: int = GEMINI_TIMEOUT_SECONDS,
+    timeout: int = GEMINI_HARD_TIMEOUT_SECONDS,
     max_retries: int = GEMINI_MAX_RETRIES,
+    request_counter: list[int] | None = None,
 ) -> Any:
     from google.genai import types
 
-    effective_timeout = int(timeout) if timeout and timeout > 0 else GEMINI_TIMEOUT_SECONDS
+    effective_timeout = int(timeout) if (timeout and int(timeout) > 0) else GEMINI_HARD_TIMEOUT_SECONDS
     max_general_retries = max(0, int(max_retries))
-    max_429_retries = max(0, int(GEMINI_429_MAX_RETRIES))
+    max_transient_429_503_retries = max(0, int(GEMINI_429_MAX_RETRIES))
     general_retries = 0
-    rate_limit_retries = 0
+    transient_429_503_retries = 0
     http_opts = types.HttpOptions(
         timeout=effective_timeout * 1000,
         retry_options=types.HttpRetryOptions(attempts=1),
@@ -776,6 +997,8 @@ def _call_structured_gemini(
 
     while True:
         _pace_gemini_call()
+        if request_counter is not None:
+            request_counter[0] += 1
         try:
             def _do_call() -> Any:
                 return client.models.generate_content(
@@ -799,20 +1022,45 @@ def _call_structured_gemini(
             return response_schema.model_validate_json(text)
         except Exception as exc:
             is_429 = _is_rate_limit_429(exc)
-            is_final = (rate_limit_retries >= max_429_retries) if is_429 else (general_retries >= max_general_retries)
+            is_503 = (not is_429) and _is_transient_503(exc)
+            retry_delay = _extract_retry_delay_seconds(exc) if (is_429 or is_503) else None
 
-            fatal_err = _classify_gemini_fatal_error(exc, is_final_attempt=is_final)
+            if is_429 and _is_per_day_quota_exhausted(exc, retry_delay=retry_delay):
+                _mark_model_rpd_exhausted(model_name)
+                delay_label = f"{retry_delay:.1f}s" if retry_delay is not None else "N/A"
+                logger.warning(
+                    "Gemini (%s) 触发 PerDay 今日额度耗尽 (retryDelay=%s)，严禁等待重试，立即标记该模型耗尽！",
+                    model_name,
+                    delay_label,
+                )
+                raise GeminiModelRPDExhaustedError(
+                    f"Gemini 模型 [{model_name}] 今日 PerDay 配额已耗尽 (retryDelay={delay_label}): {exc}",
+                    model_name=model_name,
+                    retry_delay=retry_delay,
+                ) from exc
+
+            is_final = (
+                (transient_429_503_retries >= max_transient_429_503_retries)
+                if (is_429 or is_503)
+                else (general_retries >= max_general_retries)
+            )
+
+            fatal_err = _classify_gemini_fatal_error(exc, is_final_attempt=is_final, model_name=model_name)
             if fatal_err is not None:
                 raise fatal_err from exc
 
-            if is_429:
-                rate_limit_retries += 1
-                wait = GEMINI_429_RETRY_WAIT_SECONDS
+            if (is_429 or is_503) and not is_final:
+                transient_429_503_retries += 1
+                raw_wait = retry_delay if (retry_delay is not None and retry_delay > 0) else float(GEMINI_429_RETRY_WAIT_SECONDS)
+                wait = min(float(raw_wait), 25.0)
+                kind_label = "非PerDay-429" if is_429 else "503过载"
                 logger.warning(
-                    "Gemini (%s) 触发 429/RESOURCE_EXHAUSTED 限流 (第 %d/%d 次等待重试): %s — 自动等待 %ds 后重试...",
+                    "Gemini (%s) 触发 %s (第 %d/%d 次重试, retryDelay=%s): %s — 等待 %.1fs 后重试...",
                     model_name,
-                    rate_limit_retries,
-                    max_429_retries,
+                    kind_label,
+                    transient_429_503_retries,
+                    max_transient_429_503_retries,
+                    f"{retry_delay:.1f}s" if retry_delay is not None else "未返回",
                     exc,
                     wait,
                 )
@@ -842,17 +1090,17 @@ def screen_candidates_with_flash(
     kept_sink: list[dict[str, Any]] | None = None,
     rejected_sink: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Stage 1: Pre-filter locally with CMP/materials/spectroscopy keywords, then screen with Gemini Flash.
+    """Stage 1: Pre-filter locally with CMP/Raman keywords, then screen with gemini-3.5-flash-lite.
 
-    Any candidate whose Flash screening times out or is omitted is logged with [WARNING] and excluded
-    from BOTH kept and rejected so it is NEVER written to seen_papers.json / arxiv_seen.json.
-    If kept_sink / rejected_sink are provided, locally rejected papers and completed batches are
-    incrementally recorded into them so already-screened results are preserved even on GeminiFatalError.
+    Any candidate whose Stage 1 screening times out or is omitted is logged with [WARNING] and excluded
+    from BOTH kept and rejected so it is NEVER sent unscreened to Stage 2 and NEVER written to seen_papers.json.
     """
+    global _LAST_STAGE1_FUNNEL
     kept: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
     prefiltered_candidates: list[dict[str, Any]] = []
     local_rejected_count = 0
+    raw_total = len(candidates)
 
     for c in candidates:
         if _passes_local_physics_prefilter(c):
@@ -863,18 +1111,31 @@ def screen_candidates_with_flash(
             if rejected_sink is not None:
                 rejected_sink.append(c)
 
-    if local_rejected_count > 0:
-        logger.info(
-            "阶段一前本地物理关键词预过滤：保留 %d 篇进入 Flash 初筛，提前剔除明显无关学科 %d 篇（零 API 消耗）",
-            len(prefiltered_candidates),
-            local_rejected_count,
-        )
+    stage1_models_chain = _build_stage1_model_chain(fast_model or DEFAULT_GEMINI_FAST_MODEL)
+    stage1_req_counter = [0]
+    stage1_models_used: list[str] = []
+
+    logger.info(
+        "阶段一初筛准备 [配置模型=%s]：预筛前 %d 篇 -> 本地物理词预筛后 %d 篇（本地零API剔除 %d 篇）",
+        stage1_models_chain[0],
+        raw_total,
+        len(prefiltered_candidates),
+        local_rejected_count,
+    )
+
+    _LAST_STAGE1_FUNNEL = {
+        "rawCount": raw_total,
+        "prefilteredCount": len(prefiltered_candidates),
+        "keptCount": 0,
+        "stage1Requests": 0,
+        "stage1Models": [],
+        "configuredFastModel": stage1_models_chain[0],
+        "logged": False,
+    }
 
     if not prefiltered_candidates:
-        logger.info("本地预过滤后无需调用 Flash API：入选 0 篇，剔除非相关 %d 篇", len(rejected))
+        logger.info("本地物理词预筛后无剩余候选，无需调用 Stage1 初筛 API")
         return kept, rejected
-
-    flash_timeout = max(int(GEMINI_TIMEOUT_SECONDS), 90)
 
     for start in range(0, len(prefiltered_candidates), batch_size):
         batch = prefiltered_candidates[start : start + batch_size]
@@ -892,43 +1153,79 @@ def screen_candidates_with_flash(
             )
         user_prompt = (
             "请对以下候选论文进行凝聚态物理与拉曼光谱相关性初筛，严格按 JSON 返回每篇的判定：\n"
-            + json.dumps(payload_items, ensure_ascii=False, indent=2)
+            + json.dumps(payload_items, ensure_ascii=False)
         )
-        logger.info(
-            "阶段一 Flash 初筛 [%s]：处理 %d–%d / %d...",
-            fast_model,
-            start + 1,
-            start + len(batch),
-            len(prefiltered_candidates),
-        )
-        try:
-            res: ScreenBatchResponse = _call_structured_gemini(
-                client=client,
-                model_name=fast_model,
-                system_instruction=FLASH_SCREENING_PROMPT,
-                user_content=user_prompt,
-                response_schema=ScreenBatchResponse,
-                timeout=flash_timeout,
-                max_retries=GEMINI_MAX_RETRIES,
-            )
-            decision_map = {normalize_doi(d.doi) or d.doi: d for d in res.decisions}
-            batch_failed = False
-        except GeminiFatalError:
-            raise
-        except Exception as exc:
-            logger.warning(
-                "Flash 初筛批次 (%d–%d) 超时或解析失败：%s — 已跳过该批 %d 篇论文（不写入已读账本，次日滑动窗口将自动补抓）",
+
+        res: ScreenBatchResponse | None = None
+        batch_failed = False
+        while True:
+            available_models = [m for m in stage1_models_chain if not _is_model_rpd_exhausted(m)]
+            if not available_models:
+                _LAST_STAGE1_FUNNEL["keptCount"] = len(kept)
+                _LAST_STAGE1_FUNNEL["stage1Requests"] = stage1_req_counter[0]
+                _LAST_STAGE1_FUNNEL["stage1Models"] = list(stage1_models_used)
+                raise GeminiModelRPDExhaustedError(
+                    f"阶段一初筛接力链全部模型 ({' -> '.join(stage1_models_chain)}) 今日 PerDay 配额均已耗尽",
+                    model_name=stage1_models_chain[-1],
+                )
+            active_fast_model = available_models[0]
+            if active_fast_model not in stage1_models_used:
+                stage1_models_used.append(active_fast_model)
+            logger.info(
+                "阶段一初筛 [实际调用模型=%s | timeout=%ds]：批量处理 %d–%d / %d...",
+                active_fast_model,
+                GEMINI_HARD_TIMEOUT_SECONDS,
                 start + 1,
                 start + len(batch),
-                exc,
-                len(batch),
+                len(prefiltered_candidates),
             )
-            decision_map = {}
-            batch_failed = True
+            try:
+                res = _call_structured_gemini(
+                    client=client,
+                    model_name=active_fast_model,
+                    system_instruction=FLASH_SCREENING_PROMPT,
+                    user_content=user_prompt,
+                    response_schema=ScreenBatchResponse,
+                    timeout=GEMINI_HARD_TIMEOUT_SECONDS,
+                    max_retries=GEMINI_MAX_RETRIES,
+                    request_counter=stage1_req_counter,
+                )
+                break
+            except GeminiModelRPDExhaustedError as rpd_exc:
+                _mark_model_rpd_exhausted(active_fast_model)
+                remaining = [m for m in stage1_models_chain if not _is_model_rpd_exhausted(m)]
+                if remaining:
+                    logger.warning(
+                        "阶段一模型 [%s] 今日 PerDay 配额耗尽，零等待切换至备选模型 [%s] 继续初筛当前批次...",
+                        active_fast_model,
+                        remaining[0],
+                    )
+                    continue
+                _LAST_STAGE1_FUNNEL["keptCount"] = len(kept)
+                _LAST_STAGE1_FUNNEL["stage1Requests"] = stage1_req_counter[0]
+                _LAST_STAGE1_FUNNEL["stage1Models"] = list(stage1_models_used)
+                raise rpd_exc
+            except GeminiFatalError:
+                _LAST_STAGE1_FUNNEL["keptCount"] = len(kept)
+                _LAST_STAGE1_FUNNEL["stage1Requests"] = stage1_req_counter[0]
+                _LAST_STAGE1_FUNNEL["stage1Models"] = list(stage1_models_used)
+                raise
+            except Exception as exc:
+                logger.warning(
+                    "Stage1 初筛批次 (%d–%d, model=%s) 超时或解析失败：%s — 已跳过该批 %d 篇（严禁未初筛塞入 Stage2，且不写入已读账本）",
+                    start + 1,
+                    start + len(batch),
+                    active_fast_model,
+                    exc,
+                    len(batch),
+                )
+                batch_failed = True
+                break
 
-        if batch_failed:
+        if batch_failed or res is None:
             continue
 
+        decision_map = {normalize_doi(d.doi) or d.doi: d for d in res.decisions}
         for c in batch:
             key = c["_screenKey"]
             dec = decision_map.get(normalize_doi(key) or key)
@@ -944,16 +1241,23 @@ def screen_candidates_with_flash(
                         rejected_sink.append(c)
             else:
                 logger.warning(
-                    "Flash 初筛响应未包含论文 [%s] %s — 已跳过（不写入已读账本，次日滑动窗口将自动补抓）",
+                    "Stage1 初筛响应未包含论文 [%s] %s — 已跳过（不写入已读账本，次日滑动窗口将自动补抓）",
                     key,
                     (c.get("title") or "")[:80],
                 )
 
+    _LAST_STAGE1_FUNNEL["keptCount"] = len(kept)
+    _LAST_STAGE1_FUNNEL["stage1Requests"] = stage1_req_counter[0]
+    _LAST_STAGE1_FUNNEL["stage1Models"] = list(stage1_models_used)
+
     logger.info(
-        "Flash 初筛完成：入选 %d 篇，总剔除非相关 %d 篇（含本地预筛 %d 篇）",
+        "Stage1 初筛完成 [实际调用模型=%s | 请求=%d次]：预筛前 %d 篇 -> 本地物理词预筛后 %d 篇 -> Stage1 初筛通过 %d 篇（总剔除 %d 篇）",
+        ",".join(stage1_models_used) or stage1_models_chain[0],
+        stage1_req_counter[0],
+        raw_total,
+        len(prefiltered_candidates),
         len(kept),
         len(rejected),
-        local_rejected_count,
     )
     return kept, rejected
 
@@ -1001,14 +1305,15 @@ def _build_pro_prompt_payload(
                 "date": c.get("date") or run_date,
                 "pubStatus": c.get("pubStatus", "在线发表"),
                 "title": c.get("title", ""),
-                "abstract": (c.get("abstract") or "（元数据未提供摘要，请仅基于标题与已知物理背景严谨分析，切勿编造实验数据）")[:3500],
+                "abstract": (c.get("abstract") or "（元数据未提供摘要，请仅基于标题与已知物理背景严谨分析，切勿编造实验数据）")[:3000],
                 "authors": authors_summary,
             }
         )
 
     user_prompt = (
-        f"请严格遵循系统提示词规范，对以下{channel_label}逐篇进行深度物理剖析与拉曼角色三分类，输出严格 JSON：\n"
-        + json.dumps(input_items, ensure_ascii=False, indent=2)
+        f"请严格遵循系统提示词规范，对以下 {len(input_items)} 篇{channel_label}批量进行深度物理剖析与拉曼角色三分类。"
+        f"必须在一次 JSON 响应的 papers 数组中完整返回全部 {len(input_items)} 篇论文的结构化解析对象（每篇 doi 必须与输入一致）：\n"
+        + json.dumps(input_items, ensure_ascii=False)
     )
     return user_prompt, raw_by_doi, ordered_keys
 
@@ -1019,22 +1324,38 @@ def analyze_papers_with_pro(
     pro_model: str,
     journal_by_name: dict[str, dict[str, Any]],
     run_date: str,
-    batch_size: int = 4,
+    batch_size: int = STAGE2_PRO_BATCH_SIZE,
     system_prompt: str = GEMINI_SYSTEM_PROMPT,
     channel_label: str = "同行评审期刊论文",
     partial_sink: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Stage 2: Deep physics + Raman analysis with Gemini Pro & Structured Outputs.
+    """Stage 2: Batched (5 papers/request) deep physics + Raman analysis with 3-model RPD relay.
 
-    - Enforces 45s timeout and at most 1 retry per SDK call.
-    - Re-raises GeminiFatalError immediately (invalid API key / quota exhausted), while incrementally
-      recording already-parsed batches into partial_sink so completed work is never lost.
-    - Isolates single-paper timeouts: logs [WARNING] and skips failed papers so they are NEVER
-      recorded in seen_papers.json / arxiv_seen.json and will be re-fetched tomorrow.
+    - Relay order: gemini-3.8-flash -> gemini-3.6-flash -> gemini-3.5-flash-lite (zero-wait handover on PerDay 429).
+    - Hard timeout: 60s per API call; non-PerDay 429/503 retries at most 2 times with min(retryDelay, 25)s.
+    - Never writes failed/unparsed papers into seen_papers.json / arxiv_seen.json.
     """
+    global _LAST_STAGE1_FUNNEL
     analyzed_papers: list[dict[str, Any]] = []
+    effective_batch_size = max(1, int(batch_size or STAGE2_PRO_BATCH_SIZE))
+    model_chain = _build_stage2_model_chain(pro_model or DEFAULT_GEMINI_PRO_MODEL)
+    stage2_req_counter = [0]
+    stage2_models_calls: Counter[str] = Counter()
 
-    def _parse_sub_batch(
+    # Prioritize likely-Raman and explicit Raman/phonon candidates into the earliest batches
+    prioritized_candidates = sorted(selected_candidates, key=_stage2_candidate_priority_key)
+
+    logger.info(
+        "阶段二精读启动 [%s]：主模型=%s | 自动零等待接力链=%s | 待精读=%d 篇 | 批量大小=%d 篇/次 | timeout=%ds",
+        channel_label,
+        model_chain[0],
+        " -> ".join(model_chain),
+        len(prioritized_candidates),
+        effective_batch_size,
+        GEMINI_HARD_TIMEOUT_SECONDS,
+    )
+
+    def _parse_sub_batch_with_relay(
         sub_batch: list[dict[str, Any]],
         offset: int,
         retries: int,
@@ -1045,15 +1366,68 @@ def analyze_papers_with_pro(
             run_date=run_date,
             channel_label=channel_label,
         )
-        res: ProBatchResponse = _call_structured_gemini(
-            client=client,
-            model_name=pro_model,
-            system_instruction=system_prompt,
-            user_content=user_prompt,
-            response_schema=ProBatchResponse,
-            timeout=GEMINI_TIMEOUT_SECONDS,
-            max_retries=retries,
-        )
+
+        while True:
+            available_models = [m for m in model_chain if not _is_model_rpd_exhausted(m)]
+            if not available_models:
+                raise GeminiModelRPDExhaustedError(
+                    f"阶段二接力链全部模型 ({' -> '.join(model_chain)}) 今日 PerDay 配额均已耗尽",
+                    model_name=model_chain[-1],
+                )
+            active_model = available_models[0]
+            logger.info(
+                "阶段二批量精读 [实际调用模型=%s | %s]：处理第 %d–%d / %d 篇（单批 %d 篇）...",
+                active_model,
+                channel_label,
+                offset + 1,
+                offset + len(sub_batch),
+                len(prioritized_candidates),
+                len(sub_batch),
+            )
+            before_calls = stage2_req_counter[0]
+            try:
+                res: ProBatchResponse = _call_structured_gemini(
+                    client=client,
+                    model_name=active_model,
+                    system_instruction=system_prompt,
+                    user_content=user_prompt,
+                    response_schema=ProBatchResponse,
+                    timeout=GEMINI_HARD_TIMEOUT_SECONDS,
+                    max_retries=retries,
+                    request_counter=stage2_req_counter,
+                )
+                stage2_models_calls[active_model] += max(1, stage2_req_counter[0] - before_calls)
+                break
+            except GeminiModelRPDExhaustedError as rpd_exc:
+                stage2_models_calls[active_model] += max(0, stage2_req_counter[0] - before_calls)
+                _mark_model_rpd_exhausted(active_model)
+                remaining = [m for m in model_chain if not _is_model_rpd_exhausted(m)]
+                if remaining:
+                    logger.warning(
+                        "阶段二模型 [%s] 触发今日 PerDay 额度耗尽，零等待无缝接力至 [%s] 继续解析第 %d–%d 篇！",
+                        active_model,
+                        remaining[0],
+                        offset + 1,
+                        offset + len(sub_batch),
+                    )
+                    continue
+                raise rpd_exc
+            except GeminiFatalError as fatal_exc:
+                stage2_models_calls[active_model] += max(0, stage2_req_counter[0] - before_calls)
+                if not _is_auth_fatal_error(fatal_exc) and _is_rate_limit_429(fatal_exc):
+                    _mark_model_rpd_exhausted(active_model)
+                    remaining = [m for m in model_chain if not _is_model_rpd_exhausted(m)]
+                    if remaining:
+                        logger.warning(
+                            "阶段二模型 [%s] 连续限流不可用，自动切换至接力模型 [%s] 继续解析第 %d–%d 篇！",
+                            active_model,
+                            remaining[0],
+                            offset + 1,
+                            offset + len(sub_batch),
+                        )
+                        continue
+                raise
+
         batch_cleaned: list[dict[str, Any]] = []
         matched_ids: set[int] = set()
         raw_by_title = {
@@ -1077,72 +1451,132 @@ def analyze_papers_with_pro(
                 raw_match = sub_batch[0]
             if raw_match is None:
                 continue
+            if id(raw_match) in matched_ids:
+                continue
             matched_ids.add(id(raw_match))
             cleaned = enforce_postprocessing(item_dict, raw_match, journal_by_name, fallback_date=run_date)
             batch_cleaned.append(cleaned)
 
         missing = [cand for _, cand in ordered_keys if id(cand) not in matched_ids]
+        if missing and len(res.papers) == len(sub_batch):
+            # Positional fallback only when paper count matches 1-to-1 and remaining items couldn't match mangled DOI/title
+            unmatched_outputs = [
+                item.model_dump()
+                for item in res.papers
+                if normalize_doi(item.doi) not in {normalize_doi(p.get("doi")) for p in batch_cleaned}
+            ]
+            if len(unmatched_outputs) == len(missing):
+                recovered: list[dict[str, Any]] = []
+                for out_dict, raw_cand in zip(unmatched_outputs, missing):
+                    cleaned = enforce_postprocessing(out_dict, raw_cand, journal_by_name, fallback_date=run_date)
+                    batch_cleaned.append(cleaned)
+                    recovered.append(raw_cand)
+                if len(recovered) == len(missing):
+                    missing = []
+
         return batch_cleaned, missing
 
-    for start in range(0, len(selected_candidates), batch_size):
-        batch = selected_candidates[start : start + batch_size]
-        logger.info("阶段二 Pro 深度解析 [%s]：处理 %d–%d / %d...", pro_model, start + 1, start + len(batch), len(selected_candidates))
-
-        try:
-            cleaned_list, missing_cands = _parse_sub_batch(batch, offset=start, retries=GEMINI_MAX_RETRIES)
-            analyzed_papers.extend(cleaned_list)
-            if partial_sink is not None:
-                partial_sink.extend(cleaned_list)
-            for mc in missing_cands:
-                logger.warning(
-                    "单篇论文 Pro 解析结果缺失，已跳过（严禁写入已读账本，次日滑动窗口将自动补抓）[%s] %s",
-                    mc.get("doi") or "no-doi",
-                    (mc.get("title") or "")[:90],
+    try:
+        for start in range(0, len(prioritized_candidates), effective_batch_size):
+            batch = prioritized_candidates[start : start + effective_batch_size]
+            try:
+                cleaned_list, missing_cands = _parse_sub_batch_with_relay(
+                    batch,
+                    offset=start,
+                    retries=GEMINI_MAX_RETRIES,
                 )
-        except GeminiFatalError:
-            raise
-        except Exception as exc:
-            is_503_overload = (
-                getattr(exc, "code", None) == 503
-                or "503" in str(exc)
-                or "unavailable" in str(exc).lower()
-            )
-            if len(batch) > 1 and not is_503_overload:
-                logger.warning(
-                    "Pro 深度解析批次 (%d–%d) 超时或解析异常 (%s)，降级为单篇逐一解析以隔离故障论文...",
-                    start + 1,
-                    start + len(batch),
-                    exc,
-                )
-                for sub_idx, single_cand in enumerate(batch):
-                    try:
-                        sub_cleaned, sub_missing = _parse_sub_batch([single_cand], offset=start + sub_idx, retries=0)
-                        analyzed_papers.extend(sub_cleaned)
-                        if partial_sink is not None:
-                            partial_sink.extend(sub_cleaned)
-                        for mc in sub_missing:
-                            logger.warning(
-                                "单篇论文 Pro 解析结果缺失，已跳过（严禁写入已读账本，次日滑动窗口将自动补抓）[%s] %s",
-                                mc.get("doi") or "no-doi",
-                                (mc.get("title") or "")[:90],
-                            )
-                    except GeminiFatalError:
-                        raise
-                    except Exception as single_exc:
-                        logger.warning(
-                            "单篇论文解析超时或失败，已跳过（严禁写入已读账本，次日滑动窗口将自动补抓）[%s] %s: %s",
-                            single_cand.get("doi") or "no-doi",
-                            (single_cand.get("title") or "")[:90],
-                            single_exc,
-                        )
-            else:
-                for skipped_cand in batch:
+                analyzed_papers.extend(cleaned_list)
+                if partial_sink is not None:
+                    partial_sink.extend(cleaned_list)
+                for mc in missing_cands:
                     logger.warning(
-                        "单篇论文解析超时或失败，已跳过（严禁写入已读账本，次日滑动窗口将自动补抓）[%s] %s: %s",
-                        skipped_cand.get("doi") or "no-doi",
-                        (skipped_cand.get("title") or "")[:90],
+                        "Stage2 批量响应缺失单篇结果，已跳过（严禁写入已读账本，次日滑动窗口自动补抓）[%s] %s",
+                        mc.get("doi") or "no-doi",
+                        (mc.get("title") or "")[:90],
+                    )
+            except GeminiFatalError:
+                raise
+            except Exception as exc:
+                is_timeout_or_overload = (
+                    isinstance(exc, TimeoutError)
+                    or "timeout" in str(exc).lower()
+                    or "超时" in str(exc)
+                    or _is_transient_503(exc)
+                )
+                if len(batch) > 2 and not is_timeout_or_overload:
+                    mid = len(batch) // 2
+                    logger.warning(
+                        "Stage2 批次 (%d–%d) 结构化校验异常 (%s)，二分拆为 2 个子批次隔离异常论文（避免逐篇耗尽配额）...",
+                        start + 1,
+                        start + len(batch),
                         exc,
                     )
+                    for sub_offset, half_batch in ((start, batch[:mid]), (start + mid, batch[mid:])):
+                        try:
+                            sub_cleaned, sub_missing = _parse_sub_batch_with_relay(
+                                half_batch,
+                                offset=sub_offset,
+                                retries=0,
+                            )
+                            analyzed_papers.extend(sub_cleaned)
+                            if partial_sink is not None:
+                                partial_sink.extend(sub_cleaned)
+                            for mc in sub_missing:
+                                logger.warning(
+                                    "Stage2 子批次缺失单篇结果，已跳过（不写入已读账本）[%s] %s",
+                                    mc.get("doi") or "no-doi",
+                                    (mc.get("title") or "")[:90],
+                                )
+                        except GeminiFatalError:
+                            raise
+                        except Exception as sub_exc:
+                            for skipped_cand in half_batch:
+                                logger.warning(
+                                    "Stage2 子批次论文解析失败，已跳过（严禁写入已读账本，次日自动补抓）[%s] %s: %s",
+                                    skipped_cand.get("doi") or "no-doi",
+                                    (skipped_cand.get("title") or "")[:90],
+                                    sub_exc,
+                                )
+                else:
+                    for skipped_cand in batch:
+                        logger.warning(
+                            "Stage2 批次论文解析超时或失败，已跳过（严禁写入已读账本，次日自动补抓）[%s] %s: %s",
+                            skipped_cand.get("doi") or "no-doi",
+                            (skipped_cand.get("title") or "")[:90],
+                            exc,
+                        )
+    finally:
+        stage2_models_summary = (
+            ", ".join(f"{m}({cnt}次)" for m, cnt in stage2_models_calls.items()) or f"{model_chain[0]}(0次)"
+        )
+        if not _LAST_STAGE1_FUNNEL.get("logged"):
+            raw_x = int(_LAST_STAGE1_FUNNEL.get("rawCount", len(selected_candidates)))
+            pref_y = int(_LAST_STAGE1_FUNNEL.get("prefilteredCount", len(selected_candidates)))
+            kept_z = int(_LAST_STAGE1_FUNNEL.get("keptCount", len(selected_candidates)))
+            s1_models = ",".join(_LAST_STAGE1_FUNNEL.get("stage1Models") or []) or str(
+                _LAST_STAGE1_FUNNEL.get("configuredFastModel") or DEFAULT_GEMINI_FAST_MODEL
+            )
+            s1_reqs = int(_LAST_STAGE1_FUNNEL.get("stage1Requests", 0))
+            _LAST_STAGE1_FUNNEL["logged"] = True
+        else:
+            raw_x = len(selected_candidates)
+            pref_y = len(selected_candidates)
+            kept_z = len(selected_candidates)
+            s1_models = "频道预筛"
+            s1_reqs = 0
+        logger.info(
+            "管线阶段调用汇总 [%s] | Stage1模型=%s (请求=%d次) | Stage2模型=%s | "
+            "预筛前 %d 篇 -> 本地物理词预筛后 %d 篇 -> Stage1 初筛通过 %d 篇 -> Stage2 实际发起 %d 次请求（成功精读 %d 篇）",
+            channel_label,
+            s1_models,
+            s1_reqs,
+            stage2_models_summary,
+            raw_x,
+            pref_y,
+            kept_z,
+            stage2_req_counter[0],
+            len(analyzed_papers),
+        )
 
     analyzed_papers.sort(key=lambda p: (float(p.get("ramanScore") or 0), float(p.get("impactScore") or 0)), reverse=True)
     return analyzed_papers
@@ -1527,13 +1961,19 @@ def run_analysis_and_archive(
     deferred_fatal: GeminiFatalError | None = None
 
     if new_candidates:
-        fast_model = os.getenv("GEMINI_FAST_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
-        pro_model = os.getenv("GEMINI_PRO_MODEL", "gemini-3.5-flash").strip() or "gemini-3.5-flash"
+        fast_model = os.getenv("GEMINI_FAST_MODEL", DEFAULT_GEMINI_FAST_MODEL).strip() or DEFAULT_GEMINI_FAST_MODEL
+        pro_model = os.getenv("GEMINI_PRO_MODEL", DEFAULT_GEMINI_PRO_MODEL).strip() or DEFAULT_GEMINI_PRO_MODEL
+        logger.info(
+            "20 刊频道 Gemini 模型配置：Stage1初筛=%s | Stage2深度解析主模型=%s (自动回退链=%s)",
+            fast_model,
+            pro_model,
+            " -> ".join(_build_stage2_model_chain(pro_model)),
+        )
         kept_partial: list[dict[str, Any]] = []
         rejected_partial: list[dict[str, Any]] = []
         analyzed_partial: list[dict[str, Any]] = []
         try:
-            client = _create_genai_client()
+            client = _create_genai_client(timeout=GEMINI_HARD_TIMEOUT_SECONDS)
             kept_candidates, rejected_candidates = screen_candidates_with_flash(
                 client=client,
                 candidates=new_candidates,
@@ -1548,7 +1988,18 @@ def run_analysis_and_archive(
                     pro_model=pro_model,
                     journal_by_name=journal_by_name,
                     run_date=run_date,
+                    batch_size=STAGE2_PRO_BATCH_SIZE,
                     partial_sink=analyzed_partial,
+                )
+            elif not _LAST_STAGE1_FUNNEL.get("logged"):
+                _LAST_STAGE1_FUNNEL["logged"] = True
+                logger.info(
+                    "管线阶段调用汇总 [同行评审期刊论文] | Stage1模型=%s (请求=%d次) | Stage2模型=未调用(0次) | "
+                    "预筛前 %d 篇 -> 本地物理词预筛后 %d 篇 -> Stage1 初筛通过 0 篇 -> Stage2 实际发起 0 次请求（成功精读 0 篇）",
+                    ",".join(_LAST_STAGE1_FUNNEL.get("stage1Models") or []) or fast_model,
+                    int(_LAST_STAGE1_FUNNEL.get("stage1Requests", 0)),
+                    int(_LAST_STAGE1_FUNNEL.get("rawCount", len(new_candidates))),
+                    int(_LAST_STAGE1_FUNNEL.get("prefilteredCount", 0)),
                 )
         except GeminiFatalError as exc:
             deferred_fatal = exc
@@ -1558,6 +2009,17 @@ def run_analysis_and_archive(
                 reverse=True,
             )
             analyzed_papers = analyzed_partial
+            if not _LAST_STAGE1_FUNNEL.get("logged"):
+                _LAST_STAGE1_FUNNEL["logged"] = True
+                logger.info(
+                    "管线阶段调用汇总 [同行评审期刊论文(中断抢救)] | Stage1模型=%s (请求=%d次) | Stage2模型=未进入(0次) | "
+                    "预筛前 %d 篇 -> 本地物理词预筛后 %d 篇 -> Stage1 初筛通过 %d 篇 -> Stage2 实际发起 0 次请求",
+                    ",".join(_LAST_STAGE1_FUNNEL.get("stage1Models") or []) or fast_model,
+                    int(_LAST_STAGE1_FUNNEL.get("stage1Requests", 0)),
+                    int(_LAST_STAGE1_FUNNEL.get("rawCount", len(new_candidates))),
+                    int(_LAST_STAGE1_FUNNEL.get("prefilteredCount", 0)),
+                    len(kept_partial),
+                )
             logger.error(
                 "[FATAL] 20 刊频道遇到 Gemini 配额/鉴权错误，正在优先抢救保存已完成的 %d 篇精选解析与 %d 篇初筛记录（其余未解析候选保留至次日补抓）：%s",
                 len(analyzed_papers),
@@ -1598,7 +2060,9 @@ def run_analysis_and_archive(
     else:
         failed_dois = set(truncated_dois)
         failed_fps = set(truncated_fps)
-        logger.info("当日无新增候选论文，跳过 Gemini 解析")
+        logger.info(
+            "当日无新增候选论文，跳过 Gemini 解析（预筛前 0 篇 -> 本地物理词预筛后 0 篇 -> Stage1 初筛通过 0 篇 -> Stage2 实际发起 0 次请求）"
+        )
 
     # Update seen_papers.json ledger (strictly excluding failed_dois & failed_fps)
     if analyzed_papers or rejected_candidates:
