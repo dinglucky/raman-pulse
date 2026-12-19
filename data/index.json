@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-17",
-  "updatedAt": "2026-12-17T11:27:09+08:00",
+  "latestDate": "2026-12-19",
+  "updatedAt": "2026-12-19T09:10:58+08:00",
   "dates": [
+    {
+      "date": "2026-12-19",
+      "file": "data/archive/2026-12-19.json",
+      "fetchedCount": 554,
+      "selectedCount": 161,
+      "ramanCoreCount": 11,
+      "hotTopics": [
+        "声子与晶格动力学",
+        "磁性与自旋电子学",
+        "二维材料与范德华异质结构"
+      ]
+    },
     {
       "date": "2026-12-17",
       "file": "data/archive/2026-12-17.json",

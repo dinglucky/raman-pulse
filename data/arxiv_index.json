@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-14",
-  "updatedAt": "2026-12-14T17:06:07+08:00",
+  "latestDate": "2026-12-19",
+  "updatedAt": "2026-12-19T09:11:45+08:00",
   "dates": [
+    {
+      "date": "2026-12-19",
+      "file": "data/arxiv_archive/2026-12-19.json",
+      "fetchedCount": 411,
+      "selectedCount": 12,
+      "ramanCoreCount": 5,
+      "hotTopics": [
+        "声子与电子-声子耦合",
+        "声子与晶格动力学",
+        "二维材料拉曼光谱"
+      ]
+    },
     {
       "date": "2026-12-14",
       "file": "data/arxiv_archive/2026-12-14.json",

@@ -1,5 +1,593 @@
 [
   {
+    "id": "p_786b8d0cc877",
+    "doi": "arXiv:2612.27090",
+    "url": "https://arxiv.org/abs/2612.27090",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-17",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 9.5,
+    "impactScore": 9.0,
+    "ramanRole": "experimental",
+    "materialFormula": "La2SmNi2O7",
+    "cmpCategories": [
+      "超导",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "超导相关拉曼研究",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Electronic Raman scattering",
+      "Bilayer nickelates",
+      "Superconducting gap",
+      "Pair-breaking peak",
+      "s-plus-minus symmetry"
+    ],
+    "titleEn": "Bulk superconducting gap and pair-breaking excitation in bilayer nickelates",
+    "titleZh": "双层镍酸盐中的体超导能隙与对破缺激发",
+    "authors": "Abhi Suthar, et al., Matthias Hepting*",
+    "firstAuthors": [
+      {
+        "name": "Abhi Suthar",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Matthias Hepting",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文利用先进的高压偏振电子拉曼散射直接探测了双层镍酸盐的超导能隙大小、对破缺峰及配对对称性，属于顶级的超导拉曼实验研究。"
+  },
+  {
+    "id": "p_550d535712dd",
+    "doi": "arXiv:2612.28527",
+    "url": "https://arxiv.org/abs/2612.28527",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-17",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 9.2,
+    "impactScore": 8.5,
+    "ramanRole": "experimental",
+    "materialFormula": "VOCl",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [
+      "二维材料拉曼光谱",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Raman polarization switching",
+      "Layered Mott insulator",
+      "VOCl",
+      "Raman tensor",
+      "Electronic resonances"
+    ],
+    "titleEn": "Mode-Selective Raman Polarization Switching in the Layered Mott Insulator VOCl",
+    "titleZh": "层状莫特绝缘体 VOCl 中的模选择性拉曼偏振翻转",
+    "authors": "Chinmay K. Mohanty, et al., Maciej R. Molas*",
+    "firstAuthors": [
+      {
+        "name": "Chinmay K. Mohanty",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Maciej R. Molas",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该研究通过精细的偏振拉曼光谱实验及张量分析，揭示了层状莫特绝缘体 VOCl 中的模选择性拉曼偏振翻转机制，属于高质量的实验拉曼物理研究。"
+  },
+  {
+    "id": "p_ed5c4b79426e",
+    "doi": "arXiv:2612.26216",
+    "url": "https://arxiv.org/abs/2612.26216",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-16",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 8.8,
+    "impactScore": 8.7,
+    "ramanRole": "experimental",
+    "materialFormula": "MoSe2 / h-BN / ZnSe / MgSe",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "二维材料拉曼光谱",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "MoSe2",
+      "strain",
+      "epitaxial heterostructures",
+      "chalcogenides"
+    ],
+    "titleEn": "Epitaxial heterostructures combining 2D and 3D chalcogenides",
+    "titleZh": "结合二维与三维硫属化物的外延异质结构",
+    "authors": "A. K. Szczerba, B. Tronowicz, et al., W. Pacuski*",
+    "firstAuthors": [
+      {
+        "name": "A. K. Szczerba",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "B. Tronowicz",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "W. Pacuski",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文通过实验利用拉曼光谱表征2D/3D异质结构中的晶格应变，属于典型的实验拉曼表征研究，ramanRole评为experimental。"
+  },
+  {
+    "id": "p_de680b05be72",
+    "doi": "arXiv:2612.23326",
+    "url": "https://arxiv.org/abs/2612.23326",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-15",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 8.8,
+    "impactScore": 8.2,
+    "ramanRole": "experimental",
+    "materialFormula": "Sr2IrO4",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "磁性拉曼散射",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Terahertz-driven",
+      "Coherent magnon dynamics",
+      "Spin-orbit coupled antiferromagnet",
+      "Sr2IrO4",
+      "Impulsive stimulated Raman process"
+    ],
+    "titleEn": "Terahertz-driven coherent magnon dynamics in a spin-orbit coupled antiferromagnet Sr2IrO4",
+    "titleZh": "太赫兹驱动的自旋轨道耦合反铁磁体 $\\text{Sr}_2\\text{IrO}_4$ 中的相干磁子动力学",
+    "authors": "Kwangrae Kim, et al., Kota Katsumi*",
+    "firstAuthors": [
+      {
+        "name": "Kwangrae Kim",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Kota Katsumi",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该研究直接利用强太赫兹脉冲通过受激拉曼过程相干激发出 $\\text{Sr}_2\\text{IrO}_4$ 的磁子动力学，属于非线性磁性拉曼散射与超快自旋动力学的交叉前沿实验。"
+  },
+  {
+    "id": "p_345f4abc0d13",
+    "doi": "arXiv:2612.23727",
+    "url": "https://arxiv.org/abs/2612.23727",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-15",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 8.5,
+    "impactScore": 8.0,
+    "ramanRole": "experimental",
+    "materialFormula": "Trilayer Graphene",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "莫尔超晶格"
+    ],
+    "ramanCategories": [
+      "二维材料拉曼光谱",
+      "拉曼光谱新技术与仪器方法"
+    ],
+    "ramanKeywords": [
+      "Raman mapping",
+      "Trilayer Graphene",
+      "2D-band skewness",
+      "Convolutional neural network",
+      "Stacking evaluation"
+    ],
+    "titleEn": "Machine-Learning-Assisted Rapid Raman Mapping for Stacking Evaluation in Trilayer Graphene",
+    "titleZh": "机器学习辅助的快速拉曼成像技术用于三层石墨烯堆垛结构的评估",
+    "authors": "Ryuichi Itoh, et al., Tomohiro Otsuka*",
+    "firstAuthors": [
+      {
+        "name": "Ryuichi Itoh",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Tomohiro Otsuka",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文利用拉曼光谱成像（特别是 2D 峰特征）作为核心表征手段，并结合机器学习算法优化了三层石墨烯堆垛态的实验表征效率，属于典型的实验拉曼应用研究。"
+  },
+  {
+    "id": "p_515e66607d49",
+    "doi": "arXiv:2612.26543",
+    "url": "https://arxiv.org/abs/2612.26543",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-16",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 8.0,
+    "impactScore": 8.5,
+    "ramanRole": "theoretical",
+    "materialFormula": "K2NiF4",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [
+      "声子与电子-声子耦合",
+      "磁性拉曼散射"
+    ],
+    "ramanKeywords": [
+      "coherent phonons",
+      "magnons",
+      "spin-phonon coupling",
+      "first-principles calculations"
+    ],
+    "titleEn": "Activating Hidden Odd-Parity Magnons with Coherent Phonons",
+    "titleZh": "用相干声子激活隐藏的奇宇称磁子",
+    "authors": "Xiaonong Shen, Dingkun Shi, Cheng Tang, Wei Ren*",
+    "firstAuthors": [
+      {
+        "name": "Xiaonong Shen",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Dingkun Shi",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Cheng Tang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Wei Ren",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该论文从理论和第一性原理角度深入研究了声子与磁子的相互作用机制，重点探讨了晶格振动模式（红外/拉曼相关声子）对隐藏磁子的激活作用，符合声子与磁性拉曼散射的理论计算研究范畴。"
+  },
+  {
+    "id": "p_0f95dfeb0ef5",
+    "doi": "arXiv:2612.24586",
+    "url": "https://arxiv.org/abs/2612.24586",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-15",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 6.5,
+    "impactScore": 7.5,
+    "ramanRole": "experimental",
+    "materialFormula": "Rhombohedral Graphite",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "超导"
+    ],
+    "ramanCategories": [
+      "二维材料拉曼光谱",
+      "超导相关拉曼研究"
+    ],
+    "ramanKeywords": [
+      "Superconducting grains",
+      "Magnetic separation",
+      "Raman scattering",
+      "Rhombohedral graphite",
+      "X-ray diffraction"
+    ],
+    "titleEn": "Characterization of superconducting grains with Tc ~ 350K sorted by magnetic field separation: X-Rays diffraction, Raman and magnetic field effect",
+    "titleZh": "通过磁选分离出的 $T_c \\sim 350\\text{ K}$ 超导颗粒的表征：X射线衍射、拉曼光谱与磁场效应",
+    "authors": "Ana Champi, et al., Manuel Núñez-Regueiro*",
+    "firstAuthors": [
+      {
+        "name": "Ana Champi",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Manuel Núñez-Regueiro",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "拉曼光谱作为主要微观结构表征手段之一，与 XRD 和电输运测量相结合，用于分析磁选石墨超导颗粒中的相比例与缺陷，属于实验拉曼应用研究。"
+  },
+  {
+    "id": "p_cc5c53b77175",
+    "doi": "arXiv:2612.23901",
+    "url": "https://arxiv.org/abs/2612.23901",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-15",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 5.0,
+    "impactScore": 9.1,
+    "ramanRole": "mention",
+    "materialFormula": "General Chiral Lattices",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "chiral phonons",
+      "lattice angular momentum",
+      "thermal Hall effect",
+      "spin-phonon coupling"
+    ],
+    "titleEn": "Chiral phonons: lattice angular momentum and beyond",
+    "titleZh": "手性声子：晶格角动量及其他",
+    "authors": "Hao Xu, Song Bao, Jinsheng Wen*",
+    "firstAuthors": [
+      {
+        "name": "Hao Xu",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Song Bao",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Jinsheng Wen",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文为手性声子领域的综述展望论文，虽然在讨论探测手段时涉及拉曼关键词，但主体并非具体的拉曼实验或理论计算，故将其分类为mention。"
+  },
+  {
+    "id": "p_500faf09cbcb",
+    "doi": "arXiv:2612.27422",
+    "url": "https://arxiv.org/abs/2612.27422",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-17",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 4.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "alpha-quartz",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "chiral phonons",
+      "phonon Edelstein effect",
+      "phonon magnetization",
+      "Boltzmann transport"
+    ],
+    "titleEn": "Mapping the phonon Edelstein and magnetization effects across chiral phonon materials",
+    "titleZh": "手性声子材料中声子埃德尔斯坦与磁化效应的普查映射",
+    "authors": "Yu Mao, Jin Yang, et al., Yuanfeng Xu*",
+    "firstAuthors": [
+      {
+        "name": "Yu Mao",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Jin Yang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yuanfeng Xu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文重点在于热输运、声子磁化与埃德尔斯坦效应的高通量第一性原理计算，未执行拉曼计算或实验，故归类为mention。"
+  },
+  {
+    "id": "p_63268b854728",
+    "doi": "arXiv:2612.25774",
+    "url": "https://arxiv.org/abs/2612.25774",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-16",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.4,
+    "ramanRole": "mention",
+    "materialFormula": "SG No. 196 (F23)",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "acoustic chiral phonons",
+      "topological charge",
+      "Weyl points",
+      "time-reversal symmetry"
+    ],
+    "titleEn": "Topological charge of acoustic chiral phonons in structurally chiral media",
+    "titleZh": "结构手性介质中声学手性声子的拓扑电荷",
+    "authors": "Hidetoshi Wada, Jun-ichiro Kishine, et al., Shuichi Murakami*",
+    "firstAuthors": [
+      {
+        "name": "Hidetoshi Wada",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Jun-ichiro Kishine",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Shuichi Murakami",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文属于声学声子与拓扑声子理论研究，未使用拉曼光谱，故分类为mention。"
+  },
+  {
+    "id": "p_92008b432cf9",
+    "doi": "arXiv:2612.29114",
+    "url": "https://arxiv.org/abs/2612.29114",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-18",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "Te",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "inelastic neutron scattering",
+      "chiral phonons",
+      "phonon eigenvectors"
+    ],
+    "titleEn": "Chiral Phonons Revealed by Scattering Intensity Asymmetry",
+    "titleZh": "散射强度不对称性揭示的手性声子",
+    "authors": "Abdelmajid Elmahjoubi, Nikolaos Biniskos, et al., Benoît Fauqué*",
+    "firstAuthors": [
+      {
+        "name": "Abdelmajid Elmahjoubi",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Nikolaos Biniskos",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Benoît Fauqué",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该预印本属于声子动力学与拓扑物态前沿，但使用的方法为非弹性中子散射与第一性原理计算，未采用拉曼光谱，因此ramanRole判定为mention。"
+  },
+  {
+    "id": "p_d1d6985cbf31",
+    "doi": "arXiv:2612.22648",
+    "url": "https://arxiv.org/abs/2612.22648",
+    "archiveDate": "2026-12-19",
+    "date": "2026-12-15",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "twisted bilayer graphene",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "flat-band superconductors",
+      "collective modes",
+      "Leggett modes",
+      "quantum metric"
+    ],
+    "titleEn": "Subgap optical absorption via collective modes in flat-band superconductors",
+    "titleZh": "平带超导体中通过集体模式的子能隙光吸收",
+    "authors": "P. Virtanen, K. Kolář, P. Törmä, T. T. Heikkilä*",
+    "firstAuthors": [
+      {
+        "name": "P. Virtanen",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "K. Kolář",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "P. Törmä",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "T. T. Heikkilä",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该文属于平带超导与光学响应的纯理论研究，不涉及拉曼散射实验或拉曼张量计算，按规范判定为 mention。"
+  },
+  {
     "id": "p_96bef8926ed6",
     "doi": "arXiv:2610.41161",
     "url": "https://arxiv.org/abs/2610.41161",
@@ -81,7 +669,7 @@
     "url": "https://arxiv.org/abs/2612.08789",
     "archiveDate": "2026-12-12",
     "date": "2026-12-05",
-    "pubStatus": "预印本 v2",
+    "pubStatus": "预印本 v3",
     "journal": "arXiv · cond-mat.mtrl-sci",
     "journalGroup": "cond-mat.mtrl-sci",
     "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
