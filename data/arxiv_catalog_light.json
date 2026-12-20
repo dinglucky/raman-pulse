@@ -1,5 +1,479 @@
 [
   {
+    "id": "p_9797c4613344",
+    "doi": "arXiv:2612.27310",
+    "url": "https://arxiv.org/abs/2612.27310",
+    "archiveDate": "2026-12-20",
+    "date": "2026-12-16",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 7.8,
+    "impactScore": 6.8,
+    "ramanRole": "experimental",
+    "materialFormula": "ZnAl<sub>2</sub>O<sub>4</sub>:Ho<sup>3+</sup>,Cr<sup>3+</sup>",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "Vibrational modes",
+      "Spinel structure",
+      "Phonons"
+    ],
+    "titleEn": "Comprehensive Characterization and Optoelectronic Significance of Ho3+ and Cr3+ Co-doped ZnAl2O4 Spinels",
+    "titleZh": "Ho3+与Cr3+共掺杂ZnAl2O4尖晶石的综合表征与光电子学意义",
+    "authors": "Imen Elhamdi, et al., Elena López- Lago*",
+    "firstAuthors": [
+      {
+        "name": "Imen Elhamdi",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Elena López- Lago",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文使用拉曼光谱对共掺杂尖晶石的晶格振动模式和结构无序度进行了实验表征，属于拉曼光谱在固态材料结构分析中的典型应用。"
+  },
+  {
+    "id": "p_df3afdb4dfec",
+    "doi": "arXiv:2612.23610",
+    "url": "https://arxiv.org/abs/2612.23610",
+    "archiveDate": "2026-12-20",
+    "date": "2026-12-15",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 4.5,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "CuInP2S6 (CIPS)",
+    "cmpCategories": [
+      "铁电与多铁材料",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "ferroelectric domain",
+      "ultrathin flakes"
+    ],
+    "titleEn": "Domain Dynamics in Ultra-thin van der Waals Layered Ferroelectric CuInP2S6",
+    "titleZh": "超薄范德华层状铁电体CuInP2S6中的畴动力学",
+    "authors": "Roshan Padhan, Pinki Malik, et al., Nihar R. Pradhan*",
+    "firstAuthors": [
+      {
+        "name": "Roshan Padhan",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Pinki Malik",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Nihar R. Pradhan",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文核心研究内容为超薄 CIPS 样品的 PFM、电学畴动力学及 $\\text{Cu}^+$ 离子扩散，虽然属于铁电二维材料前沿，但并未将拉曼光谱作为核心实验或理论分析对象，拉曼角色判定为 mention。"
+  },
+  {
+    "id": "p_e58c3e900867",
+    "doi": "arXiv:2612.21089",
+    "url": "https://arxiv.org/abs/2612.21089",
+    "archiveDate": "2026-12-20",
+    "date": "2026-12-14",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 4.0,
+    "impactScore": 9.3,
+    "ramanRole": "mention",
+    "materialFormula": "2H-MoS<sub>2</sub>",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "phonon conversion",
+      "quality-factor collapse",
+      "Lamb wavepackets",
+      "ultrafast electron microscopy"
+    ],
+    "titleEn": "Nanoscale quality-factor collapse and avoided-crossing phonon conversion at a van der Waals step",
+    "titleZh": "范德华台阶处的纳米级品质因数骤降与反交叉声子模式转换",
+    "authors": "Yichao Zhang, et al., David J. Flannigan*",
+    "firstAuthors": [
+      {
+        "name": "Yichao Zhang",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "David J. Flannigan",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文研究的核心物理对象为层间呼吸声子（经典低频拉曼活性模），但表征手段为超快电子显微学而非拉曼光谱。"
+  },
+  {
+    "id": "p_865a3ca64e1e",
+    "doi": "arXiv:2612.22808",
+    "url": "https://arxiv.org/abs/2612.22808",
+    "archiveDate": "2026-12-20",
+    "date": "2026-12-15",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 3.5,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "WS<sub>2</sub>/MoS<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "tunneling spectroscopy",
+      "heterobilayers",
+      "interlayer hybridization",
+      "band structure"
+    ],
+    "titleEn": "Hybridized electronic states in TMD heterobilayers revealed by van der Waals tunneling spectroscopy",
+    "titleZh": "范德华隧道谱揭示过渡金属硫族化合物异质双层膜中的杂化电子态",
+    "authors": "Karolina Łempicka-Mirek, et al., Lukas Novotny*",
+    "firstAuthors": [
+      {
+        "name": "Karolina Łempicka-Mirek",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Lukas Novotny",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文属于凝聚态电子输运与范德华异质结能带结构研究，核心方法为隧穿电导谱而非拉曼光谱。"
+  },
+  {
+    "id": "p_a200f6893193",
+    "doi": "arXiv:2612.22064",
+    "url": "https://arxiv.org/abs/2612.22064",
+    "archiveDate": "2026-12-20",
+    "date": "2026-12-14",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "CrB_4",
+    "cmpCategories": [
+      "超导",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "altermagnetism",
+      "spin fluctuations",
+      "unconventional superconductivity"
+    ],
+    "titleEn": "CrB4: An Ambient-Pressure Candidate for Unconventional Superconductivity Promoted by Altermagnetic Spin Fluctuations",
+    "titleZh": "CrB4：由交变磁性自旋涨落促进非常规超导的常压候选材料",
+    "authors": "Shu-Xiang Qiao, Peng-Jie Guo, Yi-Yan Wang, Ze-Feng Gao, Miao Gao, Zhong-Yi Lu*",
+    "firstAuthors": [
+      {
+        "name": "Shu-Xiang Qiao",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Peng-Jie Guo",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Yi-Yan Wang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Ze-Feng Gao",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Miao Gao",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Zhong-Yi Lu",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Zhong-Yi Lu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该预印本专注探索交变磁性与非常规超导电性的微观机制，未包含拉曼光谱相关的测量或理论预测，属于超导和磁性理论前沿，故判定为 mention。"
+  },
+  {
+    "id": "p_7d823c73ad08",
+    "doi": "arXiv:2612.22559",
+    "url": "https://arxiv.org/abs/2612.22559",
+    "archiveDate": "2026-12-20",
+    "date": "2026-12-14",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "ANb_6X_6",
+    "cmpCategories": [
+      "电荷密度波",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "lattice instabilities",
+      "first-principles calculations"
+    ],
+    "titleEn": "Rich Charge Density Wave Landscape in the Kagome Metals $A\\mathrm{Nb}_6X_6$",
+    "titleZh": "Kagome 金属 $A\\mathrm{Nb}_6X_6$ 中丰富多样的电荷密度波相图",
+    "authors": "Hojae Lim, Kang Wang, Bartomeu Monserrat, Sun-Woo Kim*",
+    "firstAuthors": [
+      {
+        "name": "Hojae Lim",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Kang Wang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Bartomeu Monserrat",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Sun-Woo Kim",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Sun-Woo Kim",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该预印本纯粹基于第一性原理计算研究 Kagome 金属中的电荷密度波相图，未采用拉曼光谱进行表征或拉曼张量计算，属于凝聚态物理中电子关联与声子不稳定性方向的高质量理论工作，故判定为 mention。"
+  },
+  {
+    "id": "p_c17b0992e436",
+    "doi": "arXiv:2612.21872",
+    "url": "https://arxiv.org/abs/2612.21872",
+    "archiveDate": "2026-12-20",
+    "date": "2026-12-14",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "MoSe<sub>2</sub>",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Wannier interpolation",
+      "twist angle",
+      "moiré physics",
+      "TMD homobilayers"
+    ],
+    "titleEn": "Efficient Wannier interpolation for transition metal dichalcogenide homobilayers over a wide range of twist angles",
+    "titleZh": "宽转角范围内过渡金属硫族化合物同质双层膜的高效Wannier插值计算",
+    "authors": "Ruven Hübner, et al., Alexander Steinhoff*",
+    "firstAuthors": [
+      {
+        "name": "Ruven Hübner",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Alexander Steinhoff",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文重点在于转角二维材料能带结构的Wannier插值理论与算法创新，未涉及拉曼光谱计算或实验。"
+  },
+  {
+    "id": "p_4f507306bb7f",
+    "doi": "arXiv:2612.27094",
+    "url": "https://arxiv.org/abs/2612.27094",
+    "archiveDate": "2026-12-20",
+    "date": "2026-12-17",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 2.5,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "Bi<sub>2</sub>Te<sub>3</sub>/Nb",
+    "cmpCategories": [
+      "超导",
+      "拓扑物态",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "topological insulator",
+      "proximity-induced superconductivity",
+      "Andreev reflection",
+      "nonlocal transport"
+    ],
+    "titleEn": "Interplay of proximity-induced superconductivity and heating in multi-terminal topological insulator-superconductor hybrids",
+    "titleZh": "多端拓扑绝缘体-超导体杂化体系中邻近效应超导与加热效应的相互作用",
+    "authors": "Benedikt Frohn, et al., Peter Schüffelgen*",
+    "firstAuthors": [
+      {
+        "name": "Benedikt Frohn",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Peter Schüffelgen",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文关注拓扑超导与非局域安德烈夫输运过程，属于量子输运领域，与拉曼光谱无直接关联。"
+  },
+  {
+    "id": "p_e6312df70917",
+    "doi": "arXiv:2612.23445",
+    "url": "https://arxiv.org/abs/2612.23445",
+    "archiveDate": "2026-12-20",
+    "date": "2026-12-15",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 0.0,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "Altermagnetic Superconductors",
+    "cmpCategories": [
+      "超导",
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Vortex fractionalization in altermagnetic superconductors",
+    "titleZh": "交变磁性超导体中的涡旋分数化",
+    "authors": "M. Franz*",
+    "firstAuthors": [
+      {
+        "name": "M. Franz",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "M. Franz",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文属于前沿理论凝聚态物理研究，探讨交变磁性超导体中的半量子涡旋分数化及马约拉纳零能模，未包含拉曼光谱内容，判定为 mention。"
+  },
+  {
+    "id": "p_2a078eeff99c",
+    "doi": "arXiv:2612.24694",
+    "url": "https://arxiv.org/abs/2612.24694",
+    "archiveDate": "2026-12-20",
+    "date": "2026-12-15",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "vdW Heterostructures",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Machine-learning inference of high-order moiré modulations in van der Waals heterostructures",
+    "titleZh": "基于机器学习推断范德华异质结构中的高阶莫尔调制",
+    "authors": "Liwei Jing, Aleš Cahlík, Ziying Wang, et al., Peter Liljeroth*",
+    "firstAuthors": [
+      {
+        "name": "Liwei Jing",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Aleš Cahlík",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Ziying Wang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Peter Liljeroth",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文聚焦于范德华异质结构中高阶莫尔调控的机器学习识别，完全属于扫描隧道显微镜（STM）图像分析与二维材料莫尔超晶格领域，不涉及拉曼表征或理论计算，判定为 mention。"
+  },
+  {
     "id": "p_786b8d0cc877",
     "doi": "arXiv:2612.27090",
     "url": "https://arxiv.org/abs/2612.27090",
