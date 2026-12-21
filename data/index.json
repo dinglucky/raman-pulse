@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-20",
-  "updatedAt": "2026-12-20T08:27:40+08:00",
+  "latestDate": "2026-12-21",
+  "updatedAt": "2026-12-21T08:45:53+08:00",
   "dates": [
+    {
+      "date": "2026-12-21",
+      "file": "data/archive/2026-12-21.json",
+      "fetchedCount": 423,
+      "selectedCount": 21,
+      "ramanCoreCount": 4,
+      "hotTopics": [
+        "磁性与自旋电子学",
+        "声子与晶格动力学",
+        "声子与电子-声子耦合"
+      ]
+    },
     {
       "date": "2026-12-20",
       "file": "data/archive/2026-12-20.json",

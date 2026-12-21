@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T08:52:53+08:00",
+  "syncLabel": "2026-12-21 · 08:52 自动同步",
+  "kpi": {
+    "fetchedCount": 368,
+    "selectedCount": 5,
+    "selectedRate": "1.4%",
+    "ramanCoreCount": 0,
+    "hotTopics": [
+      "磁性与自旋电子学",
+      "二维材料与范德华异质结构",
+      "拓扑物态"
+    ]
+  },
+  "papers": [
+    {
+      "id": "p_114d0de71bd8",
+      "journal": "arXiv · cond-mat.str-el",
+      "journalGroup": "cond-mat.str-el",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-16",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.24942",
+      "url": "https://arxiv.org/abs/2612.24942",
+      "ramanScore": 0.0,
+      "impactScore": 9.5,
+      "materialFormula": "Kagome Heisenberg Spin-1/2 Model",
+      "cmpCategories": [
+        "磁性与自旋电子学",
+        "拓扑物态"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "The Kagome Heisenberg Antiferromagnet May Be a Gapped Spin Liquid: Evidence from Memory-Efficient Parallelized Tensor-Network Calculations",
+      "titleZh": "Kagome海森堡反铁磁体可能是带隙自旋液体：来自内存高效并行化张量网络计算的证据",
+      "firstAuthors": [
+        {
+          "name": "Arpit Arora",
+          "affiliation": "需全文确认（通常为第一作者所属单位）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Taylor L. Patti",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Arpit Arora, et al., Taylor L. Patti*",
+      "mechanism": "论文通过算法创新突破了二维无限投影纠缠对态（iPEPS）张量网络的环境截断与内存瓶颈，利用角转移矩阵与完全更新切片并行技术，将计算键维度推进至前所未有的D=22。计算发现随键维度从D≈10越过临界点后，基态自发由120°奈尔反铁磁有序演化为无价键固体的量子自旋液体；在D≥20时自旋关联长度饱和于约2个原胞尺寸，有力支持了S=1/2 Kagome海森堡反铁磁基态为有能隙的Z<sub>2</sub>量子自旋液体。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该文为强关联自旋阻挫模型的纯数值张量网络高性能计算论文，完全未涉及拉曼光谱散射实验或拉曼张量计算。",
+      "reason": "该工作利用超大规模高性能并行张量网络在凝聚态物理百年难题（Kagome自旋液体基态基底）上取得了里程碑式的重要进展，但未涉及拉曼研究。",
+      "deepDive": {
+        "background": "二维自旋-1/2 Kagome晶格海森堡反铁磁基态究竟是有能隙的Z<sub>2</sub>还是无能隙的U(1)狄拉克自旋液体，长期以来是阻挫量子磁学中争论最激烈的核心疑难之一，传统变分蒙特卡洛与小键度张量网络受限于内存截断偏差。",
+        "method": "开发了高扩展度切片并行iPEPS算法，在高达64块NVIDIA GB200 GPU上实现了近1000倍的显存节省与115倍加速，首次将完全环境更新优化维数推进至D=22。",
+        "innovations": [
+          "攻克了iPEPS大键维度张量环境张量收缩的超大显存消耗瓶颈",
+          "首次展示了D≈10处向无价键固体有序的量子自旋液体转变的行为",
+          "在热力学极限下确立自旋关联长度在D≥20处趋向约2个晶胞的有限饱和，为有隙Z<sub>2</sub>自旋液体提供了强有力判据"
+        ],
+        "limitations": "目前基于理想的近邻交换模型模拟，真实Kagome材料（如赫伯特史密斯石）中存在的Dzyaloshinskii-Moriya相互作用、缺陷杂质及次近邻交换修正尚待进一步系统纳入。"
+      },
+      "bibtex": "@misc{arora2026kagome,\n  title={The Kagome Heisenberg Antiferromagnet May Be a Gapped Spin Liquid: Evidence from Memory-Efficient Parallelized Tensor-Network Calculations},\n  author={Arpit Arora and Paavai Pari and Addison D. S. Richards and Paul Springer and Daniel Lowell and Prineha Narang and Brucek Khailany and Taylor L. Patti},\n  year={2026},\n  eprint={2612.24942},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.str-el},\n  url={https://arxiv.org/abs/2612.24942}\n}"
+    },
+    {
+      "id": "p_b401336904e7",
+      "journal": "arXiv · cond-mat.str-el",
+      "journalGroup": "cond-mat.str-el",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-16",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.26084",
+      "url": "https://arxiv.org/abs/2612.26084",
+      "ramanScore": 0.0,
+      "impactScore": 9.2,
+      "materialFormula": "YBa<sub>2</sub>Cu<sub>3</sub>O<sub>6.4</sub>",
+      "cmpCategories": [
+        "超导",
+        "电荷密度波",
+        "磁性与自旋电子学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Uniaxial orbital magnetism in lightly doped superconducting cuprates",
+      "titleZh": "轻掺杂铜氧化物超导体中的单轴轨道磁性",
+      "firstAuthors": [
+        {
+          "name": "William Liège",
+          "affiliation": "需全文确认（通常为第一作者所属单位）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Philippe Bourges",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "William Liège, et al., Philippe Bourges*",
+      "mechanism": "针对高温铜氧化物赝能隙相中缠绕序（intertwined orders）的微观本质，利用极化中子衍射对去孪晶YBa<sub>2</sub>Cu<sub>3</sub>O<sub>6.4</sub>单晶进行精确探测。研究发现体系在200-250 K以下出现具有面内波矢(0.5,0)/(0,0.5)的长程单轴轨道磁有序，并在动量空间中沿a*方向呈现出强烈的面下单轴各向异性。该对称性破缺矢向与此前低能反铁磁自旋涨落中标志电子向列相破缺的主轴高度重合，在微观上证实了环路电流（Loop Current）与电荷向列态之间的内在耦合统一机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该文属于高水平极化中子衍射实验物理工作，聚焦环路电流与向列序破缺，全文无拉曼光谱实验或相关计算。",
+      "reason": "实验提供了轻掺杂铜氧化物中单轴轨道磁序与电子向列序耦合的直接中子衍射证据，对解密赝能隙之谜有重要贡献，但该文属于非拉曼研究。",
+      "deepDive": {
+        "background": "铜基高温超导体欠掺杂区的赝能隙起源是凝聚态物理最大谜团之一，胞内（IUC）离散对称性破缺态通常被归咎于环路电流诱导的轨道磁性或电子向列态，二者间的内在物理关联长期模糊不清。",
+        "method": "制备无孪晶的高品质轻掺杂YBa<sub>2</sub>Cu<sub>3</sub>O<sub>6.4</sub>大单晶，利用高分辨率自旋极化弹性中子衍射技术在倒空间精密测定磁散射截面的偏振与各向异性分布。",
+        "innovations": [
+          "在去孪晶样品中确证了200-250 K温度区间建立的单轴轨道磁有序",
+          "揭示了面内波矢(0.5,0)与动量空间a*轴的极强单轴各向异性",
+          "建立了胞内环路电流有序与低能自旋各向异性向列序之间的明确物理映射与纽带"
+        ],
+        "limitations": "极化中子衍射信号微弱且容易受残余杂质磁散射或微结构应变场调制，尚需结合更高精度的共振X射线散射或μSR实验相互交叉比对验证。"
+      },
+      "bibtex": "@misc{lige2026uniaxial,\n  title={Uniaxial orbital magnetism in lightly doped superconducting cuprates},\n  author={William Liège and Dalila Bounoua and Toshinao Loew and Fréderic Bourdarot and Stéphane Raymond and Arno Hiess and Paul Steffens and Yvan Sidis and Philippe Bourges},\n  year={2026},\n  eprint={2612.26084},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.str-el},\n  url={https://arxiv.org/abs/2612.26084}\n}"
+    },
+    {
+      "id": "p_e638c52d039d",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-16",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.25848",
+      "url": "https://arxiv.org/abs/2612.25848",
+      "ramanScore": 0.0,
+      "impactScore": 9.0,
+      "materialFormula": "CrI<sub>3</sub>",
+      "cmpCategories": [
+        "莫尔超晶格",
+        "二维材料与范德华异质结构",
+        "磁性与自旋电子学",
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Spin-Lattice-Coupled Moiré Magnetism and Magnetic Bubble Blinking in Twisted Bilayer CrI$_3$",
+      "titleZh": "转角双层CrI<sub>3</sub>中的自旋-晶格耦合莫尔磁性与磁泡闪烁动力学",
+      "firstAuthors": [
+        {
+          "name": "Jia-Wen Li",
+          "affiliation": "需全文确认（通常为第一作者所属单位）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Jin Zhang",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Jia-Wen Li, et al., Jin Zhang*",
+      "mechanism": "研究开发了磁性机器学习势函数，自洽解析了转角双层CrI<sub>3</sub>中的自旋-晶格协同重构与非平衡超快动力学。揭示了在小转角下菱方（AFM倾向）相扩展驱动结构畴壁剧烈弯曲；随着转角增大，体系经历反铁磁磁泡、半磁泡到平行铁磁态的演变。在有限温度下，结构畴壁的弯曲-回弹晶格振动驱动皮秒量级的磁泡坍缩与再生（即磁泡闪烁动力学），且自旋弛豫反向放大晶格运动，阐明了双向强自旋-声子/晶格耦合对莫尔磁基态及非平衡态动力学的决定性控制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该文基于机器学习磁性势分子动力学模拟莫尔自旋-晶格动力学，尽管物理机制深入探讨了晶格畴壁与声子振动驱动的自旋演化，但未直接开展拉曼光谱模拟或实验对比。",
+      "reason": "本文在磁性莫尔体系中发现了声子晶格重构与拓扑磁泡相互激发的皮秒级闪烁动力学，机制新颖，但属于非拉曼计算物理研究。",
+      "deepDive": {
+        "background": "转角二维磁性范德华材料（如CrI<sub>3</sub>）中具有丰富的层间堆叠依赖磁交换耦合，但以往理论多假设刚性晶格或单向自旋映射，忽略了动态晶格重构与有限温度下自旋-晶格的双向反馈机制。",
+        "method": "构建包含自旋自由度与晶格原子构型的磁性机器学习分子动力学势函数，执行大尺度原子级有限温度动态模拟与自洽自旋动力学演化。",
+        "innovations": [
+          "揭示了自旋-晶格双向协同重构对转角CrI<sub>3</sub>磁相图（磁泡到铁磁相）的决定性重整化",
+          "首次预测了有限温度下由结构畴壁弯曲回弹激发的皮秒级磁泡闪烁（Blinking）瞬态拓扑动力学",
+          "阐明了自旋超快弛豫逆向驱动放大幅度晶格振动的非平衡声子-自旋纠缠效应"
+        ],
+        "limitations": "磁性机器学习势函数虽然经高精度DFT训练校准，但对于宏观缺陷、边界钉扎效应及强激光脉冲下的非绝热电子激发机制仍需实验与更高阶理论检验。"
+      },
+      "bibtex": "@misc{li2026spin,\n  title={Spin-Lattice-Coupled Moiré Magnetism and Magnetic Bubble Blinking in Twisted Bilayer CrI$_3$},\n  author={Jia-Wen Li and Emil Viñas Boström and Lede Xian and Sheng Meng and Xinghua Shi and Wei-Hai Fang and Angel Rubio and Jin Zhang},\n  year={2026},\n  eprint={2612.25848},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.25848}\n}"
+    },
+    {
+      "id": "p_add7d36f8e04",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-16",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.25757",
+      "url": "https://arxiv.org/abs/2612.25757",
+      "ramanScore": 0.0,
+      "impactScore": 8.7,
+      "materialFormula": "CuCl<sub>2</sub>",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "铁电与多铁材料",
+        "磁性与自旋电子学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Orbital-Altermagnetic Sliding Multiferroics for Nonvolatile Orbitronics",
+      "titleZh": "面向非易失性轨道电子学的轨道交替磁滑动多铁性",
+      "firstAuthors": [
+        {
+          "name": "Jianhua Wang",
+          "affiliation": "需全文确认（通常为第一作者所属单位）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Yee Sin Ang",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Jianhua Wang, et al., Yee Sin Ang*",
+      "mechanism": "论文提出了轨道交替磁滑动多铁性（orbital-altermagnetic sliding multiferroicity）新概念。在双层CuCl<sub>2</sub>范德华层状体系中，层间低能垒微小滑移可诱导面外滑动铁电极化翻转，进而破缺并重构体系的空间对称性；基于第一性原理计算表明，该铁电反转选择性地反转了动量依赖的面内轨道交替磁矩与相应的轨道霍尔电导符号，而面外分量保持不变。该机制在极低耗能下实现了对动量空间交替磁轨道有序的非易失性纯电场写入调控。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该预印本纯粹基于第一性原理电子结构与自旋/轨道拓扑性质计算，未涉及任何拉曼光谱实验表征或声子理论模拟计算。",
+      "reason": "本文提出了滑动铁电耦合轨道交替磁性的前沿概念，为低功耗、非易失性轨道电子学器件设计提供了物理新机制，但未开展拉曼相关研究。",
+      "deepDive": {
+        "background": "自旋电子学已广泛探索，而轨道电子学（Orbitronics）以电子轨道角动量为信息载体，具备更强的响应与自由度。如何利用低能耗电场手段非易失性翻转轨道磁序，是凝聚态磁学的前沿瓶颈。",
+        "method": "利用密度泛函理论（DFT）结合Berry曲率与非线性/线性线性响应理论，系统计算了双层CuCl<sub>2</sub>在不同层间滑移极化取向下的轨道交替磁能带分裂及内禀轨道霍尔电导率张量。",
+        "innovations": [
+          "提出了轨道交替磁滑动多铁性这一全新凝聚态多铁物理分支概念",
+          "在双层CuCl<sub>2</sub>中证实层间滑移铁电性可精确、正交地选择性反转面内轨道交替磁化强度",
+          "揭示了内禀轨道霍尔效应随铁电滑移发生符号翻转的微观电荷/轨道对称性耦合演化机制"
+        ],
+        "limitations": "研究目前完全停留在第一性原理理论计算层面，双层CuCl<sub>2</sub>的实际层间剥离稳定性、高质量制备及外电场精确滑移调控仍面临实验挑战。"
+      },
+      "bibtex": "@misc{wang2026orbital,\n  title={Orbital-Altermagnetic Sliding Multiferroics for Nonvolatile Orbitronics},\n  author={Jianhua Wang and Shibo Fang and Qiang Li and Yuliang Liu and Yue Li and Xiaodong Zhou and Wenhong Wang and Yee Sin Ang},\n  year={2026},\n  eprint={2612.25757},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.25757}\n}"
+    },
+    {
+      "id": "p_e6451bf45b3a",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+      "date": "2026-12-14",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.22071",
+      "url": "https://arxiv.org/abs/2612.22071",
+      "ramanScore": 0.0,
+      "impactScore": 8.5,
+      "materialFormula": "Tc<sub>2</sub>Cl<sub>2</sub>O",
+      "cmpCategories": [
+        "拓扑物态",
+        "二维材料与范德华异质结构",
+        "磁性与自旋电子学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Floquet engineering of Chern topology in altermagnetic mirror Chern insulators",
+      "titleZh": "交替磁镜像陈绝缘体中陈拓扑的Floquet能带工程调控",
+      "firstAuthors": [
+        {
+          "name": "Mohammad Shafiei",
+          "affiliation": "需全文确认（通常为第一作者所属单位）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Milorad V. Milošević",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Mohammad Shafiei, et al., Milorad V. Milošević*",
+      "mechanism": "研究基于高频非共振周期光场驱动对单层Tc<sub>2</sub>Cl<sub>2</sub>O开展Floquet能带拓扑调控研究。理论阐明了周期驱动如何打破限制镜像子空间具有相反陈数的离散对称性，从而在维持镜像子空间解耦的前提下实现依赖驱动极化与强度的非等价Floquet重整化。揭示了偏振反转有效自旋轨道耦合与重整拓扑质量塌缩导致的外尔谷合拢与重新打开机制，实现了光手性调控的多样化Floquet陈绝缘相及特征横向霍尔电导响应转换。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该文专注于周期外场驱动下的Floquet拓扑量子相变与霍尔输运理论模拟，完全未涉及拉曼光谱物理或表征。",
+      "reason": "本文深入揭示了交替磁镜像拓扑物态的光学Floquet相变规律，对光控拓扑器件具有指导价值，但属于纯凝聚态量子相变理论，无拉曼元素。",
+      "deepDive": {
+        "background": "交替磁体结合了反铁磁的超快动力学与铁磁的动量空间自旋分裂，将其拓展至镜像陈绝缘体并探寻非平衡光场动态调控能带拓扑，是超快自旋与拓扑电子学的新热点。",
+        "method": "利用有效低能连续哈密顿量与Floquet-Magnus展开技术，系统推导了高频圆极化与线极化激光照射下单层Tc<sub>2</sub>Cl<sub>2</sub>O的Floquet有效哈密顿量与Berry曲率流向。",
+        "innovations": [
+          "提出了利用高频非共振光场选择性破缺交替磁子带对称性并操控镜像陈数的技术路线",
+          "识别出外尔谷拓扑质量符号反转与谷重合开隙两套不同物理路径的能隙闭合相变机制",
+          "实现了通过入射光偏振手性与振幅直接切换总陈数和反常霍尔电导符号的光控新方案"
+        ],
+        "limitations": "计算基于高频离散近似模型，未完全考虑强场非共振驱动引发的电子光子多光子共振吸收生热及Floquet预热稳态耗散物理效应。"
+      },
+      "bibtex": "@misc{shafiei2026floquet,\n  title={Floquet engineering of Chern topology in altermagnetic mirror Chern insulators},\n  author={Mohammad Shafiei and Hosein Cheraghchi and Milorad V. Milošević},\n  year={2026},\n  eprint={2612.22071},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mes-hall},\n  url={https://arxiv.org/abs/2612.22071}\n}"
+    }
+  ]
+}

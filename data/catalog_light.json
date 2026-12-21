@@ -1,5 +1,901 @@
 [
   {
+    "id": "p_bc2e65cffaef",
+    "doi": "10.1103/6ypg-b4xs",
+    "url": "https://doi.org/10.1103/6ypg-b4xs",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-18",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review Letters",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 9.3,
+    "impactScore": 9.2,
+    "ramanRole": "experimental",
+    "materialFormula": "SmNiC<sub>2</sub>",
+    "cmpCategories": [
+      "电荷密度波",
+      "磁性与自旋电子学",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "声子与电子-声子耦合",
+      "磁性拉曼散射"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "Kohn anomaly",
+      "soft phonon",
+      "amplitude mode",
+      "charge density wave"
+    ],
+    "titleEn": "Soft Phonons across Competing Charge and Magnetic Orders in ${\\mathrm{SmNiC}}_{2}$",
+    "titleZh": "SmNiC<sub>2</sub> 中竞争电荷有序与铁磁有序交叠态下的软声子动力学",
+    "authors": "A. von Ungern-Sternberg Schwark, et al., S. M. Souliou*",
+    "firstAuthors": [
+      {
+        "name": "A. von Ungern-Sternberg Schwark",
+        "affiliation": "Karlsruhe Institute of Technology",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "S. M. Souliou",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "综合运用拉曼光谱与非弹性 X 射线散射，原位观测到 CDW 振幅模在铁磁序诱导下的淬灭行为，为电子-声子耦合驱动的相竞争提供了确凿证据。"
+  },
+  {
+    "id": "p_60c02686a01a",
+    "doi": "10.1103/5cjg-v1d3",
+    "url": "https://doi.org/10.1103/5cjg-v1d3",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-17",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review Materials",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 9.2,
+    "impactScore": 8.1,
+    "ramanRole": "experimental",
+    "materialFormula": "Na<sub>2</sub>Cu<sub>2</sub>TeO<sub>6</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "磁性拉曼散射",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "Spin-phonon coupling",
+      "Breit-Wigner-Fano line shape",
+      "Phonon modes",
+      "Grüneisen parameters"
+    ],
+    "titleEn": "Raman investigation of magnetic-correlation induced phonon anomalies and high-pressure phase transition in ${\\mathrm{Na}}_{2}{\\mathrm{Cu}}_{2}{\\mathrm{TeO}}_{6}$",
+    "titleZh": "Na<sub>2</sub>Cu<sub>2</sub>TeO<sub>6</sub> 中磁关联诱导的声子反常与高压相变拉曼光谱研究",
+    "authors": "Subodha Sahoo*, Alka B. Garg*",
+    "firstAuthors": [
+      {
+        "name": "Subodha Sahoo",
+        "affiliation": "Bhabha Atomic Research Centre",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Subodha Sahoo",
+        "affiliation": "Bhabha Atomic Research Centre"
+      },
+      {
+        "name": "Alka B. Garg",
+        "affiliation": "Bhabha Atomic Research Centre"
+      }
+    ],
+    "reason": "全面观测到自旋-声子耦合引发的声子频率非谐反常及极具特征的 Breit-Wigner-Fano 干涉不对称线型，结合原位高压拉曼精确解析了局域构相转变。"
+  },
+  {
+    "id": "p_f9a7886918f0",
+    "doi": "10.1103/3lny-5gzm",
+    "url": "https://doi.org/10.1103/3lny-5gzm",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-18",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 9.1,
+    "impactScore": 8.5,
+    "ramanRole": "experimental",
+    "materialFormula": "H<sub>2</sub>",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "拉曼光谱新技术与仪器方法"
+    ],
+    "ramanKeywords": [
+      "Low-frequency Raman",
+      "Raman spectrum",
+      "reorientational transitions",
+      "ortho-para disorder"
+    ],
+    "titleEn": "Quantum reorientational excitations in the Raman spectrum of hydrogen",
+    "titleZh": "固体氢拉曼光谱中的量子重取向激发行为研究",
+    "authors": "Philip Dalladay‐Simpson, et al., Federico Aiace Gorelli*",
+    "firstAuthors": [
+      {
+        "name": "Philip Dalladay‐Simpson",
+        "affiliation": "Center for High Pressure Science and Technology Advanced Research",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Federico Aiace Gorelli",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "在极高压和宽温域下利用精细低频拉曼散射揭示了氢分子取向自由度受阻与量子连续谱猝灭过程，提供了极端条件固态物理的关键实验证据。"
+  },
+  {
+    "id": "p_c5c14268190d",
+    "doi": "10.1103/g53l-52pr",
+    "url": "https://doi.org/10.1103/g53l-52pr",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-17",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 8.6,
+    "impactScore": 8.2,
+    "ramanRole": "theoretical",
+    "materialFormula": "δ-AlOOH",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "Phonon modes",
+      "LO-TO splitting",
+      "H-bond disorder",
+      "phonon quasiparticle"
+    ],
+    "titleEn": "Lattice dynamics and the spectroscopic signatures of H-bond disorder in $δ\\text{−}\\mathrm{AlOOH}$",
+    "titleZh": "δ-AlOOH 中氢键无序态的晶格动力学与光谱特征",
+    "authors": "Chenxing Luo, et al., Renata M. M. Wentzcovitch*",
+    "firstAuthors": [
+      {
+        "name": "Chenxing Luo",
+        "affiliation": "Princeton University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Renata M. M. Wentzcovitch",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "运用前沿深度学习势能面与有限温度晶格动力学计算，解释了低压下高压拉曼实验出现的反常展宽与相干损失，厘清了氢键动态无序对振动光谱的调控机制。"
+  },
+  {
+    "id": "p_a5dcf43a8df9",
+    "doi": "10.1038/s41467-026-80460-5",
+    "url": "https://doi.org/10.1038/s41467-026-80460-5",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-20",
+    "pubStatus": "在线发表",
+    "journal": "Nature Communications",
+    "journalGroup": "Nature / npj 系列",
+    "journalColor": "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800",
+    "ramanScore": 8.0,
+    "impactScore": 8.8,
+    "ramanRole": "theoretical",
+    "materialFormula": "Organic molecules",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "拉曼光谱新技术与仪器方法"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "polarizability model",
+      "Raman scattering",
+      "machine learning potential"
+    ],
+    "titleEn": "MACE-MDP: a general dipole and polarizability model for organic molecules and materials",
+    "titleZh": "MACE-MDP：面向有机分子与材料的普适偶极矩与极化率理论预测模型",
+    "authors": "Nils Gönnheimer, et al., Johannes T. Margraf*",
+    "firstAuthors": [
+      {
+        "name": "Nils Gönnheimer",
+        "affiliation": "需全文确认（机构元数据缺失）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Johannes T. Margraf",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "提出针对极化率和偶极矩计算的等变机器学习模型，大幅提升了从第一性原理模拟计算有机体系拉曼光谱与红外光谱的效率与规模。"
+  },
+  {
+    "id": "p_b4a4c039d6b7",
+    "doi": "10.1002/adma.75387",
+    "url": "https://doi.org/10.1002/adma.75387",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-20",
+    "pubStatus": "Early View",
+    "journal": "Advanced Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 5.0,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "MoS2",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "莫尔超晶格"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "Interlayer phonons"
+    ],
+    "titleEn": "Dual Twisted Interfaces Enable Tunable Second Harmonic Generation in Chemical Vapor Deposition Grown Trilayer MoS2",
+    "titleZh": "双扭转界面调控化学气相沉积生长三层二硫化钼的二次谐波产生特性",
+    "authors": "Mengxuan Guo, et al., Manzhang Xu*, Wei Huang*, Xuewen Wang*",
+    "firstAuthors": [
+      {
+        "name": "Mengxuan Guo",
+        "affiliation": "Northwestern Polytechnical University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Manzhang Xu",
+        "affiliation": "Northwestern Polytechnical University"
+      },
+      {
+        "name": "Wei Huang",
+        "affiliation": "Northwestern Polytechnical University, Henan University"
+      },
+      {
+        "name": "Xuewen Wang",
+        "affiliation": "Northwestern Polytechnical University, Henan University"
+      }
+    ],
+    "reason": "聚焦双扭转界面调控的三层MoS2及其非线性光学（SHG）响应，拉曼光谱主要用于样品堆叠层间耦合的基础辅助鉴定，归为mention类别。"
+  },
+  {
+    "id": "p_ef2b96b5ffa4",
+    "doi": "10.1002/adfm.79613",
+    "url": "https://doi.org/10.1002/adfm.79613",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-20",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 5.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "InNCo3",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Raman spectroscopy"
+    ],
+    "titleEn": "Lattice‐Defined sp‐d‐p Orbital Hybridization in Ordered InNCo3 Antiperovskite Enables Efficient Oxygen Reduction for Zn‐Air Batteries",
+    "titleZh": "有序InNCo3逆钙钛矿中晶格限定的sp-d-p轨道杂化促进锌空气电池高效氧还原",
+    "authors": "Jiaxi Zhang, et al., Yuwei Zhang*",
+    "firstAuthors": [
+      {
+        "name": "Jiaxi Zhang",
+        "affiliation": "South China Normal University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yuwei Zhang",
+        "affiliation": "South China Normal University"
+      }
+    ],
+    "reason": "研究侧重于电催化轨道杂化与电化学性能，原位拉曼仅作为表征电极表面双电层溶剂水氢键结构的辅助手段，非凝聚态声子物理核心研究。"
+  },
+  {
+    "id": "p_4882a3bb8b96",
+    "doi": "10.1002/adfm.79526",
+    "url": "https://doi.org/10.1002/adfm.79526",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-20",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 3.5,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "MoS<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Interlayer phonons"
+    ],
+    "titleEn": "Non‐Invasive Optical Inspection of Thermally Driven Interface State Evolution at Buried Metal–MoS2 Contacts",
+    "titleZh": "埋底金属-MoS2 接触界面态热演变过程的无损光学探测",
+    "authors": "Seung-Hyun Ji, et al., Joonsoo Kim*, Ji‐Hee Kim*, Jin Yong Lee*, Hyeon Suk Shin*",
+    "firstAuthors": [
+      {
+        "name": "Seung-Hyun Ji",
+        "affiliation": "Institute for Basic Science, Sungkyunkwan University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Joonsoo Kim",
+        "affiliation": "Sungkyunkwan University"
+      },
+      {
+        "name": "Ji‐Hee Kim",
+        "affiliation": "Pusan National University"
+      },
+      {
+        "name": "Jin Yong Lee",
+        "affiliation": "Sungkyunkwan University"
+      },
+      {
+        "name": "Hyeon Suk Shin",
+        "affiliation": "Institute for Basic Science, Sungkyunkwan University"
+      }
+    ],
+    "reason": "工作核心技术为飞秒瞬态反射超快光谱探测界面电荷传输动力学，属于二维范德华界面接触物理，拉曼角色为 mention。"
+  },
+  {
+    "id": "p_114c493ed982",
+    "doi": "10.1002/adma.75144",
+    "url": "https://doi.org/10.1002/adma.75144",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-20",
+    "pubStatus": "Early View",
+    "journal": "Advanced Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 3.0,
+    "impactScore": 9.3,
+    "ramanRole": "mention",
+    "materialFormula": "ZrO<sub>2</sub>",
+    "cmpCategories": [
+      "铁电与多铁材料",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Phonon modes"
+    ],
+    "titleEn": "Sub‐nm2 Ferroelectric Domains via Charged 180° Walls in ZrO2",
+    "titleZh": "ZrO2 中基于 180° 带电畴壁构建亚平方纳米铁电畴",
+    "authors": "Nashrah Afroze, et al., Asif Islam Khan*",
+    "firstAuthors": [
+      {
+        "name": "Nashrah Afroze",
+        "affiliation": "Georgia Institute of Technology",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Asif Islam Khan",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "聚焦萤石氧化物铁电畴极限尺寸与带电畴壁物理机制，属于高质量凝聚态铁电与动力学研究，未开展拉曼实验。"
+  },
+  {
+    "id": "p_55403c1357b5",
+    "doi": "10.1002/adfm.79599",
+    "url": "https://doi.org/10.1002/adfm.79599",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-20",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "MnO<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Spin‐Selective Orbital Reconfiguration Enables Concurrent Fast Kinetics and Structural Stability in Layered Oxides",
+    "titleZh": "自旋选择性轨道重构实现层状氧化物快速动力学与结构稳定性协同提升",
+    "authors": "Shuyun Yao*, et al., Yi‐Ming Yan*, Zhiqun Lin*",
+    "firstAuthors": [
+      {
+        "name": "Shuyun Yao",
+        "affiliation": "Tianjin University of Technology",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Shuyun Yao",
+        "affiliation": "Tianjin University of Technology"
+      },
+      {
+        "name": "Yi‐Ming Yan",
+        "affiliation": "State Key Laboratory of Organic-Inorganic Composite Materials, Beijing University of Chemical Technology"
+      },
+      {
+        "name": "Zhiqun Lin",
+        "affiliation": "National University of Singapore"
+      }
+    ],
+    "reason": "论文通过配位诱导自旋极化与 d 轨道调控，成功克服了层状氧化物电荷转移动力学与晶格稳定性的固有冲突，为低维层状材料的电子结构设计与储能物理机制提供了深刻见解。"
+  },
+  {
+    "id": "p_e3c0de1c9f48",
+    "doi": "10.1002/adfm.79575",
+    "url": "https://doi.org/10.1002/adfm.79575",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-20",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.3,
+    "ramanRole": "mention",
+    "materialFormula": "C<sub>20</sub>H<sub>8</sub>N<sub>4</sub>S<sub>3</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Polarization‐Sensitive Photodetectors Based on Biaxially Grown Two‐Dimensional Organic Charge‐Transfer Cocrystals",
+    "titleZh": "基于双轴生长二维有机电荷转移共晶的高偏振敏感光电探测器",
+    "authors": "Meng Yuan, et al., Yue Yu*, Yang Zhang*, Liwei Shi*",
+    "firstAuthors": [
+      {
+        "name": "Meng Yuan",
+        "affiliation": "China University of Mining and Technology",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yue Yu",
+        "affiliation": "China University of Mining and Technology"
+      },
+      {
+        "name": "Yang Zhang",
+        "affiliation": "China University of Mining and Technology"
+      },
+      {
+        "name": "Liwei Shi",
+        "affiliation": "China University of Mining and Technology"
+      }
+    ],
+    "reason": "有机分子半导体二维共晶与偏振敏感探测器件物理研究，不包含拉曼光谱或声子动力学表征分析。"
+  },
+  {
+    "id": "p_844d88fc2060",
+    "doi": "10.1002/adma.75833",
+    "url": "https://doi.org/10.1002/adma.75833",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-20",
+    "pubStatus": "Early View",
+    "journal": "Advanced Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 2.5,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "Co<sub>8</sub>Zn<sub>10</sub>Mn<sub>2</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Chiral Bobbers in the Room‐Temperature Magnet Co8Zn10Mn2",
+    "titleZh": "室温手性磁体 Co8Zn10Mn2 中的手性浮子磁孤子",
+    "authors": "Donghai Yang, et al., Luyan Yang*, Long Li*",
+    "firstAuthors": [
+      {
+        "name": "Donghai Yang",
+        "affiliation": "State Key Laboratory of Luminescent Materials and Devices, South China University of Technology",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Luyan Yang",
+        "affiliation": "Beijing University of Technology"
+      },
+      {
+        "name": "Long Li",
+        "affiliation": "Chinese Academy of Sciences, High Magnetic Field Laboratory"
+      }
+    ],
+    "reason": "属于纯粹的实空间拓扑磁结构与磁性物理成像研究，完全不涉及拉曼实验或理论模拟。"
+  },
+  {
+    "id": "p_110be33a6bec",
+    "doi": "10.1002/adma.75814",
+    "url": "https://doi.org/10.1002/adma.75814",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-20",
+    "pubStatus": "Early View",
+    "journal": "Advanced Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 2.5,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "[Fe(4-ATA)<sub>3</sub>]SiF<sub>6</sub>",
+    "cmpCategories": [
+      "铁电与多铁材料",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "A Spin‐Crossover Neutral‐Site Perovskite Ferroelectric",
+    "titleZh": "一种中性位配位钙钛矿自旋交叉铁电体",
+    "authors": "Hui‐Peng Lv, et al., Yong Ai*, Bolong Huang*, Wei‐Qiang Liao*, Ren‐Gen Xiong*",
+    "firstAuthors": [
+      {
+        "name": "Hui‐Peng Lv",
+        "affiliation": "Nanchang University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yong Ai",
+        "affiliation": "Nanchang University"
+      },
+      {
+        "name": "Bolong Huang",
+        "affiliation": "City University of Hong Kong"
+      },
+      {
+        "name": "Wei‐Qiang Liao",
+        "affiliation": "Nanchang University"
+      },
+      {
+        "name": "Ren‐Gen Xiong",
+        "affiliation": "Nanchang University"
+      }
+    ],
+    "reason": "新型分子基与配位钙钛矿多铁性晶体研究，聚焦有序-无序相变与自旋态转变，拉曼角色为非拉曼专题。"
+  },
+  {
+    "id": "p_3aeb497dd761",
+    "doi": "10.1103/8xnl-7bpj",
+    "url": "https://doi.org/10.1103/8xnl-7bpj",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-18",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "二维六角晶格模型体系",
+    "cmpCategories": [
+      "超导",
+      "激子绝缘体",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Robust superconducting and excitonic states at twofold higher-order Van Hove singularities in hexagonal lattices",
+    "titleZh": "六角晶格双重高阶范霍夫奇异点处稳健的超导与激子态",
+    "authors": "Xinloong Han, Xianxin Wu*",
+    "firstAuthors": [
+      {
+        "name": "Xinloong Han",
+        "affiliation": "Capital Normal University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Xianxin Wu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "高质量PRB凝聚态理论前沿论文，深入研究范霍夫奇异点处的电子关联与相竞争，完全不涉及拉曼光谱。"
+  },
+  {
+    "id": "p_f6c667bd45f0",
+    "doi": "10.1103/nn3k-csn4",
+    "url": "https://doi.org/10.1103/nn3k-csn4",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-18",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "Zr67Cu33",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Pressure-induced $s$- and $p$- to $d$-electron redistribution accompanies structural transformation in amorphous Zr-Cu alloy under compression",
+    "titleZh": "高压下非晶Zr-Cu合金压缩过程中伴随结构转变的s-、p-向d-电子轨道再分布",
+    "authors": "Przemysław Dzięgielewski*, et al.",
+    "firstAuthors": [
+      {
+        "name": "Przemysław Dzięgielewski",
+        "affiliation": "Warsaw University of Technology",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Przemysław Dzięgielewski",
+        "affiliation": "Warsaw University of Technology"
+      }
+    ],
+    "reason": "利用同步辐射吸收谱和密度泛函理论研究高压下合金轨道转移现象，属典型高压凝聚态物理，未涉及拉曼光谱。"
+  },
+  {
+    "id": "p_6b16eb8ebfb6",
+    "doi": "10.1103/2p7d-xzml",
+    "url": "https://doi.org/10.1103/2p7d-xzml",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-18",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "一维 generalized Creutz 晶格模型体系",
+    "cmpCategories": [
+      "拓扑物态",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Interference of critical dynamics associated with zero modes",
+    "titleZh": "关联零能模临界动力学的干涉效应",
+    "authors": "Zhihan Zhang, et al., Peng Li*",
+    "firstAuthors": [
+      {
+        "name": "Zhihan Zhang",
+        "affiliation": "Sichuan University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Peng Li",
+        "affiliation": "Sichuan University"
+      }
+    ],
+    "reason": "研究广义Creutz梯子中拓扑边界态的量子淬灭动力学与干涉，属量子拓扑物理理论前沿，不涉及拉曼光谱。"
+  },
+  {
+    "id": "p_9c1e66820d33",
+    "doi": "10.1103/npv2-5ptj",
+    "url": "https://doi.org/10.1103/npv2-5ptj",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-18",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 7.5,
+    "ramanRole": "mention",
+    "materialFormula": "Fe<sub>3</sub>O<sub>4</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Elucidating complex interactions between structural and magnetic domains through the Verwey transition in magnetite",
+    "titleZh": "阐明磁铁矿韦尔韦相变过程中结构畴与磁畴间的复杂相互作用",
+    "authors": "Mateusz Ślęzak, et al., Wojciech Tabiś*",
+    "firstAuthors": [
+      {
+        "name": "Mateusz Ślęzak",
+        "affiliation": "AGH University of Krakow",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Wojciech Tabiś",
+        "affiliation": "AGH University of Krakow"
+      }
+    ],
+    "reason": "文章深入探讨了强关联过渡金属氧化物中的经典 Verwey 相变机制，聚焦磁畴与晶格单斜畸变畴的协同作用，属于凝聚态磁学与结构相变领域的严谨工作，但未涉及拉曼光谱表征。"
+  },
+  {
+    "id": "p_1d3761783ae6",
+    "doi": "10.1103/zxh4-cg9v",
+    "url": "https://doi.org/10.1103/zxh4-cg9v",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-18",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 0.5,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "Spin Ladder",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Probing quantum critical crossover via impurity renormalization group",
+    "titleZh": "基于杂质重整化群方法探测量子临界交叉行为",
+    "authors": "Tao Yang, et al., Rui Wang*",
+    "firstAuthors": [
+      {
+        "name": "Tao Yang",
+        "affiliation": "National Laboratory of Solid State Microstructures, Nanjing University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Rui Wang",
+        "affiliation": "Collaborative Innovation Center of Advanced Microstructures, National Laboratory of Solid State Microstructures · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "提出了一种高精度计算强关联热库中单杂质物理的新型张量网络重整化群算法，揭示了空位杂质对连续量子临界交叉的敏感探测效应，属于纯多体算法与自旋体系理论研究。"
+  },
+  {
+    "id": "p_714d05142751",
+    "doi": "10.1103/k9br-q9yw",
+    "url": "https://doi.org/10.1103/k9br-q9yw",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-18",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 0.5,
+    "impactScore": 7.6,
+    "ramanRole": "mention",
+    "materialFormula": "Theoretical Model",
+    "cmpCategories": [
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Mixed-state phases from higher-order subsystem symmetry-protected topological phases with Kramers-Wannier symmetry",
+    "titleZh": "源自具 Kramers-Wannier 对称性的高阶子系统对称保护拓扑相的混合态拓扑相",
+    "authors": "Aswin Parayil Mana, et al., Tzu-Chieh Wei*",
+    "firstAuthors": [
+      {
+        "name": "Aswin Parayil Mana",
+        "affiliation": "Stony Brook University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Tzu-Chieh Wei",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文深入拓展了非纯态混合体系中非可逆对称性与子系统拓扑序的相图认知，为量子信息与凝聚态拓扑场论的前沿理论贡献，与拉曼表征无关。"
+  },
+  {
+    "id": "p_42a9f08da124",
+    "doi": "10.1103/xbq9-x9rr",
+    "url": "https://doi.org/10.1103/xbq9-x9rr",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-18",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 0.5,
+    "impactScore": 7.4,
+    "ramanRole": "mention",
+    "materialFormula": "Graphene",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Quantitative description of snake states in graphene p-n junctions",
+    "titleZh": "石墨烯 p-n 结中蛇形态的定量理论描述",
+    "authors": "Shuguang 淑光 Cheng 成*",
+    "firstAuthors": [
+      {
+        "name": "Shuguang 淑光 Cheng 成",
+        "affiliation": "Northwest University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Shuguang 淑光 Cheng 成",
+        "affiliation": "Northwest University"
+      }
+    ],
+    "reason": "文章构建了石墨烯界面处微观准粒子蛇形轨道动量劈裂与空间波长反比关系的普适理论解析式，具有显著的介观物理价值，但属于纯粹的微观量子输运理论，未涵盖拉曼内容。"
+  },
+  {
+    "id": "p_b8ce8d4250cb",
+    "doi": "10.1103/twg4-dz7r",
+    "url": "https://doi.org/10.1103/twg4-dz7r",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-18",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 0.5,
+    "impactScore": 7.3,
+    "ramanRole": "mention",
+    "materialFormula": "Topolectrical Circuit",
+    "cmpCategories": [
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Experimental realization of corner skin states in two-dimensional topolectrical circuits based on Aubry-André model",
+    "titleZh": "基于 Aubry-André 模型的二维拓扑电路角部趋肤态实验实现",
+    "authors": "Yue He, et al., Yahong Liu*",
+    "firstAuthors": [
+      {
+        "name": "Yue He",
+        "affiliation": "Northwestern Polytechnical University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yahong Liu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "展示了利用经典电子拓扑网络实验模拟非厄米 Aubry-André 高阶趋肤态的前沿进展，属于纯拓扑物理与经典类比实验，未涉及声子或光散射研究。"
+  },
+  {
     "id": "p_ad6f67a57379",
     "doi": "10.1103/slkx-mc65",
     "url": "https://doi.org/10.1103/slkx-mc65",

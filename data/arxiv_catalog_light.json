@@ -1,5 +1,200 @@
 [
   {
+    "id": "p_114d0de71bd8",
+    "doi": "arXiv:2612.24942",
+    "url": "https://arxiv.org/abs/2612.24942",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-16",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 0.0,
+    "impactScore": 9.5,
+    "ramanRole": "mention",
+    "materialFormula": "Kagome Heisenberg Spin-1/2 Model",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "The Kagome Heisenberg Antiferromagnet May Be a Gapped Spin Liquid: Evidence from Memory-Efficient Parallelized Tensor-Network Calculations",
+    "titleZh": "Kagome海森堡反铁磁体可能是带隙自旋液体：来自内存高效并行化张量网络计算的证据",
+    "authors": "Arpit Arora, et al., Taylor L. Patti*",
+    "firstAuthors": [
+      {
+        "name": "Arpit Arora",
+        "affiliation": "需全文确认（通常为第一作者所属单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Taylor L. Patti",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该工作利用超大规模高性能并行张量网络在凝聚态物理百年难题（Kagome自旋液体基态基底）上取得了里程碑式的重要进展，但未涉及拉曼研究。"
+  },
+  {
+    "id": "p_b401336904e7",
+    "doi": "arXiv:2612.26084",
+    "url": "https://arxiv.org/abs/2612.26084",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-16",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 0.0,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "YBa<sub>2</sub>Cu<sub>3</sub>O<sub>6.4</sub>",
+    "cmpCategories": [
+      "超导",
+      "电荷密度波",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Uniaxial orbital magnetism in lightly doped superconducting cuprates",
+    "titleZh": "轻掺杂铜氧化物超导体中的单轴轨道磁性",
+    "authors": "William Liège, et al., Philippe Bourges*",
+    "firstAuthors": [
+      {
+        "name": "William Liège",
+        "affiliation": "需全文确认（通常为第一作者所属单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Philippe Bourges",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "实验提供了轻掺杂铜氧化物中单轴轨道磁序与电子向列序耦合的直接中子衍射证据，对解密赝能隙之谜有重要贡献，但该文属于非拉曼研究。"
+  },
+  {
+    "id": "p_e638c52d039d",
+    "doi": "arXiv:2612.25848",
+    "url": "https://arxiv.org/abs/2612.25848",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-16",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 0.0,
+    "impactScore": 9.0,
+    "ramanRole": "mention",
+    "materialFormula": "CrI<sub>3</sub>",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Spin-Lattice-Coupled Moiré Magnetism and Magnetic Bubble Blinking in Twisted Bilayer CrI$_3$",
+    "titleZh": "转角双层CrI<sub>3</sub>中的自旋-晶格耦合莫尔磁性与磁泡闪烁动力学",
+    "authors": "Jia-Wen Li, et al., Jin Zhang*",
+    "firstAuthors": [
+      {
+        "name": "Jia-Wen Li",
+        "affiliation": "需全文确认（通常为第一作者所属单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Jin Zhang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文在磁性莫尔体系中发现了声子晶格重构与拓扑磁泡相互激发的皮秒级闪烁动力学，机制新颖，但属于非拉曼计算物理研究。"
+  },
+  {
+    "id": "p_add7d36f8e04",
+    "doi": "arXiv:2612.25757",
+    "url": "https://arxiv.org/abs/2612.25757",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-16",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "CuCl<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "铁电与多铁材料",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Orbital-Altermagnetic Sliding Multiferroics for Nonvolatile Orbitronics",
+    "titleZh": "面向非易失性轨道电子学的轨道交替磁滑动多铁性",
+    "authors": "Jianhua Wang, et al., Yee Sin Ang*",
+    "firstAuthors": [
+      {
+        "name": "Jianhua Wang",
+        "affiliation": "需全文确认（通常为第一作者所属单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yee Sin Ang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文提出了滑动铁电耦合轨道交替磁性的前沿概念，为低功耗、非易失性轨道电子学器件设计提供了物理新机制，但未开展拉曼相关研究。"
+  },
+  {
+    "id": "p_e6451bf45b3a",
+    "doi": "arXiv:2612.22071",
+    "url": "https://arxiv.org/abs/2612.22071",
+    "archiveDate": "2026-12-21",
+    "date": "2026-12-14",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "Tc<sub>2</sub>Cl<sub>2</sub>O",
+    "cmpCategories": [
+      "拓扑物态",
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Floquet engineering of Chern topology in altermagnetic mirror Chern insulators",
+    "titleZh": "交替磁镜像陈绝缘体中陈拓扑的Floquet能带工程调控",
+    "authors": "Mohammad Shafiei, et al., Milorad V. Milošević*",
+    "firstAuthors": [
+      {
+        "name": "Mohammad Shafiei",
+        "affiliation": "需全文确认（通常为第一作者所属单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Milorad V. Milošević",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文深入揭示了交替磁镜像拓扑物态的光学Floquet相变规律，对光控拓扑器件具有指导价值，但属于纯凝聚态量子相变理论，无拉曼元素。"
+  },
+  {
     "id": "p_9797c4613344",
     "doi": "arXiv:2612.27310",
     "url": "https://arxiv.org/abs/2612.27310",

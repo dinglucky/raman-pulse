@@ -1,36 +1,46 @@
-# 🔬 RamanPulse 凝聚态与拉曼光谱晨报 (2026-12-20)
+# 🔬 RamanPulse 凝聚态与拉曼光谱晨报 (2026-12-21)
 
-> 今日抓取 484 篇 | 凝聚态精选 26 篇 | **拉曼核心必读 3 篇**
-> 今日焦点：声子与晶格动力学 · 磁性与自旋电子学 · 二维材料与范德华异质结构
+> 今日抓取 423 篇 | 凝聚态精选 21 篇 | **拉曼核心必读 4 篇**
+> 今日焦点：磁性与自旋电子学 · 声子与晶格动力学 · 声子与电子-声子耦合
 
 ---
 
-### 1. [Physical Review Letters | 2026-12-18 在线发表] Spontaneous Spin-Selective Structural Phase Transition in Chiral Crystals (⭐ 9.2 · 理论拉曼计算)
-*手性晶体中自发自旋选择性结构相变*
-- **分类**：[凝聚态] 声子与晶格动力学 / 电荷密度波 / 磁性与自旋电子学 ｜ [拉曼] 手性声子 / 声子与电子-声子耦合
-- **一作**：Shun Asano（Kyoto University）
-- **通讯**：Youichi Yanase*（需全文确认（通常为末位作者））
-- **材料体系**：Chiral Crystals
-- **核心机制与创新**：在具有螺旋对称性的手性晶体中，理论推演并揭示了由电子-声子耦合引起的声子自能重正化强烈依赖于声子圆偏振的旋向性（手性）。这种对称性破缺导致具有特定声子角动量的手性光学软模在临界点自发凝聚，诱发电子能带出现自旋选择性的佩尔斯能隙（Peierls gaps），并在零磁场下诱导出螺旋自旋密度波与手性晶格畸变的共存相，确立了手性声子凝聚与多铁相变之间的微观桥梁。
-- **拉曼关键特征（理论计算）**：理论推导预测了螺旋对称手性晶体中圆偏振非简并的拉曼软模响应特性。由于手性晶格对具有相反声子角动量（J = ±1）的手性声子施加了不对称的电子-声子相互作用自能修正，在左右圆偏振（σ+与σ-）拉曼散射构型下，对应简正模的频率重正化和谱线加宽将产生显著的偏振二色性劈裂。特别是在相变温度临界区，特定手性偏振通道对应的声子模式发生反常软化（软模频率趋于零），其偏振拉曼散射截面展示出明显的旋向选择定则，这一反常拉曼张量特征直接反映了晶格动力学中的赝角动量转移与非谐多体极化效应。
-- **原文链接**：https://doi.org/10.1103/slkx-mc65
+### 1. [Physical Review Letters | 2026-12-18 在线发表] Soft Phonons across Competing Charge and Magnetic Orders in ${\mathrm{SmNiC}}_{2}$ (⭐ 9.3 · 实验拉曼)
+*SmNiC2 中竞争电荷有序与铁磁有序交叠态下的软声子动力学*
+- **分类**：[凝聚态] 电荷密度波 / 磁性与自旋电子学 / 声子与晶格动力学 ｜ [拉曼] 声子与电子-声子耦合 / 磁性拉曼散射
+- **一作**：A. von Ungern-Sternberg Schwark（Karlsruhe Institute of Technology）
+- **通讯**：S. M. Souliou*（需全文确认（通常为末位作者））
+- **材料体系**：SmNiC2
+- **核心机制与创新**：研究探讨了 SmNiC2 中非公度电荷密度波（incommensurate CDW）与铁磁序之间的微观竞争机制。结合非弹性 X 射线散射与变温拉曼光谱，证实了驱动 CDW 不稳定性的软声学声子与柯恩异常（Kohn anomaly）。尤为关键的是，进入铁磁态后虽然费米面嵌套条件受到破坏，但由于显著的电-声子相互作用，柯恩异常依然存留，而 CDW 集体振幅模在铁磁相变点发生骤然塌缩，揭示了强电-声子耦合与自旋序重构之间的深层竞争演化。
+- **拉曼关键特征（实验）**：温度依赖偏振拉曼实验清晰捕捉到了电荷密度波转变伴随的布里渊区中心振动模式反常软化，并直接观测到了 CDW 态的特征集体振幅模（Amplitude Mode）。该振幅模随温度降低向高频硬化，但在降至铁磁相变居里温度 TC 时发生突发性猝灭塌缩。这一反常的谱重转移与集体模塌缩，微观上源于铁磁相变引发能带自旋分裂，进而极大地重构了电荷激发谱并削弱了电荷有序参量，从而揭示了磁序对晶格配称物态的急剧相干破坏作用。
+- **原文链接**：https://doi.org/10.1103/6ypg-b4xs
 
-### 2. [Advanced Functional Materials | 2026-12-18 Early View] Epitaxial Li4Ti5O12 Synaptic Transistors With Metastable Li Occupation for Dynamic Neuromorphic Computing (⭐ 8.9 · 实验拉曼)
-*具有亚稳态锂占位的外延 Li4Ti5O12 突触晶体管用于动态神经形态计算*
-- **分类**：[凝聚态] 量子输运与STM ｜ [拉曼] 声子与电子-声子耦合 / 拉曼光谱新技术与仪器方法
-- **一作**：Yuling Zhou（Fujian Normal University）
-- **通讯**：Weijian Zhang*（Fujian Normal University, University of Twente）、Yue Chen*（Fujian Normal University, Lancaster University）、Jincheng Tong*（Southeast University）、Zhigao Huang*（Fujian Normal University）
-- **材料体系**：Li4Ti5O12
-- **核心机制与创新**：研究制备了具有沿表面法向 [110] 晶向离子通道的外延 Li4Ti5O12（LTO）薄膜突触晶体管。揭示了在栅极电压脉冲驱动下，Li⁺ 离子在尖晶石 8a 四面体间隙与 16c 八面体间隙之间的非平衡亚稳态重排机制；该亚稳态占位诱发了 Ti 3d 电子电导的迟豫弛豫，使器件兼具非易失长程突触权重存储与可调的短程动力学响应，成功支持高精度脉冲神经形态与水库计算。
-- **拉曼关键特征（实验）**：在器件电学脉冲原位工作状态下开展原位拉曼光谱（In situ Raman spectroscopy）监测，重点追踪与尖晶石骨架及锂离子振动密切相关的声子模变化。脉冲编程施加后，拉曼光谱捕获到了对应于尖晶石八面体与四面体骨架畸变的特征声子模劈裂与相对散射截面重构，直接反映了 Li⁺ 离子不仅占据基态的 8a 晶位，而且在离子注入脉冲驱动下诱发了动力学非平衡的 8a/16c 双重共占亚稳态；原位光谱谱峰随时间的弛豫退极化过程精确再现了 Li⁺ 从 16c 间隙向稳态回迁的微观离子动力学退相干路径，建立了声子局部配位重组与宏观电导弛豫之间的原子尺度内在关联。
-- **原文链接**：https://doi.org/10.1002/adfm.80331
+### 2. [Physical Review Materials | 2026-12-17 在线发表] Raman investigation of magnetic-correlation induced phonon anomalies and high-pressure phase transition in ${\mathrm{Na}}_{2}{\mathrm{Cu}}_{2}{\mathrm{TeO}}_{6}$ (⭐ 9.2 · 实验拉曼)
+*Na2Cu2TeO6 中磁关联诱导的声子反常与高压相变拉曼光谱研究*
+- **分类**：[凝聚态] 磁性与自旋电子学 / 声子与晶格动力学 ｜ [拉曼] 磁性拉曼散射 / 声子与电子-声子耦合
+- **一作**：Subodha Sahoo（Bhabha Atomic Research Centre）
+- **通讯**：Subodha Sahoo*（Bhabha Atomic Research Centre）、Alka B. Garg*（Bhabha Atomic Research Centre）
+- **材料体系**：Na2Cu2TeO6
+- **核心机制与创新**：研究探讨了畸变蜂窝晶格体系 Na2Cu2TeO6 在低温下的短程磁关联与高压下的晶格非谐性行为。磁化率表明其在 ~150 K（TSC）以下建立起交替反铁磁-铁磁自旋链短程关联。温度依赖拉曼证实特定声子偏离简谐热膨胀与多声子衰变规律，直接证明了选择性自旋-声子耦合（spin-phonon coupling）；同时，高压拉曼揭示了 CuO6 八面体在 ~5.6 GPa 下发生压致畸变驱动的可逆结构相变。
+- **拉曼关键特征（实验）**：变温拉曼显微测试显示，在短程磁关联建立温度 TSC ~ 150 K 以下，晶格振动模式的频率蓝移量和半高全宽显著偏离标准非谐性模型（如 Balkanski 衰减通道）。尤为显著的是，室温下位于 413.6 cm-1 的拉曼声子模在降温越过 TSC 后转变为典型的不对称 Breit-Wigner-Fano（BWF）线型，伴随着散射强度的反常激增与连续谱耦合系数增大，物理上揭示了分立单声子态与低能连续自旋激发态（自旋涨落连续谱）之间的量子干涉干涉效应；高压测试中，在 5.6 GPa 处声子分支发生重组劈裂，低压相格林爱森参数（γi）量化表明不同局域配位键对压力的非均匀各向异性响应。
+- **原文链接**：https://doi.org/10.1103/5cjg-v1d3
 
-### 3. [Advanced Materials | 2026-12-15 Early View] Probing Phonon Dynamics for Kinetic Stabilization of Single‐Crystal Nickel‐Rich Cathodes (⭐ 8.7 · 实验拉曼)
-*探测声子动力学以实现单晶富镍正极材料的动力学稳定性*
+### 3. [Physical Review B | 2026-12-18 在线发表] Quantum reorientational excitations in the Raman spectrum of hydrogen (⭐ 9.1 · 实验拉曼)
+*固体氢拉曼光谱中的量子重取向激发行为研究*
+- **分类**：[凝聚态] 声子与晶格动力学 ｜ [拉曼] 拉曼光谱新技术与仪器方法
+- **一作**：Philip Dalladay‐Simpson（Center for High Pressure Science and Technology Advanced Research）
+- **通讯**：Federico Aiace Gorelli*（需全文确认（通常为末位作者））
+- **材料体系**：H2
+- **核心机制与创新**：论文报道了固态高压氢在 2–174 GPa 及 13–300 K 宽温压区间下的量子重取向动力学。研究确立了低于 250 cm-1 的极低频拉曼峰起源于各向异性分子间相互作用解除磁量子数 mJ 简并所引起的重取向跃迁（ΔJ=0，Q0 支），揭示了高压量子固体中正氢-仲氢有序与分子取向受阻相的微观拓扑演化路径。
+- **拉曼关键特征（实验）**：在 250 cm-1 以下的极低频拉曼能区，实验观测到一系列从瑞利散射线边缘分裂出的纯量子激发特征峰。由于各向异性四极-四极相互作用导致 mJ 简并解除，Q0 支呈现出与 S0 支高度相似的多重峰线型；在 T > 65 K 时，经玻色-爱因斯坦因子修正后的拉曼散射表现出宽带连续谱，反映了热布居高 J 能级与正仲氢混乱分布引起的非相干散射；当受压进入 Phase III 晶相时，由于空间受限使得分子旋转完全被冻结，该连续谱迅速猝灭并被尖锐的晶格光学声子模取代；在低于 25 K 条件下，谱线显现出孤立与配对的正氢杂质激发的超精细多重劈裂。
+- **原文链接**：https://doi.org/10.1103/3lny-5gzm
+
+### 4. [Physical Review B | 2026-12-17 在线发表] Lattice dynamics and the spectroscopic signatures of H-bond disorder in $δ\text{−}\mathrm{AlOOH}$ (⭐ 8.6 · 理论拉曼计算)
+*δ-AlOOH 中氢键无序态的晶格动力学与光谱特征*
 - **分类**：[凝聚态] 声子与晶格动力学 ｜ [拉曼] 声子与电子-声子耦合
-- **一作**：Yijing Liu（Tsinghua Shenzhen International Graduate School）
-- **通讯**：Yunshan Zheng*（Tsinghua Shenzhen International Graduate School）、Wen Liu*（Tsinghua Shenzhen International Graduate School）
-- **材料体系**：LiNi0.83Co0.12Mn0.05O2
-- **核心机制与创新**：高镍层状正极在高电压脱锂状态下普遍遭受剧烈的晶格氧析出与相变失效，传统策略多偏向于基于化学成分的热力学平衡调控，而忽略了晶格振动对氧释放动力学路径的决定性作用。本工作提出通过Si─Ti微量共掺杂对单晶LiNi0.83Co0.12Mn0.05O2进行声子动力学改性，利用局域非均质配位场增强声子非谐散射，有效重塑过渡金属-氧（TM─O）框架的光学声子振动能谱，抑制了促使氧二聚体形成与逃逸的高能局域振动模式，大幅延缓晶格氧的不可逆动力学析出，同时显著改善高截止电压及高倍率充放电循环下的微观结构相稳定性。
-- **拉曼关键特征（实验）**：本研究系统利用原位/非原位拉曼光谱监测了层状高镍正极内部TM─O局域骨架振动模式。重点追踪了代表层内TM─O伸缩振动的A1g模式（约 595 cm-1）和代表TM─O─TM弯曲振动的Eg模式（约 475 cm-1）。实验与声子色散曲线计算表明，Si─Ti的共掺杂引起局部质量与键力常数畸变，增强了光学声子的散射几率，拉曼谱线表现出特征峰位偏移、非对称展宽以及局部振动模相对强度的显著钝化。这种声子微观调制反映了TM─O键极化率演化受阻，有效揭示了共价键结合能和晶格动力学态密度的改变，证实非谐声子相互作用能够抑制脱锂态晶格氧原子协同振荡失稳的微观物理图像。
-- **原文链接**：https://doi.org/10.1002/adma.75751
+- **一作**：Chenxing Luo（Princeton University）
+- **通讯**：Renata M. M. Wentzcovitch*（需全文确认（通常为末位作者））
+- **材料体系**：δ-AlOOH
+- **核心机制与创新**：研究针对 δ-AlOOH 在加压过程中氢键构型、平均晶格对称性与质子居中（proton centering）的多阶段相变微观机理展开深入探讨。结合机器学习深度势分子动力学（SCAN-DPMD）与有限温度声子准粒子分析，揭示了质子在双势阱间的动态无序与相干性丧失是引发 5–10 GPa 早期振动光谱异常的核心动力学诱因，而静态晶格声子软化与几何质子居中发生在更高的压力窗口（16–18 GPa）。
+- **拉曼关键特征（理论计算）**：本论文为基于深度势分子动力学和准粒子自能重整化的理论光谱计算。模拟阐明了 OH 伸缩振动拉曼多重峰在加压下的非谐展宽机制：在 5–10 GPa 早期阶段，质子-晶格耦合模式发生相干性丧失，拉曼声子分支发生重构且线宽异常加宽，这先于晶体宏观平均对称性改变；考虑有限温度质子动力学修正与定向纵场-横场光学波（LO-TO）劈裂效应后，理论模拟准确复现了常压下 OH 伸缩拉曼多重峰中的三个高频峰分量，指出低频分量的复杂结构由强非谐势阱引起的准粒子超短寿命所主导。
+- **原文链接**：https://doi.org/10.1103/g53l-52pr
