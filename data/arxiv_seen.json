@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T08:52:53+08:00",
+  "updatedAt": "2026-12-22T11:14:26+08:00",
   "byArxivId": {
     "2612.08789": {
       "arxivId": "2612.08789",
@@ -520,6 +520,71 @@
       "journalGroup": "cond-mat.mes-hall",
       "archiveDate": "2026-12-21",
       "firstSeenAt": "2026-12-21T08:52:53+08:00",
+      "selected": true
+    },
+    "2612.29916": {
+      "arxivId": "2612.29916",
+      "doi": "arXiv:2612.29916",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "quantumgeometryencodedinphononangularmomentum",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "archiveDate": "2026-12-22",
+      "firstSeenAt": "2026-12-22T11:14:26+08:00",
+      "selected": true
+    },
+    "2612.32201": {
+      "arxivId": "2612.32201",
+      "doi": "arXiv:2612.32201",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "optimalsuperconductivityinthehubbardmodelwithelectronphononcoupling",
+      "journal": "arXiv · cond-mat.str-el",
+      "journalGroup": "cond-mat.str-el",
+      "archiveDate": "2026-12-22",
+      "firstSeenAt": "2026-12-22T11:14:26+08:00",
+      "selected": true
+    },
+    "2612.29825": {
+      "arxivId": "2612.29825",
+      "doi": "arXiv:2612.29825",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "bondresolvedlatticedynamicsacrosstherightarrowrightarrowstructuraltransitionsofzirconiumprobedbyexafs",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2026-12-22",
+      "firstSeenAt": "2026-12-22T11:14:26+08:00",
+      "selected": true
+    },
+    "2612.31720": {
+      "arxivId": "2612.31720",
+      "doi": "arXiv:2612.31720",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "opticalexcitationsintwistedbilayermote2fromexcitonpolaronsinchernbandstotopologicalexcitons",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "archiveDate": "2026-12-22",
+      "firstSeenAt": "2026-12-22T11:14:26+08:00",
+      "selected": true
+    },
+    "2612.32500": {
+      "arxivId": "2612.32500",
+      "doi": "arXiv:2612.32500",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "competitionbetweensuperconductivityandferromagnetismintwodimensionalelectrongasesat111ktao3latio3interfaces",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2026-12-22",
+      "firstSeenAt": "2026-12-22T11:14:26+08:00",
       "selected": true
     }
   }

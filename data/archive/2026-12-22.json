@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T11:05:05+08:00",
+  "syncLabel": "2026-12-22 · 11:05 自动同步",
+  "kpi": {
+    "fetchedCount": 367,
+    "selectedCount": 2,
+    "selectedRate": "0.5%",
+    "ramanCoreCount": 0,
+    "hotTopics": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学",
+      "激子绝缘体"
+    ]
+  },
+  "papers": [
+    {
+      "id": "p_e88fa9314749",
+      "journal": "Advanced Materials",
+      "journalGroup": "Wiley 系列",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-07",
+      "pubStatus": "Early View",
+      "doi": "10.1002/adma.75936",
+      "url": "https://doi.org/10.1002/adma.75936",
+      "ramanScore": 3.0,
+      "impactScore": 9.2,
+      "materialFormula": "CrCl<sub>3</sub>, NbOCl<sub>2</sub>, MoCl<sub>3</sub>",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "声子与晶格动力学",
+        "激子绝缘体"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "Electron-phonon coupling",
+        "Vibronic coupling"
+      ],
+      "titleEn": "Giant Exciton Binding Energy in Bulk van der Waals Materials",
+      "titleZh": "体相范德华材料中的巨激子结合能",
+      "firstAuthors": [
+        {
+          "name": "Georgy A. Ermolaev",
+          "affiliation": "XPANCEO (United Arab Emirates)",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Valentyn S. Volkov",
+          "affiliation": "XPANCEO (United Arab Emirates)"
+        }
+      ],
+      "authors": "Georgy A. Ermolaev, et al., Valentyn S. Volkov*",
+      "mechanism": "该工作聚焦范德华晶体中激子强介电屏蔽与结合能调控难题，揭示了块体范德华晶体 CrCl<sub>3</sub> 由于准二维电子限域与强电子关联的微观协同效应，具有高达 1.613 eV 的创纪录激子结合能。研究阐明了其激子吸收和光致发光的光谱温度依赖性由电子-声子（振动态）耦合主导，并在 NbOCl<sub>2</sub> 和 MoCl<sub>3</sub> 中证实了普遍的巨大结合能特性，构建了范德华材料中激子结合能与带隙的普遍标度关系。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该研究主要通过光学吸收、荧光光谱和理论计算探讨强电子-声子耦合及激子态，未直接开展拉曼散射光谱实验或拉曼张量计算，属于凝聚态物理前沿的提及类文献。",
+      "reason": "本文揭示了块体范德华半导体中反常巨大的激子结合能及电子-声子相互作用，开创了基于范德华层状激子物理的隐形加密透镜应用，具有显著的凝聚态物理和光学创新性，但未直接使用拉曼光谱学方法。",
+      "deepDive": {
+        "background": "传统上优异的激子物理效应局限于单层或少层二维范德华材料，块体材料因三维较强的介电屏蔽导致激子结合能迅速退化，限制了基于块体激子态的光电子器件应用。",
+        "method": "利用大面积高质量单晶制备、温度依赖的光吸收与光致发光光谱测量、椭圆偏振光谱学分析结合第一性原理多体微扰理论计算，全面表征激子跃迁与电子-声子耦合特性。",
+        "innovations": [
+          "在体相 CrCl<sub>3</sub> 中实验测得高达 1.613 eV 的创纪录激子结合能，打破了块体材料激子弱束缚的传统认知。",
+          "建立了电子-声子耦合在驱动激子吸收线宽与温度依赖跃迁中的关键物理微观机制。",
+          "提出了连接二维与三维范德华晶体激子结合能与带隙的普适标度定律，并研制出基于透明范德华晶体的激子加密镜片。"
+        ],
+        "limitations": "研究聚焦于线性光学激子态与声子辅助跃迁机制，未对特定声子模式的非谐散射与拉曼共振截面开展原位拉曼实验解析。"
+      },
+      "bibtex": "@article{ermolaev2026giant,\n  title={Giant Exciton Binding Energy in Bulk van der Waals Materials},\n  author={Georgy A. Ermolaev and Tagir Mazitov and Anton A Minnekhanov and Arslan B. Mazitov and Gleb Tselikov and Aleksandr S. Slavich and Mikhail K. Tatmyshevskiy and Mikhail Kashchenko and Nikolay V. Pak and Andrey A. Vyshnevyy and Alexey P. Tsapenko and Valentin R. Solovey},\n  journal={Advanced Materials},\n  pages={e75936},\n  year={2026},\n  doi={10.1002/adma.75936}\n}"
+    },
+    {
+      "id": "p_948114e4abc9",
+      "journal": "Advanced Materials",
+      "journalGroup": "Wiley 系列",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-21",
+      "pubStatus": "Early View",
+      "doi": "10.1002/adma.76183",
+      "url": "https://doi.org/10.1002/adma.76183",
+      "ramanScore": 1.0,
+      "impactScore": 8.8,
+      "materialFormula": "Fe<sub>3</sub>GaTe<sub>2</sub>",
+      "cmpCategories": [
+        "磁性与自旋电子学",
+        "二维材料与范德华异质结构",
+        "量子输运与STM"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "On‐Chip Thermal Reconfiguration and Nernst Readout of Skyrmion States in a Room‐Temperature van der Waals Magnet",
+      "titleZh": "室温范德华磁体中斯格明子态的片上热重构与能斯特读出",
+      "firstAuthors": [
+        {
+          "name": "Jieun Lee",
+          "affiliation": "需全文确认（通常为末位作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Hee‐Sung Han",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Jieun Lee, Hee‐Sung Han*",
+      "mechanism": "本工作针对室温范德华铁磁体中非共线拓扑磁结构的电热集成调控与非破坏性探测难题，利用片上微热流驱动机制实现磁斯格明子（Skyrmion）相态的原位重构与拓扑转变；同时利用反常能斯特效应（ANE）将斯格明子的拓扑磁织构转译为横向热电电压信号，构建了低功耗自旋拓扑态的全电学/全热电读出方案。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该研究完全聚焦于室温范德华磁体的磁成像、热重构与能斯特热电输运测试，未涉及拉曼光谱学实验或拉曼理论分析。",
+      "reason": "文章展示了室温二维磁体中斯格明子热力学操控与无损电学读出的前沿进展，为全范德华拓扑自旋存储器件奠定物理基础，但属于典型的纯自旋电子学输运与微磁学研究，未涉及拉曼光谱。",
+      "deepDive": {
+        "background": "室温范德华铁磁材料的发现为高密度、低功耗自旋电子学带来契机，但实现片上微纳尺度斯格明子相的低功耗可控擦写以及无损电学读出仍面临严重的技术挑战。",
+        "method": "集成片上微型加热电极与热电测量电极，结合原位磁光克尔效应（MOKE）/磁透射X射线显微镜（MTXM）与反常能斯特热电输运表征。",
+        "innovations": [
+          "在室温范德华磁体体系中实现了局部焦耳热脉冲诱导的斯格明子稳定生成与擦除重构。",
+          "首次利用拓扑反常能斯特热电效应实现了斯格明子数量与拓扑相的高信噪比直接无损读出。"
+        ],
+        "limitations": "目前依赖外部磁场辅助维持斯格明子晶格稳定，尚未实现全零磁场下的纯电热确定性翻转操控。"
+      },
+      "bibtex": "@article{jieunlee2026chip,\n  title={On‐Chip Thermal Reconfiguration and Nernst Readout of Skyrmion States in a Room‐Temperature van der Waals Magnet},\n  author={Jieun Lee, Jinwon Gu, Myeonghwan Kang, Yubin Ji, Geon‐Woo Baek, Dae‐Han Jung, Jisung Lee, Seung‐Young Park, Yong Jin Jeong, Ji‐Eun Lee, Weilun Chao, Kab‐Jin Kim, Ziqiang Qiu, Mi‐Young Im, Hee‐Sung Han},\n  journal={Advanced Materials},\n  year={2026},\n  doi={10.1002/adma.76183}\n}"
+    }
+  ]
+}

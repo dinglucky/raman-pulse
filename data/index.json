@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-21",
-  "updatedAt": "2026-12-21T08:45:53+08:00",
+  "latestDate": "2026-12-22",
+  "updatedAt": "2026-12-22T11:05:05+08:00",
   "dates": [
+    {
+      "date": "2026-12-22",
+      "file": "data/archive/2026-12-22.json",
+      "fetchedCount": 367,
+      "selectedCount": 2,
+      "ramanCoreCount": 0,
+      "hotTopics": [
+        "二维材料与范德华异质结构",
+        "声子与晶格动力学",
+        "激子绝缘体"
+      ]
+    },
     {
       "date": "2026-12-21",
       "file": "data/archive/2026-12-21.json",

@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T11:14:26+08:00",
+  "syncLabel": "2026-12-22 · 11:14 自动同步",
+  "kpi": {
+    "fetchedCount": 353,
+    "selectedCount": 5,
+    "selectedRate": "1.4%",
+    "ramanCoreCount": 0,
+    "hotTopics": [
+      "声子与晶格动力学",
+      "手性声子",
+      "声子与电子-声子耦合"
+    ]
+  },
+  "papers": [
+    {
+      "id": "p_be56a07ad174",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+      "date": "2026-12-18",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.29916",
+      "url": "https://arxiv.org/abs/2612.29916",
+      "ramanScore": 7.8,
+      "impactScore": 8.6,
+      "materialFormula": "Phononic-lattice",
+      "cmpCategories": [
+        "声子与晶格动力学",
+        "拓扑物态"
+      ],
+      "ramanCategories": [
+        "手性声子",
+        "声子与电子-声子耦合"
+      ],
+      "ramanRole": "theoretical",
+      "ramanKeywords": [
+        "Chiral phonons",
+        "Phonon modes"
+      ],
+      "titleEn": "Quantum geometry encoded in phonon angular momentum",
+      "titleZh": "声子角动量编码的量子几何特性",
+      "firstAuthors": [
+        {
+          "name": "Yunoh Goh",
+          "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Taekoo Oh",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Yunoh Goh, Taekoo Oh*",
+      "mechanism": "论文从理论上建立了实空间离子轨道旋转（即手性声子角动量）与动量空间声子能带量子几何（量子度规和贝里曲率）之间的通用解析对应关系。针对破坏PT反演-时间反演对称性打开微小能隙的退化线性交叉能带，证明了单个声子角动量峰的峰型轮廓精确决定了隙底中心处的量子度规张量分量，且贝里曲率严格正比于声子角动量的三次方。这一微观机制揭示了声子实空间波包动力学旋转与其Bloch本征矢动量拓扑卷绕之间的内在几何映射。",
+      "ramanFeature": "【理论计算/预测】该研究通过模型哈密顿量与群论对称性分析预测：在线性交叉破缺PT对称性体系中，具有手性角动量的光学声子模式表现出强烈的动量依赖圆二色选择定则；在拉曼/非弹性散射特征中，手性声子角动量峰的半高全宽围成的动量积分面积决定了声子动量空间贝里曲率的峰值大小。这种三次方依赖关系表明，偏振依赖的手性声子光谱响应不仅反映局部晶格非公度扭曲，更能直接重构声子能带拓扑奇异点附近的量子度规张量。",
+      "ramanMentionNote": null,
+      "reason": "首次在理论上搭建了手性声子角动量微观可观测量与动量空间声子量子几何之间的普适解析桥梁，为手性声子拉曼散射和非弹性X射线散射探测能带几何提供了全新分析范式。",
+      "deepDive": {
+        "background": "晶格实空间转动引发的手性声子与倒空间Bloch波函数的拓扑性质是当前前沿，但长期以来缺乏将局部声子动量可观测量与全局量子度规/贝里曲率直接量化连接的普适关系式。",
+        "method": "采用双带低能有效有效哈密顿量结合微扰论推导普适标度律，并在具有呼吸模式的正方晶格模型中进行数值计算验证。",
+        "innovations": [
+          "推导出手性声子角动量与声子贝里曲率之间的三次幂普适对应关系",
+          "发现声子角动量峰的几何轮廓直接编码了能隙处的量子度规张量",
+          "提出了仅利用动量分辨声子角动量谱重构动量空间贝里曲率分布的全新理论方案"
+        ],
+        "limitations": "目前主要针对二能级孤立线性交叉能带的低能微扰有效描述，更复杂的非阿贝尔多能带交叉或强非谐声子散射体系仍需拓展推广。"
+      },
+      "bibtex": "@misc{goh2026quantum,\n  title={Quantum geometry encoded in phonon angular momentum},\n  author={Yunoh Goh and Taekoo Oh},\n  year={2026},\n  eprint={2612.29916},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mes-hall},\n  url={https://arxiv.org/abs/2612.29916}\n}"
+    },
+    {
+      "id": "p_ed070d7ae8c1",
+      "journal": "arXiv · cond-mat.str-el",
+      "journalGroup": "cond-mat.str-el",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-19",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.32201",
+      "url": "https://arxiv.org/abs/2612.32201",
+      "ramanScore": 3.0,
+      "impactScore": 8.8,
+      "materialFormula": "Hubbard-model",
+      "cmpCategories": [
+        "超导",
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "Electron-phonon coupling",
+        "Phonon modes"
+      ],
+      "titleEn": "Optimal superconductivity in the Hubbard model with electron-phonon coupling",
+      "titleZh": "具有电子-声子耦合的Hubbard模型中的最优超导态",
+      "firstAuthors": [
+        {
+          "name": "Xiang-Ting Tan",
+          "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Hong Yao",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Xiang-Ting Tan, et al., Hong Yao*",
+      "mechanism": "采用高精度密度矩阵重整化群（DMRG）方法，针对掺杂正方晶格SSH-Hubbard模型，系统考察了电子-声子耦合在绝热极限（ω_D=0）与反绝热极限（ω_D=∞）下的基态超导配对特性。研究发现，在上述两个极端极限下均未检测到基态d波超导的长程序；相反，稳固的d波超导仅出现在中间德拜频率窗口（如ω_D=5t）。这一机制表明，声子诱导的动态推迟效应对于抑制竞争性电荷密度波条纹序、并与在位库仑斥力协同促进d波库珀配对至关重要。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该文涉及严格关联系统的电子-声子相互作用和晶格振动模理论模拟，但未计算声子拉曼响应函数或模拟拉曼实验谱线，属于强关联超导机制理论研究。",
+      "reason": "解决了长期困扰强关联物理领域中声子对高温铜氧化物超导配对促进还是竞争的核心争议，阐明了中间频率推迟效应的决定性角色，具重要理论意义。",
+      "deepDive": {
+        "background": "在空穴掺杂铜基高温超导体中，电子-声子耦合是否是诱发或增强d波超导的关键因素一直存在激烈争论，缺乏严格非微扰多体数值的精确验证。",
+        "method": "利用柱状几何上的大尺度密度矩阵重整化群（DMRG）数值技术，精确求解含SSH型电声耦合的掺杂Hubbard模型基态波函数。",
+        "innovations": [
+          "排除了绝热与反绝热极端极限下SSH型声子诱导d波超导的可能性",
+          "确立了实现强关联稳固d波超导配对的最优中间声子频率窗口（ω_D ~ 5t）",
+          "揭示了声子推迟效应对调和库仑局域斥力与成对引力之间的微妙平衡机制"
+        ],
+        "limitations": "模拟受限于DMRG有限柱面宽度（如4到6条带），外推到真实二维热力学极限仍需更进一步的数值标度分析。"
+      },
+      "bibtex": "@misc{tan2026optimal,\n  title={Optimal superconductivity in the Hubbard model with electron-phonon coupling},\n  author={Xiang-Ting Tan and Yi-Fan Jiang and Hong Yao},\n  year={2026},\n  eprint={2612.32201},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.str-el},\n  url={https://arxiv.org/abs/2612.32201}\n}"
+    },
+    {
+      "id": "p_e43b70bae683",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-18",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.29825",
+      "url": "https://arxiv.org/abs/2612.29825",
+      "ramanScore": 2.5,
+      "impactScore": 7.5,
+      "materialFormula": "Zr",
+      "cmpCategories": [
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "Phonon modes"
+      ],
+      "titleEn": "Bond-resolved lattice dynamics across the $α\\rightarrowω\\rightarrowβ$ structural transitions of zirconium probed by EXAFS",
+      "titleZh": "利用EXAFS探测锆在α→ω→β结构相变过程中的键分辨晶格动力学",
+      "firstAuthors": [
+        {
+          "name": "J. E. F. S. Rodrigues",
+          "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "M. M. Ferrer",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "J. E. F. S. Rodrigues, et al., M. M. Ferrer*",
+      "mechanism": "采用扩展X射线吸收精细结构谱（EXAFS）原位表征高压下金属锆（Zr）的α(hcp)→ω→β(bcc)马氏体连续相变过程中的化学键伸缩振动与局部晶格动力学。通过提取Zr-Zr原子对的均方位移（MSRD，σ^2）评估键刚度，揭示了α相在13.8 GPa发生由于局部非高斯键长涨落引发的键软化前驱相变；ω相中表现出对压力反常钝化的爱因斯坦温度；而在β相中配位键显著硬化。该工作揭示了宏观衍射无法解析的局域化学键动力学失稳驱动马氏体相变的微观物理机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该文采用高压低温EXAFS吸收谱及机器学习原子势模拟局部晶格振动动力学，未涉及拉曼光谱实验或拉曼声子计算。",
+      "reason": "在局域化学键刚度与爱因斯坦振动模层面厘清了金属元素高压相变动力学路径，对理解压力诱发马氏体相变具有重要的基础物理价值。",
+      "deepDive": {
+        "background": "金属Zr的高压相变序列在X射线衍射宏观结构层面虽已确定，但局域键长伸缩动力学与声子失稳对相变的微观驱动作用仍不清楚。",
+        "method": "利用金刚石对顶砧结合纳米多晶压头产生2-50 GPa极端高压环境，采集Zr K边高精度原位EXAFS谱，并辅以MACE机器学习势能面计算。",
+        "innovations": [
+          "首次在α相检测到领先于宏观ω相成核的局域非高斯前驱键软化现象",
+          "测定并量化了ω相和β相中不同近邻壳层差异极大的格林爱森参数γ_E",
+          "系统评估并修正了通用机器学习力场MACE在过渡金属高压声子软化预测中的性能"
+        ],
+        "limitations": "EXAFS主要反映一维径向对分布函数，对三维晶格振动模式的角向多体关联缺乏直观解析能力。"
+      },
+      "bibtex": "@misc{rodrigues2026bond,\n  title={Bond-resolved lattice dynamics across the $α\\rightarrowω\\rightarrowβ$ structural transitions of zirconium probed by EXAFS},\n  author={J. E. F. S. Rodrigues and T. Irifune and M. M. Ferrer},\n  year={2026},\n  eprint={2612.29825},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.29825}\n}"
+    },
+    {
+      "id": "p_3bf1a1bd0a62",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+      "date": "2026-12-19",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.31720",
+      "url": "https://arxiv.org/abs/2612.31720",
+      "ramanScore": 2.0,
+      "impactScore": 9.2,
+      "materialFormula": "MoTe2",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "莫尔超晶格",
+        "拓扑物态"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Optical excitations in twisted bilayer MoTe$_2$: from exciton-polarons in Chern bands to topological excitons",
+      "titleZh": "转角双层MoTe2中的光学激发：从陈能带中的激子极化元到拓扑激子",
+      "firstAuthors": [
+        {
+          "name": "Zheng Liu",
+          "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Ataç İmamoğlu",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Zheng Liu, et al., Ataç İmamoğlu*",
+      "mechanism": "通过构建两体相互作用哈密顿量并应用Chevy拟设，求解转角双层二碲化钼（tMoTe2）在电子和空穴莫尔能带中的激发态。研究阐明了层内与层间激子的杂化是驱动位移场依赖的光学共振响应的核心物理机制。当施加外加位移场将层间激子调谐至与层内激子共振时，体系能带发生反转并在莫尔布里渊区内形成兼具平坦色散（带宽小于1 meV）与均匀贝里曲率的拓扑激子能带，为探索玻色型分数量子陈绝缘体态奠定了理论基础。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该文专注于莫尔能带结构计算与激子光学共振吸收理论，未开展任何拉曼散射实验或拉曼张量计算，属于凝聚态拓扑光学理论前沿。",
+      "reason": "文章探讨了强关联与拓扑莫尔系统中前沿的拓扑激子物理，理论预测深刻，对二维莫尔光子学与强关联玻色物态研究具有重大影响，但未涉及拉曼光谱方法。",
+      "deepDive": {
+        "background": "转角双层MoTe2是近期观测到分数量子陈绝缘体（FCI）的重要莫尔材料平台，但位移场和填充因子对体系光学共振态及激子极化元能谱调控的微观物理机制仍缺乏系统微观理论解释。",
+        "method": "利用莫尔微带有效模型求解电子-空穴两体相互作用问题，并结合Chevy拟设处理整数量子陈绝缘体背景下激子与电子-空穴对的极化重整化效应。",
+        "innovations": [
+          "建立了描述tMoTe2复杂激子光学吸收谱的微观两体相互作用与极化元理论框架",
+          "揭示了电场调控下层内激子与层间激子杂化诱导的拓扑能带翻转机制",
+          "预测了在转角约3.0度且共振位移场条件下，带宽小于1 meV超平坦拓扑激子能带的形成"
+        ],
+        "limitations": "计算模型对转角均匀性和莫尔应力弛豫有一定理想化假设，有待在后续动量分辨光致发光或非线性光学实验中进一步检验。"
+      },
+      "bibtex": "@misc{liu2026optical,\n  title={Optical excitations in twisted bilayer MoTe$_2$: from exciton-polarons in Chern bands to topological excitons},\n  author={Zheng Liu and Haydn S. Adlong and Olivier Huber and Kilian Kuhlbrodt and Ning Mao and Yang Zhang and Arthur Christianen and Ataç İmamoğlu},\n  year={2026},\n  eprint={2612.31720},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mes-hall},\n  url={https://arxiv.org/abs/2612.31720}\n}"
+    },
+    {
+      "id": "p_9a5c05cdc094",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-20",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.32500",
+      "url": "https://arxiv.org/abs/2612.32500",
+      "ramanScore": 2.0,
+      "impactScore": 8.7,
+      "materialFormula": "KTaO3/LaTiO3",
+      "cmpCategories": [
+        "超导",
+        "磁性与自旋电子学",
+        "量子输运与STM"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Competition between superconductivity and ferromagnetism in two-dimensional electron gases at (111) KTaO3/LaTiO3 interfaces",
+      "titleZh": "(111)晶向KTaO3/LaTiO3界面二维电子气中超导与铁磁性的竞争共存",
+      "firstAuthors": [
+        {
+          "name": "Mostafa I. S. Marzouk",
+          "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Stuart S. P. Parkin",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Mostafa I. S. Marzouk, et al., Stuart S. P. Parkin*",
+      "mechanism": "在非磁性带绝缘体KTaO3 (111)与反铁磁莫特绝缘体LaTiO3界面构建的高迁移率二维电子气（2DEG）中，实现了通常相互排斥的界面铁磁性与超导电性的共存。反常霍尔电阻的矩形磁滞回线表明了面外铁磁序的存在，其微观机制源自界面TiO6八面体倾斜旋转引发的轨道重构与巡游铁磁极化；而超导转变温度随LTO层厚度呈现非单调穹顶状演化，构成了典型非传统超导体相似的竞争相图，阐明了界面空间反演对称性破缺与局域自旋交换相互作用共同调控下的多体基态相变机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该文全部采用薄膜脉冲激光沉积、低温量子输运与磁学测量手段，未开展拉曼散射表征。",
+      "reason": "在强自旋轨道耦合氧化物界面首次构建出清晰的铁磁-超导共存及穹顶状相图，由国际知名自旋电子学团队完成，在非传统配对与拓扑超导界面研究中具备高影响力。",
+      "deepDive": {
+        "background": "在Cooper对单重态与自旋平行取向的本征互斥矛盾下，如何在二维受限界面实现强自旋轨道耦合氧化物中超导与铁磁序的稳定共存与电输运调控是凝聚态物理的一大挑战。",
+        "method": "利用高质量薄膜外延生长制备(111)取向KTaO3/LaTiO3异质结，结合低温强磁场电输运和磁化强度测量构建超导-磁性相图。",
+        "innovations": [
+          "在(111)氧化物异质结中明确分离了界面二维电子气铁磁性与基底氧空位磁性",
+          "观测到了反常霍尔效应与超导并存的清晰输运特征",
+          "绘制出超导温度随拓扑界面层厚变化的穹顶状非单调相图，揭示了配对与铁磁相互作用的相干与排斥机制"
+        ],
+        "limitations": "界面TiO6八面体倾角与氧配位微结构的直接实空间高分辨电镜观测和微观超导能隙对称性测试仍待深入。"
+      },
+      "bibtex": "@misc{marzouk2026competition,\n  title={Competition between superconductivity and ferromagnetism in two-dimensional electron gases at (111) KTaO3/LaTiO3 interfaces},\n  author={Mostafa I. S. Marzouk and Anupam K. Singh and Igor Maznichenko and Malleswararao Tangi and Sergey Ostanin and Ilya Kostanovski and Pierre- Jean Zermatten and Arthur Ernst and Samir Lounis and Banabir Pal and Stuart S. P. Parkin},\n  year={2026},\n  eprint={2612.32500},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.32500}\n}"
+    }
+  ]
+}

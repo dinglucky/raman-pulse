@@ -1,5 +1,207 @@
 [
   {
+    "id": "p_be56a07ad174",
+    "doi": "arXiv:2612.29916",
+    "url": "https://arxiv.org/abs/2612.29916",
+    "archiveDate": "2026-12-22",
+    "date": "2026-12-18",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 7.8,
+    "impactScore": 8.6,
+    "ramanRole": "theoretical",
+    "materialFormula": "Phononic-lattice",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [
+      "手性声子",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Chiral phonons",
+      "Phonon modes"
+    ],
+    "titleEn": "Quantum geometry encoded in phonon angular momentum",
+    "titleZh": "声子角动量编码的量子几何特性",
+    "authors": "Yunoh Goh, Taekoo Oh*",
+    "firstAuthors": [
+      {
+        "name": "Yunoh Goh",
+        "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Taekoo Oh",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "首次在理论上搭建了手性声子角动量微观可观测量与动量空间声子量子几何之间的普适解析桥梁，为手性声子拉曼散射和非弹性X射线散射探测能带几何提供了全新分析范式。"
+  },
+  {
+    "id": "p_ed070d7ae8c1",
+    "doi": "arXiv:2612.32201",
+    "url": "https://arxiv.org/abs/2612.32201",
+    "archiveDate": "2026-12-22",
+    "date": "2026-12-19",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Hubbard-model",
+    "cmpCategories": [
+      "超导",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Electron-phonon coupling",
+      "Phonon modes"
+    ],
+    "titleEn": "Optimal superconductivity in the Hubbard model with electron-phonon coupling",
+    "titleZh": "具有电子-声子耦合的Hubbard模型中的最优超导态",
+    "authors": "Xiang-Ting Tan, et al., Hong Yao*",
+    "firstAuthors": [
+      {
+        "name": "Xiang-Ting Tan",
+        "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Hong Yao",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "解决了长期困扰强关联物理领域中声子对高温铜氧化物超导配对促进还是竞争的核心争议，阐明了中间频率推迟效应的决定性角色，具重要理论意义。"
+  },
+  {
+    "id": "p_e43b70bae683",
+    "doi": "arXiv:2612.29825",
+    "url": "https://arxiv.org/abs/2612.29825",
+    "archiveDate": "2026-12-22",
+    "date": "2026-12-18",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.5,
+    "impactScore": 7.5,
+    "ramanRole": "mention",
+    "materialFormula": "Zr",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Phonon modes"
+    ],
+    "titleEn": "Bond-resolved lattice dynamics across the $α\\rightarrowω\\rightarrowβ$ structural transitions of zirconium probed by EXAFS",
+    "titleZh": "利用EXAFS探测锆在α→ω→β结构相变过程中的键分辨晶格动力学",
+    "authors": "J. E. F. S. Rodrigues, et al., M. M. Ferrer*",
+    "firstAuthors": [
+      {
+        "name": "J. E. F. S. Rodrigues",
+        "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "M. M. Ferrer",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "在局域化学键刚度与爱因斯坦振动模层面厘清了金属元素高压相变动力学路径，对理解压力诱发马氏体相变具有重要的基础物理价值。"
+  },
+  {
+    "id": "p_3bf1a1bd0a62",
+    "doi": "arXiv:2612.31720",
+    "url": "https://arxiv.org/abs/2612.31720",
+    "archiveDate": "2026-12-22",
+    "date": "2026-12-19",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 2.0,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "MoTe2",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "莫尔超晶格",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Optical excitations in twisted bilayer MoTe$_2$: from exciton-polarons in Chern bands to topological excitons",
+    "titleZh": "转角双层MoTe2中的光学激发：从陈能带中的激子极化元到拓扑激子",
+    "authors": "Zheng Liu, et al., Ataç İmamoğlu*",
+    "firstAuthors": [
+      {
+        "name": "Zheng Liu",
+        "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Ataç İmamoğlu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章探讨了强关联与拓扑莫尔系统中前沿的拓扑激子物理，理论预测深刻，对二维莫尔光子学与强关联玻色物态研究具有重大影响，但未涉及拉曼光谱方法。"
+  },
+  {
+    "id": "p_9a5c05cdc094",
+    "doi": "arXiv:2612.32500",
+    "url": "https://arxiv.org/abs/2612.32500",
+    "archiveDate": "2026-12-22",
+    "date": "2026-12-20",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "KTaO3/LaTiO3",
+    "cmpCategories": [
+      "超导",
+      "磁性与自旋电子学",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Competition between superconductivity and ferromagnetism in two-dimensional electron gases at (111) KTaO3/LaTiO3 interfaces",
+    "titleZh": "(111)晶向KTaO3/LaTiO3界面二维电子气中超导与铁磁性的竞争共存",
+    "authors": "Mostafa I. S. Marzouk, et al., Stuart S. P. Parkin*",
+    "firstAuthors": [
+      {
+        "name": "Mostafa I. S. Marzouk",
+        "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Stuart S. P. Parkin",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "在强自旋轨道耦合氧化物界面首次构建出清晰的铁磁-超导共存及穹顶状相图，由国际知名自旋电子学团队完成，在非传统配对与拓扑超导界面研究中具备高影响力。"
+  },
+  {
     "id": "p_114d0de71bd8",
     "doi": "arXiv:2612.24942",
     "url": "https://arxiv.org/abs/2612.24942",

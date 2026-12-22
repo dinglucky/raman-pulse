@@ -1,5 +1,86 @@
 [
   {
+    "id": "p_e88fa9314749",
+    "doi": "10.1002/adma.75936",
+    "url": "https://doi.org/10.1002/adma.75936",
+    "archiveDate": "2026-12-22",
+    "date": "2026-12-07",
+    "pubStatus": "Early View",
+    "journal": "Advanced Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 3.0,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "CrCl<sub>3</sub>, NbOCl<sub>2</sub>, MoCl<sub>3</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学",
+      "激子绝缘体"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Electron-phonon coupling",
+      "Vibronic coupling"
+    ],
+    "titleEn": "Giant Exciton Binding Energy in Bulk van der Waals Materials",
+    "titleZh": "体相范德华材料中的巨激子结合能",
+    "authors": "Georgy A. Ermolaev, et al., Valentyn S. Volkov*",
+    "firstAuthors": [
+      {
+        "name": "Georgy A. Ermolaev",
+        "affiliation": "XPANCEO (United Arab Emirates)",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Valentyn S. Volkov",
+        "affiliation": "XPANCEO (United Arab Emirates)"
+      }
+    ],
+    "reason": "本文揭示了块体范德华半导体中反常巨大的激子结合能及电子-声子相互作用，开创了基于范德华层状激子物理的隐形加密透镜应用，具有显著的凝聚态物理和光学创新性，但未直接使用拉曼光谱学方法。"
+  },
+  {
+    "id": "p_948114e4abc9",
+    "doi": "10.1002/adma.76183",
+    "url": "https://doi.org/10.1002/adma.76183",
+    "archiveDate": "2026-12-22",
+    "date": "2026-12-21",
+    "pubStatus": "Early View",
+    "journal": "Advanced Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Fe<sub>3</sub>GaTe<sub>2</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "On‐Chip Thermal Reconfiguration and Nernst Readout of Skyrmion States in a Room‐Temperature van der Waals Magnet",
+    "titleZh": "室温范德华磁体中斯格明子态的片上热重构与能斯特读出",
+    "authors": "Jieun Lee, Hee‐Sung Han*",
+    "firstAuthors": [
+      {
+        "name": "Jieun Lee",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Hee‐Sung Han",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章展示了室温二维磁体中斯格明子热力学操控与无损电学读出的前沿进展，为全范德华拓扑自旋存储器件奠定物理基础，但属于典型的纯自旋电子学输运与微磁学研究，未涉及拉曼光谱。"
+  },
+  {
     "id": "p_bc2e65cffaef",
     "doi": "10.1103/6ypg-b4xs",
     "url": "https://doi.org/10.1103/6ypg-b4xs",
