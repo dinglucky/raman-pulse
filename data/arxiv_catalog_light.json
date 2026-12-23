@@ -1,5 +1,514 @@
 [
   {
+    "id": "p_d7b98f2e3e08",
+    "doi": "arXiv:2612.33483",
+    "url": "https://arxiv.org/abs/2612.33483",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-21",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 9.2,
+    "impactScore": 8.5,
+    "ramanRole": "experimental",
+    "materialFormula": "o-TaS<sub>3</sub>, (TaSe<sub>4</sub>)<sub>2</sub>I, NbSe<sub>3</sub>",
+    "cmpCategories": [
+      "电荷密度波",
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "二维材料拉曼光谱",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "In situ Raman",
+      "Charge-density-wave depinning",
+      "Phonon hardening",
+      "Phonon softening",
+      "Electron-phonon coupling"
+    ],
+    "titleEn": "Optical Signatures of Charge-Density-Wave Depinning and Sliding in Quasi-One-Dimensional Nanowires",
+    "titleZh": "准一维纳米线中电荷密度波钉扎解除与滑动的光学光谱特征",
+    "authors": "Zahra Ebrahim Nataj, et al., Alexander A. Balandin*",
+    "firstAuthors": [
+      {
+        "name": "Zahra Ebrahim Nataj",
+        "affiliation": "加利福尼亚大学河滨分校（需全文确认）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Alexander A. Balandin",
+        "affiliation": "加利福尼亚大学河滨分校（需全文确认，通常为末位作者） · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本研究采用原位偏置电压拉曼光谱技术，直接探测并分析了准一维范德华纳米线在电荷密度波脱钉与滑动过程中的声子频移与强度响应，属于典型的实验拉曼研究。"
+  },
+  {
+    "id": "p_925e6552d87e",
+    "doi": "arXiv:2612.34090",
+    "url": "https://arxiv.org/abs/2612.34090",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-21",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 7.8,
+    "impactScore": 8.6,
+    "ramanRole": "theoretical",
+    "materialFormula": "HfO<sub>2</sub>",
+    "cmpCategories": [
+      "铁电与多铁材料",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Raman frequencies",
+      "Phonon dispersions",
+      "Machine-learned potential",
+      "Polymorph energetics"
+    ],
+    "titleEn": "Machine-Learned Polymorph Energetics and Phase Selection in Hafnia",
+    "titleZh": "氧化铪多晶型能量学与相选择的机器学习势函数研究",
+    "authors": "Sukriti Manna, et al., Subramanian K. R. S. Sankaranarayanan*",
+    "firstAuthors": [
+      {
+        "name": "Sukriti Manna",
+        "affiliation": "阿贡国家实验室（需全文确认）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Subramanian K. R. S. Sankaranarayanan",
+        "affiliation": "阿贡国家实验室（需全文确认，通常为末位作者） · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本论文利用机器学习势函数对 HfO2 的声子色散和拉曼振动频率进行了理论计算并与实验拉曼频移进行了对比验证，属于理论拉曼计算研究。"
+  },
+  {
+    "id": "p_5ed7d8732702",
+    "doi": "arXiv:2612.33008",
+    "url": "https://arxiv.org/abs/2612.33008",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-20",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 3.5,
+    "impactScore": 9.8,
+    "ramanRole": "mention",
+    "materialFormula": "La<sub>4</sub>Ni<sub>3</sub>O<sub>8-δ</sub>",
+    "cmpCategories": [
+      "超导",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Raman Spectroscopy",
+      "Nickelate superconductor",
+      "High pressure",
+      "Structural phase transition"
+    ],
+    "titleEn": "Signatures of superconductivity above 116 K in a pyramid nickelate under high pressure",
+    "titleZh": "高压下方锥配位镍氧化物中超过116 K的超导特征",
+    "authors": "Lingzhen Wang, et al., Junjie Zhang*",
+    "firstAuthors": [
+      {
+        "name": "Lingzhen Wang",
+        "affiliation": "中国科学院物理研究所（需全文确认）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Junjie Zhang",
+        "affiliation": "中国科学院物理研究所（需全文确认，通常为末位作者） · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该文核心突破在于高压下突破 116 K 的 T* 结构镍基超导电性发现，拉曼光谱仅作为常规样品品质辅助鉴定手段，故归类为 mention。"
+  },
+  {
+    "id": "p_831289eacd81",
+    "doi": "arXiv:2612.31626",
+    "url": "https://arxiv.org/abs/2612.31626",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 3.5,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "TMDs/反铁磁异质结",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学",
+      "激子绝缘体"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "反铁磁斯格明子",
+      "层间激子",
+      "谷混合"
+    ],
+    "titleEn": "Antiferromagnetic skyrmions trap interlayer excitons at commensurate van der Waals interfaces",
+    "titleZh": "共格范德华界面上反铁磁斯格明子对层间激子的捕获机制",
+    "authors": "Selcuk Sözeri, et al., Samir Lounis*",
+    "firstAuthors": [
+      {
+        "name": "Selcuk Sözeri",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Samir Lounis",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文研究反铁磁斯格明子捕获层间激子的光学特性与谷物理，虽然涉及丰富的光学偏振与激子响应，但并非拉曼光谱研究，故划为 mention。"
+  },
+  {
+    "id": "p_bced509bd135",
+    "doi": "arXiv:2612.33721",
+    "url": "https://arxiv.org/abs/2612.33721",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-21",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 3.2,
+    "impactScore": 9.6,
+    "ramanRole": "mention",
+    "materialFormula": "LaNiO<sub>2</sub>",
+    "cmpCategories": [
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "Infinite-layer nickelate",
+      "High pressure superconductivity"
+    ],
+    "titleEn": "Superconductivity above 90 K in pressurized infinite-layer LaNiO2 single crystals",
+    "titleZh": "加压无限层LaNiO2单晶中超过90 K的高温超导电性",
+    "authors": "Yunong Wang, et al., Junjie Zhang*",
+    "firstAuthors": [
+      {
+        "name": "Yunong Wang",
+        "affiliation": "山东大学（需全文确认）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Junjie Zhang",
+        "affiliation": "中国科学院物理研究所（需全文确认，通常为末位作者） · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本论文重点在于无限层块体单晶中高压诱导 90 K 以上高温超导的实验实现，拉曼光谱仅用于辅助确定样品均匀性，标记为 mention。"
+  },
+  {
+    "id": "p_d2ed6e1f99fd",
+    "doi": "arXiv:2612.35383",
+    "url": "https://arxiv.org/abs/2612.35383",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Li<sub>6</sub>S, Li<sub>3</sub>S, Li<sub>7</sub>S",
+    "cmpCategories": [
+      "超导",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Electron-phonon coupling",
+      "Phonon modes",
+      "Superconducting electrides"
+    ],
+    "titleEn": "Correlation of Electron-phonon Coupling Strength with Interstitial Anionic Electrons in Li-S Superconducting Electrides under Pressure",
+    "titleZh": "高压下Li-S超导电子化合物中电子-声子耦合强度与间隙阴离子电子的关联",
+    "authors": "Qiuzaicheng Tian, et al., Kedar Hippalgaonkar*",
+    "firstAuthors": [
+      {
+        "name": "Qiuzaicheng Tian",
+        "affiliation": "新加坡科技研究局 (A*STAR)（需全文确认）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Kedar Hippalgaonkar",
+        "affiliation": "新加坡科技研究局 (A*STAR)（需全文确认，通常为末位作者） · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本论文重点研究高压下 Li-S 体系中间隙阴离子电子的拓扑结构与电子-声子耦合及超导 Tc 的关联，未涉及拉曼光谱相关研究，判定为 mention。"
+  },
+  {
+    "id": "p_bf72cb0d970e",
+    "doi": "arXiv:2612.34441",
+    "url": "https://arxiv.org/abs/2612.34441",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "CdI<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学",
+      "铁电与多铁材料"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "声子群速度",
+      "相干声子"
+    ],
+    "titleEn": "Polarization switching kinetics and domain wall motion dynamics in new sliding ferroelectric material CdI2",
+    "titleZh": "新型滑动铁电材料CdI2中极化翻转动力学与畴壁运动动力学研究",
+    "authors": "Jiawei Song, et al., Gaoyang Gou*",
+    "firstAuthors": [
+      {
+        "name": "Jiawei Song",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Gaoyang Gou",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章聚焦于二维滑动铁电体 CdI2 的电场极化翻转动力学与畴壁超润滑运动，属于凝聚态铁电与声子动力学理论计算研究，未进行拉曼光谱实验或计算，故判定为 mention。"
+  },
+  {
+    "id": "p_ae099e78d3d9",
+    "doi": "arXiv:2612.34474",
+    "url": "https://arxiv.org/abs/2612.34474",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.5,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "NbSe<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "超导",
+      "电荷密度波"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "电荷密度波",
+      "Ising超导"
+    ],
+    "titleEn": "Charge Density Wave Order Enhances Ising Superconductivity in Bilayer NbSe$_2$",
+    "titleZh": "双层NbSe2中电荷密度波序对Ising超导性的增强机制",
+    "authors": "Alessandro Orsini, Adolfo O. Fumega*",
+    "firstAuthors": [
+      {
+        "name": "Alessandro Orsini",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Adolfo O. Fumega",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文讨论了经典二维超导体 NbSe2 中的 CDW 与 Ising 超导相互作用，为纯理论物理模型分析，无拉曼测量或计算，因此归类为 mention。"
+  },
+  {
+    "id": "p_01b5abd5ea72",
+    "doi": "arXiv:2605.03448",
+    "url": "https://arxiv.org/abs/2605.03448",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v3",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 2.0,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "La<sub>3</sub>Ni<sub>2</sub>O<sub>7</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Single-stripe magnetic order and bilayer spin dynamics in single-crystalline La3Ni2O7",
+    "titleZh": "单晶La3Ni2O7中的单条纹磁序与双层自旋动力学",
+    "authors": "Lixing Chen, et al., Jun Zhao*",
+    "firstAuthors": [
+      {
+        "name": "Lixing Chen",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Jun Zhao",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文重点探讨高温超导潜在母体La3Ni2O7的磁激发与强关联性质，属于强关联电子体系的前沿工作，但不涉及拉曼光谱研究。"
+  },
+  {
+    "id": "p_8f4f0bf35e37",
+    "doi": "arXiv:2609.16780",
+    "url": "https://arxiv.org/abs/2609.16780",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.4,
+    "ramanRole": "mention",
+    "materialFormula": "Cr<sub>2</sub>X<sub>2</sub>, Cr<sub>2</sub>XY (X, Y = O, S, Se, Te)",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "二维材料与范德华异质结构",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "交替磁体",
+      "Dzyaloshinskii-Moriya相互作用",
+      "拓扑自旋构型"
+    ],
+    "titleEn": "Topological spin textures in two-dimensional altermagnetic chromium chalcogenides: Interplay between magnetic frustration and Dzyaloshinskii-Moriya interaction",
+    "titleZh": "二维交替磁性硫族化铬中的拓扑自旋结构：磁挫阻与Dzyaloshinskii-Moriya相互作用的竞争与协同",
+    "authors": "Zirui Zhang, et al., Changsheng Song*",
+    "firstAuthors": [
+      {
+        "name": "Zirui Zhang",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Changsheng Song",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文系统解析二维 altermagnet 体系中的磁挫阻与 DMI 对拓扑自旋构型的调控，属于理论磁学领域，没有拉曼光谱内容，标记为 mention。"
+  },
+  {
+    "id": "p_68808407b9b9",
+    "doi": "arXiv:2510.24404",
+    "url": "https://arxiv.org/abs/2510.24404",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v4",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.1,
+    "ramanRole": "mention",
+    "materialFormula": "Ferromagnetic Superconductors",
+    "cmpCategories": [
+      "超导",
+      "拓扑物态",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Skyrmion-vortex pairing and vortex-drag induced Skyrmion Hall effect",
+    "titleZh": "斯天子-涡旋配对与涡旋拖拽诱导的斯天子霍尔效应",
+    "authors": "Shantonu Mukherjee*",
+    "firstAuthors": [
+      {
+        "name": "Shantonu Mukherjee",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Shantonu Mukherjee",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章致力于探讨二维铁磁超导体中磁拓扑与超导拓扑激发的交叉耦合理论，对异质结与异质拓扑器件有理论指导意义，非拉曼主题论文。"
+  },
+  {
+    "id": "p_26d71fd89b58",
+    "doi": "arXiv:2612.32828",
+    "url": "https://arxiv.org/abs/2612.32828",
+    "archiveDate": "2026-12-23",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "Kramers-Weyl半金属/超导体异质结",
+    "cmpCategories": [
+      "拓扑物态",
+      "超导",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "安德列夫反射",
+      "Kramers-Weyl半金属",
+      "螺旋阻蔽"
+    ],
+    "titleEn": "Normal incidence Helical blockade and helicity-selective Andreev reflection in Kramers-Weyl semimetal--superconductor junctions",
+    "titleZh": "Kramers-Weyl半金属-超导体结中的正入射螺旋阻蔽与螺旋选择性Andreev反射",
+    "authors": "Yan Qiu, et al., Xin Zhang*",
+    "firstAuthors": [
+      {
+        "name": "Yan Qiu",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Xin Zhang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文聚焦拓扑 Kramers-Weyl 半金属与超导体异质结中的 Andreev 反射与螺旋选择性输运，完全不涉及拉曼光谱，标记为 mention。"
+  },
+  {
     "id": "p_be56a07ad174",
     "doi": "arXiv:2612.29916",
     "url": "https://arxiv.org/abs/2612.29916",
