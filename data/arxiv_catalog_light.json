@@ -1,5 +1,517 @@
 [
   {
+    "id": "p_2eb59c74be22",
+    "doi": "arXiv:2612.36449",
+    "url": "https://arxiv.org/abs/2612.36449",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 8.8,
+    "impactScore": 8.2,
+    "ramanRole": "experimental",
+    "materialFormula": "Ge",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "声子与电子-声子耦合",
+      "拉曼光谱新技术与仪器方法"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "Phonon modes",
+      "T2g mode",
+      "High pressure"
+    ],
+    "titleEn": "Ge-I to Ge-II phase transition under large plastic deformation at high pressures : an in situ study",
+    "titleZh": "高压大塑性变形下锗从Ge-I到Ge-II相变的原位拉曼与X射线研究",
+    "authors": "Vaishnavi Sharma, et al., Valery I. Levitas*",
+    "firstAuthors": [
+      {
+        "name": "Vaishnavi Sharma",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Valery I. Levitas",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章结合 RDAC 高压原位拉曼光谱，定量揭示了偏应力下 T2g 模分裂与晶粒应力集中的关系，拉曼表征深入且为核心实验手段。"
+  },
+  {
+    "id": "p_b1d647c669bb",
+    "doi": "arXiv:2609.36027",
+    "url": "https://arxiv.org/abs/2609.36027",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 8.0,
+    "impactScore": 8.5,
+    "ramanRole": "theoretical",
+    "materialFormula": "Haldane-Holstein Model",
+    "cmpCategories": [
+      "拓扑物态",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "手性声子",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Electron-phonon coupling",
+      "Chiral phonons",
+      "Phonon modes",
+      "Graviton mode"
+    ],
+    "titleEn": "Spectroscopy of phonon-coupled integer and fractional Chern insulators: emergence of polarons and chirality deficit of graviton mode",
+    "titleZh": "声子耦合整数与分数量子陈绝缘体的光谱学：极化子的涌现与引力子模的手性亏损",
+    "authors": "Min Long, et al., Zi Yang Meng*",
+    "firstAuthors": [
+      {
+        "name": "Min Long",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Zi Yang Meng",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该理论工作预测了陈绝缘体中声子与磁旋子/引力子模的杂化及色散重构，为声子光谱/拉曼光谱探测拓扑中性激发提供了理论机制。"
+  },
+  {
+    "id": "p_03c81b5e3945",
+    "doi": "arXiv:2602.21284",
+    "url": "https://arxiv.org/abs/2602.21284",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 4.2,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "SnTe",
+    "cmpCategories": [
+      "铁电与多铁材料",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Phonon modes",
+      "Ferroelectric soft mode"
+    ],
+    "titleEn": "Non adiabatic dynamics of the ferroelectric soft mode",
+    "titleZh": "铁电软模的非绝热动力学研究",
+    "authors": "Gili Scharf, et al., Alon Ron*",
+    "firstAuthors": [
+      {
+        "name": "Gili Scharf",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Alon Ron",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章研究了铁电软模的相干声子动力学，但主要表征手段为时间分辨 SHG 和反射率光谱，未开展拉曼光谱实验或拉曼张量理论计算。"
+  },
+  {
+    "id": "p_0c16dcb5c270",
+    "doi": "arXiv:2612.35673",
+    "url": "https://arxiv.org/abs/2612.35673",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 3.5,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "Altermagnetic Superconductor",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Altermagnetism",
+      "Third-harmonic generation",
+      "Higgs mode"
+    ],
+    "titleEn": "Symmetry-dependent nonlinear optical response of altermagnetic superconductors",
+    "titleZh": "交错磁性超导体的对称性依赖非线性光学响应",
+    "authors": "Debamalya Dutta, et al., Abhisek Samanta*",
+    "firstAuthors": [
+      {
+        "name": "Debamalya Dutta",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Abhisek Samanta",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章属于交错磁性超导体非线性太赫兹光谱理论工作，研究对象为太赫兹谐波产生与 Higgs 模，不包含拉曼光谱内容。"
+  },
+  {
+    "id": "p_ccf50c2b587e",
+    "doi": "arXiv:2612.36694",
+    "url": "https://arxiv.org/abs/2612.36694",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.5,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "V<sub>2</sub>Se<sub>2</sub>O",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "二维材料与范德华异质结构",
+      "电荷密度波"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Altermagnetism",
+      "V2Se2O",
+      "CSML",
+      "STM",
+      "Intertwined orders"
+    ],
+    "titleEn": "Two-Dimensional Altermagnetism and Intertwined Orders in the Layered V2Se2O Family",
+    "titleZh": "层状 V2Se2O 家族中的二维交磁性与纠缠序",
+    "authors": "Xingkai Cheng, Junwei Liu*",
+    "firstAuthors": [
+      {
+        "name": "Xingkai Cheng",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Junwei Liu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "阐明了二维交磁体 V2Se2O 体系的微观机制与多体纠缠序，属于凝聚态前沿焦点，但研究手段为 STM 而非拉曼。"
+  },
+  {
+    "id": "p_0993db50b4c1",
+    "doi": "arXiv:2612.36637",
+    "url": "https://arxiv.org/abs/2612.36637",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.5,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "MoSe<sub>2</sub>/WSe<sub>2</sub>",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构",
+      "激子绝缘体"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Electroluminescence",
+      "STM-EL",
+      "MoSe2/WSe2",
+      "Moiré heterostructure",
+      "Excitons",
+      "Nanobubbles"
+    ],
+    "titleEn": "Spatially Resolved Electroluminescence of Localized Excitonic States in a MoSe2/WSe2 Moir'e Heterostructure",
+    "titleZh": "MoSe2/WSe2 莫尔异质结中局域激子态的空间分辨电致发光",
+    "authors": "Thinh N. Tran, et al., Shawulienu Kezilebieke*",
+    "firstAuthors": [
+      {
+        "name": "Thinh N. Tran",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Shawulienu Kezilebieke",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "突破了远场光学表征空间分辨率不足的限制，深入揭示了莫尔局域发光的微观畸变机制，属于前沿激子物理。"
+  },
+  {
+    "id": "p_b154d9ae428e",
+    "doi": "arXiv:2603.11771",
+    "url": "https://arxiv.org/abs/2603.11771",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.5,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "La3Ni2O6",
+    "cmpCategories": [
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Unconventional superconductivity",
+      "Nickelates",
+      "FLEX approximation"
+    ],
+    "titleEn": "Theoretical proposal of superconductivity in the hole-doped reduced bilayer nickelate La3Ni2O6: A manifestation of an orbital-space bilayer model with incipient bands",
+    "titleZh": "空穴掺杂还原双层镍氧化物La3Ni2O6中超导性的理论预测：基于渐现能带轨道空间双层模型的体现",
+    "authors": "Shu Kamiyama, et al., Kazuhiko Kuroki*",
+    "firstAuthors": [
+      {
+        "name": "Shu Kamiyama",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Kazuhiko Kuroki",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文重点探讨 La3Ni2O6 镍基超导体的电子结构与 s± 波超导配对机制，没有涉及拉曼光谱的实验或理论计算。"
+  },
+  {
+    "id": "p_4af52b6dc35c",
+    "doi": "arXiv:2602.05473",
+    "url": "https://arxiv.org/abs/2602.05473",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Superconductor/Ferroelectric/Superconductor",
+    "cmpCategories": [
+      "铁电与多铁材料",
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Ferron",
+      "Polariton",
+      "Superconductor/Ferroelectric heterostructure",
+      "Swihart photon",
+      "THz gap"
+    ],
+    "titleEn": "Ferron-Polaritons in Superconductor/Ferroelectric/Superconductor Heterostructures",
+    "titleZh": "超导/铁电/超导异质结中的铁电子-极化子",
+    "authors": "M. Nursagatov, et al., I. V. Bobkova*",
+    "firstAuthors": [
+      {
+        "name": "M. Nursagatov",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "I. V. Bobkova",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "开创性地提出了铁电子-极化子这一新型光与物质超强耦合范式，对量子光学与铁电超导器件有极大价值，但无拉曼相关实验或计算。"
+  },
+  {
+    "id": "p_55e73cdd3b33",
+    "doi": "arXiv:2612.36703",
+    "url": "https://arxiv.org/abs/2612.36703",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "Bi<sub>2</sub>Se<sub>3</sub>/RuO<sub>2</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Planar Hall Effect",
+      "Altermagnetism",
+      "Topological Insulator",
+      "RuO2",
+      "Bi2Se3"
+    ],
+    "titleEn": "Harmonic signatures of altermagnetic bond order in the planar Hall effect at a topological insulator--altermagnet interface",
+    "titleZh": "拓扑绝缘体-交磁体界面平面霍尔效应中交磁键序的谐波特征",
+    "authors": "Juhi Singh, Narayan Mohanta*",
+    "firstAuthors": [
+      {
+        "name": "Juhi Singh",
+        "affiliation": "需全文确认（通常为第一作者/末位作者所在单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Narayan Mohanta",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "深入研究了交磁体界面的新奇电子输运性质（平面霍尔效应），属于前沿磁性与拓扑物理研究，但未采用拉曼光谱研究手段。"
+  },
+  {
+    "id": "p_b266612fa96f",
+    "doi": "arXiv:2511.07566",
+    "url": "https://arxiv.org/abs/2511.07566",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 1.5,
+    "impactScore": 9.0,
+    "ramanRole": "mention",
+    "materialFormula": "Hubbard Model",
+    "cmpCategories": [
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Hubbard Model",
+      "Neural Quantum States",
+      "Pfaffian",
+      "d-wave Superconductivity",
+      "Stripes"
+    ],
+    "titleEn": "Superconductivity in the two-dimensional Hubbard model revealed by neural quantum states",
+    "titleZh": "神经网络量子态揭示二维哈巴德模型中的超导性",
+    "authors": "Christopher Roth, et al., Antoine Georges*",
+    "firstAuthors": [
+      {
+        "name": "Christopher Roth",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Antoine Georges",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "采用最前沿的 AI+量子多体算法（NQS）回答了高温超导核心模型 Hubbard 模型是否有超导态的重大理论问题。"
+  },
+  {
+    "id": "p_61bd93ca31f5",
+    "doi": "arXiv:2612.36667",
+    "url": "https://arxiv.org/abs/2612.36667",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "C",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Valley-balanced reentrant integer quantum Hall effect in bilayer graphene",
+    "titleZh": "双层石墨烯中谷平衡诱导的再进入整数量子霍尔效应",
+    "authors": "Gibril Aissani, et al., Françoise D. Parmentier*",
+    "firstAuthors": [
+      {
+        "name": "Gibril Aissani",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Françoise D. Parmentier",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文深入探索了伯纳尔双层石墨烯中谷自由度对电子固体与分数量子霍尔态竞争的调控机制，属于二维材料量子输运领域的重大进展，但未涉及拉曼光谱手段。"
+  },
+  {
+    "id": "p_0f1cab989c4e",
+    "doi": "arXiv:2612.37576",
+    "url": "https://arxiv.org/abs/2612.37576",
+    "archiveDate": "2026-12-24",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "通用铁电材料",
+    "cmpCategories": [
+      "铁电与多铁材料"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Ferroelectric hysteresis measurements: the good, the bad, the ugly",
+    "titleZh": "铁电回线测量：好的、坏的与丑陋的实验伪影指南",
+    "authors": "Donald M. Evans, et al., Marin Alexe*",
+    "firstAuthors": [
+      {
+        "name": "Donald M. Evans",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Marin Alexe",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该文系统澄清了铁电领域长久以来关于电学极化回线 P(E) 测量中的严重伪影与误判问题，提供了极具学术与实用价值的指导规范，但未采用拉曼方法。"
+  },
+  {
     "id": "p_d7b98f2e3e08",
     "doi": "arXiv:2612.33483",
     "url": "https://arxiv.org/abs/2612.33483",

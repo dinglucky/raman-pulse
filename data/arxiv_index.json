@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-23",
-  "updatedAt": "2026-12-23T10:09:30+08:00",
+  "latestDate": "2026-12-24",
+  "updatedAt": "2026-12-24T10:06:57+08:00",
   "dates": [
+    {
+      "date": "2026-12-24",
+      "file": "data/arxiv_archive/2026-12-24.json",
+      "fetchedCount": 171,
+      "selectedCount": 12,
+      "ramanCoreCount": 1,
+      "hotTopics": [
+        "声子与电子-声子耦合",
+        "超导",
+        "声子与晶格动力学"
+      ]
+    },
     {
       "date": "2026-12-23",
       "file": "data/arxiv_archive/2026-12-23.json",

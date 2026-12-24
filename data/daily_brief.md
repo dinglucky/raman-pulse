@@ -1,36 +1,36 @@
-# 🔬 RamanPulse 凝聚态与拉曼光谱晨报 (2026-12-23)
+# 🔬 RamanPulse 凝聚态与拉曼光谱晨报 (2026-12-24)
 
-> 今日抓取 315 篇 | 凝聚态精选 25 篇 | **拉曼核心必读 1 篇**
-> 今日焦点：量子输运与STM · 二维材料与范德华异质结构 · 声子与晶格动力学
+> 今日抓取 353 篇 | 凝聚态精选 35 篇 | **拉曼核心必读 3 篇**
+> 今日焦点：二维材料与范德华异质结构 · 磁性与自旋电子学 · 拓扑物态
 
 ---
 
-### 1. [2D Materials | 2026-12-21 正式刊出] Interfacial engineering of CrSBr via nanometer-thick nickel overlayers (⭐ 9.4 · 实验拉曼)
-*纳米厚度镍覆盖层对二维磁体CrSBr的界面工程调控*
-- **分类**：[凝聚态] 二维材料与范德华异质结构 / 磁性与自旋电子学 / 声子与晶格动力学 ｜ [拉曼] 二维材料拉曼光谱 / 声子与电子-声子耦合 / 磁性拉曼散射
-- **一作**：Pradip Karki（Auburn University）
-- **通讯**：Wencan Jin*（Auburn University）
-- **材料体系**：CrSBr/Ni
-- **核心机制与创新**：研究探索了纳米级Ni金属覆盖层对层状范德华反铁磁半导体CrSBr的界面调控机制。Ni原子优先吸附在CrSBr表面的扶手椅型（armchair）位点并与S和Br原子成键，引起面内晶格膨胀；同时Ni与表面Cr层形成反铁磁交换耦合，补偿了部分Cr磁矩，不仅降低了饱和磁化强度并增大了自旋翻转临界磁场，还诱发了局域界面磁振子模式及反演/时间反演对称性破缺相关的非互易磁振子散射。
-- **拉曼关键特征（实验）**：实验重点监测了CrSBr的面内与面外振动模式以及低能磁振子激发：Ni覆盖层引起的晶格拉伸应变导致三个Ag对称性声子模式显著软化（向低波数红移）。更为关键的是，磁拉曼光谱（Magneto-Raman）探测到Ni沉积后斯托克斯（Stokes）与反斯托克斯（Anti-Stokes）磁振子散射截面之间出现频率非对称性（frequency asymmetry），该现象直接揭示了金属/磁性范德华界面处空间反演对称性破缺与局域自旋非共线微观机制。
-- **原文链接**：https://doi.org/10.1088/2053-1583/aece19
+### 1. [Advanced Materials | 2026-12-21 Early View] A General Salt‐Assisted Chemical Vapor Deposition Method for Growth of 1T′‐Phase Transition Metal Dichalcogenide Monolayers for Ultrasensitive SERS Detection (⭐ 9.2 · 实验拉曼)
+*通用盐辅助化学气相沉积生长 1T′ 相过渡金属二硫属化物单层用于超灵敏 SERS 探测*
+- **分类**：[凝聚态] 二维材料与范德华异质结构 ｜ [拉曼] 二维材料拉曼光谱 / SERS与TERS
+- **一作**：Wei Zhai（City University of Hong Kong）
+- **通讯**：Hua Zhang*（City University of Hong Kong（需全文确认，通常为末位作者） · 需全文确认（通常为末位作者））
+- **材料体系**：1T'-WS2xSe2(1-x)
+- **核心机制与创新**：针对亚稳态 1T' 相单层过渡金属二硫化物（TMDs）在高温 CVD 过程中极易转变为热力学稳定 2H 相的难题，作者开发了一种通用的盐辅助生长策略。熔融盐有效降低了反应物前驱体共熔温度并稳定了低对称畸变八面体配位骨架。1T' 相具备半金属性或极小能隙的高费米能级态密度，与吸附分子之间产生极强的界面化学电荷转移共振，从而打破传统贵金属依赖，实现了极端灵敏的无标记 SERS 探测。
+- **拉曼关键特征（实验）**：论文利用实验拉曼光谱严格表征了 MoS2、WS2、MoSe2、WSe2 及其合金系列的晶相纯度。1T' 相由于面内晶格周期性超胞重构（二聚化畸变使得局部对称性破缺），在拉曼光谱中展现出与常规 2H 相（如 E' 和 A'1）截然不同的特征超晶格振动模式（如 100~350 cm-1 区域内的 J1、J2、J3 模式）。在 SERS 应用中，以 1T'-WS2xSe2(1-x) 单层为衬底对罗丹明 6G（R6G）进行原位拉曼探测，R6G 的特征骨架振动峰（612, 1362, 1650 cm-1 等）信号获得显著放大，检测限低至阿摩尔级别（10-18 M），微观上归因于半金属 1T' 相独特的能带重整化极大增强了分子-衬底非辐射电荷转移共振增强机制。
+- **原文链接**：https://doi.org/10.1002/adma.76186
 
-### 2. [Physical Review B | 2026-12-21 在线发表] Generalized continuum theory of phonon angular momentum in crystals (⭐ 8.1 · 理论拉曼计算)
-*晶体中声子角动量的广义连续介质理论*
-- **分类**：[凝聚态] 声子与晶格动力学 / 拓扑物态 ｜ [拉曼] 声子与电子-声子耦合 / 手性声子
-- **一作**：Mamoru Matsuo（Kavli Institute for Theoretical Sciences, RIKEN Center for Emergent Matter Science）
-- **通讯**：Mamoru Matsuo*（Kavli Institute for Theoretical Sciences, RIKEN Center for Emergent Matter Science）
-- **材料体系**：General Crystals
-- **核心机制与创新**：论文提出了一种描述晶体中声子角动量的广义连续介质场论。通过引入局部SO(3)材料标架表征晶胞的光学旋转自由度，将宏观声学位移场与光学转动模统一到长波长连续场论中。利用诺特定理推导了包含位移极化项与内禀微转动项的连续声子角动量密度，阐明了非正常对称性破缺项导致手性声子能级分裂的微观机理。
-- **拉曼关键特征（理论计算）**：本论文为理论物理推导工作，未进行实验拉曼测试。理论框架明确推导了反演对称破缺或时间反演破缺晶体中非正规旋转梯度张量如何诱导手性声子（Chiral phonons）频率劈裂，为圆偏振拉曼光谱中手性声子选择定则与声子角动量转移提供了理论判据与统一连续介质动力学校正。
-- **原文链接**：https://doi.org/10.1103/8x1s-w1zt
+### 2. [Journal of Raman Spectroscopy | 2026-12-21 Early View] Carbon‐Stabilised Ti‐Oxides: Insights From Raman Spectroscopy of Terrestrial and Lunar Samples (⭐ 8.9 · 实验拉曼)
+*碳稳定钛氧化物：来自地球与月球样品拉曼光谱的启示*
+- **分类**：[凝聚态] 声子与晶格动力学 ｜ [拉曼] 声子与电子-声子耦合
+- **一作**：Fabio Joseph（Ludwig-Maximilians-Universität München）
+- **通讯**：Fabio Joseph*（Ludwig-Maximilians-Universität München）
+- **材料体系**：TiO2
+- **核心机制与创新**：研究聚焦于地球撞击岩与月球陨石中复杂环境生成的天然钛氧化物（钛铁矿、金红石、锐钛矿与板钛矿）。核心科学问题在于厘清碳杂质对天然 TiO2 同质异形体热力学与动力学相稳定性的调控机制。研究发现板钛矿仅存在于富碳微区中，并在远超理论相变极限温度下保持稳定，揭示了碳掺杂进入晶格或界面界面能调制能有效阻碍亚稳态板钛矿向金红石转化的微观物理过程。
+- **拉曼关键特征（实验）**：论文采用共焦显微拉曼光谱对地外与地球天然多晶相进行空间分辨微区表征。重点监测金红石（Eg ~447 cm-1, A1g ~612 cm-1）、锐钛矿（Eg ~144 cm-1）与板钛矿独特的特征指纹峰（128, 153, 246, 322, 636 cm-1 处的主模）。拉曼分析表明：在金红石与锐钛矿中，邻近碳基质的界面接触并未引起本体声子振动模的红移或蓝移，证实纯粹的表面物理吸附不会改变晶格非谐性与弹性常数，只有碳原子固溶进入晶格取代或间隙位时才会改变键长并引发声子频移；而板钛矿完整的微米晶域拉曼谱图证实碳的存在从微观动力学上锁定了该亚稳相晶格，阻止了向金红石骨架重排引起的特征软模演化。
+- **原文链接**：https://doi.org/10.1002/jrs.70250
 
-### 3. [Physical Review Letters | 2026-12-21 在线发表] Chiral Polar-Nematic Charge Density Wave and Superconductivity in Kagome Metals (⭐ 3.0 · 仅讨论/提及)
-*Kagome金属中手性极化-向列相电荷密度波与超导电性*
-- **分类**：[凝聚态] 电荷密度波 / 超导 / 量子输运与STM ｜ [拉曼] 非拉曼核心
-- **一作**：Xingwei Shi（Chinese Academy of Sciences, Institute of Physics）
-- **通讯**：Hong-Jun Gao*（Chinese Academy of Sciences, Institute of Physics (需全文确认，通常为末位作者) · 需全文确认（通常为末位作者））
-- **材料体系**：AV3Sb5
-- **核心机制与创新**：研究针对中心对称非磁性 Kagome 超导体 AV3Sb5（A = K, Rb, Cs），利用高分辨扫描隧道显微镜（STM）、原子力显微镜（AFM）与光学二次谐波发生（SHG）技术，证实该体系在电荷密度波态下发生了镜面对称性与面内空间反演对称性的自发破缺。微观物理表现为混合宇称CDW态中铁电极化偶极矩与向列相四极矩共存并强力非共线耦合，诱发三维 3Q CDW 空间本征手性，并直接在超导临界温度以下诱导产生破缺反演宇称的本征配对密度波（PDW）。
-- **拉曼相关性说明**：该文主要依托微观STM/AFM扫描隧道显微学及非线性光学二次谐波（SHG）探测晶格与电子多极有序破缺，虽涉及对称性与光学宏观响应，但未开展拉曼散射实验与声子模解析。
-- **原文链接**：https://doi.org/10.1103/krz9-cjx5
+### 3. [Physical Review B | 2026-12-21 在线发表] Vibrational fingerprints of competing structural and polar phases in CuInP2S6 (⭐ 8.8 · 理论拉曼计算)
+*CuInP2S6 中竞争结构相与极性相的振动指纹特征理论研究*
+- **分类**：[凝聚态] 铁电与多铁材料 / 二维材料与范德华异质结构 / 声子与晶格动力学 ｜ [拉曼] 二维材料拉曼光谱 / 声子与电子-声子耦合
+- **一作**：Pegah Mohammadi（University of Rochester）
+- **通讯**：Sobhit Singh*（University of Rochester）
+- **材料体系**：CuInP2S6
+- **核心机制与创新**：范德华层状铁电材料 CuInP2S6 在温度与压力调控下具有极其丰富的结构相变，包括顺电相（C2/c 与 P31c）、铁电相（Cc 与 P31c）及反铁电相（P1 与 P3）。由于各相结构极其相近且振动响应高度重叠，实验上始终难以准确识别。本工作采用第一性原理密度泛函微扰理论与群论对称性分析，系统阐明了 Cu 离子离心位移及层间堆叠对称破缺对声子简并度与张量形式的微观调控机制，明确指出了区分顺电、铁电与反铁电竞争相的关键振动指纹。
+- **拉曼关键特征（理论计算）**：【理论计算与预测】基于第一性原理计算与群论投影，论文系统推导并确定了顺电相（C2/c, P31c）、铁电相（Cc, P31c）及反铁电相（P1, P3）的声子色散谱与拉曼活性模。通过 Porto 标记法建立了沿不同晶向在后向散射构型下的偏振拉曼选择定则：结构由高对称顺电向低温极性铁电相转变时，Cu 离子的离轴有序排布破坏了中心反演对称性并导致子晶格对称性降低，引发拉曼非活性红外模的激活以及特征振动模（如低频 Cu 振动模及 [P2S6]4- 骨架内畸变模）的能级劈裂与偏振各向异性切换，为实验通过偏振依赖拉曼精确标定材料极性相提供了完备的理论依据。
+- **原文链接**：https://doi.org/10.1103/v1h5-t6v2
