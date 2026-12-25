@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-24",
-  "updatedAt": "2026-12-24T10:06:57+08:00",
+  "latestDate": "2026-12-25",
+  "updatedAt": "2026-12-25T10:17:04+08:00",
   "dates": [
+    {
+      "date": "2026-12-25",
+      "file": "data/arxiv_archive/2026-12-25.json",
+      "fetchedCount": 419,
+      "selectedCount": 12,
+      "ramanCoreCount": 2,
+      "hotTopics": [
+        "声子与电子-声子耦合",
+        "声子与晶格动力学",
+        "二维材料与范德华异质结构"
+      ]
+    },
     {
       "date": "2026-12-24",
       "file": "data/arxiv_archive/2026-12-24.json",

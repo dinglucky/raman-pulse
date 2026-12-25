@@ -1,5 +1,521 @@
 [
   {
+    "id": "p_d9d10b532122",
+    "doi": "arXiv:2612.39718",
+    "url": "https://arxiv.org/abs/2612.39718",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-24",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 9.2,
+    "impactScore": 8.6,
+    "ramanRole": "theoretical",
+    "materialFormula": "CuInSe<sub>2</sub> / CuInS<sub>2</sub>",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "声子与电子-声子耦合",
+      "拉曼光谱新技术与仪器方法"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "Zone-folding",
+      "Phonon modes",
+      "Raman tensor",
+      "First-principles calculations"
+    ],
+    "titleEn": "Understanding Raman spectra from zone-folding: chalcopyrite and CuAu phases of CuInSe2 and CuInS2",
+    "titleZh": "基于布里渊区折叠理解拉曼光谱：CuInSe2与CuInS2的黄铜矿相与CuAu相",
+    "authors": "Jorge Serrano, et al., Ludger Wirtz*",
+    "firstAuthors": [
+      {
+        "name": "Jorge Serrano",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Ludger Wirtz",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文是一篇以拉曼光谱声子物理为核心的理论与第一性原理计算论文，通过布里渊区折叠机制定量解释并预测了三元半导体相变对应的拉曼活性模式与峰位分裂，属于高质量理论拉曼物理研究。"
+  },
+  {
+    "id": "p_91ac6d9f6c49",
+    "doi": "arXiv:2612.39506",
+    "url": "https://arxiv.org/abs/2612.39506",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-24",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 8.8,
+    "impactScore": 8.8,
+    "ramanRole": "theoretical",
+    "materialFormula": "NbOCl<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学",
+      "铁电与多铁材料"
+    ],
+    "ramanCategories": [
+      "手性声子",
+      "二维材料拉曼光谱",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Chiral phonons",
+      "Phonon modes",
+      "Interlayer phonons",
+      "Phonon angular momentum"
+    ],
+    "titleEn": "Polarization and stacking control chiral phonons in the van der Waals ferroelectric NbOCl$_2$",
+    "titleZh": "极化与堆叠调控范德华铁电体 NbOCl₂ 中的手性声子",
+    "authors": "Juan M. Florez†, et al., Eric Suárez Morell*",
+    "firstAuthors": [
+      {
+        "name": "Juan M. Florez",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": true
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Eric Suárez Morell",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该文运用第一性原理晶格动力学深入探讨了范德华铁电体中的手性声子角动量与光谱响应，属于手性声子与声子动力学的高水平理论计算。"
+  },
+  {
+    "id": "p_4d268240af91",
+    "doi": "arXiv:2612.38849",
+    "url": "https://arxiv.org/abs/2612.38849",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 8.0,
+    "impactScore": 8.6,
+    "ramanRole": "experimental",
+    "materialFormula": "Cu<sub>2</sub>O",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Defect-activated Raman modes",
+      "Phonon modes",
+      "Photoluminescence"
+    ],
+    "titleEn": "Rydberg excitons in shape-controlled Cu$_2$O microcrystals grown by hydrothermal reduction",
+    "titleZh": "水热还原法可控生长 Cu₂O 微晶中的里德堡激子",
+    "authors": "Santiago Sanchez†, et al., Thomas Boulier*",
+    "firstAuthors": [
+      {
+        "name": "Santiago Sanchez",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": true
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Thomas Boulier",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章通过拉曼光谱对退火前后缺陷激活拉曼模式进行实验表征，证明了水热合成微晶的高晶格质量，属于拉曼光谱在缺陷与声子表征中的典型应用。"
+  },
+  {
+    "id": "p_5e083db65e2f",
+    "doi": "arXiv:2612.39480",
+    "url": "https://arxiv.org/abs/2612.39480",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 4.0,
+    "impactScore": 8.3,
+    "ramanRole": "mention",
+    "materialFormula": "C (NV<sup>-</sup> in Diamond)",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Diamond",
+      "NV center",
+      "Photoluminescence",
+      "Neutron fluence",
+      "Raman intensity"
+    ],
+    "titleEn": "Neutron Fluence-Dependent Photoluminescence Response of Nitrogen-Vacancy Centers in Diamond",
+    "titleZh": "金刚石中氮-空位中心对中子流量的光致发光响应研究",
+    "authors": "L. Shoen, et al., L. R. Cao*",
+    "firstAuthors": [
+      {
+        "name": "L. Shoen",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "L. R. Cao",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本研究的核心在于中子辐射对金刚石NV色心光致发光（PL）、EPR及ODMR特性的调制，拉曼光谱仅作为辅助表征金刚石1332 cm^-1峰随辐射损伤衰减的例行手段，故归类为拉曼仅提及/辅助表征（mention）。"
+  },
+  {
+    "id": "p_d1aee864e42b",
+    "doi": "arXiv:2612.38745",
+    "url": "https://arxiv.org/abs/2612.38745",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.5,
+    "impactScore": 9.1,
+    "ramanRole": "mention",
+    "materialFormula": "&beta;-In<sub>2</sub>Se<sub>3</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "铁电与多铁材料",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Higgs mode",
+      "Goldstone mode",
+      "ferroelectric phase transition",
+      "ultrafast dynamics"
+    ],
+    "titleEn": "Ultrafast Higgs and Goldstone Dynamics in 2D Ferroelectric $\\mathrm{In_2Se_3}$",
+    "titleZh": "二维铁电体In2Se3中超快Higgs与Goldstone模动力学研究",
+    "authors": "Yu-Ting Huang, et al., Shengbai Zhang*",
+    "firstAuthors": [
+      {
+        "name": "Yu-Ting Huang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Shengbai Zhang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "将粒子物理中的Higgs和Goldstone对称性破缺概念引入二维铁电体超快控制，为固态非平衡态相变调控提供了新视角。"
+  },
+  {
+    "id": "p_35c0a56a64ce",
+    "doi": "arXiv:2612.37949",
+    "url": "https://arxiv.org/abs/2612.37949",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "Skyrmion Crystals",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Magnons",
+      "Skyrmions",
+      "Topological band inversion",
+      "Chern numbers"
+    ],
+    "titleEn": "First-Gap Magnon Topology in Ferromagnetic Skyrmion Crystals",
+    "titleZh": "铁磁斯格明子晶体中首个能隙的磁振子拓扑",
+    "authors": "Bilal Jabakhanji†, Doried Ghader*",
+    "firstAuthors": [
+      {
+        "name": "Bilal Jabakhanji",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": true
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Doried Ghader",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章属于磁性与拓扑物理前沿，重点研究斯格明子晶体中的磁振子拓扑能带结构，未涉及拉曼散射理论或实验。"
+  },
+  {
+    "id": "p_799cc441acf6",
+    "doi": "arXiv:2612.38647",
+    "url": "https://arxiv.org/abs/2612.38647",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.5,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "1H-TaSe<sub>2</sub>, 1H-NbSe<sub>2</sub>",
+    "cmpCategories": [
+      "电荷密度波",
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "charge density wave",
+      "2D plasmon",
+      "ultrastrong coupling",
+      "polariton"
+    ],
+    "titleEn": "Ultrastrong Coupling of Two-Dimensional Plasmons to Charge-Density-Wave Excitations in Monolayer TaSe$_2$ and NbSe$_2$",
+    "titleZh": "单层TaSe2与NbSe2中二维等离子体与电荷密度波激发的超强耦合",
+    "authors": "Zahra Torbatian, Dino Novko*",
+    "firstAuthors": [
+      {
+        "name": "Zahra Torbatian",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Dino Novko",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "提出了无需人工微腔即可在单层金属中实现自然超强耦合的新机制，为中红外可调控纳米光子学开辟了新途径。"
+  },
+  {
+    "id": "p_415116fc6e0b",
+    "doi": "arXiv:2612.37940",
+    "url": "https://arxiv.org/abs/2612.37940",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "WSe<sub>2</sub>",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构",
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "spin fluctuations",
+      "d-wave superconductivity",
+      "moiré band",
+      "Fermi pocket"
+    ],
+    "titleEn": "Fermi-pocket geometry and spin-fluctuation superconductivity in twisted bilayer WSe$_2$",
+    "titleZh": "扭角双层二硒化钨中费米口袋几何与自旋涨落超导机制",
+    "authors": "Ziwei Wang, et al., Sankar Das Sarma*",
+    "firstAuthors": [
+      {
+        "name": "Ziwei Wang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Sankar Das Sarma",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "成功解释了莫尔体系中远离Mott绝缘态与高态密度点的第二超导穹顶实验观测，为半导体莫尔超晶格中非非谐超导研究提供了重要微观图像。"
+  },
+  {
+    "id": "p_718a7124c00e",
+    "doi": "arXiv:2612.38099",
+    "url": "https://arxiv.org/abs/2612.38099",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "La<sub>7</sub>Ni<sub>5</sub>O<sub>17</sub>",
+    "cmpCategories": [
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Proximity-induced superconductivity in the thin-film hybrid nickelate La$_7$Ni$_5$O$_{17}$",
+    "titleZh": "薄膜杂化镍氧化物 La<sub>7</sub>Ni<sub>5</sub>O<sub>17</sub> 中的邻近效应诱导超导性",
+    "authors": "Cui-Qun Chen, et al., Dao-Xin Yao*",
+    "firstAuthors": [
+      {
+        "name": "Cui-Qun Chen",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Dao-Xin Yao",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文重点为镍基超导体的能带结构、电子关联及超导配对对称性理论，未讨论或使用拉曼光谱技术，故标记为mention，ramanScore为2.0。"
+  },
+  {
+    "id": "p_985497664e9e",
+    "doi": "arXiv:2612.38274",
+    "url": "https://arxiv.org/abs/2612.38274",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 2.0,
+    "impactScore": 7.5,
+    "ramanRole": "mention",
+    "materialFormula": "磁性拓扑结构 (Skyrmions / Skyrmionium)",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Stochastic atomistic spin dynamics with nonlocal Gilbert damping: application to skyrmion and skyrmionium dynamics",
+    "titleZh": "非局域吉尔伯特阻尼下的随机原子级自旋动力学：在斯天明及斯天明子动力学中的应用",
+    "authors": "I. P. Miranda, et al., A. B. Klautau*",
+    "firstAuthors": [
+      {
+        "name": "I. P. Miranda",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "A. B. Klautau",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文聚焦于自旋动力学理论扩展与拓扑磁结构动力学模拟，未涉及拉曼光谱实验或计算，因此判定为mention，ramanScore赋值2.0。"
+  },
+  {
+    "id": "p_530bd7b63b1e",
+    "doi": "arXiv:2612.40006",
+    "url": "https://arxiv.org/abs/2612.40006",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-24",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.5,
+    "impactScore": 7.5,
+    "ramanRole": "mention",
+    "materialFormula": "Graphene/SiO<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "heterostructure",
+      "band alignment",
+      "electric field control",
+      "graphene"
+    ],
+    "titleEn": "Electric-Field Control of Band Alignment in Graphene-Bilayer Silica Heterostructure",
+    "titleZh": "石墨烯-双层二氧化硅异质结能带对齐的电场调控",
+    "authors": "Gabriel H. Perin, et al., Renato B. Pontes*",
+    "firstAuthors": [
+      {
+        "name": "Gabriel H. Perin",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Renato B. Pontes",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "阐明了弱耦合范德华异质结中电场调控能带对齐的微观物理，对设计高导热、绝缘栅极二维电子器件具有应用指导意义。"
+  },
+  {
+    "id": "p_4ae0e377a591",
+    "doi": "arXiv:2612.38471",
+    "url": "https://arxiv.org/abs/2612.38471",
+    "archiveDate": "2026-12-25",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.4,
+    "ramanRole": "mention",
+    "materialFormula": "Altermagnets",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "altermagnetism",
+      "skyrmion",
+      "spin wave",
+      "magnon torque"
+    ],
+    "titleEn": "Spin-wave-driven skyrmions in $d$-wave altermagnets",
+    "titleZh": "d波交错磁体中自旋波驱动的斯天明动力学",
+    "authors": "Minghao Cong, et al., Weisheng Zhao*",
+    "firstAuthors": [
+      {
+        "name": "Minghao Cong",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Weisheng Zhao",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "阐明了交错磁体独特的对称性破缺对磁振子-拓扑磁结构相互作用的调控作用，为低功耗自旋电子学器件提供了理论基础。"
+  },
+  {
     "id": "p_2eb59c74be22",
     "doi": "arXiv:2612.36449",
     "url": "https://arxiv.org/abs/2612.36449",
@@ -1897,7 +2413,7 @@
     "url": "https://arxiv.org/abs/2612.27090",
     "archiveDate": "2026-12-19",
     "date": "2026-12-17",
-    "pubStatus": "预印本 v1",
+    "pubStatus": "预印本 v2",
     "journal": "arXiv · cond-mat.supr-con",
     "journalGroup": "cond-mat.supr-con",
     "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
