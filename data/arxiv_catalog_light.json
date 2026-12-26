@@ -1,5 +1,311 @@
 [
   {
+    "id": "p_e2b289afe31e",
+    "doi": "arXiv:2612.40724",
+    "url": "https://arxiv.org/abs/2612.40724",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 9.2,
+    "impactScore": 8.8,
+    "ramanRole": "experimental",
+    "materialFormula": "α-MnTe",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "磁性拉曼散射",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Polarized Raman",
+      "Two-magnon scattering",
+      "Spin-phonon coupling",
+      "Altermagnetism",
+      "Chiral phonons"
+    ],
+    "titleEn": "Spin waves, spin-lattice coupling and chirality in altermagnetic MnTe",
+    "titleZh": "交错磁体 α-MnTe 中的自旋波、自旋-晶格耦合与手性激元",
+    "authors": "Garima, et al., Thomas U. Böhm*",
+    "firstAuthors": [
+      {
+        "name": "Garima",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Thomas U. Böhm",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文是一篇高质量的实验拉曼光谱工作，深入探讨了当前凝聚态前沿热点交错磁体 α-MnTe 中的双磁子散射与手性自旋-晶格耦合机制，拉曼实验设计严谨且物理机制阐释清晰。"
+  },
+  {
+    "id": "p_17cf685f8345",
+    "doi": "arXiv:2612.40736",
+    "url": "https://arxiv.org/abs/2612.40736",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.5,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "TMD (Transition Metal Dichalcogenide)",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "莫尔超晶格"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "angle-resolved photoemission spectroscopy",
+      "TMD heterostructures",
+      "interlayer hybridization"
+    ],
+    "titleEn": "Stacking- and twist-tunable electronic structure of transition metal dichalcogenide semiconductors",
+    "titleZh": "堆叠与转角可调的过渡金属硫族化合物半导体电子结构",
+    "authors": "Thomas S. Nielsen, et al., Søren Ulstrup*",
+    "firstAuthors": [
+      {
+        "name": "Thomas S. Nielsen",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Søren Ulstrup",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文采用 ARPES 研究 TMD 扭角与堆叠对能带杂化的调控，属于二维异质结电子结构实验研究，未包含拉曼实验。"
+  },
+  {
+    "id": "p_87ef1edd91cf",
+    "doi": "arXiv:2612.41265",
+    "url": "https://arxiv.org/abs/2612.41265",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-25",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 3.5,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "MoSe<sub>2</sub>/WS<sub>2</sub>",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Transient reflectivity spectroscopy",
+      "Layer breathing mode",
+      "Moiré excitons",
+      "Exciton hybridization"
+    ],
+    "titleEn": "The coherent layer breathing mode modulates exciton hybridization in a moiré heterobilayer",
+    "titleZh": "相干层间呼吸模对莫尔异质双层中激子杂化的调制作用",
+    "authors": "Armando Genco, et al., Stefano Dal Conte*",
+    "firstAuthors": [
+      {
+        "name": "Armando Genco",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Stefano Dal Conte",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章研究了二维莫尔异质结中的层间呼吸模（LBM）动力学，但主要手段为超快瞬态反射光谱而非拉曼光谱实验，故归类为 mention 并将 Raman 评分设为低分。"
+  },
+  {
+    "id": "p_f02136618ed4",
+    "doi": "arXiv:2512.22340",
+    "url": "https://arxiv.org/abs/2512.22340",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-25",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "TTG (Twisted Trilayer Graphene)",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "超导",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "twisted trilayer graphene",
+      "moiré materials",
+      "superconductivity"
+    ],
+    "titleEn": "Robust Superconductivity in Twisted Trilayer Graphene: A Quasiperiodic, Topological Surface-state Simulator",
+    "titleZh": "扭转三层石墨烯中鲁棒的超导性：准周期拓扑表面态模拟器",
+    "authors": "Xinghai Zhang, et al., Matthew S. Foster*",
+    "firstAuthors": [
+      {
+        "name": "Xinghai Zhang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Matthew S. Foster",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文探讨扭转三层石墨烯中准周期性与拓扑相变对超导相刚度的增强机制，属于莫尔超晶格与超导理论前沿，未开展拉曼研究。"
+  },
+  {
+    "id": "p_5072f82f8499",
+    "doi": "arXiv:2607.19308",
+    "url": "https://arxiv.org/abs/2607.19308",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-25",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "MLCs (Misfit Layered Compounds)",
+    "cmpCategories": [
+      "超导",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "misfit layered compounds",
+      "Ising protection",
+      "tight-binding model",
+      "spin-orbit coupling"
+    ],
+    "titleEn": "A unified tight-binding description of the electronic structure and Ising protection of superconductivity in misfit layered compounds",
+    "titleZh": "失配层状化合物能带结构与超导Ising保护的统一紧束缚模型描述",
+    "authors": "G. A. Bobkov, et al., I. V. Bobkova*",
+    "firstAuthors": [
+      {
+        "name": "G. A. Bobkov",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "I. V. Bobkova",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "建立了描述失配层状化合物超导特性的统一紧束缚理论模型，解释了层间自旋轨道耦合诱导的 Ising 超导保护，未涉及拉曼光谱。"
+  },
+  {
+    "id": "p_5344a904dabc",
+    "doi": "arXiv:2612.40647",
+    "url": "https://arxiv.org/abs/2612.40647",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.8,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "2D Magnetic Materials",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "magnetic structures database",
+      "high-throughput calculations",
+      "altermagnets",
+      "magnetic topological materials"
+    ],
+    "titleEn": "Magnetic Structures Database for Two-Dimensional Materials: Symmetry-Aided Magnetic Structure Generation and High-Throughput Calculations",
+    "titleZh": "二维材料磁结构数据库：基于对称性的磁结构生成与高通量第一性原理计算",
+    "authors": "Dingwen Zhang, et al., Xiangang Wan*",
+    "firstAuthors": [
+      {
+        "name": "Dingwen Zhang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Xiangang Wan",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "构建了包含上千种二维磁体及拓扑/交替磁体的高通量计算数据库，为二维磁学研究提供了重要平台，未涉及拉曼光谱。"
+  },
+  {
+    "id": "p_d80a05342da7",
+    "doi": "arXiv:2612.38788",
+    "url": "https://arxiv.org/abs/2612.38788",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.5,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "FM/SC Junctions",
+    "cmpCategories": [
+      "超导",
+      "磁性与自旋电子学",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "chiral induced spin selectivity",
+      "ferromagnet superconductor junction",
+      "nonreciprocal conductance"
+    ],
+    "titleEn": "Superconducting CISS effect: Hidden nonreciprocity in chiral ferromagnet/superconductor junctions",
+    "titleZh": "超导手性诱导自旋选择性（CISS）效应：手性铁磁体/超导体异质结中的隐藏非互易性",
+    "authors": "Andreas Costa, Jaroslav Fabian*",
+    "firstAuthors": [
+      {
+        "name": "Andreas Costa",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Jaroslav Fabian",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "提出了超导结中手性自旋选择性的非互易电导理论模型，属于超导自旋电子学机制突破，未涉及拉曼测量。"
+  },
+  {
     "id": "p_d9d10b532122",
     "doi": "arXiv:2612.39718",
     "url": "https://arxiv.org/abs/2612.39718",
@@ -478,7 +784,7 @@
     "url": "https://arxiv.org/abs/2612.38471",
     "archiveDate": "2026-12-25",
     "date": "2026-12-23",
-    "pubStatus": "预印本 v1",
+    "pubStatus": "预印本 v2",
     "journal": "arXiv · cond-mat.mes-hall",
     "journalGroup": "cond-mat.mes-hall",
     "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",

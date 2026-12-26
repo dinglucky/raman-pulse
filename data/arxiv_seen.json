@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T10:17:04+08:00",
+  "updatedAt": "2026-12-26T10:01:11+08:00",
   "byArxivId": {
     "2612.08789": {
       "arxivId": "2612.08789",
@@ -1045,14 +1045,105 @@
     "2612.38471": {
       "arxivId": "2612.38471",
       "doi": "arXiv:2612.38471",
-      "version": 1,
-      "pubStatus": "预印本 v1",
-      "statusRank": 1,
+      "version": 2,
+      "pubStatus": "预印本 v2",
+      "statusRank": 2,
       "titleNormalized": "spinwavedrivenskyrmionsindwavealtermagnets",
       "journal": "arXiv · cond-mat.mes-hall",
       "journalGroup": "cond-mat.mes-hall",
       "archiveDate": "2026-12-25",
       "firstSeenAt": "2026-12-25T10:17:04+08:00",
+      "selected": true
+    },
+    "2612.40724": {
+      "arxivId": "2612.40724",
+      "doi": "arXiv:2612.40724",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "spinwavesspinlatticecouplingandchiralityinaltermagneticmnte",
+      "journal": "arXiv · cond-mat.str-el",
+      "journalGroup": "cond-mat.str-el",
+      "archiveDate": "2026-12-26",
+      "firstSeenAt": "2026-12-26T10:01:11+08:00",
+      "selected": true
+    },
+    "2612.40736": {
+      "arxivId": "2612.40736",
+      "doi": "arXiv:2612.40736",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "stackingandtwisttunableelectronicstructureoftransitionmetaldichalcogenidesemiconductors",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2026-12-26",
+      "firstSeenAt": "2026-12-26T10:01:11+08:00",
+      "selected": true
+    },
+    "2612.41265": {
+      "arxivId": "2612.41265",
+      "doi": "arXiv:2612.41265",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "thecoherentlayerbreathingmodemodulatesexcitonhybridizationinamoirheterobilayer",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "archiveDate": "2026-12-26",
+      "firstSeenAt": "2026-12-26T10:01:11+08:00",
+      "selected": true
+    },
+    "2512.22340": {
+      "arxivId": "2512.22340",
+      "doi": "arXiv:2512.22340",
+      "version": 2,
+      "pubStatus": "预印本 v2",
+      "statusRank": 2,
+      "titleNormalized": "robustsuperconductivityintwistedtrilayergrapheneaquasiperiodictopologicalsurfacestatesimulator",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "archiveDate": "2026-12-26",
+      "firstSeenAt": "2026-12-26T10:01:11+08:00",
+      "selected": true
+    },
+    "2607.19308": {
+      "arxivId": "2607.19308",
+      "doi": "arXiv:2607.19308",
+      "version": 2,
+      "pubStatus": "预印本 v2",
+      "statusRank": 2,
+      "titleNormalized": "aunifiedtightbindingdescriptionoftheelectronicstructureandisingprotectionofsuperconductivityinmisfitlayeredcompounds",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "archiveDate": "2026-12-26",
+      "firstSeenAt": "2026-12-26T10:01:11+08:00",
+      "selected": true
+    },
+    "2612.40647": {
+      "arxivId": "2612.40647",
+      "doi": "arXiv:2612.40647",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "magneticstructuresdatabasefortwodimensionalmaterialssymmetryaidedmagneticstructuregenerationandhighthroughputcalculations",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2026-12-26",
+      "firstSeenAt": "2026-12-26T10:01:11+08:00",
+      "selected": true
+    },
+    "2612.38788": {
+      "arxivId": "2612.38788",
+      "doi": "arXiv:2612.38788",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "superconductingcisseffecthiddennonreciprocityinchiralferromagnetsuperconductorjunctions",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "archiveDate": "2026-12-26",
+      "firstSeenAt": "2026-12-26T10:01:11+08:00",
       "selected": true
     }
   }

@@ -1,689 +1,413 @@
 {
-  "date": "2026-12-25",
-  "generatedAt": "2026-12-25T10:17:04+08:00",
-  "syncLabel": "2026-12-25 · 10:17 自动同步",
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T10:01:11+08:00",
+  "syncLabel": "2026-12-26 · 10:01 自动同步",
   "kpi": {
-    "fetchedCount": 419,
-    "selectedCount": 12,
-    "selectedRate": "2.9%",
-    "ramanCoreCount": 2,
+    "fetchedCount": 421,
+    "selectedCount": 7,
+    "selectedRate": "1.7%",
+    "ramanCoreCount": 1,
     "hotTopics": [
-      "声子与电子-声子耦合",
-      "声子与晶格动力学",
-      "二维材料与范德华异质结构"
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学",
+      "莫尔超晶格"
     ]
   },
   "papers": [
     {
-      "id": "p_d9d10b532122",
-      "journal": "arXiv · cond-mat.mtrl-sci",
-      "journalGroup": "cond-mat.mtrl-sci",
-      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "id": "p_e2b289afe31e",
+      "journal": "arXiv · cond-mat.str-el",
+      "journalGroup": "cond-mat.str-el",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
       "date": "2026-12-24",
       "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.39718",
-      "url": "https://arxiv.org/abs/2612.39718",
+      "doi": "arXiv:2612.40724",
+      "url": "https://arxiv.org/abs/2612.40724",
       "ramanScore": 9.2,
-      "impactScore": 8.6,
-      "materialFormula": "CuInSe<sub>2</sub> / CuInS<sub>2</sub>",
-      "cmpCategories": [
-        "声子与晶格动力学"
-      ],
-      "ramanCategories": [
-        "声子与电子-声子耦合",
-        "拉曼光谱新技术与仪器方法"
-      ],
-      "ramanRole": "theoretical",
-      "ramanKeywords": [
-        "Raman spectroscopy",
-        "Zone-folding",
-        "Phonon modes",
-        "Raman tensor",
-        "First-principles calculations"
-      ],
-      "titleEn": "Understanding Raman spectra from zone-folding: chalcopyrite and CuAu phases of CuInSe2 and CuInS2",
-      "titleZh": "基于布里渊区折叠理解拉曼光谱：CuInSe2与CuInS2的黄铜矿相与CuAu相",
-      "firstAuthors": [
-        {
-          "name": "Jorge Serrano",
-          "affiliation": "需全文确认",
-          "coFirst": false
-        }
-      ],
-      "correspondingAuthors": [
-        {
-          "name": "Ludger Wirtz",
-          "affiliation": "需全文确认（通常为末位作者）"
-        }
-      ],
-      "authors": "Jorge Serrano, et al., Ludger Wirtz*",
-      "mechanism": "本研究阐明了光伏吸收材料CuInSe<sub>2</sub>和CuInS<sub>2</sub>中稳定黄铜矿（CH）相与亚稳态CuAu（CA）阳离子有序相拉曼光谱主导A<sub>1</sub>模式频率差异的物理根源。通过第一性原理（HSE06杂化泛函）计算与布里渊区折叠（Zone-folding）模型，揭示该A<sub>1</sub>模式起源于母体闪锌矿（ZnSe/ZnS）布里渊区边界处仅阴离子参与振动的声子模。研究表明，有序化过程中阴离子原子拉曼张量（atomic Raman tensor）的调制是折叠声子获得高拉曼活性的核心机制，该理论分析框架成功扩展到了Ga基同系物并预测了更大的相分裂。",
-      "ramanFeature": "理论计算表明，CuInSe<sub>2</sub>中CH相与CA相的A<sub>1</sub>拉曼模分别精确对应于母体闪锌矿ZnSe布里渊区边界的W模与X<sub>z</sub>模，完美重现了实验测得的173 cm<sup>-1</sup>（CH相）和183 cm<sup>-1</sup>（CA相）峰位；在CuInS<sub>2</sub>中则再现了290 cm<sup>-1</sup>与305 cm<sup>-1</sup>的分裂。声子投影证明A<sub>1</sub>模式100%继承自母体边界声子，且折叠模的大拉曼发光截面源于阴离子原子拉曼张量的变化。进一步理论计算预测CuGaSe<sub>2</sub>与CuGaS<sub>2</sub>中CH与CA相的A<sub>1</sub>峰分裂更显著，分别达到16 cm<sup>-1</sup>与26 cm<sup>-1</sup>。",
-      "ramanMentionNote": null,
-      "reason": "本文是一篇以拉曼光谱声子物理为核心的理论与第一性原理计算论文，通过布里渊区折叠机制定量解释并预测了三元半导体相变对应的拉曼活性模式与峰位分裂，属于高质量理论拉曼物理研究。",
-      "deepDive": {
-        "background": "光伏吸收体CuInSe2与CuInS2薄膜中普遍存在稳态黄铜矿（CH）相与亚稳态CuAu（CA）阳离子有序相的共存。虽然实验上已知通过全对称A1拉曼模的频率差异可以区分两相，但该频率分裂与极高拉曼强度的微观物理起源一直缺乏量化推导。",
-        "method": "采用了基于HSE06杂化泛函的第一性原理密度泛函微扰理论（DFPT），构建了三元化合物与其闪锌矿母体（ZnSe/ZnS）的相同超胞模型，插值对比了质量、受力常数及拉曼张量，并利用对称性进行声子模投影分析。",
-        "innovations": [
-          "首次证明CuInSe2/CuInS2中CH和CA相的A1全对称拉曼模100%投影映射自闪锌矿母体布里渊区边界的W模与Xz模",
-          "阐明阴离子原子拉曼张量在相变过程中的演化是折叠声子模获得强拉曼活性的微观物理机制",
-          "预测了CuGaSe2与CuGaS2中更大的CH-CA拉曼峰分裂（16 cm-1和26 cm-1），为三元半导体相鉴定提供了理论基准"
-        ],
-        "limitations": "计算模型基于完备结晶的有序超胞，未考虑实际薄膜生长中常见的阳离子无序度（cation disorder）、应变梯度或非均匀相混合对拉曼峰线宽和频移的非谐影响。"
-      },
-      "bibtex": "@misc{serrano2026understanding,\n  title={Understanding Raman spectra from zone-folding: chalcopyrite and CuAu phases of CuInSe2 and CuInS2},\n  author={Jorge Serrano and Sandeep Kumar and Andrés Hidalgo and Ludger Wirtz},\n  year={2026},\n  eprint={2612.39718},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.39718}\n}"
-    },
-    {
-      "id": "p_91ac6d9f6c49",
-      "journal": "arXiv · cond-mat.mtrl-sci",
-      "journalGroup": "cond-mat.mtrl-sci",
-      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
-      "date": "2026-12-24",
-      "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.39506",
-      "url": "https://arxiv.org/abs/2612.39506",
-      "ramanScore": 8.8,
       "impactScore": 8.8,
-      "materialFormula": "NbOCl<sub>2</sub>",
+      "materialFormula": "α-MnTe",
       "cmpCategories": [
-        "二维材料与范德华异质结构",
-        "声子与晶格动力学",
-        "铁电与多铁材料"
-      ],
-      "ramanCategories": [
-        "手性声子",
-        "二维材料拉曼光谱",
-        "声子与电子-声子耦合"
-      ],
-      "ramanRole": "theoretical",
-      "ramanKeywords": [
-        "Chiral phonons",
-        "Phonon modes",
-        "Interlayer phonons",
-        "Phonon angular momentum"
-      ],
-      "titleEn": "Polarization and stacking control chiral phonons in the van der Waals ferroelectric NbOCl$_2$",
-      "titleZh": "极化与堆叠调控范德华铁电体 NbOCl₂ 中的手性声子",
-      "firstAuthors": [
-        {
-          "name": "Juan M. Florez",
-          "affiliation": "需全文确认（通常为末位作者）",
-          "coFirst": true
-        }
-      ],
-      "correspondingAuthors": [
-        {
-          "name": "Eric Suárez Morell",
-          "affiliation": "需全文确认（通常为末位作者）"
-        }
-      ],
-      "authors": "Juan M. Florez†, et al., Eric Suárez Morell*",
-      "mechanism": "研究采用第一性原理谐振晶格动力学理论，深入解析了范德华铁电体NbOCl<sub>2</sub>中手性声子角动量的微观调控机制。研究发现声子角动量的符号由面内铁电极化方向与Nb-Nb原子对的堆叠手性共同决定；层间力常数的耦合对低频手性声子的产生至关重要，且加压紧缩层间距可大幅增强声子角动量。此外，在200 cm<sup>-1</sup>能隙两侧声子角动量的再分配与铁电极化强度呈正比，揭示了铁电性与声子手性之间的非线性耦合机制。",
-      "ramanFeature": "理论计算预测：研究详细计算了NbOCl<sub>2</sub>在极性轴方向上的声子色散及各声子枝的角动量分布。在~200 cm<sup>-1</sup>振动能隙附近，发现声子角动量受面内铁电极化强烈调制，且其在能隙两侧的再分配幅度与极化强度成正比。低频层间声子模在应变（3%层间压缩）下角动量响应提升50-70%，证明了层间力常数的非中心对称偶数/奇数分量对拉曼活性手性声子的关键贡献。",
-      "ramanMentionNote": null,
-      "reason": "该文运用第一性原理晶格动力学深入探讨了范德华铁电体中的手性声子角动量与光谱响应，属于手性声子与声子动力学的高水平理论计算。",
-      "deepDive": {
-        "background": "NbOCl₂作为手性范德华铁电体，其极化与晶格手性如何共同作用于声子的角动量及其手性响应机制尚不明确。",
-        "method": "采用两种不同的交换关联泛函和色散修正方案进行第一性原理谐振晶格动力学计算，解析不同堆叠相与极化状态下的声子角动量谱。",
-        "innovations": [
-          "证明了NbOCl₂中低频手性声子严格依赖层间耦合，层间压缩可显著提升声子角动量",
-          "阐明了声子角动量符号由铁电极化和Nb-Nb对堆叠手性双重调控的二元规则",
-          "揭示了200 cm⁻¹能隙两侧声子角动量转移与铁电极化强度的线性正比关系"
-        ],
-        "limitations": "计算基于谐振近似，尚未完全纳入高温下的非谐声子散射及电荷转移效应对拉曼线宽与寿命的影响。"
-      },
-      "bibtex": "@misc{florez2026polarization,\n  title={Polarization and stacking control chiral phonons in the van der Waals ferroelectric NbOCl$_2$},\n  author={Juan M. Florez and Luis Alvarez-Thon and Cristian Millán and Sanber Vizcaya and Eric Suárez Morell},\n  year={2026},\n  eprint={2612.39506},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.39506}\n}"
-    },
-    {
-      "id": "p_4d268240af91",
-      "journal": "arXiv · cond-mat.mtrl-sci",
-      "journalGroup": "cond-mat.mtrl-sci",
-      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
-      "date": "2026-12-23",
-      "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.38849",
-      "url": "https://arxiv.org/abs/2612.38849",
-      "ramanScore": 8.0,
-      "impactScore": 8.6,
-      "materialFormula": "Cu<sub>2</sub>O",
-      "cmpCategories": [
+        "磁性与自旋电子学",
         "声子与晶格动力学"
       ],
       "ramanCategories": [
+        "磁性拉曼散射",
         "声子与电子-声子耦合"
       ],
       "ramanRole": "experimental",
       "ramanKeywords": [
-        "Defect-activated Raman modes",
-        "Phonon modes",
-        "Photoluminescence"
+        "Polarized Raman",
+        "Two-magnon scattering",
+        "Spin-phonon coupling",
+        "Altermagnetism",
+        "Chiral phonons"
       ],
-      "titleEn": "Rydberg excitons in shape-controlled Cu$_2$O microcrystals grown by hydrothermal reduction",
-      "titleZh": "水热还原法可控生长 Cu₂O 微晶中的里德堡激子",
+      "titleEn": "Spin waves, spin-lattice coupling and chirality in altermagnetic MnTe",
+      "titleZh": "交错磁体 α-MnTe 中的自旋波、自旋-晶格耦合与手性激元",
       "firstAuthors": [
         {
-          "name": "Santiago Sanchez",
-          "affiliation": "需全文确认（通常为末位作者）",
-          "coFirst": true
+          "name": "Garima",
+          "affiliation": "需全文确认",
+          "coFirst": false
         }
       ],
       "correspondingAuthors": [
         {
-          "name": "Thomas Boulier",
+          "name": "Thomas U. Böhm",
           "affiliation": "需全文确认（通常为末位作者）"
         }
       ],
-      "authors": "Santiago Sanchez†, et al., Thomas Boulier*",
-      "mechanism": "针对高主量子数里德堡激子（Rydberg excitons）极度依赖高质量天然氧化亚铜单晶且传统合成方法需高温切削抛光的瓶颈，研究团队开发了一种低至180 °C的水热还原结合250-300 °C温和退火的自下而上合成路线。该方法成功制备出形貌可控（立方体、截角八面体、八面体）、尺寸1-100 μm且表面光学平整的自支撑Cu<sub>2</sub>O微晶，退火有效清除了缺陷激活的拉曼模式与1S激子背景荧光，使其在低温下展现出高达n=7的高阶里德堡激子吸收峰。",
-      "ramanFeature": "拉曼光谱探测表明，未经退火的原生Cu<sub>2</sub>O微晶存在明显的缺陷激活拉曼振动模式（defect-activated Raman modes）。经过250-300 °C温和退火后，这些本征偶极禁阻的缺陷拉曼峰强度被极大抑制。这种变化反映了退火过程成功清除了水热生长引入的点缺陷与晶格应变破缺的平移对称性，降低了缺陷诱导的声子散射，大幅提升了晶格完整性，为观测高主量子数里德堡激子提供了极其纯净的声子与电子微观环境。",
+      "authors": "Garima, et al., Thomas U. Böhm*",
+      "mechanism": "本研究利用偏振分辨拉曼光谱在 15~330 K 温度范围内系统研究了新型交错磁体（Altermagnet）α-MnTe 的磁激发与自旋-晶格耦合效应。实验在奈尔温度 T<sub>N</sub> = 307 K 以下成功观测到了双磁子（Two-magnon）激发以及磁子与声子的耦合复合激发。研究表明，双磁子响应符合自旋波理论描述，而在光谱中观测到的弱反对称 A<sub>2g</sub> 偏振分量揭示了自旋激发的非对称手性特征。此外，反向动量的磁子与声子发生强烈杂化并在 T<sub>N</sub> 以下激活了额外的散射峰，该效应可归因于晶格振动对单离子各向异性（Single-ion anisotropy）的周期性调制机制。",
+      "ramanFeature": "偏振拉曼光谱在 T<sub>N</sub> 以下表现出显著的温度依赖磁散射特征：在双磁子散射连续谱上方观测到了弱反对称的 A<sub>2g</sub> 光谱分量，证明了交错磁体中磁激发的对称性破缺与手性特征；同时在低温下激活了全新的磁子-声子耦合振动模，该峰归因于单离子各向异性受声子调制引发的动量匹配（+k 与 -k）磁子-声子杂化过程。",
       "ramanMentionNote": null,
-      "reason": "文章通过拉曼光谱对退火前后缺陷激活拉曼模式进行实验表征，证明了水热合成微晶的高晶格质量，属于拉曼光谱在缺陷与声子表征中的典型应用。",
+      "reason": "本文是一篇高质量的实验拉曼光谱工作，深入探讨了当前凝聚态前沿热点交错磁体 α-MnTe 中的双磁子散射与手性自旋-晶格耦合机制，拉曼实验设计严谨且物理机制阐释清晰。",
       "deepDive": {
-        "background": "里德堡激子尺寸可达微米级别，对晶体中的缺陷和应变极度敏感，以往研究大多依赖极其稀有的天然氧化亚铜单晶。",
-        "method": "基于水热环境下的Cu²⁺还原反应制备不同形貌微晶，随后进行温和热退火，并通过拉曼光谱、光致发光（PL）及吸收光谱进行低温激子态表征。",
+        "background": "交错磁体（Altermagnet）是近年来发现的第三类磁性物态，兼具零净磁化强度与动量空间各向异性自旋分裂。探究其磁子激发、手性特征及自旋-晶格耦合是理解交错磁特性的关键科学问题。",
+        "method": "采用了 15 至 330 K 宽温区偏振分辨拉曼光谱技术，通过严格控制入射与散射光的偏振组合（如对称 A<sub>1g</sub>、E<sub>g</sub> 与反对称 A<sub>2g</sub> 选择定则），结合自旋波理论建模解析磁子与声子的散射响应。",
         "innovations": [
-          "实现了180 °C低水热温度下形貌与晶面可控的Cu₂O微晶自下而上生长",
-          "通过温和退火成功清除了缺陷激活拉曼模式及1S激子背景荧光",
-          "在合成微晶中首次观测到高至n=7的里德堡激子吸收谱线，且无需机械切割与抛光"
+          "首次在交错磁体 α-MnTe 中利用偏振拉曼光谱探测到了双磁子激发及其对称性破缺产生的手性 A<sub>2g</sub> 响应。",
+          "揭示了由单离子各向异性调制驱动的动量匹配磁子-声子杂化机制，合理解释了 T<sub>N</sub> 以下新出现的复合激发模。"
         ],
-        "limitations": "更高主量子数（n>7）激子仍受限于微晶表面微小缺陷及残余应力，制备工艺仍需进一步优化以匹配微腔集成需求。"
+        "limitations": "磁子与声子耦合模在更高磁场或极低温下的演化行为仍需结合极低温强磁场拉曼光谱进一步澄清。"
       },
-      "bibtex": "@misc{sanchez2026rydberg,\n  title={Rydberg excitons in shape-controlled Cu$_2$O microcrystals grown by hydrothermal reduction},\n  author={Santiago Sanchez and Poulab Chakrabarti and Xiang Long and Maxime Mauguet and Xavier Marie and Hong-Hua Fang and Lise-Marie Lacroix and Pierre Fau and Thomas Boulier},\n  year={2026},\n  eprint={2612.38849},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.38849}\n}"
+      "bibtex": "@misc{garima2026spin,\n  title={Spin waves, spin-lattice coupling and chirality in altermagnetic MnTe},\n  author={Garima and Thomas P. Devereaux and Rudi Hackl and Daniel Jost and Sonia Deswal and Myrsini Kaitatzi and Eder G. Lomeli and Klára Uhlířová and Helena Reichlová and Jochen Geck and Bernd Büchner and Thomas U. Böhm},\n  year={2026},\n  eprint={2612.40724},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.str-el},\n  url={https://arxiv.org/abs/2612.40724}\n}"
     },
     {
-      "id": "p_5e083db65e2f",
-      "journal": "arXiv · cond-mat.mtrl-sci",
-      "journalGroup": "cond-mat.mtrl-sci",
-      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
-      "date": "2026-12-22",
-      "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.39480",
-      "url": "https://arxiv.org/abs/2612.39480",
-      "ramanScore": 4.0,
-      "impactScore": 8.3,
-      "materialFormula": "C (NV<sup>-</sup> in Diamond)",
-      "cmpCategories": [
-        "声子与晶格动力学"
-      ],
-      "ramanCategories": [],
-      "ramanRole": "mention",
-      "ramanKeywords": [
-        "Diamond",
-        "NV center",
-        "Photoluminescence",
-        "Neutron fluence",
-        "Raman intensity"
-      ],
-      "titleEn": "Neutron Fluence-Dependent Photoluminescence Response of Nitrogen-Vacancy Centers in Diamond",
-      "titleZh": "金刚石中氮-空位中心对中子流量的光致发光响应研究",
-      "firstAuthors": [
-        {
-          "name": "L. Shoen",
-          "affiliation": "需全文确认",
-          "coFirst": false
-        }
-      ],
-      "correspondingAuthors": [
-        {
-          "name": "L. R. Cao",
-          "affiliation": "需全文确认（通常为末位作者）"
-        }
-      ],
-      "authors": "L. Shoen, et al., L. R. Cao*",
-      "mechanism": "研究探讨了裂变谱快中子辐照在富氮金刚石中产生的点缺陷及其退火形成色心（NV<sup>-</sup>）的演化规律。通过定量拟合光致发光（PL）强度、电子顺磁共振（EPR）测量的NV<sup>-</sup>浓度与中子流量的幂律关系，建立了金刚石作为无源中子辐射剂量传感器的物理基础，并给出了位移损伤计算（DPA）与缺陷产额的定量关系。",
-      "ramanFeature": null,
-      "ramanMentionNote": "论文在实验部分将金刚石1332 cm<sup>-1</sup>拉曼峰面积随中子流量的衰减作为表征辐射诱导晶格损伤的常规辅助表征手段。",
-      "reason": "本研究的核心在于中子辐射对金刚石NV色心光致发光（PL）、EPR及ODMR特性的调制，拉曼光谱仅作为辅助表征金刚石1332 cm^-1峰随辐射损伤衰减的例行手段，故归类为拉曼仅提及/辅助表征（mention）。",
-      "deepDive": {
-        "background": "金刚石固态缺陷色心（特别是负电荷氮-空位中心 NV-）在极高中子辐射环境下的缺陷演化机理对于开发耐辐射无源中子剂量传感器具有重要应用前景。",
-        "method": "结合对高压高温（HPHT）Ib型金刚石进行反应堆快中子辐照及800°C高温退火，运用共焦光致发光（PL）、光检测磁共振（ODMR）、电子顺磁共振（EPR）以及金刚石拉曼峰测量，配合蒙特卡洛（Monte Carlo）碳初级撞击原子模拟与DPA计算。",
-        "innovations": [
-          "建立了金刚石NV-中心PL强度及EPR信号强度随快中子流量（10^9至10^17 n cm^-2）演化的大范围幂律函数关系",
-          "揭示了中子能谱硬度对碳反冲初级撞击动能产额及NV-色心生成效率的显著增强效应"
-        ],
-        "limitations": "研究未对极高流量下重度辐射损伤导致的无定形化及复杂的非辐射复合中心对PL熄灭的微观竞争机制做进一步的高分辨声子耦合解析。"
-      },
-      "bibtex": "@misc{shoen2026neutron,\n  title={Neutron Fluence-Dependent Photoluminescence Response of Nitrogen-Vacancy Centers in Diamond},\n  author={L. Shoen and L. Lewis and J. Remy and Y. Tong and R. Vidrio and J. T. Choy and L. R. Cao},\n  year={2026},\n  eprint={2612.39480},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.39480}\n}"
-    },
-    {
-      "id": "p_d1aee864e42b",
-      "journal": "arXiv · cond-mat.mtrl-sci",
-      "journalGroup": "cond-mat.mtrl-sci",
-      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
-      "date": "2026-12-23",
-      "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.38745",
-      "url": "https://arxiv.org/abs/2612.38745",
-      "ramanScore": 3.5,
-      "impactScore": 9.1,
-      "materialFormula": "&beta;-In<sub>2</sub>Se<sub>3</sub>",
-      "cmpCategories": [
-        "二维材料与范德华异质结构",
-        "铁电与多铁材料",
-        "声子与晶格动力学"
-      ],
-      "ramanCategories": [],
-      "ramanRole": "mention",
-      "ramanKeywords": [
-        "Higgs mode",
-        "Goldstone mode",
-        "ferroelectric phase transition",
-        "ultrafast dynamics"
-      ],
-      "titleEn": "Ultrafast Higgs and Goldstone Dynamics in 2D Ferroelectric $\\mathrm{In_2Se_3}$",
-      "titleZh": "二维铁电体In2Se3中超快Higgs与Goldstone模动力学研究",
-      "firstAuthors": [
-        {
-          "name": "Yu-Ting Huang",
-          "affiliation": "需全文确认（通常为末位作者）",
-          "coFirst": false
-        }
-      ],
-      "correspondingAuthors": [
-        {
-          "name": "Shengbai Zhang",
-          "affiliation": "需全文确认（通常为末位作者）"
-        }
-      ],
-      "authors": "Yu-Ting Huang, et al., Shengbai Zhang*",
-      "mechanism": "论文探讨了二维铁电体β-In<sub>2</sub>Se<sub>3</sub>在光激发下发生的超快无序-有序相变过程。利用墨西哥帽型势能面（PES）自发对称性破缺模型，研究揭示了初始无中心对称的熵稳定无序态在飞秒光激发后，其势能面迅速坍缩为单井势，从而在飞秒时间尺度上恢复了中心对称性。该过程展示了由方位角Goldstone模与径向Higgs模支配的相变路径，在固态体系中模拟了类似早期宇宙电弱对称性恢复的物理图景。",
-      "ramanFeature": null,
-      "ramanMentionNote": "论文重点探讨了相变过程中Higgs与Goldstone声子软模的飞秒超快动力学，未进行静态或动态拉曼光谱测试。",
-      "reason": "将粒子物理中的Higgs和Goldstone对称性破缺概念引入二维铁电体超快控制，为固态非平衡态相变调控提供了新视角。",
-      "deepDive": {
-        "background": "二维铁电体β-In<sub>2</sub>Se<sub>3</sub>具有独特的墨西哥帽型势能面，但其如何控制超快铁电相变与对称性恢复的微观过程尚不清楚。",
-        "method": "结合含时密度泛函理论（TDDFT）与超快晶格动力学模拟，追踪光激发下势能面的演变及对称性恢复过程。",
-        "innovations": [
-          "首次发现光激发驱动的β-In<sub>2</sub>Se<sub>3</sub>超快无序-有序相变",
-          "阐明了势能面上Higgs径向振荡与Goldstone方位角相位波动的演化路径",
-          "建立了固态相变与宇宙学电弱对称性恢复的物理类比"
-        ],
-        "limitations": "仍需高时间分辨率的超快电子衍射或时间分辨光谱在实验上验证该飞秒恢复过程。"
-      },
-      "bibtex": "@misc{huang2026ultrafast,\n  title={Ultrafast Higgs and Goldstone Dynamics in 2D Ferroelectric $\\mathrm{In_2Se_3}$},\n  author={Yu-Ting Huang and Nian-Ke Chen and Ming-Yu Ma and Bai-Qian Wang and Xian-Bin Li and Shengbai Zhang},\n  year={2026},\n  eprint={2612.38745},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.38745}\n}"
-    },
-    {
-      "id": "p_35c0a56a64ce",
-      "journal": "arXiv · cond-mat.mes-hall",
-      "journalGroup": "cond-mat.mes-hall",
-      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
-      "date": "2026-12-23",
-      "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.37949",
-      "url": "https://arxiv.org/abs/2612.37949",
-      "ramanScore": 3.0,
-      "impactScore": 8.7,
-      "materialFormula": "Skyrmion Crystals",
-      "cmpCategories": [
-        "磁性与自旋电子学",
-        "拓扑物态"
-      ],
-      "ramanCategories": [],
-      "ramanRole": "mention",
-      "ramanKeywords": [
-        "Magnons",
-        "Skyrmions",
-        "Topological band inversion",
-        "Chern numbers"
-      ],
-      "titleEn": "First-Gap Magnon Topology in Ferromagnetic Skyrmion Crystals",
-      "titleZh": "铁磁斯格明子晶体中首个能隙的磁振子拓扑",
-      "firstAuthors": [
-        {
-          "name": "Bilal Jabakhanji",
-          "affiliation": "需全文确认（通常为末位作者）",
-          "coFirst": true
-        }
-      ],
-      "correspondingAuthors": [
-        {
-          "name": "Doried Ghader",
-          "affiliation": "需全文确认（通常为末位作者）"
-        }
-      ],
-      "authors": "Bilal Jabakhanji†, Doried Ghader*",
-      "mechanism": "本研究探讨了三角和蜂窝晶格上铁磁斯格明子晶体（SkXs）中低能磁振子（自旋波）拓扑能带的演化。发现无需单离子各向异性，仅在固定斯格明子密度下降低外加磁场，即可在磁布里渊区的不等价高对称点驱动最低两个磁振子能带发生连续的拓扑反转（陈数从(0,0)演化至(-2,+2)及(+1,-1)）。这一机制允许在不改变实空间拓扑荷的前提下，仅通过磁场调控实现边缘磁振子传播方向的反转。",
-      "ramanFeature": null,
-      "ramanMentionNote": "该论文为磁性与拓扑物态理论研究，聚焦于铁磁斯格明子晶体中的磁振子拓扑能带演化，未涉及拉曼光谱实验或理论计算。",
-      "reason": "文章属于磁性与拓扑物理前沿，重点研究斯格明子晶体中的磁振子拓扑能带结构，未涉及拉曼散射理论或实验。",
-      "deepDive": {
-        "background": "此前对铁磁斯格明子晶体磁振子能带的计算普遍认为最低磁振子能带隙在物理参数范围内拓扑性质平庸。",
-        "method": "采用线性自旋波理论（LSWT）结合大磁胞磁布里渊区展开，计算三角与蜂窝晶格中磁振子能带结构与陈数演化。",
-        "innovations": [
-          "发现无需单离子各向异性即可通过降低外场诱导磁振子能带连续拓扑反转",
-          "揭示了磁振子在能带反转过程中偶极与四极特性的交换微观机制",
-          "证明了在保持斯格明子实空间拓扑荷不变的情况下可调控磁振子边缘态的传播手性"
-        ],
-        "limitations": "未引入有限温度下的磁振子-磁振子相互作用及阻尼效应，结论有待微波或中子散射实验验证。"
-      },
-      "bibtex": "@misc{jabakhanji2026first,\n  title={First-Gap Magnon Topology in Ferromagnetic Skyrmion Crystals},\n  author={Bilal Jabakhanji and Doried Ghader},\n  year={2026},\n  eprint={2612.37949},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mes-hall},\n  url={https://arxiv.org/abs/2612.37949}\n}"
-    },
-    {
-      "id": "p_799cc441acf6",
-      "journal": "arXiv · cond-mat.mtrl-sci",
-      "journalGroup": "cond-mat.mtrl-sci",
-      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
-      "date": "2026-12-23",
-      "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.38647",
-      "url": "https://arxiv.org/abs/2612.38647",
-      "ramanScore": 2.5,
-      "impactScore": 8.6,
-      "materialFormula": "1H-TaSe<sub>2</sub>, 1H-NbSe<sub>2</sub>",
-      "cmpCategories": [
-        "电荷密度波",
-        "二维材料与范德华异质结构",
-        "声子与晶格动力学"
-      ],
-      "ramanCategories": [],
-      "ramanRole": "mention",
-      "ramanKeywords": [
-        "charge density wave",
-        "2D plasmon",
-        "ultrastrong coupling",
-        "polariton"
-      ],
-      "titleEn": "Ultrastrong Coupling of Two-Dimensional Plasmons to Charge-Density-Wave Excitations in Monolayer TaSe$_2$ and NbSe$_2$",
-      "titleZh": "单层TaSe2与NbSe2中二维等离子体与电荷密度波激发的超强耦合",
-      "firstAuthors": [
-        {
-          "name": "Zahra Torbatian",
-          "affiliation": "需全文确认（通常为末位作者）",
-          "coFirst": false
-        }
-      ],
-      "correspondingAuthors": [
-        {
-          "name": "Dino Novko",
-          "affiliation": "需全文确认（通常为末位作者）"
-        }
-      ],
-      "authors": "Zahra Torbatian, Dino Novko*",
-      "mechanism": "本研究利用第一性原理电流-电流线性响应计算，揭示了单层1H-TaSe<sub>2</sub>与1H-NbSe<sub>2</sub>中CDW序诱导的带间跃迁与材料本征二维等离子体激元之间的强相互作用。CDW重构在中红外波段引发的电子跃迁与二维等离子体直接杂化，形成光谱上清晰可辨的极化激元分支。其归一化耦合强度达到η≈0.4，在没有任何微腔辅助的情况下深踏入超强耦合范畴，拉比分裂（250和175 meV）显著大于极化激元线宽。",
-      "ramanFeature": null,
-      "ramanMentionNote": "文章通过第一性原理线性响应理论计算极化激元与CDW的耦合，未使用拉曼散射光谱作为主要探测手段。",
-      "reason": "提出了无需人工微腔即可在单层金属中实现自然超强耦合的新机制，为中红外可调控纳米光子学开辟了新途径。",
-      "deepDive": {
-        "background": "传统实现强/超强极化激元耦合通常依赖高品质因数的光学微腔，而金属单层中的自洽电子关联序能否提供内源性强耦合机制尚待探索。",
-        "method": "采用结合密度泛函微扰理论与第一性原理电流-电流关联函数的线性响应方法，计算了CDW相变前后材料的介电响应与极化激元谱。",
-        "innovations": [
-          "发现无需光学微腔即可在单层TaSe<sub>2</sub>/NbSe<sub>2</sub>中达到η≈0.4的超强耦合",
-          "证实了拉比分裂显著超越极化激元平均线宽",
-          "演示了通过温控CDW序参量连续调控极化激元能隙与阻尼的机制"
-        ],
-        "limitations": "尚未考虑三维衬底介电环境对二维等离子体色散及超强耦合条件的阻尼效应。"
-      },
-      "bibtex": "@misc{torbatian2026ultrastrong,\n  title={Ultrastrong Coupling of Two-Dimensional Plasmons to Charge-Density-Wave Excitations in Monolayer TaSe$_2$ and NbSe$_2$},\n  author={Zahra Torbatian and Dino Novko},\n  year={2026},\n  eprint={2612.38647},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.38647}\n}"
-    },
-    {
-      "id": "p_415116fc6e0b",
-      "journal": "arXiv · cond-mat.supr-con",
-      "journalGroup": "cond-mat.supr-con",
-      "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
-      "date": "2026-12-23",
-      "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.37940",
-      "url": "https://arxiv.org/abs/2612.37940",
-      "ramanScore": 2.0,
-      "impactScore": 8.8,
-      "materialFormula": "WSe<sub>2</sub>",
-      "cmpCategories": [
-        "莫尔超晶格",
-        "二维材料与范德华异质结构",
-        "超导"
-      ],
-      "ramanCategories": [],
-      "ramanRole": "mention",
-      "ramanKeywords": [
-        "spin fluctuations",
-        "d-wave superconductivity",
-        "moiré band",
-        "Fermi pocket"
-      ],
-      "titleEn": "Fermi-pocket geometry and spin-fluctuation superconductivity in twisted bilayer WSe$_2$",
-      "titleZh": "扭角双层二硒化钨中费米口袋几何与自旋涨落超导机制",
-      "firstAuthors": [
-        {
-          "name": "Ziwei Wang",
-          "affiliation": "需全文确认（通常为末位作者）",
-          "coFirst": false
-        }
-      ],
-      "correspondingAuthors": [
-        {
-          "name": "Sankar Das Sarma",
-          "affiliation": "需全文确认（通常为末位作者）"
-        }
-      ],
-      "authors": "Ziwei Wang, et al., Sankar Das Sarma*",
-      "mechanism": "本研究深入解析了扭角双层二硒化钨（tWSe<sub>2</sub>）在四分之一填充附近出现的第二个超导穹顶的微观物理根源。作者提出了包含每个谷两个圆形空穴口袋及短程空穴排斥的最小模型，揭示出由库仑排斥产生的自旋涨落能有效驱动谷单态d波超导配对。突破性发现在于该超导穹顶的形成并不依赖于范霍夫奇异点对应的高态密度峰，而是由布里渊区内费米口袋的相对几何尺寸决定；此外无应变条件下该态具有四重手性狄拉克边缘态，表现出手性拓扑超导特征。",
-      "ramanFeature": null,
-      "ramanMentionNote": "该预印本从自旋涨落和费米口袋几何角度理论解释了扭角WSe<sub>2</sub>中的超导相图，正文未涉及拉曼光谱测试或拉曼理论计算。",
-      "reason": "成功解释了莫尔体系中远离Mott绝缘态与高态密度点的第二超导穹顶实验观测，为半导体莫尔超晶格中非非谐超导研究提供了重要微观图像。",
-      "deepDive": {
-        "background": "近期在扭角双层WSe<sub>2</sub>四分之一填充附近观察到了远离Mott绝缘体和范霍夫奇异点的第二个超导穹顶，打破了传统莫尔超导依赖态密度峰值的理论范式。",
-        "method": "采用结合短程库仑排斥的双空穴口袋模型与自旋涨落配对理论，并在莫尔能带连续体模型下模拟了费米面几何对配对强度的影响。",
-        "innovations": [
-          "提出了由费米口袋几何尺寸而非态密度驱动超导配对的新机制",
-          "解释了外加电位移场对超导态的各向异性抑制实验现象",
-          "预言了无应变条件下的四重手性拓扑狄拉克边缘态"
-        ],
-        "limitations": "未完全考虑更远邻库仑相互作用以及三方扭曲效应对费米口袋变形的定量修正。"
-      },
-      "bibtex": "@misc{wang2026fermi,\n  title={Fermi-pocket geometry and spin-fluctuation superconductivity in twisted bilayer WSe$_2$},\n  author={Ziwei Wang and Jing-Yu Zhao and Yang-Zhi Chou and Sankar Das Sarma},\n  year={2026},\n  eprint={2612.37940},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.supr-con},\n  url={https://arxiv.org/abs/2612.37940}\n}"
-    },
-    {
-      "id": "p_718a7124c00e",
-      "journal": "arXiv · cond-mat.supr-con",
-      "journalGroup": "cond-mat.supr-con",
-      "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
-      "date": "2026-12-23",
-      "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.38099",
-      "url": "https://arxiv.org/abs/2612.38099",
-      "ramanScore": 2.0,
-      "impactScore": 8.2,
-      "materialFormula": "La<sub>7</sub>Ni<sub>5</sub>O<sub>17</sub>",
-      "cmpCategories": [
-        "超导"
-      ],
-      "ramanCategories": [],
-      "ramanRole": "mention",
-      "ramanKeywords": [],
-      "titleEn": "Proximity-induced superconductivity in the thin-film hybrid nickelate La$_7$Ni$_5$O$_{17}$",
-      "titleZh": "薄膜杂化镍氧化物 La<sub>7</sub>Ni<sub>5</sub>O<sub>17</sub> 中的邻近效应诱导超导性",
-      "firstAuthors": [
-        {
-          "name": "Cui-Qun Chen",
-          "affiliation": "需全文确认",
-          "coFirst": false
-        }
-      ],
-      "correspondingAuthors": [
-        {
-          "name": "Dao-Xin Yao",
-          "affiliation": "需全文确认（通常为末位作者）"
-        }
-      ],
-      "authors": "Cui-Qun Chen, et al., Dao-Xin Yao*",
-      "mechanism": "为了厘清杂化 Ruddlesden-Popper (RP) 镍氧化物中层序与层间耦合对非传统超导性的作用，本文采用 DFT 和 RPA 方法研究了双层-三层 (2323) 杂化相 La<sub>7</sub>Ni<sub>5</sub>O<sub>17</sub> 的电子结构与配对对称性。理论发现双层子系统向三层子系统转移约 0.1 个电子，使双层达到空穴掺杂状态并产生强烈的内在 s<sup>±</sup> 配对失稳；而金属性的三层子系统自身无强配对失稳，但通过子系统间的超导邻近效应获得了有限的超导能隙，揭示了杂化层状镍基超导体的独特机制。",
-      "ramanFeature": null,
-      "ramanMentionNote": "本文为镍氧化物超导体 La<sub>7</sub>Ni<sub>5</sub>O<sub>17</sub> 的第一性原理与 RPA 超导配对机制理论研究，正文未包含拉曼光谱相关探讨。",
-      "reason": "论文重点为镍基超导体的能带结构、电子关联及超导配对对称性理论，未讨论或使用拉曼光谱技术，故标记为mention，ramanScore为2.0。",
-      "deepDive": {
-        "background": "新发现的 RP 杂化镍氧化物（如 2323 相）为解析不同 Ni-O 块体层数在超导配对中的独立作用及相互耦合提供了理想平台。",
-        "method": "利用密度泛函理论（DFT）构建十轨道紧束缚模型，并结合随机相位近似（RPA）计算电子多体效应与超导配对失稳。",
-        "innovations": [
-          "阐明了 2323 杂化相中双层与三层子系统之间的电荷转移规律（约 0.1 电子转移）",
-          "确定双层子系统是内在 s<sup>±</sup> 超导配对的主要驱动来源",
-          "揭示了三层子系统通过超导邻近效应获得超导能隙的微观图景"
-        ],
-        "limitations": "计算尚未包含基底应变与非化学计量比氧缺陷对薄膜相电子结构的进一步影响。"
-      },
-      "bibtex": "@misc{chen2026proximity,\n  title={Proximity-induced superconductivity in the thin-film hybrid nickelate La$_7$Ni$_5$O$_{17}$},\n  author={Cui-Qun Chen and Ming Zhang and Fan Yang and Dao-Xin Yao},\n  year={2026},\n  eprint={2612.38099},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.supr-con},\n  url={https://arxiv.org/abs/2612.38099}\n}"
-    },
-    {
-      "id": "p_985497664e9e",
-      "journal": "arXiv · cond-mat.mes-hall",
-      "journalGroup": "cond-mat.mes-hall",
-      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
-      "date": "2026-12-23",
-      "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.38274",
-      "url": "https://arxiv.org/abs/2612.38274",
-      "ramanScore": 2.0,
-      "impactScore": 7.5,
-      "materialFormula": "磁性拓扑结构 (Skyrmions / Skyrmionium)",
-      "cmpCategories": [
-        "磁性与自旋电子学",
-        "拓扑物态"
-      ],
-      "ramanCategories": [],
-      "ramanRole": "mention",
-      "ramanKeywords": [],
-      "titleEn": "Stochastic atomistic spin dynamics with nonlocal Gilbert damping: application to skyrmion and skyrmionium dynamics",
-      "titleZh": "非局域吉尔伯特阻尼下的随机原子级自旋动力学：在斯天明及斯天明子动力学中的应用",
-      "firstAuthors": [
-        {
-          "name": "I. P. Miranda",
-          "affiliation": "需全文确认",
-          "coFirst": false
-        }
-      ],
-      "correspondingAuthors": [
-        {
-          "name": "A. B. Klautau",
-          "affiliation": "需全文确认（通常为末位作者）"
-        }
-      ],
-      "authors": "I. P. Miranda, et al., A. B. Klautau*",
-      "mechanism": "针对铁磁共振中测量的均匀模式阻尼无法完全描述各向异性或非均匀磁结构动力学的问题，本文建立了非局域吉尔伯特阻尼的随机原子级自旋动力学理论框架。研究表明实空间中的涨落-耗散关系呈现张量形式，热噪声具有空间相关性且依赖于瞬时磁构型。研究提出了保持吉布斯测度的两项漂移修正，并开发了GSIB数值求解算法。计算表明，即使在相同均匀阻尼下，非局域阻尼也会显著改变斯天明霍尔角，各向异性阻尼可诱导斯天明子霍尔效应，且在有限温度下可调控斯天明子的热扩散率。",
-      "ramanFeature": null,
-      "ramanMentionNote": "本文属于磁性与拓扑磁结构（斯天明与斯天明子）自旋动力学的理论模拟研究，正文未涉及拉曼光谱表征或拉曼散射理论计算。",
-      "reason": "本文聚焦于自旋动力学理论扩展与拓扑磁结构动力学模拟，未涉及拉曼光谱实验或计算，因此判定为mention，ramanScore赋值2.0。",
-      "deepDive": {
-        "background": "铁磁共振测得的吉尔伯特阻尼通常为q=0的均匀模式，但在斯天明等非均匀拓扑磁结构中，有限波矢下的非局域阻尼效应对于准确描述电流驱动运动和热扩散至关重要。",
-        "method": "结合理论推导与Generalized Semi-Implicit B (GSIB)随机朗道-栗弗席兹方程算法，在零温自旋转移矩和有限温度热涨落（T=40 K）条件下对非局域吉尔伯特阻尼的物理效应进行计算。",
-        "innovations": [
-          "建立了具有实空间张量形式涨落-耗散关系与构型依赖热噪声的非局域随机自旋动力学框架",
-          "推导并修正了推导Stratonovich表述中保持吉布斯测度所必需的两项漂移修正",
-          "证实非局域阻尼在不改变均匀模式阻尼的情况下，能显著调控斯天明霍尔角及热扩散行为"
-        ],
-        "limitations": "研究依赖于第一性原理计算提供的非局域阻尼核模型参数，实验上对非局域阻尼的直接高频实验表征仍具挑战。"
-      },
-      "bibtex": "@misc{miranda2026stochastic,\n  title={Stochastic atomistic spin dynamics with nonlocal Gilbert damping: application to skyrmion and skyrmionium dynamics},\n  author={I. P. Miranda and J. E. B. Barbosa and Anders Bergman and M. Pankratova and D. Thonig and A. B. Klautau},\n  year={2026},\n  eprint={2612.38274},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mes-hall},\n  url={https://arxiv.org/abs/2612.38274}\n}"
-    },
-    {
-      "id": "p_530bd7b63b1e",
+      "id": "p_17cf685f8345",
       "journal": "arXiv · cond-mat.mtrl-sci",
       "journalGroup": "cond-mat.mtrl-sci",
       "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
       "date": "2026-12-24",
       "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.40006",
-      "url": "https://arxiv.org/abs/2612.40006",
-      "ramanScore": 1.5,
-      "impactScore": 7.5,
-      "materialFormula": "Graphene/SiO<sub>2</sub>",
+      "doi": "arXiv:2612.40736",
+      "url": "https://arxiv.org/abs/2612.40736",
+      "ramanScore": 3.5,
+      "impactScore": 8.7,
+      "materialFormula": "TMD (Transition Metal Dichalcogenide)",
       "cmpCategories": [
         "二维材料与范德华异质结构",
+        "莫尔超晶格"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "angle-resolved photoemission spectroscopy",
+        "TMD heterostructures",
+        "interlayer hybridization"
+      ],
+      "titleEn": "Stacking- and twist-tunable electronic structure of transition metal dichalcogenide semiconductors",
+      "titleZh": "堆叠与转角可调的过渡金属硫族化合物半导体电子结构",
+      "firstAuthors": [
+        {
+          "name": "Thomas S. Nielsen",
+          "affiliation": "需全文确认（通常为末位作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Søren Ulstrup",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Thomas S. Nielsen, et al., Søren Ulstrup*",
+      "mechanism": "采用聚合物胶辅助剥离和干法转移技术构筑了高品质 TMD 同质与异质双层膜，利用微区角分辨光电子能谱（micro-ARPES）精确量化了 Γ 谷能带的层间杂化强度以及 0.16 至 0.33 eV 的本征线宽变化，为构筑与优化 TMD 莫尔超晶格提供了系统的能带参数参考。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文主要实验方法为微区角分辨光电子能谱（ARPES），未使用拉曼光谱分析声子或振动模式。",
+      "reason": "本文采用 ARPES 研究 TMD 扭角与堆叠对能带杂化的调控，属于二维异质结电子结构实验研究，未包含拉曼实验。",
+      "deepDive": {
+        "background": "过渡金属硫族化合物（TMD）莫尔超晶格是模拟强关联电子态的优质平台，但由于能带调制能量标度极小，利用 ARPES 精确测定其莫尔能带存在巨大实验挑战。",
+        "method": "结合聚合物胶辅助剥离与干法转移技术制备高品质 TMD 单层与双层异质结，利用微区角分辨光电子能谱（micro-ARPES）系统测量其能带结构。",
+        "innovations": [
+          "获得了高质量 TMD 双层膜的高分辨率能带图像，量化了 Γ 谷能带的层间杂化强度；",
+          "厘清了不同堆叠方式和扭转角对能带线宽（0.16–0.33 eV）及微观电子态的调制规律；",
+          "为构建强关联 TMD 莫尔体系提供了精确的能带基准参数。"
+        ],
+        "limitations": "受限于光斑尺寸与局域均匀性，极小转角下的细微莫尔微带结构仍受制于能级线宽展宽。"
+      },
+      "bibtex": "@misc{nielsen2026stacking,\n  title={Stacking- and twist-tunable electronic structure of transition metal dichalcogenide semiconductors},\n  author={Thomas S. Nielsen and Chakradhar Sahoo and Zhihao Jiang and Kenji Watanabe and Takashi Taniguchi and Alfred J. H. Jones and Søren Ulstrup},\n  year={2026},\n  eprint={2612.40736},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.40736}\n}"
+    },
+    {
+      "id": "p_87ef1edd91cf",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+      "date": "2026-12-25",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.41265",
+      "url": "https://arxiv.org/abs/2612.41265",
+      "ramanScore": 3.5,
+      "impactScore": 8.5,
+      "materialFormula": "MoSe<sub>2</sub>/WS<sub>2</sub>",
+      "cmpCategories": [
+        "莫尔超晶格",
+        "二维材料与范德华异质结构",
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "Transient reflectivity spectroscopy",
+        "Layer breathing mode",
+        "Moiré excitons",
+        "Exciton hybridization"
+      ],
+      "titleEn": "The coherent layer breathing mode modulates exciton hybridization in a moiré heterobilayer",
+      "titleZh": "相干层间呼吸模对莫尔异质双层中激子杂化的调制作用",
+      "firstAuthors": [
+        {
+          "name": "Armando Genco",
+          "affiliation": "需全文确认",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Stefano Dal Conte",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Armando Genco, et al., Stefano Dal Conte*",
+      "mechanism": "本研究利用宽带瞬态反射光谱（泵浦-探测超快光谱技术）探索了 MoSe<sub>2</sub>/WS<sub>2</sub> 莫尔异质双层中超快时间尺度上相干层间振动对高能莫尔杂化 B 激子的动态调制。研究发现，在 1.8° 小转角异质结中存在频率约为 0.61 THz 的长寿命强相干振动（归属为层间呼吸模 LBM），该振动可对杂化层间激子信号产生高达 25% 的调制幅度。通过光谱解析振幅与相位变化，揭示了层内与层间激子分支能级反向移动的特征，证实了 LBM 周期性改变范德华间隙与层间隧穿强度，进而引发激子能级排斥与杂化调制的微观机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文主要采用超快宽带瞬态反射光谱（泵浦-探测技术）研究相干层间呼吸模（LBM）对莫尔激子的超快调制机制，正文中未直接包含稳态/共振拉曼光谱测试或拉曼理论计算。",
+      "reason": "文章研究了二维莫尔异质结中的层间呼吸模（LBM）动力学，但主要手段为超快瞬态反射光谱而非拉曼光谱实验，故归类为 mention 并将 Raman 评分设为低分。",
+      "deepDive": {
+        "background": "过渡金属硫族化合物（TMDc）莫尔超晶格为工程化调控激子杂化与关联量子态提供了优异平台。此前对激子杂化的调控多局限于转角与静电栅压等静态手段，超快时间尺度上的动态相干操控仍未获得深入探索。",
+        "method": "采用了宽带瞬态反射光谱（超快 Pump-Probe 光谱），结合微观布里渊区折叠（Zone-folding）理论计算，对不同转角（1.8° 与 12°）的 MoSe<sub>2</sub>/WS<sub>2</sub> 异质结进行光谱振幅与相位高分辨率解析。",
+        "innovations": [
+          "在小转角（1.8°）MoSe<sub>2</sub>/WS<sub>2</sub> 异质结中观测到了高达 ~25% 调制深度的 0.61 THz 相干层间呼吸模（LBM）。",
+          "通过激子分支的反向能量偏移光谱特征，直接证明了层间距离的相干振荡能够周期性调控层间隧穿强度与激子能级排斥。"
+        ],
+        "limitations": "研究聚焦于光激发初始的相干晶格压缩与振荡过程，对于更强泵浦功率下的非线性声子效应以及光致相变探索尚有限。"
+      },
+      "bibtex": "@misc{genco2026coherent,\n  title={The coherent layer breathing mode modulates exciton hybridization in a moiré heterobilayer},\n  author={Armando Genco and Charles J. Sayers and David A. Ruiz-Tijerina and Alessandro Baserga and Charalambos Louca and Xuerong Hu and Daniel J. Gillard and Astrid Weston and Matthew J. Hamer and Kenji Watanabe and Takashi Taniguchi and Daniel Wolverson},\n  year={2026},\n  eprint={2612.41265},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mes-hall},\n  url={https://arxiv.org/abs/2612.41265}\n}"
+    },
+    {
+      "id": "p_f02136618ed4",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+      "date": "2026-12-25",
+      "pubStatus": "预印本 v2",
+      "doi": "arXiv:2512.22340",
+      "url": "https://arxiv.org/abs/2512.22340",
+      "ramanScore": 3.0,
+      "impactScore": 8.8,
+      "materialFormula": "TTG (Twisted Trilayer Graphene)",
+      "cmpCategories": [
+        "莫尔超晶格",
+        "超导",
+        "拓扑物态"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "twisted trilayer graphene",
+        "moiré materials",
+        "superconductivity"
+      ],
+      "titleEn": "Robust Superconductivity in Twisted Trilayer Graphene: A Quasiperiodic, Topological Surface-state Simulator",
+      "titleZh": "扭转三层石墨烯中鲁棒的超导性：准周期拓扑表面态模拟器",
+      "firstAuthors": [
+        {
+          "name": "Xinghai Zhang",
+          "affiliation": "需全文确认（通常为末位作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Matthew S. Foster",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Xinghai Zhang, et al., Matthew S. Foster*",
+      "mechanism": "研究扭转三层石墨烯（TTG）中由于多重莫尔周期干涉产生的准周期性对超导性的影响。发现系统存在由涌现拓扑驱动的强相刚度，避开了传统无序导致的安德森局域化，呈现出类似于整数量子霍尔平台相变的临界性，从而显著增强了超流体振幅与超导相刚度。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文为莫尔超晶格与拓扑超导方向的纯理论推导与数值模拟论文，未涉及拉曼光谱实验或拉曼散射理论计算。",
+      "reason": "本文探讨扭转三层石墨烯中准周期性与拓扑相变对超导相刚度的增强机制，属于莫尔超晶格与超导理论前沿，未开展拉曼研究。",
+      "deepDive": {
+        "background": "扭转多层石墨烯体系中，多重莫尔周期的干涉不可避免地引入准周期性空间不均匀性。传统观点认为空间无序对超导相刚度和临界温度具有强烈抑制作用。",
+        "method": "构建准周期扭转三层石墨烯（TTG）的理论模型，利用 Bogoliubov-de Gennes (BdG) 理论结合数值演算研究了系统中的相刚度与超流体振幅分布。",
+        "innovations": [
+          "揭示了 TTG 中由几何与拓扑诱导的非局域态，克服了安德森局域化；",
+          "证明了准周期不均匀性不仅不破坏超导，反而在宽转角范围内增强了超流体振幅与相刚度；",
+          "预测强层间耦合（如外加压力）可显著扩大拓扑超导相区。"
+        ],
+        "limitations": "主要为理论模型推演，需要具体的低强场或极低温输运实验与局域探针测量加以验证。"
+      },
+      "bibtex": "@misc{zhang2026robust,\n  title={Robust Superconductivity in Twisted Trilayer Graphene: A Quasiperiodic, Topological Surface-state Simulator},\n  author={Xinghai Zhang and Ziyan Zhu and Justin H. Wilson and Matthew S. Foster},\n  year={2026},\n  eprint={2512.22340},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mes-hall},\n  url={https://arxiv.org/abs/2512.22340}\n}"
+    },
+    {
+      "id": "p_5072f82f8499",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+      "date": "2026-12-25",
+      "pubStatus": "预印本 v2",
+      "doi": "arXiv:2607.19308",
+      "url": "https://arxiv.org/abs/2607.19308",
+      "ramanScore": 3.0,
+      "impactScore": 8.6,
+      "materialFormula": "MLCs (Misfit Layered Compounds)",
+      "cmpCategories": [
+        "超导",
+        "二维材料与范德华异质结构"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "misfit layered compounds",
+        "Ising protection",
+        "tight-binding model",
+        "spin-orbit coupling"
+      ],
+      "titleEn": "A unified tight-binding description of the electronic structure and Ising protection of superconductivity in misfit layered compounds",
+      "titleZh": "失配层状化合物能带结构与超导Ising保护的统一紧束缚模型描述",
+      "firstAuthors": [
+        {
+          "name": "G. A. Bobkov",
+          "affiliation": "需全文确认（通常为末位作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "I. V. Bobkova",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "G. A. Bobkov, et al., I. V. Bobkova*",
+      "mechanism": "构建了一个涵盖不同化学组成和结构配置的失配层状化合物（MLCs）统一紧束缚模型。指出四方夹层不仅仅是充当电荷储层，更介导了强烈的层间自旋轨道耦合。这种涌现的层间自旋轨道耦合在 BdG 方程框架下能够极大增强面内临界磁场，为三维块体 MLCs 中的 Ising 保护超导提供了全新的微观机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文重点阐述失配层状化合物的电子结构与 Ising 超导保护理论模型，未涉及拉曼散射研究。",
+      "reason": "建立了描述失配层状化合物超导特性的统一紧束缚理论模型，解释了层间自旋轨道耦合诱导的 Ising 超导保护，未涉及拉曼光谱。",
+      "deepDive": {
+        "background": "失配层状化合物（MLCs）由交替堆叠的 TMD 层与四方岩盐结构夹层构成，具备独特的自然范德华异质结构，但此前缺乏超出独立 TMD 层假设的统一能带描述。",
+        "method": "结合高精度第一性原理（DFT）计算与 Bogoliubov-de Gennes 框架，开发了参数化的统一紧束缚能带模型。",
+        "innovations": [
+          "修正了传统的硬板电荷储层假说，证明夹层介导了显著的层间自旋轨道耦合；",
+          "阐明了层间自旋轨道耦合增强面内临界磁场的微观机制；",
+          "建立了描述三维块体 MLCs 中 Ising 超导保护的统一理论框架。"
+        ],
+        "limitations": "模型参数依赖于特异晶体相的 DFT 拟合，对高浓度缺陷或强无序体系的适用性尚待评估。"
+      },
+      "bibtex": "@misc{bobkov2026unified,\n  title={A unified tight-binding description of the electronic structure and Ising protection of superconductivity in misfit layered compounds},\n  author={G. A. Bobkov and I. A. Shvets and I. V. Bobkova},\n  year={2026},\n  eprint={2607.19308},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.supr-con},\n  url={https://arxiv.org/abs/2607.19308}\n}"
+    },
+    {
+      "id": "p_5344a904dabc",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-24",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.40647",
+      "url": "https://arxiv.org/abs/2612.40647",
+      "ramanScore": 2.8,
+      "impactScore": 9.2,
+      "materialFormula": "2D Magnetic Materials",
+      "cmpCategories": [
+        "磁性与自旋电子学",
+        "拓扑物态",
+        "二维材料与范德华异质结构"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "magnetic structures database",
+        "high-throughput calculations",
+        "altermagnets",
+        "magnetic topological materials"
+      ],
+      "titleEn": "Magnetic Structures Database for Two-Dimensional Materials: Symmetry-Aided Magnetic Structure Generation and High-Throughput Calculations",
+      "titleZh": "二维材料磁结构数据库：基于对称性的磁结构生成与高通量第一性原理计算",
+      "firstAuthors": [
+        {
+          "name": "Dingwen Zhang",
+          "affiliation": "需全文确认（通常为末位作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Xiangang Wan",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Dingwen Zhang, et al., Xiangang Wan*",
+      "mechanism": "基于朗道相变理论与不可约表示分析，开发了基于磁对称性的磁结构预测框架，对五大二维材料数据库中约两万种材料进行了高通量 DFT+U 计算，成功构建了包含 5855 种二维磁性材料的 MSD2D 数据库。从中筛选出 526 种磁性拓扑材料（含 175 种陈绝缘体）及 507 种非常规磁体（含 171 种交替磁体）。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文建构了二维磁结构计算数据库（MSD2D），属于高通量计算与磁对称性数据库建立，未涉及拉曼光谱分析。",
+      "reason": "构建了包含上千种二维磁体及拓扑/交替磁体的高通量计算数据库，为二维磁学研究提供了重要平台，未涉及拉曼光谱。",
+      "deepDive": {
+        "background": "二维磁性材料在量子器件与拓扑物理中应用广泛，但目前实验上确立磁结构的二维材料仅数十种，极大限制了二维磁性新物相的探索。",
+        "method": "基于朗道相变理论与不可约表示分析开发磁结构候选预测算法，对近两万种二维材料展开高通量 DFT+U 第一性原理计算。",
+        "innovations": [
+          "构建了包含 5,855 种二维磁性材料的完整 MSD2D 数据库；",
+          "发现了 526 种磁性拓扑材料（含 175 种陈绝缘体，其中 16 种带隙 > 20 meV）；",
+          "识别出 507 种非常规磁体，包括 171 种交替磁体（altermagnets）与 296 种奇偶性磁体。"
+        ],
+        "limitations": "计算采用高通量 DFT+U 方法，强电子关联或有限温度下的自旋涨落可能导致部分材料基态磁结构预测出现偏差。"
+      },
+      "bibtex": "@misc{zhang2026magnetic,\n  title={Magnetic Structures Database for Two-Dimensional Materials: Symmetry-Aided Magnetic Structure Generation and High-Throughput Calculations},\n  author={Dingwen Zhang and Hanjing Zhou and Yuxuan Mu and Erjun Kan and Chun-Gang Duan and Di Wang and Huimei Liu and Xin-Gao Gong and Xiangang Wan},\n  year={2026},\n  eprint={2612.40647},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.40647}\n}"
+    },
+    {
+      "id": "p_d80a05342da7",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+      "date": "2026-12-23",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.38788",
+      "url": "https://arxiv.org/abs/2612.38788",
+      "ramanScore": 2.5,
+      "impactScore": 8.5,
+      "materialFormula": "FM/SC Junctions",
+      "cmpCategories": [
+        "超导",
+        "磁性与自旋电子学",
         "量子输运与STM"
       ],
       "ramanCategories": [],
       "ramanRole": "mention",
       "ramanKeywords": [
-        "heterostructure",
-        "band alignment",
-        "electric field control",
-        "graphene"
+        "chiral induced spin selectivity",
+        "ferromagnet superconductor junction",
+        "nonreciprocal conductance"
       ],
-      "titleEn": "Electric-Field Control of Band Alignment in Graphene-Bilayer Silica Heterostructure",
-      "titleZh": "石墨烯-双层二氧化硅异质结能带对齐的电场调控",
+      "titleEn": "Superconducting CISS effect: Hidden nonreciprocity in chiral ferromagnet/superconductor junctions",
+      "titleZh": "超导手性诱导自旋选择性（CISS）效应：手性铁磁体/超导体异质结中的隐藏非互易性",
       "firstAuthors": [
         {
-          "name": "Gabriel H. Perin",
+          "name": "Andreas Costa",
           "affiliation": "需全文确认（通常为末位作者）",
           "coFirst": false
         }
       ],
       "correspondingAuthors": [
         {
-          "name": "Renato B. Pontes",
+          "name": "Jaroslav Fabian",
           "affiliation": "需全文确认（通常为末位作者）"
         }
       ],
-      "authors": "Gabriel H. Perin, et al., Renato B. Pontes*",
-      "mechanism": "本研究通过杂化密度泛函理论的第一性原理计算，分析了石墨烯与结晶六方双层二氧化硅形成的范德华异质结的结构与电子性质。研究发现在垂直电场作用下，异质结界面的能带对齐和电子注入势垒可被大幅度调制：负电场能使电子注入势垒在-10 V/nm时降至接近零，实现近无势垒注入；正电场则能倒转电子与空穴带边的相对排列。电荷密度及Bader电荷分析进一步揭示了界面诱导极化与电场极性依赖的电子转移机制。",
+      "authors": "Andreas Costa, Jaroslav Fabian*",
+      "mechanism": "揭示了在手性铁磁体/超导体（FM/SC）异质结中存在超导 CISS 效应。由于超导电极介入后电子、空穴和准粒子构成了三个“隐藏”端，规避了传统双端导体的互易性限制。在能隙边缘偏压下，由于自旋轨道耦合与交换场的非共线配置，出现了显著依赖磁化强度与偏压的奇次非互易电导。",
       "ramanFeature": null,
-      "ramanMentionNote": "该预印本纯粹关注石墨烯/二氧化硅界面的第一性原理电子结构计算与电场调控，未提及拉曼光谱。",
-      "reason": "阐明了弱耦合范德华异质结中电场调控能带对齐的微观物理，对设计高导热、绝缘栅极二维电子器件具有应用指导意义。",
+      "ramanMentionNote": "本文属于自旋电子学与超导量子输运理论计算研究，正文未探讨拉曼光谱或声子物理。",
+      "reason": "提出了超导结中手性自旋选择性的非互易电导理论模型，属于超导自旋电子学机制突破，未涉及拉曼测量。",
       "deepDive": {
-        "background": "传统实验合成的石墨烯/氧化物异质结往往存在强的杂化效应，寻找保持石墨烯高迁移率且能灵活调控势垒的新型二维绝缘异质界面非常关键。",
-        "method": "采用基于杂化密度泛函（HSE06）的第一性原理方法与Bader电荷分析，系统计算不同垂直电场下的能带结构与界面电荷再分配。",
+        "background": "手性诱导自旋选择性（CISS）效应指自旋极化电子穿过手性分子或材料的现象。然而在传统双端弹性散射框架下，互易性原理禁止在任意偏压下出现磁化奇数的电导响应。",
+        "method": "利用散射矩阵理论与 BdG 方程，对带有手性自旋轨道耦合的磁化导体与 s 波超导体构成的异质结电导进行了理论求解。",
         "innovations": [
-          "揭示了石墨烯与双层二氧化硅界面在强电场下从弱耦合到可控带边倒转的演化",
-          "实现了负电场下接近零的电子注入势垒",
-          "发现了超越简单刚性能带移动的绝缘层带隙非线性响应"
+          "指出超导电极的引入将系统拓展为包含电子、空穴与准粒子的三端系统，从而打破了双端互易性限制；",
+          "预测了在超导能隙边缘偏压处达到峰值的非互易 CISS 电导效应；",
+          "明确了自旋轨道耦合场与交换场非共线配置是实现超导 CISS 效应的关键要求。"
         ],
-        "limitations": "模拟基于完美无缺陷结晶双层二氧化硅模型，未引入实际样品中常见的氧空位或晶界缺陷。"
+        "limitations": "模型简化了界面阻抗与散射势垒，实际异质结器件的界面无序与超导接近效应可能对测量信号产生影响。"
       },
-      "bibtex": "@misc{perin2026electric,\n  title={Electric-Field Control of Band Alignment in Graphene-Bilayer Silica Heterostructure},\n  author={Gabriel H. Perin and Danilo P. Kuritza and José E. Padilha and Renato B. Pontes},\n  year={2026},\n  eprint={2612.40006},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.40006}\n}"
-    },
-    {
-      "id": "p_4ae0e377a591",
-      "journal": "arXiv · cond-mat.mes-hall",
-      "journalGroup": "cond-mat.mes-hall",
-      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
-      "date": "2026-12-23",
-      "pubStatus": "预印本 v1",
-      "doi": "arXiv:2612.38471",
-      "url": "https://arxiv.org/abs/2612.38471",
-      "ramanScore": 1.0,
-      "impactScore": 8.4,
-      "materialFormula": "Altermagnets",
-      "cmpCategories": [
-        "磁性与自旋电子学",
-        "拓扑物态"
-      ],
-      "ramanCategories": [],
-      "ramanRole": "mention",
-      "ramanKeywords": [
-        "altermagnetism",
-        "skyrmion",
-        "spin wave",
-        "magnon torque"
-      ],
-      "titleEn": "Spin-wave-driven skyrmions in $d$-wave altermagnets",
-      "titleZh": "d波交错磁体中自旋波驱动的斯天明动力学",
-      "firstAuthors": [
-        {
-          "name": "Minghao Cong",
-          "affiliation": "需全文确认（通常为末位作者）",
-          "coFirst": false
-        }
-      ],
-      "correspondingAuthors": [
-        {
-          "name": "Weisheng Zhao",
-          "affiliation": "需全文确认（通常为末位作者）"
-        }
-      ],
-      "authors": "Minghao Cong, et al., Weisheng Zhao*",
-      "mechanism": "研究探究了d波交错磁体（Altermagnet）中自旋波（磁振子）驱动斯天明（Skyrmion）运动的微观机制。交错磁体结合了零净磁化强度与各向异性的电子/自旋能带。计算表明，交错磁体各向异性的磁刚度导致两个磁子晶格上的磁振子具有不同的散射截面和衰减长度。这种磁振子动量传递的不对称性打破了传统反铁磁体中的动量抵消，引发了显著的横向斯天明偏转运动，且偏转角随距磁振子源的距离呈现线性依赖关系并可出现补偿点。",
-      "ramanFeature": null,
-      "ramanMentionNote": "论文聚焦于交错磁体中自旋波与磁拓扑结构的动力学相互作用，不涉及拉曼散射分析。",
-      "reason": "阐明了交错磁体独特的对称性破缺对磁振子-拓扑磁结构相互作用的调控作用，为低功耗自旋电子学器件提供了理论基础。",
-      "deepDive": {
-        "background": "传统反铁磁体中自旋波驱动的斯天明因双子晶格动量抵消而不发生横向偏转，而交错磁体作为新型磁性相赋予了自旋波各向异性散射的新自由度。",
-        "method": "结合微磁学模拟与解析磁子散射理论，建立d波交错磁性下斯天明在非平衡磁振子流作用下的运动方程。",
-        "innovations": [
-          "揭示了交错磁体中各向异性磁刚度引起的磁振子动量不平衡机制",
-          "预测了横向斯天明偏转角与距离的线性依赖关系及符号反转补偿点",
-          "发现了磁振子流方向对斯天明速度与偏转角各向异性的调制规律"
-        ],
-        "limitations": "目前研究基于理想二维各向异性模型，未考虑实际晶体中可能存在的界面Dzyaloshinskii-Moriya相互作用（DMI）竞争。"
-      },
-      "bibtex": "@misc{cong2026spin,\n  title={Spin-wave-driven skyrmions in $d$-wave altermagnets},\n  author={Minghao Cong and Nicolai Timon Bechler and Jilei Chen and Haiming Yu and Sai Li and Jan Masell and Weisheng Zhao},\n  year={2026},\n  eprint={2612.38471},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mes-hall},\n  url={https://arxiv.org/abs/2612.38471}\n}"
+      "bibtex": "@misc{costa2026superconducting,\n  title={Superconducting CISS effect: Hidden nonreciprocity in chiral ferromagnet/superconductor junctions},\n  author={Andreas Costa and Jaroslav Fabian},\n  year={2026},\n  eprint={2612.38788},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.supr-con},\n  url={https://arxiv.org/abs/2612.38788}\n}"
     }
   ]
 }

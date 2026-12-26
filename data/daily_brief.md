@@ -1,36 +1,36 @@
-# 🔬 RamanPulse 凝聚态与拉曼光谱晨报 (2026-12-25)
+# 🔬 RamanPulse 凝聚态与拉曼光谱晨报 (2026-12-26)
 
-> 今日抓取 390 篇 | 凝聚态精选 56 篇 | **拉曼核心必读 1 篇**
-> 今日焦点：磁性与自旋电子学 · 二维材料与范德华异质结构 · 声子与晶格动力学
+> 今日抓取 407 篇 | 凝聚态精选 19 篇 | **拉曼核心必读 0 篇**
+> 今日焦点：磁性与自旋电子学 · 拓扑物态 · 二维材料与范德华异质结构
 
 ---
 
-### 1. [Advanced Functional Materials | 2026-12-23 Early View] Unlocking Hidden Chiral Phonon in Nonchiral Crystal (⭐ 8.7 · 理论拉曼计算)
-*非手性晶体中隐缺手性声子的解锁机制*
-- **分类**：[凝聚态] 声子与晶格动力学 / 铁电与多铁材料 / 二维材料与范德华异质结构 ｜ [拉曼] 手性声子 / 声子与电子-声子耦合 / 二维材料拉曼光谱
-- **一作**：Xinle Lu（East China Normal University）
-- **通讯**：Wen‐Yi Tong*（East China Normal University）、Chun‐Gang Duan*（Shanxi University, East China Normal University）
-- **材料体系**：P (Monolayer Black Phosphorus)
-- **核心机制与创新**：手性声子作为固体中新奇的量子自由度，通常仅在缺乏空间反演对称性或特定非中心对称晶体中被宏观观测；在结构非手性晶体中，晶体对称性约束会导致局部角动量发生完全补偿。本工作建立了基于声子角动量（PAM）矢量及其格点分辨局域贡献的晶体群论与对称性分析框架，首次提出了类似于反铁磁序的“隐缺手性声子相（hidden chiral phonon phase）”。在空间反演-时间反演联合联合对称（PT 对称）保障下，局域手性格点模以补偿对的形式共存。研究阐明通过施加外场破坏特定晶体对称性可解除局域声子角动量补偿，并构建了铁电自发极化与声子角动量之间的对称性内禀对应法则，实现了外电场可逆翻转声子手性的宏观调控范式。
-- **拉曼关键特征（理论计算）**：【理论计算预测】论文通过群论对称性分析与第一性原理密度泛函微扰理论（DFPT），重点针对单层黑磷（Monolayer Black Phosphorus）以及二维铁电材料中的光学声子模开展手性分析。在单层黑磷原始 D2h 对称性下，由于空间反演与镜面对称性的约束，Γ 点及高对称线上的声子模式呈现非手性特征或完全补偿的隐缺角动量；当施加外场打破面内镜面对称性导致点群降对称时，原本被抵消的格点分辨 PAM 矢量解耦释放，诱导相应红外与拉曼活性模式（如 B3u 和 Ag 类振动分支的混合）发生手性极化与声子选择定则退简并。特别地，在对应铁电体系中，理论计算表明伴随铁电电偶极矩 P 的电场翻转，声子手性模式的角动量正负号发生确定性反转，且其本征模拉曼张量的圆偏振选择截面随铁电极化反转路径发生连续且系统的本征频率与强弱演化，揭示了对称破缺诱导声子自旋-轨道耦合调控的微观晶格动力学本质。
-- **原文链接**：https://doi.org/10.1002/adfm.79884
+### 1. [Applied Physics Letters | 2026-12-24 在线发表] Two-dimensional nonvolatile multiferroic spintronic devices based on the VSeTe/α-In 2 O 3 van der Waals heterostructure (⭐ 2.5 · 仅讨论/提及)
+*基于 VSeTe/α-In2O3 范德华异质结的二维非易失性多铁自旋电子器件*
+- **分类**：[凝聚态] 二维材料与范德华异质结构 / 铁电与多铁材料 / 磁性与自旋电子学 ｜ [拉曼] 非拉曼核心
+- **一作**：Yunfei Gao（新疆大学）
+- **通讯**：Aolin Li*（新疆大学）、Fangping Ouyang*（中南大学，湖南大学）
+- **材料体系**：VSeTe/α-In2O3
+- **核心机制与创新**：本研究通过第一性原理计算，提出基于 VSeTe/α-In2O3 的二维多铁范德华异质结。通过反转 α-In2O3 层的铁电极化，可可逆地调控异质结在窄带隙铁磁半导体与半金属之间转换，并伴随磁易轴在面内与面外之间的翻转，从而实现全电控自旋场效应晶体管与四电阻态磁隧道结。
+- **拉曼相关性说明**：本文为针对二维多铁异质结的第一性原理理论计算，没有进行拉曼光谱计算或实验测量。
+- **原文链接**：https://doi.org/10.1063/5.0358369
 
-### 2. [2D Materials | 2026-12-24 正式刊出] Mechanical deformation and strain engineering in 2D materials: from isolated flakes to large-area films (⭐ 3.5 · 仅讨论/提及)
-*二维材料中的机械变形与应变工程：从孤立微片到大面积薄膜*
-- **分类**：[凝聚态] 二维材料与范德华异质结构 / 声子与晶格动力学 ｜ [拉曼] 非拉曼核心
-- **一作**：Jeongki Kim†（Chung-Ang University）、Sujeong Cho†（Chung-Ang University）
-- **通讯**：Jaehyung Yu*（Chung-Ang University）
-- **材料体系**：2D Materials
-- **核心机制与创新**：深入综述了二维材料中应变调控从单晶微片向大面积薄膜演进的过程，阐明了机械变形通过改变原子晶格间距及轨道杂化来调控带隙与电子特性的物理机制，并剖析了大面积生长与转移过程中非均匀应力状态的演化法则。
-- **拉曼相关性说明**：本文为二维材料应变工程综述，仅在讨论微观应变表征与无损测量的技术手段时提及了拉曼光谱计量学。
-- **原文链接**：https://doi.org/10.1088/2053-1583/aece18
+### 2. [Advanced Functional Materials | 2026-12-24 Early View] Chirality Imprinting and Spin‐Texture Tunability in Conformally Coated 3D Magnetic Nanostructured Metamaterials (⭐ 2.0 · 仅讨论/提及)
+*保形涂层三维磁性纳米结构超材料中的手性印记与自旋纹理可调控性*
+- **分类**：[凝聚态] 磁性与自旋电子学 ｜ [拉曼] 非拉曼核心
+- **一作**：Alexander Roberts（卡迪夫大学）
+- **通讯**：Sam Ladak*（卡迪夫大学）
+- **材料体系**：Ni
+- **核心机制与创新**：本研究通过双光子聚合结合原子层沉积技术制备了木堆几何形状的 Ni 纳米管三维磁性超材料。揭示了基底薄膜产生的自旋纹理耦合到 3D 网络中所形成的手性印记机制；随着堆叠层数增加，偶极相互作用逐渐占据主导并驱动磁化态向轴向态转变。
+- **拉曼相关性说明**：本文采用磁力显微镜（MFM）与微磁学模拟研究三维磁性纳米结构的自旋纹理，未涉及拉曼光谱。
+- **原文链接**：https://doi.org/10.1002/adfm.79485
 
-### 3. [Physical Review Letters | 2026-12-23 在线发表] Percolating Multifractal Domains at Polymorphic Phase Boundary (⭐ 3.0 · 仅讨论/提及)
-*多晶型相边界处的逾渗多重分形畴*
-- **分类**：[凝聚态] 铁电与多铁材料 / 声子与晶格动力学 ｜ [拉曼] 非拉曼核心
-- **一作**：Yuan-Jinsheng Liu（Fudan University / Westlake University）
-- **通讯**：Shi Liu*（Westlake University）
-- **材料体系**：(K,Na)NbO3–(Bi,Na)ZrO3
-- **核心机制与创新**：论文利用大规模分子动力学模拟揭示了无铅压电陶瓷多晶型相界（PPB）巨压电效应的畴微观机理。研究发现PPB处并非简单的多铁电相宏观共存，而是形成了贯穿系统的逾渗多重分形极性畴网络。分形主干网络维系极化记忆并提供弹性回复力，外围非分形区域则提供极化易旋转的顺从性，两者的几何协同使得可逆压电响应在中等分形体积分数下达到极大值。
-- **拉曼相关性说明**：论文聚焦铁电多晶型相界与多重分形几何微观畴结构的分子动力学模拟，无实际拉曼光谱表征内容。
-- **原文链接**：https://doi.org/10.1103/z6d3-mb2d
+### 3. [Advanced Functional Materials | 2026-12-24 Early View] Decoupling Polarization From Loss: A Synergistic Strategy for High‐Efficiency Electrocaloric Cooling (⭐ 2.0 · 仅讨论/提及)
+*极化与损耗解耦：高效电致冷协同策略*
+- **分类**：[凝聚态] 铁电与多铁材料 ｜ [拉曼] 非拉曼核心
+- **一作**：Xuexin Li（西安交通大学）
+- **通讯**：Jinglei Li*（西安交通大学）、Shujun J. Zhang*（香港城市大学）、Fei Li*（西安交通大学）
+- **材料体系**：Pb(Ni1/3Nb2/3)O3-PbTiO3
+- **核心机制与创新**：本研究通过在准同相界附近的 Pb(Ni1/3Nb2/3)O3-PbTiO3 铁电陶瓷中引入 Mn 受主掺杂，成功抑制了缺陷介导的漏电导及其伴随的焦耳热效应。结合菱形相与四方相纳米畴共存所带来的平坦自由能景观，在保持大电场诱导极化的同时实现了低损耗的高效电致效应（ECE）固态制冷。
+- **拉曼相关性说明**：正文未涉及拉曼光谱表征或理论计算，研究聚焦于铁电陶瓷的电致冷性能与缺陷工程。
+- **原文链接**：https://doi.org/10.1002/adfm.79673

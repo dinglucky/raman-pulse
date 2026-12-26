@@ -1,5 +1,753 @@
 [
   {
+    "id": "p_3190337d25a1",
+    "doi": "10.1063/5.0358369",
+    "url": "https://doi.org/10.1063/5.0358369",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "在线发表",
+    "journal": "Applied Physics Letters",
+    "journalGroup": "IOP / AIP 系列",
+    "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+    "ramanScore": 2.5,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "VSeTe/α-In<sub>2</sub>O<sub>3</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "铁电与多铁材料",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Two-dimensional nonvolatile multiferroic spintronic devices based on the VSeTe/α-In 2 O 3 van der Waals heterostructure",
+    "titleZh": "基于 VSeTe/α-In2O3 范德华异质结的二维非易失性多铁自旋电子器件",
+    "authors": "Yunfei Gao, et al., Aolin Li*, Fangping Ouyang*",
+    "firstAuthors": [
+      {
+        "name": "Yunfei Gao",
+        "affiliation": "新疆大学",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Aolin Li",
+        "affiliation": "新疆大学"
+      },
+      {
+        "name": "Fangping Ouyang",
+        "affiliation": "中南大学，湖南大学"
+      }
+    ],
+    "reason": "本文探讨二维范德华异质结中的多铁电控自旋效应，属于二维材料与范德华异质结构和铁电/磁性交叉领域，未包含拉曼光谱内容。"
+  },
+  {
+    "id": "p_9e05c48be151",
+    "doi": "10.1002/adfm.79485",
+    "url": "https://doi.org/10.1002/adfm.79485",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.9,
+    "ramanRole": "mention",
+    "materialFormula": "Ni",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Chirality Imprinting and Spin‐Texture Tunability in Conformally Coated 3D Magnetic Nanostructured Metamaterials",
+    "titleZh": "保形涂层三维磁性纳米结构超材料中的手性印记与自旋纹理可调控性",
+    "authors": "Alexander Roberts, et al., Sam Ladak*",
+    "firstAuthors": [
+      {
+        "name": "Alexander Roberts",
+        "affiliation": "卡迪夫大学",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Sam Ladak",
+        "affiliation": "卡迪夫大学"
+      }
+    ],
+    "reason": "本文属于三维磁性纳米结构与自旋纹理领域的磁性与自旋电子学前沿研究，未包含拉曼光谱相关分析。"
+  },
+  {
+    "id": "p_b9766d2a7d91",
+    "doi": "10.1002/adfm.79673",
+    "url": "https://doi.org/10.1002/adfm.79673",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Pb(Ni<sub>1/3</sub>Nb<sub>2/3</sub>)O<sub>3</sub>-PbTiO<sub>3</sub>",
+    "cmpCategories": [
+      "铁电与多铁材料"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Decoupling Polarization From Loss: A Synergistic Strategy for High‐Efficiency Electrocaloric Cooling",
+    "titleZh": "极化与损耗解耦：高效电致冷协同策略",
+    "authors": "Xuexin Li, et al., Jinglei Li*, Shujun J. Zhang*, Fei Li*",
+    "firstAuthors": [
+      {
+        "name": "Xuexin Li",
+        "affiliation": "西安交通大学",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Jinglei Li",
+        "affiliation": "西安交通大学"
+      },
+      {
+        "name": "Shujun J. Zhang",
+        "affiliation": "香港城市大学"
+      },
+      {
+        "name": "Fei Li",
+        "affiliation": "西安交通大学"
+      }
+    ],
+    "reason": "本文探讨了铁电陶瓷中的电致冷效应与缺陷调控，属于铁电与多铁材料前沿研究，但未涉及拉曼光谱实验或理论计算。"
+  },
+  {
+    "id": "p_982e290e331b",
+    "doi": "10.1002/adfm.79674",
+    "url": "https://doi.org/10.1002/adfm.79674",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "CeH<sub>3</sub>@Ce<sub>0.50</sub>Sr<sub>0.50</sub>H<sub>2.05</sub>",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Constructing Room‐Temperature Core–Shell Hydride Ion Conductors via In Situ Formation of Ternary Hydrides",
+    "titleZh": "通过原位形成三元氢化物构建室温核壳型氢负离子导体",
+    "authors": "Hetong Chen, et al., Hujun Cao*",
+    "firstAuthors": [
+      {
+        "name": "Hetong Chen",
+        "affiliation": "中国科学院大连化学物理研究所，中国科学院大学",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Hujun Cao",
+        "affiliation": "中国科学院大连化学物理研究所，中国科学院大学"
+      }
+    ],
+    "reason": "本文聚焦于固态离子学与晶格空位扩散机制，属于声子与晶格动力学范畴，未应用拉曼光谱分析。"
+  },
+  {
+    "id": "p_df1591d6805f",
+    "doi": "10.1002/adfm.78489",
+    "url": "https://doi.org/10.1002/adfm.78489",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "CrSBr",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Accelerated Discovery of Topological Spin Phase Diagrams in CrSBr Magnets Via High‐Throughput Optimization",
+    "titleZh": "高通量优化算法加速发现范德华磁体 CrSBr 中的拓扑自旋相图",
+    "authors": "Andrew Lyall, et al., Elton J. G. Santos*",
+    "firstAuthors": [
+      {
+        "name": "Andrew Lyall",
+        "affiliation": "University of Edinburgh",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Elton J. G. Santos",
+        "affiliation": "Donostia International Physics Center, University of Edinburgh"
+      }
+    ],
+    "reason": "本文专注于开发磁性材料中拓扑自旋相图的高通量计算优化框架，应用于范德华磁体 CrSBr，全文未涉及拉曼光谱相关研究，故判定为 mention。"
+  },
+  {
+    "id": "p_f6f73e72b5f2",
+    "doi": "10.1002/adfm.79693",
+    "url": "https://doi.org/10.1002/adfm.79693",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "GdAlGe",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Polymorph Engineering of the Layered Rare‐Earth Magnet GdAlGe",
+    "titleZh": "层状稀土磁体 GdAlGe 的同质异形体工程研究",
+    "authors": "Dmitry V. Averyanov, et al., Vyacheslav G. Storchak*",
+    "firstAuthors": [
+      {
+        "name": "Dmitry V. Averyanov",
+        "affiliation": "Kurchatov Institute",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Vyacheslav G. Storchak",
+        "affiliation": "Kurchatov Institute"
+      }
+    ],
+    "reason": "本文属于凝聚态物理中典型的二维材料与自旋电子学实验研究，重点在于新型磁性同质异形体的外延生长与磁输运物性，未开展拉曼实验或理论模拟，因此判定为 mention。"
+  },
+  {
+    "id": "p_9e71bcb3b445",
+    "doi": "10.1002/adma.76215",
+    "url": "https://doi.org/10.1002/adma.76215",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "Early View",
+    "journal": "Advanced Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.9,
+    "ramanRole": "mention",
+    "materialFormula": "WP<sub>2</sub>",
+    "cmpCategories": [
+      "拓扑物态",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Large Nernst Effects in Weyl Semimetal WP2 Driven by Possible Lifshitz Transitions",
+    "titleZh": "可能由里夫席兹转变驱动的外尔半金属 WP2 巨能斯特效应",
+    "authors": "Hao Ren, et al., Y. B. Chen*, Yang‐Yang Lv*",
+    "firstAuthors": [
+      {
+        "name": "Hao Ren",
+        "affiliation": "National Laboratory of Solid State Microstructures, Nanjing University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Y. B. Chen",
+        "affiliation": "National Laboratory of Solid State Microstructures, Nanjing University"
+      },
+      {
+        "name": "Yang‐Yang Lv",
+        "affiliation": "National Laboratory of Solid State Microstructures, Nanjing University"
+      }
+    ],
+    "reason": "本文刷新了非磁外尔半金属反常能斯特热电转换性能纪录，且深刻建立了里夫席兹转变、电子空穴补偿与动量空间贝里曲率的直接关联，无拉曼研究判定0分。"
+  },
+  {
+    "id": "p_ea170fbb3540",
+    "doi": "10.1103/zcv7-bj92",
+    "url": "https://doi.org/10.1103/zcv7-bj92",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-23",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "1D Kitaev Chain / Doped Hubbard Model",
+    "cmpCategories": [
+      "拓扑物态",
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Pfaffian quantum Monte Carlo: Solution to Majorana sign ambiguity and applications",
+    "titleZh": "普法夫量子蒙特卡洛：马约拉纳符号二义性问题的解决及应用",
+    "authors": "Ze-Yao Han, et al., Hong Yao*",
+    "firstAuthors": [
+      {
+        "name": "Ze-Yao Han",
+        "affiliation": "Tsinghua University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Hong Yao",
+        "affiliation": "Tsinghua University"
+      }
+    ],
+    "reason": "论文在强关联费米子数值计算领域取得了基础方法学突破，彻底解决了马约拉纳量子蒙特卡洛长期存在的权重符号二义性问题，属于顶尖凝聚态计算物理成果，不属于拉曼专题。"
+  },
+  {
+    "id": "p_3e2d98219ade",
+    "doi": "10.1002/adfm.80422",
+    "url": "https://doi.org/10.1002/adfm.80422",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "CrSBr",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Spin Noise Triggers Domain Expansion in CrSBr 2D Semiconductor",
+    "titleZh": "自旋噪声触发二维半导体 CrSBr 中的磁畴扩展",
+    "authors": "Roman Borisovich Morgunov, et al., Alexander Igorevich Chernov*",
+    "firstAuthors": [
+      {
+        "name": "Roman Borisovich Morgunov",
+        "affiliation": "Sechenov University, Russian Quantum Center",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Alexander Igorevich Chernov",
+        "affiliation": "Russian Quantum Center, Centre of Advanced Studies"
+      }
+    ],
+    "reason": "文献着眼于二维范德华磁体 CrSBr 的低频磁激发与磁畴壁动力学，未采用拉曼散射表征，按规则标记为 mention 并将拉曼专题置空。"
+  },
+  {
+    "id": "p_2f95a648f0a5",
+    "doi": "10.1103/y1tt-xwmm",
+    "url": "https://doi.org/10.1103/y1tt-xwmm",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-23",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "Folded Kagome Lattice",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Curvature-controlled topological magnon phases in a folded kagome lattice",
+    "titleZh": "折叠Kagome晶格中曲率调控的拓扑磁振子相",
+    "authors": "Seif Alwan*",
+    "firstAuthors": [
+      {
+        "name": "Seif Alwan",
+        "affiliation": "Uppsala University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Seif Alwan",
+        "affiliation": "Uppsala University"
+      }
+    ],
+    "reason": "文章建立了基于几何折叠曲率调控拓扑磁振子能带与陈数的通用理论，展示了手性介导传输的微观机理，属于磁性与拓扑物理的重要前沿，不涉及拉曼光谱。"
+  },
+  {
+    "id": "p_b59d0cf0512a",
+    "doi": "10.1002/adfm.80189",
+    "url": "https://doi.org/10.1002/adfm.80189",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "CrSBr",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Accelerated Discovery of Topological Spin Phase Diagrams in CrSBr Magnets Via High‐Throughput Optimization (Adv. Funct. Mater. 101/2026)",
+    "titleZh": "通过高通量优化加速发现 CrSBr 磁体中的拓扑自旋相图",
+    "authors": "Andrew Lyall, et al., Elton J. G. Santos*",
+    "firstAuthors": [
+      {
+        "name": "Andrew Lyall",
+        "affiliation": "University of Edinburgh",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Elton J. G. Santos",
+        "affiliation": "Donostia International Physics Center, University of Edinburgh (需全文确认，通常为末位作者) · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文献着重于二维反铁磁体 CrSBr 拓扑自旋相图的高通量理论构建，没有拉曼光谱相关测试或振动模式模拟，严格归类为 mention。"
+  },
+  {
+    "id": "p_6177bce84f87",
+    "doi": "10.1103/jj6q-l74q",
+    "url": "https://doi.org/10.1103/jj6q-l74q",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-23",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.4,
+    "ramanRole": "mention",
+    "materialFormula": "1D Topological Superconducting Chain",
+    "cmpCategories": [
+      "超导",
+      "拓扑物态",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Majorana fermions at self-generated interfaces",
+    "titleZh": "自生界面处的马约拉纳费米子",
+    "authors": "Nikola Prodanov, et al., S. Caprara*",
+    "firstAuthors": [
+      {
+        "name": "Nikola Prodanov",
+        "affiliation": "Sapienza University of Rome",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "S. Caprara",
+        "affiliation": "Sapienza University of Rome (需全文确认，通常为末位作者) · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章提出了一种通过电声/电子-弹性晶格相互作用自发诱导拓扑相分离以产生体内马约拉纳零能模的新理论机制，属于高质量凝聚态拓扑超导前沿理论，但未涉及拉曼光谱。"
+  },
+  {
+    "id": "p_db6ce36c3b8b",
+    "doi": "10.1002/adfm.80433",
+    "url": "https://doi.org/10.1002/adfm.80433",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.4,
+    "ramanRole": "mention",
+    "materialFormula": "MoTe<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Ultrafast In situ Event‐Driven Sensing by Interfacial Contact Engineering of 2D MoTe2",
+    "titleZh": "通过二维 MoTe2 界面接触工程实现超快原位事件驱动传感",
+    "authors": "Zhongfang Zhang, et al., Xumeng Zhang*, Bowen Zhu*",
+    "firstAuthors": [
+      {
+        "name": "Zhongfang Zhang",
+        "affiliation": "Westlake University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Xumeng Zhang",
+        "affiliation": "Fudan University"
+      },
+      {
+        "name": "Bowen Zhu",
+        "affiliation": "Westlake University"
+      }
+    ],
+    "reason": "论文研究 MoTe2 界面接触工程及其在无电路事件驱动传感中的应用，未涉及拉曼光谱技术，故评定为 mention 并将拉曼特征置空。"
+  },
+  {
+    "id": "p_37f047c029b2",
+    "doi": "10.1002/adfm.80396",
+    "url": "https://doi.org/10.1002/adfm.80396",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "(H<sub>2</sub>-PyPi)<sub>2</sub>Cd<sub>2</sub>Cl<sub>8</sub>",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Decoupling Crystallographic From Electronic Dimensionality in 1D Hybrid Metal Halide Scintillators: Quasi‐0D Electronic States for Balanced Exciton Transport and Localization Toward X‐Ray Detection",
+    "titleZh": "一维杂化金属卤化物闪烁体中晶体学与电子维度的解耦：准零维电子态平衡激子输运与局域化以实现高性能X射线探测",
+    "authors": "Wenjun Fan, et al., Lei Zhou*, Rongxing He*",
+    "firstAuthors": [
+      {
+        "name": "Wenjun Fan",
+        "affiliation": "Southwest University, Sichuan University of Science and Engineering",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Lei Zhou",
+        "affiliation": "Southwest University"
+      },
+      {
+        "name": "Rongxing He",
+        "affiliation": "Southwest University, Sichuan University of Science and Engineering"
+      }
+    ],
+    "reason": "论文核心在于低维杂化卤化物中的激子传输与掺杂发光动力学，完全未开展拉曼实验或理论模拟，属于非拉曼凝聚态前沿。"
+  },
+  {
+    "id": "p_850bcbc82eb2",
+    "doi": "10.1002/adfm.80409",
+    "url": "https://doi.org/10.1002/adfm.80409",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.1,
+    "ramanRole": "mention",
+    "materialFormula": "LiTaO<sub>3</sub>",
+    "cmpCategories": [
+      "铁电与多铁材料"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Ferroelectric Screening Charge Dynamics Enable Optically and Thermally Tunable Triboelectric Interfaces",
+    "titleZh": "铁电屏蔽电荷动力学赋能光热可调摩擦电界面",
+    "authors": "Yue Huang, et al., Navneet Soin*",
+    "firstAuthors": [
+      {
+        "name": "Yue Huang",
+        "affiliation": "Shanghai University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Navneet Soin",
+        "affiliation": "Swinburne University of Technology, RMIT University (需全文确认，通常为末位作者) · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文聚焦于 LiTaO3 铁电界面电荷动力学与摩擦电纳米发电机，全文未涉及拉曼光谱物理探测或光谱计算，判定为 mention 类别且拉曼评分为 0.0。"
+  },
+  {
+    "id": "p_9bc31ae5e45c",
+    "doi": "10.1103/6cbz-w37v",
+    "url": "https://doi.org/10.1103/6cbz-w37v",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-23",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review Materials",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 0.0,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "Tb(Mn<sub>1-x</sub>Cr<sub>x</sub>)<sub>6</sub>Sn<sub>6</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Spin-reorientation-induced topological Hall and Nernst effects in a kagome magnet Tb(Mn1−xCrx)6Sn6, x≈0.4",
+    "titleZh": "笼目磁体 Tb(Mn1−xCrx)6Sn6 (x≈0.4) 中自旋重取向诱导的拓扑霍尔与拓扑能斯特效应",
+    "authors": "Olajumoke Oluwatobiloba Emmanuel, et al., Xianglin Ke*",
+    "firstAuthors": [
+      {
+        "name": "Olajumoke Oluwatobiloba Emmanuel",
+        "affiliation": "Michigan State University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Xianglin Ke",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "深入阐释了自旋重取向过程中阻挫磁体产生标量自旋手性驱动贝里相位的物理图像，拓展了笼目电子/热电拓扑效应边界，无拉曼表征故得0分。"
+  },
+  {
+    "id": "p_547607b3f16f",
+    "doi": "10.1103/gxbs-t585",
+    "url": "https://doi.org/10.1103/gxbs-t585",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-23",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review Materials",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 0.0,
+    "impactScore": 7.7,
+    "ramanRole": "mention",
+    "materialFormula": "SrIr<sub>0.8</sub>Sn<sub>0.2</sub>O<sub>3</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Freestanding antiferromagnetic oxide membranes of a perovskite iridate",
+    "titleZh": "钙钛矿铱氧化物自支撑反铁磁氧化物薄膜",
+    "authors": "Konnor Koons, et al., Jian Liu*",
+    "firstAuthors": [
+      {
+        "name": "Konnor Koons",
+        "affiliation": "North Carolina State University",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Jian Liu",
+        "affiliation": "University of Tennessee at Knoxville"
+      }
+    ],
+    "reason": "本文利用自支撑膜释放晶格钳制的策略打破了常规外延限制，显著优化了自旋-晶格耦合及磁相变温度，属于高质量磁学与结构物态研究，拉曼为0分。"
+  },
+  {
+    "id": "p_97fdf3c51889",
+    "doi": "10.1103/dyff-7y4z",
+    "url": "https://doi.org/10.1103/dyff-7y4z",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-24",
+    "pubStatus": "正式刊出",
+    "journal": "Physical Review Materials",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 0.0,
+    "impactScore": 7.6,
+    "ramanRole": "mention",
+    "materialFormula": "SrTiO<sub>3</sub>/PbZr<sub>0.2</sub>Ti<sub>0.8</sub>O<sub>3</sub>/SrTiO<sub>3</sub>",
+    "cmpCategories": [
+      "铁电与多铁材料"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Antiferroelectriclike polarization reversal induced by ordered polar vortices",
+    "titleZh": "有序极性涡旋诱导的类反铁电极化翻转行为",
+    "authors": "Tom Zander, et al., Ionela Vrejoiu*, Lei Jin*",
+    "firstAuthors": [
+      {
+        "name": "Tom Zander",
+        "affiliation": "University of Cologne",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Ionela Vrejoiu",
+        "affiliation": "University of Cologne"
+      },
+      {
+        "name": "Lei Jin",
+        "affiliation": "Forschungszentrum Jülich"
+      }
+    ],
+    "reason": "阐明了铁电拓扑极性涡旋在电场下的动态演变与类反铁电响应的微观机制，为低功耗拓扑铁电存储器设计提供了新物理图像，无拉曼研究故拉曼分判定为0分。"
+  },
+  {
+    "id": "p_e651c14fef30",
+    "doi": "10.1103/95wm-m7xd",
+    "url": "https://doi.org/10.1103/95wm-m7xd",
+    "archiveDate": "2026-12-26",
+    "date": "2026-12-23",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 0.0,
+    "impactScore": 7.3,
+    "ramanRole": "mention",
+    "materialFormula": "2D Dirac Model",
+    "cmpCategories": [
+      "拓扑物态",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Finite-q photon-drag shift current in two-dimensional massive chiral Dirac fermions",
+    "titleZh": "二维有质量手性狄拉克费米子中的有限动量光子拖曳位移电流",
+    "authors": "Rofii, Eddwi H. Hasdeo*",
+    "firstAuthors": [
+      {
+        "name": "Rofii",
+        "affiliation": "Universitas Airlangga",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Eddwi H. Hasdeo",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文深入揭示了手性自由度对非垂直有限光子动量光学跃迁及光电拓扑特性的支配规律，为二维手性狄拉克材料的位移光电流理论提供了普适判据，无拉曼内容因此拉曼分为0分。"
+  },
+  {
     "id": "p_7bddb8c68c4f",
     "doi": "10.1002/adfm.79884",
     "url": "https://doi.org/10.1002/adfm.79884",

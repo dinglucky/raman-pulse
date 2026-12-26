@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-25",
-  "updatedAt": "2026-12-25T10:17:04+08:00",
+  "latestDate": "2026-12-26",
+  "updatedAt": "2026-12-26T10:01:11+08:00",
   "dates": [
+    {
+      "date": "2026-12-26",
+      "file": "data/arxiv_archive/2026-12-26.json",
+      "fetchedCount": 421,
+      "selectedCount": 7,
+      "ramanCoreCount": 1,
+      "hotTopics": [
+        "二维材料与范德华异质结构",
+        "磁性与自旋电子学",
+        "莫尔超晶格"
+      ]
+    },
     {
       "date": "2026-12-25",
       "file": "data/arxiv_archive/2026-12-25.json",

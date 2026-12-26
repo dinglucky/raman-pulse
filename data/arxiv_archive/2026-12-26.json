@@ -1,0 +1,413 @@
+{
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T10:01:11+08:00",
+  "syncLabel": "2026-12-26 · 10:01 自动同步",
+  "kpi": {
+    "fetchedCount": 421,
+    "selectedCount": 7,
+    "selectedRate": "1.7%",
+    "ramanCoreCount": 1,
+    "hotTopics": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学",
+      "莫尔超晶格"
+    ]
+  },
+  "papers": [
+    {
+      "id": "p_e2b289afe31e",
+      "journal": "arXiv · cond-mat.str-el",
+      "journalGroup": "cond-mat.str-el",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-24",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.40724",
+      "url": "https://arxiv.org/abs/2612.40724",
+      "ramanScore": 9.2,
+      "impactScore": 8.8,
+      "materialFormula": "α-MnTe",
+      "cmpCategories": [
+        "磁性与自旋电子学",
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [
+        "磁性拉曼散射",
+        "声子与电子-声子耦合"
+      ],
+      "ramanRole": "experimental",
+      "ramanKeywords": [
+        "Polarized Raman",
+        "Two-magnon scattering",
+        "Spin-phonon coupling",
+        "Altermagnetism",
+        "Chiral phonons"
+      ],
+      "titleEn": "Spin waves, spin-lattice coupling and chirality in altermagnetic MnTe",
+      "titleZh": "交错磁体 α-MnTe 中的自旋波、自旋-晶格耦合与手性激元",
+      "firstAuthors": [
+        {
+          "name": "Garima",
+          "affiliation": "需全文确认",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Thomas U. Böhm",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Garima, et al., Thomas U. Böhm*",
+      "mechanism": "本研究利用偏振分辨拉曼光谱在 15~330 K 温度范围内系统研究了新型交错磁体（Altermagnet）α-MnTe 的磁激发与自旋-晶格耦合效应。实验在奈尔温度 T<sub>N</sub> = 307 K 以下成功观测到了双磁子（Two-magnon）激发以及磁子与声子的耦合复合激发。研究表明，双磁子响应符合自旋波理论描述，而在光谱中观测到的弱反对称 A<sub>2g</sub> 偏振分量揭示了自旋激发的非对称手性特征。此外，反向动量的磁子与声子发生强烈杂化并在 T<sub>N</sub> 以下激活了额外的散射峰，该效应可归因于晶格振动对单离子各向异性（Single-ion anisotropy）的周期性调制机制。",
+      "ramanFeature": "偏振拉曼光谱在 T<sub>N</sub> 以下表现出显著的温度依赖磁散射特征：在双磁子散射连续谱上方观测到了弱反对称的 A<sub>2g</sub> 光谱分量，证明了交错磁体中磁激发的对称性破缺与手性特征；同时在低温下激活了全新的磁子-声子耦合振动模，该峰归因于单离子各向异性受声子调制引发的动量匹配（+k 与 -k）磁子-声子杂化过程。",
+      "ramanMentionNote": null,
+      "reason": "本文是一篇高质量的实验拉曼光谱工作，深入探讨了当前凝聚态前沿热点交错磁体 α-MnTe 中的双磁子散射与手性自旋-晶格耦合机制，拉曼实验设计严谨且物理机制阐释清晰。",
+      "deepDive": {
+        "background": "交错磁体（Altermagnet）是近年来发现的第三类磁性物态，兼具零净磁化强度与动量空间各向异性自旋分裂。探究其磁子激发、手性特征及自旋-晶格耦合是理解交错磁特性的关键科学问题。",
+        "method": "采用了 15 至 330 K 宽温区偏振分辨拉曼光谱技术，通过严格控制入射与散射光的偏振组合（如对称 A<sub>1g</sub>、E<sub>g</sub> 与反对称 A<sub>2g</sub> 选择定则），结合自旋波理论建模解析磁子与声子的散射响应。",
+        "innovations": [
+          "首次在交错磁体 α-MnTe 中利用偏振拉曼光谱探测到了双磁子激发及其对称性破缺产生的手性 A<sub>2g</sub> 响应。",
+          "揭示了由单离子各向异性调制驱动的动量匹配磁子-声子杂化机制，合理解释了 T<sub>N</sub> 以下新出现的复合激发模。"
+        ],
+        "limitations": "磁子与声子耦合模在更高磁场或极低温下的演化行为仍需结合极低温强磁场拉曼光谱进一步澄清。"
+      },
+      "bibtex": "@misc{garima2026spin,\n  title={Spin waves, spin-lattice coupling and chirality in altermagnetic MnTe},\n  author={Garima and Thomas P. Devereaux and Rudi Hackl and Daniel Jost and Sonia Deswal and Myrsini Kaitatzi and Eder G. Lomeli and Klára Uhlířová and Helena Reichlová and Jochen Geck and Bernd Büchner and Thomas U. Böhm},\n  year={2026},\n  eprint={2612.40724},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.str-el},\n  url={https://arxiv.org/abs/2612.40724}\n}"
+    },
+    {
+      "id": "p_17cf685f8345",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-24",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.40736",
+      "url": "https://arxiv.org/abs/2612.40736",
+      "ramanScore": 3.5,
+      "impactScore": 8.7,
+      "materialFormula": "TMD (Transition Metal Dichalcogenide)",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "莫尔超晶格"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "angle-resolved photoemission spectroscopy",
+        "TMD heterostructures",
+        "interlayer hybridization"
+      ],
+      "titleEn": "Stacking- and twist-tunable electronic structure of transition metal dichalcogenide semiconductors",
+      "titleZh": "堆叠与转角可调的过渡金属硫族化合物半导体电子结构",
+      "firstAuthors": [
+        {
+          "name": "Thomas S. Nielsen",
+          "affiliation": "需全文确认（通常为末位作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Søren Ulstrup",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Thomas S. Nielsen, et al., Søren Ulstrup*",
+      "mechanism": "采用聚合物胶辅助剥离和干法转移技术构筑了高品质 TMD 同质与异质双层膜，利用微区角分辨光电子能谱（micro-ARPES）精确量化了 Γ 谷能带的层间杂化强度以及 0.16 至 0.33 eV 的本征线宽变化，为构筑与优化 TMD 莫尔超晶格提供了系统的能带参数参考。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文主要实验方法为微区角分辨光电子能谱（ARPES），未使用拉曼光谱分析声子或振动模式。",
+      "reason": "本文采用 ARPES 研究 TMD 扭角与堆叠对能带杂化的调控，属于二维异质结电子结构实验研究，未包含拉曼实验。",
+      "deepDive": {
+        "background": "过渡金属硫族化合物（TMD）莫尔超晶格是模拟强关联电子态的优质平台，但由于能带调制能量标度极小，利用 ARPES 精确测定其莫尔能带存在巨大实验挑战。",
+        "method": "结合聚合物胶辅助剥离与干法转移技术制备高品质 TMD 单层与双层异质结，利用微区角分辨光电子能谱（micro-ARPES）系统测量其能带结构。",
+        "innovations": [
+          "获得了高质量 TMD 双层膜的高分辨率能带图像，量化了 Γ 谷能带的层间杂化强度；",
+          "厘清了不同堆叠方式和扭转角对能带线宽（0.16–0.33 eV）及微观电子态的调制规律；",
+          "为构建强关联 TMD 莫尔体系提供了精确的能带基准参数。"
+        ],
+        "limitations": "受限于光斑尺寸与局域均匀性，极小转角下的细微莫尔微带结构仍受制于能级线宽展宽。"
+      },
+      "bibtex": "@misc{nielsen2026stacking,\n  title={Stacking- and twist-tunable electronic structure of transition metal dichalcogenide semiconductors},\n  author={Thomas S. Nielsen and Chakradhar Sahoo and Zhihao Jiang and Kenji Watanabe and Takashi Taniguchi and Alfred J. H. Jones and Søren Ulstrup},\n  year={2026},\n  eprint={2612.40736},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.40736}\n}"
+    },
+    {
+      "id": "p_87ef1edd91cf",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+      "date": "2026-12-25",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.41265",
+      "url": "https://arxiv.org/abs/2612.41265",
+      "ramanScore": 3.5,
+      "impactScore": 8.5,
+      "materialFormula": "MoSe<sub>2</sub>/WS<sub>2</sub>",
+      "cmpCategories": [
+        "莫尔超晶格",
+        "二维材料与范德华异质结构",
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "Transient reflectivity spectroscopy",
+        "Layer breathing mode",
+        "Moiré excitons",
+        "Exciton hybridization"
+      ],
+      "titleEn": "The coherent layer breathing mode modulates exciton hybridization in a moiré heterobilayer",
+      "titleZh": "相干层间呼吸模对莫尔异质双层中激子杂化的调制作用",
+      "firstAuthors": [
+        {
+          "name": "Armando Genco",
+          "affiliation": "需全文确认",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Stefano Dal Conte",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Armando Genco, et al., Stefano Dal Conte*",
+      "mechanism": "本研究利用宽带瞬态反射光谱（泵浦-探测超快光谱技术）探索了 MoSe<sub>2</sub>/WS<sub>2</sub> 莫尔异质双层中超快时间尺度上相干层间振动对高能莫尔杂化 B 激子的动态调制。研究发现，在 1.8° 小转角异质结中存在频率约为 0.61 THz 的长寿命强相干振动（归属为层间呼吸模 LBM），该振动可对杂化层间激子信号产生高达 25% 的调制幅度。通过光谱解析振幅与相位变化，揭示了层内与层间激子分支能级反向移动的特征，证实了 LBM 周期性改变范德华间隙与层间隧穿强度，进而引发激子能级排斥与杂化调制的微观机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文主要采用超快宽带瞬态反射光谱（泵浦-探测技术）研究相干层间呼吸模（LBM）对莫尔激子的超快调制机制，正文中未直接包含稳态/共振拉曼光谱测试或拉曼理论计算。",
+      "reason": "文章研究了二维莫尔异质结中的层间呼吸模（LBM）动力学，但主要手段为超快瞬态反射光谱而非拉曼光谱实验，故归类为 mention 并将 Raman 评分设为低分。",
+      "deepDive": {
+        "background": "过渡金属硫族化合物（TMDc）莫尔超晶格为工程化调控激子杂化与关联量子态提供了优异平台。此前对激子杂化的调控多局限于转角与静电栅压等静态手段，超快时间尺度上的动态相干操控仍未获得深入探索。",
+        "method": "采用了宽带瞬态反射光谱（超快 Pump-Probe 光谱），结合微观布里渊区折叠（Zone-folding）理论计算，对不同转角（1.8° 与 12°）的 MoSe<sub>2</sub>/WS<sub>2</sub> 异质结进行光谱振幅与相位高分辨率解析。",
+        "innovations": [
+          "在小转角（1.8°）MoSe<sub>2</sub>/WS<sub>2</sub> 异质结中观测到了高达 ~25% 调制深度的 0.61 THz 相干层间呼吸模（LBM）。",
+          "通过激子分支的反向能量偏移光谱特征，直接证明了层间距离的相干振荡能够周期性调控层间隧穿强度与激子能级排斥。"
+        ],
+        "limitations": "研究聚焦于光激发初始的相干晶格压缩与振荡过程，对于更强泵浦功率下的非线性声子效应以及光致相变探索尚有限。"
+      },
+      "bibtex": "@misc{genco2026coherent,\n  title={The coherent layer breathing mode modulates exciton hybridization in a moiré heterobilayer},\n  author={Armando Genco and Charles J. Sayers and David A. Ruiz-Tijerina and Alessandro Baserga and Charalambos Louca and Xuerong Hu and Daniel J. Gillard and Astrid Weston and Matthew J. Hamer and Kenji Watanabe and Takashi Taniguchi and Daniel Wolverson},\n  year={2026},\n  eprint={2612.41265},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mes-hall},\n  url={https://arxiv.org/abs/2612.41265}\n}"
+    },
+    {
+      "id": "p_f02136618ed4",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+      "date": "2026-12-25",
+      "pubStatus": "预印本 v2",
+      "doi": "arXiv:2512.22340",
+      "url": "https://arxiv.org/abs/2512.22340",
+      "ramanScore": 3.0,
+      "impactScore": 8.8,
+      "materialFormula": "TTG (Twisted Trilayer Graphene)",
+      "cmpCategories": [
+        "莫尔超晶格",
+        "超导",
+        "拓扑物态"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "twisted trilayer graphene",
+        "moiré materials",
+        "superconductivity"
+      ],
+      "titleEn": "Robust Superconductivity in Twisted Trilayer Graphene: A Quasiperiodic, Topological Surface-state Simulator",
+      "titleZh": "扭转三层石墨烯中鲁棒的超导性：准周期拓扑表面态模拟器",
+      "firstAuthors": [
+        {
+          "name": "Xinghai Zhang",
+          "affiliation": "需全文确认（通常为末位作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Matthew S. Foster",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Xinghai Zhang, et al., Matthew S. Foster*",
+      "mechanism": "研究扭转三层石墨烯（TTG）中由于多重莫尔周期干涉产生的准周期性对超导性的影响。发现系统存在由涌现拓扑驱动的强相刚度，避开了传统无序导致的安德森局域化，呈现出类似于整数量子霍尔平台相变的临界性，从而显著增强了超流体振幅与超导相刚度。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文为莫尔超晶格与拓扑超导方向的纯理论推导与数值模拟论文，未涉及拉曼光谱实验或拉曼散射理论计算。",
+      "reason": "本文探讨扭转三层石墨烯中准周期性与拓扑相变对超导相刚度的增强机制，属于莫尔超晶格与超导理论前沿，未开展拉曼研究。",
+      "deepDive": {
+        "background": "扭转多层石墨烯体系中，多重莫尔周期的干涉不可避免地引入准周期性空间不均匀性。传统观点认为空间无序对超导相刚度和临界温度具有强烈抑制作用。",
+        "method": "构建准周期扭转三层石墨烯（TTG）的理论模型，利用 Bogoliubov-de Gennes (BdG) 理论结合数值演算研究了系统中的相刚度与超流体振幅分布。",
+        "innovations": [
+          "揭示了 TTG 中由几何与拓扑诱导的非局域态，克服了安德森局域化；",
+          "证明了准周期不均匀性不仅不破坏超导，反而在宽转角范围内增强了超流体振幅与相刚度；",
+          "预测强层间耦合（如外加压力）可显著扩大拓扑超导相区。"
+        ],
+        "limitations": "主要为理论模型推演，需要具体的低强场或极低温输运实验与局域探针测量加以验证。"
+      },
+      "bibtex": "@misc{zhang2026robust,\n  title={Robust Superconductivity in Twisted Trilayer Graphene: A Quasiperiodic, Topological Surface-state Simulator},\n  author={Xinghai Zhang and Ziyan Zhu and Justin H. Wilson and Matthew S. Foster},\n  year={2026},\n  eprint={2512.22340},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mes-hall},\n  url={https://arxiv.org/abs/2512.22340}\n}"
+    },
+    {
+      "id": "p_5072f82f8499",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+      "date": "2026-12-25",
+      "pubStatus": "预印本 v2",
+      "doi": "arXiv:2607.19308",
+      "url": "https://arxiv.org/abs/2607.19308",
+      "ramanScore": 3.0,
+      "impactScore": 8.6,
+      "materialFormula": "MLCs (Misfit Layered Compounds)",
+      "cmpCategories": [
+        "超导",
+        "二维材料与范德华异质结构"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "misfit layered compounds",
+        "Ising protection",
+        "tight-binding model",
+        "spin-orbit coupling"
+      ],
+      "titleEn": "A unified tight-binding description of the electronic structure and Ising protection of superconductivity in misfit layered compounds",
+      "titleZh": "失配层状化合物能带结构与超导Ising保护的统一紧束缚模型描述",
+      "firstAuthors": [
+        {
+          "name": "G. A. Bobkov",
+          "affiliation": "需全文确认（通常为末位作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "I. V. Bobkova",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "G. A. Bobkov, et al., I. V. Bobkova*",
+      "mechanism": "构建了一个涵盖不同化学组成和结构配置的失配层状化合物（MLCs）统一紧束缚模型。指出四方夹层不仅仅是充当电荷储层，更介导了强烈的层间自旋轨道耦合。这种涌现的层间自旋轨道耦合在 BdG 方程框架下能够极大增强面内临界磁场，为三维块体 MLCs 中的 Ising 保护超导提供了全新的微观机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文重点阐述失配层状化合物的电子结构与 Ising 超导保护理论模型，未涉及拉曼散射研究。",
+      "reason": "建立了描述失配层状化合物超导特性的统一紧束缚理论模型，解释了层间自旋轨道耦合诱导的 Ising 超导保护，未涉及拉曼光谱。",
+      "deepDive": {
+        "background": "失配层状化合物（MLCs）由交替堆叠的 TMD 层与四方岩盐结构夹层构成，具备独特的自然范德华异质结构，但此前缺乏超出独立 TMD 层假设的统一能带描述。",
+        "method": "结合高精度第一性原理（DFT）计算与 Bogoliubov-de Gennes 框架，开发了参数化的统一紧束缚能带模型。",
+        "innovations": [
+          "修正了传统的硬板电荷储层假说，证明夹层介导了显著的层间自旋轨道耦合；",
+          "阐明了层间自旋轨道耦合增强面内临界磁场的微观机制；",
+          "建立了描述三维块体 MLCs 中 Ising 超导保护的统一理论框架。"
+        ],
+        "limitations": "模型参数依赖于特异晶体相的 DFT 拟合，对高浓度缺陷或强无序体系的适用性尚待评估。"
+      },
+      "bibtex": "@misc{bobkov2026unified,\n  title={A unified tight-binding description of the electronic structure and Ising protection of superconductivity in misfit layered compounds},\n  author={G. A. Bobkov and I. A. Shvets and I. V. Bobkova},\n  year={2026},\n  eprint={2607.19308},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.supr-con},\n  url={https://arxiv.org/abs/2607.19308}\n}"
+    },
+    {
+      "id": "p_5344a904dabc",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-24",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.40647",
+      "url": "https://arxiv.org/abs/2612.40647",
+      "ramanScore": 2.8,
+      "impactScore": 9.2,
+      "materialFormula": "2D Magnetic Materials",
+      "cmpCategories": [
+        "磁性与自旋电子学",
+        "拓扑物态",
+        "二维材料与范德华异质结构"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "magnetic structures database",
+        "high-throughput calculations",
+        "altermagnets",
+        "magnetic topological materials"
+      ],
+      "titleEn": "Magnetic Structures Database for Two-Dimensional Materials: Symmetry-Aided Magnetic Structure Generation and High-Throughput Calculations",
+      "titleZh": "二维材料磁结构数据库：基于对称性的磁结构生成与高通量第一性原理计算",
+      "firstAuthors": [
+        {
+          "name": "Dingwen Zhang",
+          "affiliation": "需全文确认（通常为末位作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Xiangang Wan",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Dingwen Zhang, et al., Xiangang Wan*",
+      "mechanism": "基于朗道相变理论与不可约表示分析，开发了基于磁对称性的磁结构预测框架，对五大二维材料数据库中约两万种材料进行了高通量 DFT+U 计算，成功构建了包含 5855 种二维磁性材料的 MSD2D 数据库。从中筛选出 526 种磁性拓扑材料（含 175 种陈绝缘体）及 507 种非常规磁体（含 171 种交替磁体）。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文建构了二维磁结构计算数据库（MSD2D），属于高通量计算与磁对称性数据库建立，未涉及拉曼光谱分析。",
+      "reason": "构建了包含上千种二维磁体及拓扑/交替磁体的高通量计算数据库，为二维磁学研究提供了重要平台，未涉及拉曼光谱。",
+      "deepDive": {
+        "background": "二维磁性材料在量子器件与拓扑物理中应用广泛，但目前实验上确立磁结构的二维材料仅数十种，极大限制了二维磁性新物相的探索。",
+        "method": "基于朗道相变理论与不可约表示分析开发磁结构候选预测算法，对近两万种二维材料展开高通量 DFT+U 第一性原理计算。",
+        "innovations": [
+          "构建了包含 5,855 种二维磁性材料的完整 MSD2D 数据库；",
+          "发现了 526 种磁性拓扑材料（含 175 种陈绝缘体，其中 16 种带隙 > 20 meV）；",
+          "识别出 507 种非常规磁体，包括 171 种交替磁体（altermagnets）与 296 种奇偶性磁体。"
+        ],
+        "limitations": "计算采用高通量 DFT+U 方法，强电子关联或有限温度下的自旋涨落可能导致部分材料基态磁结构预测出现偏差。"
+      },
+      "bibtex": "@misc{zhang2026magnetic,\n  title={Magnetic Structures Database for Two-Dimensional Materials: Symmetry-Aided Magnetic Structure Generation and High-Throughput Calculations},\n  author={Dingwen Zhang and Hanjing Zhou and Yuxuan Mu and Erjun Kan and Chun-Gang Duan and Di Wang and Huimei Liu and Xin-Gao Gong and Xiangang Wan},\n  year={2026},\n  eprint={2612.40647},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.mtrl-sci},\n  url={https://arxiv.org/abs/2612.40647}\n}"
+    },
+    {
+      "id": "p_d80a05342da7",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+      "date": "2026-12-23",
+      "pubStatus": "预印本 v1",
+      "doi": "arXiv:2612.38788",
+      "url": "https://arxiv.org/abs/2612.38788",
+      "ramanScore": 2.5,
+      "impactScore": 8.5,
+      "materialFormula": "FM/SC Junctions",
+      "cmpCategories": [
+        "超导",
+        "磁性与自旋电子学",
+        "量子输运与STM"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "chiral induced spin selectivity",
+        "ferromagnet superconductor junction",
+        "nonreciprocal conductance"
+      ],
+      "titleEn": "Superconducting CISS effect: Hidden nonreciprocity in chiral ferromagnet/superconductor junctions",
+      "titleZh": "超导手性诱导自旋选择性（CISS）效应：手性铁磁体/超导体异质结中的隐藏非互易性",
+      "firstAuthors": [
+        {
+          "name": "Andreas Costa",
+          "affiliation": "需全文确认（通常为末位作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Jaroslav Fabian",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Andreas Costa, Jaroslav Fabian*",
+      "mechanism": "揭示了在手性铁磁体/超导体（FM/SC）异质结中存在超导 CISS 效应。由于超导电极介入后电子、空穴和准粒子构成了三个“隐藏”端，规避了传统双端导体的互易性限制。在能隙边缘偏压下，由于自旋轨道耦合与交换场的非共线配置，出现了显著依赖磁化强度与偏压的奇次非互易电导。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文属于自旋电子学与超导量子输运理论计算研究，正文未探讨拉曼光谱或声子物理。",
+      "reason": "提出了超导结中手性自旋选择性的非互易电导理论模型，属于超导自旋电子学机制突破，未涉及拉曼测量。",
+      "deepDive": {
+        "background": "手性诱导自旋选择性（CISS）效应指自旋极化电子穿过手性分子或材料的现象。然而在传统双端弹性散射框架下，互易性原理禁止在任意偏压下出现磁化奇数的电导响应。",
+        "method": "利用散射矩阵理论与 BdG 方程，对带有手性自旋轨道耦合的磁化导体与 s 波超导体构成的异质结电导进行了理论求解。",
+        "innovations": [
+          "指出超导电极的引入将系统拓展为包含电子、空穴与准粒子的三端系统，从而打破了双端互易性限制；",
+          "预测了在超导能隙边缘偏压处达到峰值的非互易 CISS 电导效应；",
+          "明确了自旋轨道耦合场与交换场非共线配置是实现超导 CISS 效应的关键要求。"
+        ],
+        "limitations": "模型简化了界面阻抗与散射势垒，实际异质结器件的界面无序与超导接近效应可能对测量信号产生影响。"
+      },
+      "bibtex": "@misc{costa2026superconducting,\n  title={Superconducting CISS effect: Hidden nonreciprocity in chiral ferromagnet/superconductor junctions},\n  author={Andreas Costa and Jaroslav Fabian},\n  year={2026},\n  eprint={2612.38788},\n  archivePrefix={arXiv},\n  primaryClass={cond-mat.supr-con},\n  url={https://arxiv.org/abs/2612.38788}\n}"
+    }
+  ]
+}
