@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-26",
-  "updatedAt": "2026-12-26T09:54:05+08:00",
+  "latestDate": "2026-12-27",
+  "updatedAt": "2026-12-27T09:24:30+08:00",
   "dates": [
+    {
+      "date": "2026-12-27",
+      "file": "data/archive/2026-12-27.json",
+      "fetchedCount": 462,
+      "selectedCount": 15,
+      "ramanCoreCount": 0,
+      "hotTopics": [
+        "二维材料与范德华异质结构",
+        "声子与晶格动力学",
+        "量子输运与STM"
+      ]
+    },
     {
       "date": "2026-12-26",
       "file": "data/archive/2026-12-26.json",

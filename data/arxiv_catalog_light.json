@@ -1,5 +1,468 @@
 [
   {
+    "id": "p_88068849d35e",
+    "doi": "arXiv:2612.39666",
+    "url": "https://arxiv.org/abs/2612.39666",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-24",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "vdW Heterostructures",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Twisted superlattices beyond homobilayers: Classification, energetic and geometric band flattening, and candidate materials",
+    "titleZh": "超越同质双层的转角超晶格：分类、能量与几何平带机制及候选材料筛选",
+    "authors": "Henrie L. Küppers, et al., Mathias S. Scheurer*",
+    "firstAuthors": [
+      {
+        "name": "Henrie L. Küppers",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Mathias S. Scheurer",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文聚焦于转角异质超晶格平带机制与拓扑性质的理论计算及材料筛选，不涉及拉曼研究。"
+  },
+  {
+    "id": "p_f55787971b68",
+    "doi": "arXiv:2612.35763",
+    "url": "https://arxiv.org/abs/2612.35763",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "MoS<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "激子绝缘体"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "激子振子强度",
+      "量子度规",
+      "GW-BSE计算"
+    ],
+    "titleEn": "Quantum-metric-driven search for bright excitons in two-dimensional semiconductors",
+    "titleZh": "基于量子度规驱动的二维半导体亮激子高通量筛选与理论研究",
+    "authors": "Binbin Liu, Nicola Marzari*",
+    "firstAuthors": [
+      {
+        "name": "Binbin Liu",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Nicola Marzari",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该预印本提出了用量子度规预测二维材料激子振子强度的物理范式，对光学与二维凝聚态物理具有重要价值，但未涉及拉曼散射特征。"
+  },
+  {
+    "id": "p_b0032fb00acf",
+    "doi": "arXiv:2612.38968",
+    "url": "https://arxiv.org/abs/2612.38968",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.4,
+    "ramanRole": "mention",
+    "materialFormula": "CoFeB/Pt/LiNbO3",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Amplification and self-oscillation of surface acoustic waves driven by antimagnons",
+    "titleZh": "反磁振子驱动的表面声波放大与自激振荡机制",
+    "authors": "Hanchen Wang, et al., Rembert A. Duine*",
+    "firstAuthors": [
+      {
+        "name": "Hanchen Wang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Rembert A. Duine",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文探讨声子与反磁振子的磁弹性相互作用及表面声波（SAW）放大，属于声磁学与自旋电子学范畴。"
+  },
+  {
+    "id": "p_08d7b77fc7d3",
+    "doi": "arXiv:2612.38345",
+    "url": "https://arxiv.org/abs/2612.38345",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "K<sub>2</sub>Cr<sub>3</sub>As<sub>3</sub>",
+    "cmpCategories": [
+      "超导",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Spectroscopic evidence for spin-triplet p_z-wave superconductivity in K2Cr3As3",
+    "titleZh": "K2Cr3As3中自旋三重态p_z波超导性的光谱学证据",
+    "authors": "Zihao Huang, et al., Hong-Jun Gao*",
+    "firstAuthors": [
+      {
+        "name": "Zihao Huang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Hong-Jun Gao",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文提供了准一维超导体K2Cr3As3自旋三重态p_z波超导配对的强有力微观光谱证据，但未使用拉曼光谱手段，因此判定为非拉曼强相关研究。"
+  },
+  {
+    "id": "p_7a6fa420e04c",
+    "doi": "arXiv:2612.35699",
+    "url": "https://arxiv.org/abs/2612.35699",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "La<sub>6</sub>Ni<sub>5</sub>O<sub>12</sub>",
+    "cmpCategories": [
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "镍基超导体",
+      "电子关联",
+      "d波超导"
+    ],
+    "titleEn": "Electronic Correlations and $d$-Wave Superconductivity in La$_6$Ni$_5$O$_{12}$",
+    "titleZh": "五层镍酸盐 La<sub>6</sub>Ni<sub>5</sub>O<sub>12</sub> 中的电子关联与 d 波超导电性研究",
+    "authors": "Yue Liu, et al., Haoyu Hu*",
+    "firstAuthors": [
+      {
+        "name": "Yue Liu",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Haoyu Hu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章揭示了新晋常压超导体La<sub>6</sub>Ni<sub>5</sub>O<sub>12</sub>的微观超导机制，属于凝聚态超导物理前沿，但未使用或计算拉曼光谱。"
+  },
+  {
+    "id": "p_10e5349357e5",
+    "doi": "arXiv:2612.38102",
+    "url": "https://arxiv.org/abs/2612.38102",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "La<sub>7</sub>Ni<sub>5</sub>O<sub>17</sub>",
+    "cmpCategories": [
+      "超导",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Layer-Selective Correlations and Bilayer-Dominated $s_\\pm$ Pairing in a Hybrid-Stacked La$_7$Ni$_5$O$_{17}$ Film",
+    "titleZh": "混合堆叠La7Ni5O17薄膜中的层选择性电子关联与双层主导的s_±配对",
+    "authors": "Guanlin Li, et al., Defang Duan*",
+    "firstAuthors": [
+      {
+        "name": "Guanlin Li",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Defang Duan",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章致力于解析新型层状镍氧化物La7Ni5O17的关联超导理论，未包含拉曼光谱计算或实验内容。"
+  },
+  {
+    "id": "p_c76c5a389007",
+    "doi": "arXiv:2612.36268",
+    "url": "https://arxiv.org/abs/2612.36268",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.3,
+    "ramanRole": "mention",
+    "materialFormula": "Altermagnetic Photonic Crystal",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Altermagnetic Canalization of Light",
+    "titleZh": "光的交替磁性管道化效应",
+    "authors": "Haiyu Meng, et al., Yee Sin Ang*",
+    "firstAuthors": [
+      {
+        "name": "Haiyu Meng",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yee Sin Ang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文属于光子晶体与交替磁性理论及微波全波模拟研究，未提及或使用拉曼光谱表征手段。"
+  },
+  {
+    "id": "p_f23f7cd935b4",
+    "doi": "arXiv:2612.40801",
+    "url": "https://arxiv.org/abs/2612.40801",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-24",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "Photonic Bilayers",
+    "cmpCategories": [
+      "莫尔超晶格"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Continuous twist engineering of moiré photonic bilayers",
+    "titleZh": "莫尔光子双层结构的连续转角工程研究",
+    "authors": "Rafael Luque Merino, et al., Andres Castellanos-Gomez*",
+    "firstAuthors": [
+      {
+        "name": "Rafael Luque Merino",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Andres Castellanos-Gomez",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文研究莫尔光子晶体的连续转角控制与反射光谱，不属于拉曼光谱研究范畴。"
+  },
+  {
+    "id": "p_e921772627a8",
+    "doi": "arXiv:2612.36441",
+    "url": "https://arxiv.org/abs/2612.36441",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.1,
+    "ramanRole": "mention",
+    "materialFormula": "W/Pt/Bi<sub>0.91</sub>Sb<sub>0.09</sub>",
+    "cmpCategories": [
+      "超导",
+      "量子输运与STM",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Reentrant Superconductivity and Supercurrent Rectification in a Focused-Ion-Beam-Fabricated Tungsten Island-Platinum Hybrid Structure",
+    "titleZh": "聚焦离子束制备钨岛-铂杂化结构中的重复超导与超电流整流效应",
+    "authors": "Dong-Xia Qu, et al., George F. Chapline*",
+    "firstAuthors": [
+      {
+        "name": "Dong-Xia Qu",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "George F. Chapline",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文探究了纳米加工杂化体系中的超导整流效应与弱连接输运，属于超导器件领域，未涉及拉曼光谱。"
+  },
+  {
+    "id": "p_55d0a423fc27",
+    "doi": "arXiv:2612.36732",
+    "url": "https://arxiv.org/abs/2612.36732",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-22",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "TMD Heterobilayers",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "激子绝缘体"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Electrostatic limits of label-free optical biosensing with interlayer excitons in van der Waals heterobilayers",
+    "titleZh": "范德华异质双层中层间激子无标记光学生物传感的静电极限",
+    "authors": "Moses O. Alhassan, Ilemona S. Omeje*",
+    "firstAuthors": [
+      {
+        "name": "Moses O. Alhassan",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Ilemona S. Omeje",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文研究层间激子 Photoluminescence (PL) 光学传感机制与理论极限，未涉及拉曼光谱。"
+  },
+  {
+    "id": "p_443a6c0ea5fb",
+    "doi": "arXiv:2612.40037",
+    "url": "https://arxiv.org/abs/2612.40037",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-24",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "Magnetic Thin Films",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Dynamics of Conventional vs Spin-Flux Skyrmions Driven by Spin-Transfer Torque",
+    "titleZh": "自旋转移力矩驱动下传统与自旋通量斯格明子的动力学对比研究",
+    "authors": "Sandip Bera, Sajeev John*",
+    "firstAuthors": [
+      {
+        "name": "Sandip Bera",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Sajeev John",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文研究自旋转移力矩驱动斯格明子的 LLG 动力学，属于纯微磁学与自旋电子学理论工作。"
+  },
+  {
+    "id": "p_1088b34bbae8",
+    "doi": "arXiv:2612.37942",
+    "url": "https://arxiv.org/abs/2612.37942",
+    "archiveDate": "2026-12-27",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "graphene/h-BN/graphene",
+    "cmpCategories": [
+      "铁电与多铁材料",
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Voltage-Controlled Tunneling Electroresistance in Symmetric Sliding Ferroelectric Tunnel Junctions",
+    "titleZh": "对称滑动铁电隧道结中的电压控制隧道电阻效应",
+    "authors": "Kai Huang, et al., Evgeny Y. Tsymbal*",
+    "firstAuthors": [
+      {
+        "name": "Kai Huang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Evgeny Y. Tsymbal",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文重点研究二维滑动铁电异质结中的非线性电荷输运与微观势垒理论，不包含拉曼光谱相关研究。"
+  },
+  {
     "id": "p_e2b289afe31e",
     "doi": "arXiv:2612.40724",
     "url": "https://arxiv.org/abs/2612.40724",
