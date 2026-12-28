@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T09:24:30+08:00",
+  "updatedAt": "2026-12-28T09:52:52+08:00",
   "byDoi": {
     "10.1103/65qp-7psc": {
       "doi": "10.1103/65qp-7psc",
@@ -19873,6 +19873,102 @@
       "archiveDate": "",
       "firstSeenAt": "2026-12-27T09:24:30+08:00",
       "selected": false
+    },
+    "10.1002/adfm.79840": {
+      "doi": "10.1002/adfm.79840",
+      "titleNormalized": "asinglemote2mos2heterojunctiontransistorwithreconfigurabledualpathtransportformultivaluedlogicandinsensorfrequencycoding",
+      "titleFingerprint": "asinglemote2mos2heterojunctiontransistorwithreconfigurabledualpathtransportformultivaluedlogicandinsensorfrequencycoding|advancedfunctionalmaterials|zhang",
+      "journal": "Advanced Functional Materials",
+      "firstAuthorLastName": "zhang",
+      "pubStatus": "Early View",
+      "statusRank": 2,
+      "archiveDate": "2026-12-28",
+      "firstSeenAt": "2026-12-28T09:52:52+08:00",
+      "selected": true
+    },
+    "10.1103/f4k3-gjrv": {
+      "doi": "10.1103/f4k3-gjrv",
+      "titleNormalized": "disordergovernedsuperconductivityanduemurascalinginmathrmsn1mathrmte",
+      "titleFingerprint": "disordergovernedsuperconductivityanduemurascalinginmathrmsn1mathrmte|physicalreviewletters|li",
+      "journal": "Physical Review Letters",
+      "firstAuthorLastName": "li",
+      "pubStatus": "在线发表",
+      "statusRank": 3,
+      "archiveDate": "2026-12-28",
+      "firstSeenAt": "2026-12-28T09:52:52+08:00",
+      "selected": true
+    },
+    "10.1103/tq6k-wy73": {
+      "doi": "10.1103/tq6k-wy73",
+      "titleNormalized": "magneticordermagnonsandcrystalfieldsinvanderwaalscesii",
+      "titleFingerprint": "magneticordermagnonsandcrystalfieldsinvanderwaalscesii|physicalreviewletters|simeth",
+      "journal": "Physical Review Letters",
+      "firstAuthorLastName": "simeth",
+      "pubStatus": "在线发表",
+      "statusRank": 3,
+      "archiveDate": "2026-12-28",
+      "firstSeenAt": "2026-12-28T09:52:52+08:00",
+      "selected": true
+    },
+    "10.1103/6wqk-9k3r": {
+      "doi": "10.1103/6wqk-9k3r",
+      "titleNormalized": "twoandthreedimensionalmagneticorderinthecoupledchainladderantiferromagnettextmathrmmmathrmn3mathrmpmathrmo42",
+      "titleFingerprint": "twoandthreedimensionalmagneticorderinthecoupledchainladderantiferromagnettextmathrmmmathrmn3mathrmpmathrmo42|physicalreviewb|chikara",
+      "journal": "Physical Review B",
+      "firstAuthorLastName": "chikara",
+      "pubStatus": "在线发表",
+      "statusRank": 3,
+      "archiveDate": "2026-12-28",
+      "firstSeenAt": "2026-12-28T09:52:52+08:00",
+      "selected": true
+    },
+    "10.1103/cyhd-wn77": {
+      "doi": "10.1103/cyhd-wn77",
+      "titleNormalized": "ferromagneticresonancemodesintrilayerartificialspinicessubjecttointerfacialdzyaloshinskiimoriyainteraction",
+      "titleFingerprint": "ferromagneticresonancemodesintrilayerartificialspinicessubjecttointerfacialdzyaloshinskiimoriyainteraction|physicalreviewb|vanga",
+      "journal": "Physical Review B",
+      "firstAuthorLastName": "vanga",
+      "pubStatus": "在线发表",
+      "statusRank": 3,
+      "archiveDate": "2026-12-28",
+      "firstSeenAt": "2026-12-28T09:52:52+08:00",
+      "selected": true
+    },
+    "10.1002/adma.76255": {
+      "doi": "10.1002/adma.76255",
+      "titleNormalized": "programminglivingmicrorobotssyntheticgenecircuitsandmodularassemblyforintelligentbiomedicalmicrosystems",
+      "titleFingerprint": "programminglivingmicrorobotssyntheticgenecircuitsandmodularassemblyforintelligentbiomedicalmicrosystems|advancedmaterials|wang",
+      "journal": "Advanced Materials",
+      "firstAuthorLastName": "wang",
+      "pubStatus": "Early View",
+      "statusRank": 2,
+      "archiveDate": "",
+      "firstSeenAt": "2026-12-28T09:52:52+08:00",
+      "selected": false
+    },
+    "10.1002/adma.75927": {
+      "doi": "10.1002/adma.75927",
+      "titleNormalized": "selfassembledagdecoratedziflrgohostwithfastzn2kineticsfordendritefreeznanodesunderdwellfatigueconditions",
+      "titleFingerprint": "selfassembledagdecoratedziflrgohostwithfastzn2kineticsfordendritefreeznanodesunderdwellfatigueconditions|advancedmaterials|hou",
+      "journal": "Advanced Materials",
+      "firstAuthorLastName": "hou",
+      "pubStatus": "Early View",
+      "statusRank": 2,
+      "archiveDate": "",
+      "firstSeenAt": "2026-12-28T09:52:52+08:00",
+      "selected": false
+    },
+    "10.1002/adma.75979": {
+      "doi": "10.1002/adma.75979",
+      "titleNormalized": "confinementeffectsinenergyconversionandstoragefromstructuraldesigntoperformanceenhancement",
+      "titleFingerprint": "confinementeffectsinenergyconversionandstoragefromstructuraldesigntoperformanceenhancement|advancedmaterials|xu",
+      "journal": "Advanced Materials",
+      "firstAuthorLastName": "xu",
+      "pubStatus": "Early View",
+      "statusRank": 2,
+      "archiveDate": "",
+      "firstSeenAt": "2026-12-28T09:52:52+08:00",
+      "selected": false
     }
   },
   "byFingerprint": {
@@ -21531,6 +21627,14 @@
     "synergisticengineeringofoxygenvacancymodulatedandpdmodifiedporousnccodopedin2o3nanocubesforppblevelacetonesensing|advancedfunctionalmaterials|cao": "10.1002/adfm.79885",
     "nonaqueousternarydeepeutecticelectrolyteswithtunablesolvationchemistryforstablezincmetalbatteries|advancedfunctionalmaterials|peng": "10.1002/adfm.80448",
     "noninvasiveredoxredirectionenableshighvoltageupcyclingofspentnirichcathodes|advancedfunctionalmaterials|niu": "10.1002/adfm.80472",
-    "softmultilayerliquidmetalelectronicsthroughmanufacturingintegratedadhesionactivation|advancedfunctionalmaterials|hur": "10.1002/adfm.80504"
+    "softmultilayerliquidmetalelectronicsthroughmanufacturingintegratedadhesionactivation|advancedfunctionalmaterials|hur": "10.1002/adfm.80504",
+    "asinglemote2mos2heterojunctiontransistorwithreconfigurabledualpathtransportformultivaluedlogicandinsensorfrequencycoding|advancedfunctionalmaterials|zhang": "10.1002/adfm.79840",
+    "disordergovernedsuperconductivityanduemurascalinginmathrmsn1mathrmte|physicalreviewletters|li": "10.1103/f4k3-gjrv",
+    "magneticordermagnonsandcrystalfieldsinvanderwaalscesii|physicalreviewletters|simeth": "10.1103/tq6k-wy73",
+    "twoandthreedimensionalmagneticorderinthecoupledchainladderantiferromagnettextmathrmmmathrmn3mathrmpmathrmo42|physicalreviewb|chikara": "10.1103/6wqk-9k3r",
+    "ferromagneticresonancemodesintrilayerartificialspinicessubjecttointerfacialdzyaloshinskiimoriyainteraction|physicalreviewb|vanga": "10.1103/cyhd-wn77",
+    "programminglivingmicrorobotssyntheticgenecircuitsandmodularassemblyforintelligentbiomedicalmicrosystems|advancedmaterials|wang": "10.1002/adma.76255",
+    "selfassembledagdecoratedziflrgohostwithfastzn2kineticsfordendritefreeznanodesunderdwellfatigueconditions|advancedmaterials|hou": "10.1002/adma.75927",
+    "confinementeffectsinenergyconversionandstoragefromstructuraldesigntoperformanceenhancement|advancedmaterials|xu": "10.1002/adma.75979"
   }
 }

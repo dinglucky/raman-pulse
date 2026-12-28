@@ -1,5 +1,219 @@
 [
   {
+    "id": "p_7aa26db00308",
+    "doi": "10.1002/adfm.79840",
+    "url": "https://doi.org/10.1002/adfm.79840",
+    "archiveDate": "2026-12-28",
+    "date": "2026-12-26",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 4.0,
+    "impactScore": 9.6,
+    "ramanRole": "mention",
+    "materialFormula": "MoTe<sub>2</sub>/MoS<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "photoluminescence",
+      "heterojunction",
+      "2D materials"
+    ],
+    "titleEn": "A Single MoTe2/MoS2 Heterojunction Transistor With Reconfigurable Dual‐Path Transport for Multivalued Logic and In‐Sensor Frequency Coding",
+    "titleZh": "具有可重构双路径输运的单 MoTe2/MoS2 异质结晶体管用于多值逻辑与传感器内频率编码",
+    "authors": "Jianping Zhang, et al., Zhen Yuan*, Huiling Tai*",
+    "firstAuthors": [
+      {
+        "name": "Jianping Zhang",
+        "affiliation": "University of Electronic Science and Technology of China",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Zhen Yuan",
+        "affiliation": "University of Electronic Science and Technology of China"
+      },
+      {
+        "name": "Huiling Tai",
+        "affiliation": "University of Electronic Science and Technology of China"
+      }
+    ],
+    "reason": "AFM 刊发的新型二维范德华器件研究，通过物理与化学双重机制在单异质结中突破传统单峰跨导局限，实现了高集成度多值逻辑与环境传感电路。"
+  },
+  {
+    "id": "p_f5ea461e6623",
+    "doi": "10.1103/f4k3-gjrv",
+    "url": "https://doi.org/10.1103/f4k3-gjrv",
+    "archiveDate": "2026-12-28",
+    "date": "2026-12-24",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review Letters",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 3.5,
+    "impactScore": 9.3,
+    "ramanRole": "mention",
+    "materialFormula": "Sn<sub>1-δ</sub>Te",
+    "cmpCategories": [
+      "超导",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "electron-phonon coupling",
+      "superconductivity",
+      "high pressure"
+    ],
+    "titleEn": "Disorder-Governed Superconductivity and Uemura Scaling in ${\\mathrm{Sn}}_{1−δ}\\mathrm{Te}$",
+    "titleZh": "Sn<sub>1-δ</sub>Te 中无序主导的超导性与植村定标律",
+    "authors": "Mingtao Li, et al., Wenge Yang*",
+    "firstAuthors": [
+      {
+        "name": "李明涛 (Mingtao Li)",
+        "affiliation": "Center for High Pressure Science and Technology Advanced Research",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Wenge Yang",
+        "affiliation": "Center for High Pressure Science and Technology Advanced Research (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "PRL 刊发的高压超导重磅研究，成功阐明了缺陷无序对半导体超导电子-声子耦合与植村定标关系的深层控制作用。"
+  },
+  {
+    "id": "p_20a9ce77feeb",
+    "doi": "10.1103/tq6k-wy73",
+    "url": "https://doi.org/10.1103/tq6k-wy73",
+    "archiveDate": "2026-12-28",
+    "date": "2026-12-24",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review Letters",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 3.2,
+    "impactScore": 9.4,
+    "ramanRole": "mention",
+    "materialFormula": "CeSiI",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学",
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "magnetic excitations",
+      "van der Waals",
+      "crystal electric fields"
+    ],
+    "titleEn": "Magnetic Order, Magnons, and Crystal Fields in van der Waals CeSiI",
+    "titleZh": "范德华重费米子超导体 CeSiI 中的磁有序、磁振子与晶体场",
+    "authors": "Wolfgang Simeth, et al., Allen Olaf Scheie*",
+    "firstAuthors": [
+      {
+        "name": "Wolfgang Simeth",
+        "affiliation": "Los Alamos National Laboratory",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Allen Olaf Scheie",
+        "affiliation": "Los Alamos National Laboratory (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "PRL 报道的全新范德华重费米子超导体系 CeSiI，为其强关联磁学、非传统超导与量子临界点提供了决定性的散射谱学参量。"
+  },
+  {
+    "id": "p_fb703b836212",
+    "doi": "10.1103/6wqk-9k3r",
+    "url": "https://doi.org/10.1103/6wqk-9k3r",
+    "archiveDate": "2026-12-28",
+    "date": "2026-12-24",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.0,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "α-Mn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "optical spectroscopy",
+      "antiferromagnetism",
+      "dimensional crossover"
+    ],
+    "titleEn": "Two- and three-dimensional magnetic order in the coupled chain-ladder antiferromagnet $α\\text{−}\\mathrm{M}{\\mathrm{n}}_{3}{(\\mathrm{P}{\\mathrm{O}}_{4})}_{2}$",
+    "titleZh": "耦合链-梯形反铁磁体 α-Mn3(PO4)2 中的二维与三维磁有序",
+    "authors": "K. S. Chikara, et al., S. M. Yusuf*",
+    "firstAuthors": [
+      {
+        "name": "K. S. Chikara",
+        "affiliation": "Bhabha Atomic Research Centre",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "S. M. Yusuf",
+        "affiliation": "Bhabha Atomic Research Centre (需全文确认（通常为末位作者）)"
+      }
+    ],
+    "reason": "PRB 详细剖析了复杂低维磁性绝缘体中的维度交叉与磁相图，对理解高自旋链-梯系统中的各向异性超交换相互作用有重要物理意义。"
+  },
+  {
+    "id": "p_c1fc5f081fcf",
+    "doi": "10.1103/cyhd-wn77",
+    "url": "https://doi.org/10.1103/cyhd-wn77",
+    "archiveDate": "2026-12-28",
+    "date": "2026-12-23",
+    "pubStatus": "在线发表",
+    "journal": "Physical Review B",
+    "journalGroup": "APS 系列",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.8,
+    "impactScore": 7.9,
+    "ramanRole": "mention",
+    "materialFormula": "人造自旋冰 (Artificial Spin Ice)",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "ferromagnetic resonance",
+      "spin waves",
+      "DMI"
+    ],
+    "titleEn": "Ferromagnetic resonance modes in trilayer artificial spin ices subject to interfacial Dzyaloshinskii-Moriya interaction",
+    "titleZh": "界面 Dzyaloshinskii-Moriya 相互作用调控下三层人造自旋冰中的铁磁共振模式",
+    "authors": "V. Vanga, et al., Ezio Iacocca*",
+    "firstAuthors": [
+      {
+        "name": "V. Vanga",
+        "affiliation": "University of Colorado Colorado Springs",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Ezio Iacocca",
+        "affiliation": "University of Colorado Colorado Springs"
+      }
+    ],
+    "reason": "PRB 发表的三维人造自旋冰拓扑磁学模拟，阐明了界面 DMI 对局域磁子模式的非互易调控，为三维磁子器件设计提供了理论支撑。"
+  },
+  {
     "id": "p_1960b30fbdd9",
     "doi": "10.1002/adfm.79520",
     "url": "https://doi.org/10.1002/adfm.79520",

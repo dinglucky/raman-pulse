@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T09:52:52+08:00",
+  "syncLabel": "2026-12-28 · 09:52 自动同步",
+  "kpi": {
+    "fetchedCount": 417,
+    "selectedCount": 5,
+    "selectedRate": "1.2%",
+    "ramanCoreCount": 0,
+    "hotTopics": [
+      "磁性与自旋电子学",
+      "二维材料与范德华异质结构",
+      "超导"
+    ]
+  },
+  "papers": [
+    {
+      "id": "p_7aa26db00308",
+      "journal": "Advanced Functional Materials",
+      "journalGroup": "Wiley 系列",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-26",
+      "pubStatus": "Early View",
+      "doi": "10.1002/adfm.79840",
+      "url": "https://doi.org/10.1002/adfm.79840",
+      "ramanScore": 4.0,
+      "impactScore": 9.6,
+      "materialFormula": "MoTe<sub>2</sub>/MoS<sub>2</sub>",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "量子输运与STM"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "photoluminescence",
+        "heterojunction",
+        "2D materials"
+      ],
+      "titleEn": "A Single MoTe2/MoS2 Heterojunction Transistor With Reconfigurable Dual‐Path Transport for Multivalued Logic and In‐Sensor Frequency Coding",
+      "titleZh": "具有可重构双路径输运的单 MoTe2/MoS2 异质结晶体管用于多值逻辑与传感器内频率编码",
+      "firstAuthors": [
+        {
+          "name": "Jianping Zhang",
+          "affiliation": "University of Electronic Science and Technology of China",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Zhen Yuan",
+          "affiliation": "University of Electronic Science and Technology of China"
+        },
+        {
+          "name": "Huiling Tai",
+          "affiliation": "University of Electronic Science and Technology of China"
+        }
+      ],
+      "authors": "Jianping Zhang, et al., Zhen Yuan*, Huiling Tai*",
+      "mechanism": "本文报道了一种基于单一 MoTe<sub>2</sub>/MoS<sub>2</sub> 范德华异质结的双反双极性晶体管（bi-AAT）。研究发现：在反向偏压下，厚度匹配异质结的静电屏蔽效应分别在垂直结（带对带隧穿 BTBT）与侧向结（热发射）引发双跨导峰；在正向偏压下，NO<sub>2</sub> 气体表面掺杂充当化学栅极，增强层间激子复合（由 PL 光谱证实）重新激活垂直输运路径。由此实现了单器件四值逻辑反相器与传感内气体浓度谐波频率编码。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文重点使用了 PL（光致发光）光谱证实层间激子复合过程，未对拉曼光谱特征峰进行定量分析。",
+      "reason": "AFM 刊发的新型二维范德华器件研究，通过物理与化学双重机制在单异质结中突破传统单峰跨导局限，实现了高集成度多值逻辑与环境传感电路。",
+      "deepDive": {
+        "background": "传统反双极性晶体管（AAT）受限于单一跨导峰，限制了多值逻辑（MVL）与高阶电路的集成密度，需探索在单一异质结内实现多通道重构输运的新机制。",
+        "method": "结合变温电学输运测量、NO<sub>2</sub> 气体化学掺杂、光致发光（PL）光谱分析以及基于 SPICE 的多值逻辑电路模拟。",
+        "innovations": [
+          "在单一 MoTe<sub>2</sub>/MoS<sub>2</sub> 异质结中首次实现双反双极性（bi-AAT）双峰跨导特性",
+          "揭示了反向偏压下 BTBT 与热发射双路径竞争以及正向偏压下气体掺杂调制激子复合的物理机制",
+          "构建了基于单异质结器件的四值反相器与气体浓度到高次谐波频率编码的智能传感系统"
+        ],
+        "limitations": "气体分子的吸附与脱附响应时间对高频频率编码电路的实时动态性能存在一定限制。"
+      },
+      "bibtex": "@article{zhang2026single,\n  title={A Single MoTe2/MoS2 Heterojunction Transistor With Reconfigurable Dual‐Path Transport for Multivalued Logic and In‐Sensor Frequency Coding},\n  author={Jianping Zhang and Zhuolin Li and Zhen Yuan and Chen Shan and Yu Guo and Ruiling Yang and Zaihua Duan and Yadong Jiang and Huiling Tai},\n  journal={Advanced Functional Materials},\n  volume={36},\n  number={102},\n  pages={e79840},\n  year={2026},\n  doi={10.1002/adfm.79840}\n}"
+    },
+    {
+      "id": "p_f5ea461e6623",
+      "journal": "Physical Review Letters",
+      "journalGroup": "APS 系列",
+      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+      "date": "2026-12-24",
+      "pubStatus": "在线发表",
+      "doi": "10.1103/f4k3-gjrv",
+      "url": "https://doi.org/10.1103/f4k3-gjrv",
+      "ramanScore": 3.5,
+      "impactScore": 9.3,
+      "materialFormula": "Sn<sub>1-δ</sub>Te",
+      "cmpCategories": [
+        "超导",
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "electron-phonon coupling",
+        "superconductivity",
+        "high pressure"
+      ],
+      "titleEn": "Disorder-Governed Superconductivity and Uemura Scaling in ${\\mathrm{Sn}}_{1−δ}\\mathrm{Te}$",
+      "titleZh": "Sn<sub>1-δ</sub>Te 中无序主导的超导性与植村定标律",
+      "firstAuthors": [
+        {
+          "name": "李明涛 (Mingtao Li)",
+          "affiliation": "Center for High Pressure Science and Technology Advanced Research",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Wenge Yang",
+          "affiliation": "Center for High Pressure Science and Technology Advanced Research (需全文确认（通常为末位作者）)"
+        }
+      ],
+      "authors": "Mingtao Li, et al., Wenge Yang*",
+      "mechanism": "本文揭示了窄带隙半导体 Sn<sub>1-δ</sub>Te 中缺陷无序在极高压力条件下的双重调控机制。研究发现，Sn 空位虽会损害常规半导体性能，但在高压下能显著增强电子-声子耦合强度，稳定正交相半金属与立方 CsCl 型金属相中的弱耦合体超导态，并引发超导转变温度 T<sub>c</sub> 提升与超流体刚度下降的非同寻常的反比组合，确立了由无序主导的植村（Uemura）定标关系。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本研究侧重于高压金刚石对压砧实验与第一性原理计算调控超导态及电子-声子耦合，正文未直接涉及拉曼光谱实验或计算。",
+      "reason": "PRL 刊发的高压超导重磅研究，成功阐明了缺陷无序对半导体超导电子-声子耦合与植村定标关系的深层控制作用。",
+      "deepDive": {
+        "background": "传统观点认为半导体中的无序缺陷会破坏量子相干性与电学功能，然而其在极端条件（高压）下能否作为正向调控因子诱导或增强超导态仍存在理论争议。",
+        "method": "结合高压金刚石对压砧（DAC）电学输运测量与第一性原理电子结构/声子谱计算，构建了 Sn<sub>1-δ</sub>Te (δ=0.025) 在极端高压下的完整晶体结构与电子相图。",
+        "innovations": [
+          "发现了高压下 Sn 稀薄空位通过增强电子-声子耦合实现 T<sub>c</sub> 反常提升的微观机制",
+          "在弱耦合超导半导体体系中推导并证实了无序主导的植村（Uemura）定标关系 λ<sup>-2</sup>(0) ∝ (μ<sub>λ</sub>/ρ<sub>0</sub>)T<sub>c</sub>",
+          "建立了正交相半金属与立方相金属在卸压过程中的无序辅助超导增强相图"
+        ],
+        "limitations": "需要进一步发展原位微区探针技术直接观察高压下空位分布与局部应变涨落的微观空间分布。"
+      },
+      "bibtex": "@article{paper2026disorder,\n  title={Disorder-Governed Superconductivity and Uemura Scaling in ${\\mathrm{Sn}}_{1−δ}\\mathrm{Te}$},\n  author={李明涛 and Yiming Wang and Di Peng and Xuqiang Liu and Limin Yan and Jia Qu and Jiayi Guan and Nana Li and Xueyan Du and Qiaoshi Zeng and Yan-Ling Li and Wenge Yang},\n  journal={Physical Review Letters},\n  volume={137},\n  number={26},\n  pages={266002},\n  year={2026},\n  doi={10.1103/f4k3-gjrv}\n}"
+    },
+    {
+      "id": "p_20a9ce77feeb",
+      "journal": "Physical Review Letters",
+      "journalGroup": "APS 系列",
+      "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+      "date": "2026-12-24",
+      "pubStatus": "在线发表",
+      "doi": "10.1103/tq6k-wy73",
+      "url": "https://doi.org/10.1103/tq6k-wy73",
+      "ramanScore": 3.2,
+      "impactScore": 9.4,
+      "materialFormula": "CeSiI",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "磁性与自旋电子学",
+        "超导"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "magnetic excitations",
+        "van der Waals",
+        "crystal electric fields"
+      ],
+      "titleEn": "Magnetic Order, Magnons, and Crystal Fields in van der Waals CeSiI",
+      "titleZh": "范德华重费米子超导体 CeSiI 中的磁有序、磁振子与晶体场",
+      "firstAuthors": [
+        {
+          "name": "Wolfgang Simeth",
+          "affiliation": "Los Alamos National Laboratory",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Allen Olaf Scheie",
+          "affiliation": "Los Alamos National Laboratory (需全文确认（通常为末位作者）)"
+        }
+      ],
+      "authors": "Wolfgang Simeth, et al., Allen Olaf Scheie*",
+      "mechanism": "该论文针对新型范德华重费米子超导体 CeSiI，利用中子散射与非弹性 X 射线散射（RIXS）解构了其底层电子与磁学哈密顿量。研究确立了晶体电场基态与磁振子色散关系，阐明了在准二维晶格上以最近邻铁磁交换作用为主导的高向同性海森堡相互作用，揭示了稳定共旋转自旋摆线（spin cycloid）磁结构的微观物理图像。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文利用 RIXS 和中子散射研究晶体场和磁激发能谱，正文未采用拉曼散射光谱。",
+      "reason": "PRL 报道的全新范德华重费米子超导体系 CeSiI，为其强关联磁学、非传统超导与量子临界点提供了决定性的散射谱学参量。",
+      "deepDive": {
+        "background": "范德华重费米子体系为探索二维极限制下的强关联电子态、非传统超导与量子临界物理提供了全新平台，但其低能磁激发与晶体场能级结构此前尚缺乏微观谱学证据。",
+        "method": "综合运用非弹性中子散射、X 射线吸收光谱（XAS）以及共振非弹性 X 射线散射（RIXS）技术，结合各向异性海森堡模型自旋波拟合。",
+        "innovations": [
+          "首次构建了二维范德华重费米子超导体 CeSiI 的有效晶体电场与磁振子哈密顿量",
+          "证实了最近邻铁磁交换相互作用在稳定共旋转自旋摆线磁结构中的主导地位",
+          "为第一性原理计算与关联超导理论提供了精确的底层微观参数"
+        ],
+        "limitations": "单层极限下的自旋涨落与超导竞争物理机制仍有待后续极低温电学与磁学实验证实。"
+      },
+      "bibtex": "@article{simeth2026magnetic,\n  title={Magnetic Order, Magnons, and Crystal Fields in van der Waals CeSiI},\n  author={Wolfgang Simeth and Connor A. Occhialini and Michael E. Ziebel and Nethmi W. Hewage and Sabrina Jiayin Li and Daniel M. Pajerowski and Taehun Kim and Ben Zager and Jonathan Pelliciari and Kipton Barros and Daniel A. Rehn and Abhay N. Pasupathy},\n  journal={Physical Review Letters},\n  volume={137},\n  number={26},\n  pages={266503},\n  year={2026},\n  doi={10.1103/tq6k-wy73}\n}"
+    },
+    {
+      "id": "p_fb703b836212",
+      "journal": "Physical Review B",
+      "journalGroup": "APS 系列",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-24",
+      "pubStatus": "在线发表",
+      "doi": "10.1103/6wqk-9k3r",
+      "url": "https://doi.org/10.1103/6wqk-9k3r",
+      "ramanScore": 3.0,
+      "impactScore": 7.8,
+      "materialFormula": "α-Mn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>",
+      "cmpCategories": [
+        "磁性与自旋电子学",
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "optical spectroscopy",
+        "antiferromagnetism",
+        "dimensional crossover"
+      ],
+      "titleEn": "Two- and three-dimensional magnetic order in the coupled chain-ladder antiferromagnet $α\\text{−}\\mathrm{M}{\\mathrm{n}}_{3}{(\\mathrm{P}{\\mathrm{O}}_{4})}_{2}$",
+      "titleZh": "耦合链-梯形反铁磁体 α-Mn3(PO4)2 中的二维与三维磁有序",
+      "firstAuthors": [
+        {
+          "name": "K. S. Chikara",
+          "affiliation": "Bhabha Atomic Research Centre",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "S. M. Yusuf",
+          "affiliation": "Bhabha Atomic Research Centre (需全文确认（通常为末位作者）)"
+        }
+      ],
+      "authors": "K. S. Chikara, et al., S. M. Yusuf*",
+      "mechanism": "本文系统研究了单斜晶系耦合链-梯形反铁磁体 α-Mn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> 的磁相变与维度交叉行为。通过中子衍射与 DFT 计算，揭示了在 T<sub>N</sub> ≈ 22 K 以下形成的由反铁磁链与铁磁梯关联共存的长程磁结构；发现 12–100 K 范围内存在 Warren 型漫散射峰，确立了准二维短程磁关联向三维长程有序连续演化的交叉机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文结合了中子衍射与吸收光谱表征带隙，未专门开展拉曼光谱测试。",
+      "reason": "PRB 详细剖析了复杂低维磁性绝缘体中的维度交叉与磁相图，对理解高自旋链-梯系统中的各向异性超交换相互作用有重要物理意义。",
+      "deepDive": {
+        "background": "低维自旋体系中的维度交叉（Dimensional Crossover）和受阻磁相互作用是量子磁学研究的热点，但链-梯复合晶格中二维短程涨落如何演变为三维长程有序需要精确的散射数据与理论验证。",
+        "method": "结合中子粉末衍射、逆蒙特卡洛（RMC）磁结构建模、磁化率测量、光学光谱以及基于 DFT 的超交换作用能级计算。",
+        "innovations": [
+          "确立了 α-Mn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> 中 Pa2<sub>1</sub>/c 磁空间群下反铁磁链与铁磁梯共存的基态结构",
+          "在 12-100 K 观察到 Warren 型漫散射，揭示了准二维短程磁关联向三维有序连续转变的过程",
+          "构建了包含三个特征区域的 H-T 磁相图并测定了 ~3.12 eV 的电子带隙"
+        ],
+        "limitations": "缺乏强磁场下高分辨率单晶中子散射数据以完全解耦高阶各向异性交换项。"
+      },
+      "bibtex": "@article{chikara2026three,\n  title={Two- and three-dimensional magnetic order in the coupled chain-ladder antiferromagnet $α\\text{−}\\mathrm{M}{\\mathrm{n}}_{3}{(\\mathrm{P}{\\mathrm{O}}_{4})}_{2}$},\n  author={K. S. Chikara and A. Kumar and A. K. Bera and S. M. Yusuf},\n  journal={Physical Review B},\n  volume={114},\n  number={33},\n  pages={334424},\n  year={2026},\n  doi={10.1103/6wqk-9k3r}\n}"
+    },
+    {
+      "id": "p_c1fc5f081fcf",
+      "journal": "Physical Review B",
+      "journalGroup": "APS 系列",
+      "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+      "date": "2026-12-23",
+      "pubStatus": "在线发表",
+      "doi": "10.1103/cyhd-wn77",
+      "url": "https://doi.org/10.1103/cyhd-wn77",
+      "ramanScore": 2.8,
+      "impactScore": 7.9,
+      "materialFormula": "人造自旋冰 (Artificial Spin Ice)",
+      "cmpCategories": [
+        "磁性与自旋电子学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "ferromagnetic resonance",
+        "spin waves",
+        "DMI"
+      ],
+      "titleEn": "Ferromagnetic resonance modes in trilayer artificial spin ices subject to interfacial Dzyaloshinskii-Moriya interaction",
+      "titleZh": "界面 Dzyaloshinskii-Moriya 相互作用调控下三层人造自旋冰中的铁磁共振模式",
+      "firstAuthors": [
+        {
+          "name": "V. Vanga",
+          "affiliation": "University of Colorado Colorado Springs",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Ezio Iacocca",
+          "affiliation": "University of Colorado Colorado Springs"
+        }
+      ],
+      "authors": "V. Vanga, et al., Ezio Iacocca*",
+      "mechanism": "本文通过微磁学数值模拟，研究了界面 Dzyaloshinskii-Moriya 相互作用（DMI）对强耦合三层正方形人造自旋冰中铁磁共振（FMR）模与自旋波激发的调控规律。研究阐明了界面 DMI 诱导的自旋波非互易性与限制几何外场及漏磁场相互作用的微观过程，揭示了边缘模式频率分裂与空间分布随 DMI 符号及外磁场强度的演化机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本工作属于微磁学数值模拟研究，聚焦微波铁磁共振与磁子非互易性，未使用拉曼光谱。",
+      "reason": "PRB 发表的三维人造自旋冰拓扑磁学模拟，阐明了界面 DMI 对局域磁子模式的非互易调控，为三维磁子器件设计提供了理论支撑。",
+      "deepDive": {
+        "background": "人造自旋冰已从二维向三维多层结构发展，如何引入界面效应（如 DMI）打破自旋波传输的互易对称性并实现可调控的磁子局域态是当前研究难点。",
+        "method": "采用全三维微磁学模拟（Micromagnetic Simulations），计算三层正方形人造自旋冰超材料在多重外场与界面 DMI 作用下的动态磁化响应与 FMR 谱线。",
+        "innovations": [
+          "发现了界面 DMI 破坏自旋波互易性在有限纳米磁体限制几何中引发的新型边缘模分裂现象",
+          "揭示了漏磁场、外加磁场与 DMI 符号共同决定局域驻波模式空间分布的微观机制",
+          "证明了小尺寸纳米磁体中的非互易性可显著改变三层超材料的长程自旋冰相态"
+        ],
+        "limitations": "结论基于数值模拟，尚需实验制作三层样品并通过布里渊光散射（BLS）或微波波导测试验证。"
+      },
+      "bibtex": "@article{vanga2026ferromagnetic,\n  title={Ferromagnetic resonance modes in trilayer artificial spin ices subject to interfacial Dzyaloshinskii-Moriya interaction},\n  author={V. Vanga and Ghanem Alatteili and Ezio Iacocca},\n  journal={Physical Review B},\n  volume={114},\n  number={32},\n  pages={324419},\n  year={2026},\n  doi={10.1103/cyhd-wn77}\n}"
+    }
+  ]
+}
