@@ -1,5 +1,511 @@
 [
   {
+    "id": "p_febf59d9aa22",
+    "doi": "arXiv:2612.39220",
+    "url": "https://arxiv.org/abs/2612.39220",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-23",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.5,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Mn<sub>3</sub>Sn",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "coherent phonons",
+      "terahertz excitation",
+      "photoelastic response",
+      "ultrafast acoustics"
+    ],
+    "titleEn": "Picosecond photoelastic response to terahertz coherent phonons in kagome semimetal Mn3Sn",
+    "titleZh": "Kagome半金属Mn3Sn中太赫兹相干声子的皮秒光弹性响应",
+    "authors": "Anton K. Samusev, et al., Alexey V. Scherbakov*",
+    "firstAuthors": [
+      {
+        "name": "Anton K. Samusev",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Alexey V. Scherbakov",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章重点探索超快太赫兹相干声子驱动下Mn3Sn的光弹性与自旋-晶格动力学，未采用拉曼光谱方法。"
+  },
+  {
+    "id": "p_1be668d113e6",
+    "doi": "arXiv:2612.41931",
+    "url": "https://arxiv.org/abs/2612.41931",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-25",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.5,
+    "impactScore": 9.2,
+    "ramanRole": "mention",
+    "materialFormula": "TbCl/ZrNCl",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "超导",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "van der Waals heterostructure",
+      "charge transfer",
+      "topological superconductivity",
+      "Majorana zero modes"
+    ],
+    "titleEn": "Charge-Transfer-Induced Superconductivity and Electric-Field-Driven Topological Superconducting Transition in van der Waals Heterostructure TbCl/ZrNCl",
+    "titleZh": "范德华异质结TbCl/ZrNCl中电荷转移诱导的超导与电场驱动拓扑超导相变",
+    "authors": "Zhiliang Wang, et al., Gang Xu*",
+    "firstAuthors": [
+      {
+        "name": "Zhiliang Wang",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Gang Xu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文聚焦于范德华异质结中的拓扑超导与手性马约拉纳零能模，属于二维拓扑超导理论预测。"
+  },
+  {
+    "id": "p_2ea520f1a77f",
+    "doi": "arXiv:2612.42288",
+    "url": "https://arxiv.org/abs/2612.42288",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-26",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 2.5,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "tBLG",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Cone-Selective Aharonov-Bohm Flux from a Dislocation in Twisted Bilayer Graphene",
+    "titleZh": "转角双层石墨烯位错引起的锥选择性阿哈罗诺夫-波姆磁通",
+    "authors": "Donghao Liu, Dmitri Gutman*",
+    "firstAuthors": [
+      {
+        "name": "Donghao Liu",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Dmitri Gutman",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文研究转角双层石墨烯位错产生的规范场与AB磁通，不涉及拉曼光谱分析。"
+  },
+  {
+    "id": "p_1b7c64b587f5",
+    "doi": "arXiv:2612.42230",
+    "url": "https://arxiv.org/abs/2612.42230",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-25",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "Weyl Superconductor",
+    "cmpCategories": [
+      "超导",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Weyl superconductor",
+      "axial symmetry",
+      "relative Higgs mode",
+      "chirality selective screening"
+    ],
+    "titleEn": "Vector axial response and chirality selective screening in Weyl superconductors",
+    "titleZh": "外尔超导体中的矢量轴向响应与手性选择性屏蔽",
+    "authors": "Mehran Z. Abyaneh*",
+    "firstAuthors": [
+      {
+        "name": "Mehran Z. Abyaneh",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Mehran Z. Abyaneh",
+        "affiliation": "需全文确认 · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文致力于外尔超导体中多组分凝聚态的轴向场响应和软模式理论研究，未涉及拉曼光谱。"
+  },
+  {
+    "id": "p_5a730df04415",
+    "doi": "arXiv:2612.43003",
+    "url": "https://arxiv.org/abs/2612.43003",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-27",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "Josephson Junctions",
+    "cmpCategories": [
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Higgs mode",
+      "asymmetric Josephson junction",
+      "terahertz irradiation",
+      "thermal transport"
+    ],
+    "titleEn": "Thermal characterization of the Higgs mode in thermally biased asymmetric Josephson junctions under terahertz irradiation",
+    "titleZh": "太赫兹辐照下温差偏置非对称约瑟夫森结中希格斯模的热学表征",
+    "authors": "Vincenzo Bruno, et al., Roberta Citro*",
+    "firstAuthors": [
+      {
+        "name": "Vincenzo Bruno",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Roberta Citro",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文聚焦于非对称约瑟夫森结的热电磁耦合与超导希格斯动力学，不涉及拉曼研究。"
+  },
+  {
+    "id": "p_4ad26ce72e6a",
+    "doi": "arXiv:2612.43006",
+    "url": "https://arxiv.org/abs/2612.43006",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-27",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "Al/AlO<sub>x</sub>/Al",
+    "cmpCategories": [
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Higgs mode",
+      "Josephson junction",
+      "terahertz driving",
+      "thermal probe"
+    ],
+    "titleEn": "Nonlinear thermal probe of the Higgs mode in Josephson junctions",
+    "titleZh": "约瑟夫森结中希格斯模的非线性热探测",
+    "authors": "Vincenzo Bruno, et al., Claudio Guarcello*",
+    "firstAuthors": [
+      {
+        "name": "Vincenzo Bruno",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Claudio Guarcello",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文探究超导序参数振幅模（Higgs mode）的热学探测途径，属于超导理论前沿与THz驱动响应研究。"
+  },
+  {
+    "id": "p_baac3f513a7b",
+    "doi": "arXiv:2612.42638",
+    "url": "https://arxiv.org/abs/2612.42638",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-26",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "CsCr<sub>2</sub>S<sub>2</sub>O",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "chiral magnons",
+      "altermagnet",
+      "thermal spin transport"
+    ],
+    "titleEn": "Large chiral magnon splitting and exchange-driven thermal spin transport in the insulating altermagnet CsCr$_2$S$_2$O",
+    "titleZh": "绝缘交磁体 CsCr<sub>2</sub>S<sub>2</sub>O 中的巨大手性磁振子分裂与交换驱动的热自旋传输",
+    "authors": "Nafise Rezaei, et al., Mojtaba Alaei*",
+    "firstAuthors": [
+      {
+        "name": "Nafise Rezaei",
+        "affiliation": "需全文确认（通常为第一单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Mojtaba Alaei",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章重点在于使用 DFT+U、线性自旋波理论和玻尔兹曼输运方程求解交磁体中的手性磁振子分裂与自旋 Nernst/Seebeck 效应，未使用拉曼光谱。"
+  },
+  {
+    "id": "p_e4a79254e01b",
+    "doi": "arXiv:2612.42280",
+    "url": "https://arxiv.org/abs/2612.42280",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-26",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "MF<sub>4</sub> (M = V, Cr, Fe)",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "altermagnetism",
+      "2D materials",
+      "piezoelectricity",
+      "spin splitting"
+    ],
+    "titleEn": "Intrinsic \\textit{d}-wave altermagnetism in predicted square-lattice \\textit{M}F\\texorpdfstring{$_4$}{4} (\\textit{M} = V, Cr, Fe) monolayers",
+    "titleZh": "预测方晶格 MF<sub>4</sub> (M = V, Cr, Fe) 单层中的本征 d 波交磁性",
+    "authors": "Feilong Wang, et al., Fawei Zheng*",
+    "firstAuthors": [
+      {
+        "name": "Feilong Wang",
+        "affiliation": "需全文确认（通常为第一单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Fawei Zheng",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章聚焦于 CALYPSO 结构搜索、电子能带、自旋分裂以及压电效应的密度泛函理论计算，未涉及拉曼光谱。"
+  },
+  {
+    "id": "p_0f5f5939da41",
+    "doi": "arXiv:2612.41965",
+    "url": "https://arxiv.org/abs/2612.41965",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-25",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 2.0,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "Penrose Quasicrystal",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Geometry-Dependent Spatial Organization of Magnetic Skyrmions in a Penrose Quasicrystal",
+    "titleZh": "彭罗斯准晶中磁斯格明子受几何调控的空间分布组织",
+    "authors": "Reivienne Jei Laxamana, Satoru Hayami*",
+    "firstAuthors": [
+      {
+        "name": "Reivienne Jei Laxamana",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Satoru Hayami",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文聚焦于准晶中斯格明子相图与拓扑霍尔效应的LLG模拟，未包含拉曼光谱相关内容。"
+  },
+  {
+    "id": "p_4a721ad37d66",
+    "doi": "arXiv:2612.42711",
+    "url": "https://arxiv.org/abs/2612.42711",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-26",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.other",
+    "journalGroup": "cond-mat.other",
+    "journalColor": "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "Spin-1/2 ferromagnet",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "quantum skyrmion",
+      "magnon condensate",
+      "topological charge",
+      "vorticity"
+    ],
+    "titleEn": "Topological charge of a quantum skyrmion as the vorticity of a magnon condensate",
+    "titleZh": "量子斯开米子的拓扑荷作为磁振子凝聚体涡度",
+    "authors": "Ricardo L. Silva, et al., Afranio R. Pereira*",
+    "firstAuthors": [
+      {
+        "name": "Ricardo L. Silva",
+        "affiliation": "需全文确认（通常为第一单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Afranio R. Pereira",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章采用精确对角化与量子多体理论讨论量子自旋体系中的磁振子凝聚波函数，未采用拉曼散射分析。"
+  },
+  {
+    "id": "p_eea3f8e6ed50",
+    "doi": "arXiv:2612.42450",
+    "url": "https://arxiv.org/abs/2612.42450",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-26",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.4,
+    "ramanRole": "mention",
+    "materialFormula": "TMD homobilayers",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "超导",
+      "莫尔超晶格"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "quaternions",
+      "Wigner crystallization",
+      "superfluidity",
+      "excitonic complexes"
+    ],
+    "titleEn": "Crystallization, melting and superfluidity of charged bosonic complexes in semiconductor bilayers near metals",
+    "titleZh": "近金属半导体双层中带电玻色子复合物的结晶、熔化与超流动性",
+    "authors": "Igor V. Bondarev, David W. Snoke*",
+    "firstAuthors": [
+      {
+        "name": "Igor V. Bondarev",
+        "affiliation": "需全文确认（通常为第一单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "David W. Snoke",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章通过多体量子力学模型计算带电玻色复合物的结合能、维格纳结晶相图及超流转变温度，未包含拉曼光谱相关讨论。"
+  },
+  {
+    "id": "p_8e2b58eb2be0",
+    "doi": "arXiv:2612.42194",
+    "url": "https://arxiv.org/abs/2612.42194",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-25",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "Dy<sub>2-x</sub>Ti<sub>6+x</sub>Bi<sub>9</sub>",
+    "cmpCategories": [
+      "超导",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "high pressure",
+      "superconductivity",
+      "shurikagome lattice",
+      "upper critical field"
+    ],
+    "titleEn": "Pressure-induced superconductivity in the Shurikagome compound Dy2-xTi6+xBi9",
+    "titleZh": "手里剑-手冢网格化合物 Dy<sub>2-x</sub>Ti<sub>6+x</sub>Bi<sub>9</sub> 中压力诱导的超导电性",
+    "authors": "Zewei Wang, et al., Zhu-An Xu*",
+    "firstAuthors": [
+      {
+        "name": "Zewei Wang",
+        "affiliation": "需全文确认（通常为第一单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Zhu-An Xu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "研究完全围绕高压电阻率测量与 Ginzburg-Landau 上临界场拟合展开，没有涉及拉曼散射技术。"
+  },
+  {
     "id": "p_07e306c9b65f",
     "doi": "arXiv:2612.39047",
     "url": "https://arxiv.org/abs/2612.39047",

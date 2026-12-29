@@ -1,36 +1,36 @@
-# 🔬 RamanPulse 凝聚态与拉曼光谱晨报 (2026-12-28)
+# 🔬 RamanPulse 凝聚态与拉曼光谱晨报 (2026-12-29)
 
-> 今日抓取 417 篇 | 凝聚态精选 5 篇 | **拉曼核心必读 0 篇**
+> 今日抓取 344 篇 | 凝聚态精选 8 篇 | **拉曼核心必读 0 篇**
 > 今日焦点：磁性与自旋电子学 · 二维材料与范德华异质结构 · 超导
 
 ---
 
-### 1. [Advanced Functional Materials | 2026-12-26 Early View] A Single MoTe2/MoS2 Heterojunction Transistor With Reconfigurable Dual‐Path Transport for Multivalued Logic and In‐Sensor Frequency Coding (⭐ 4.0 · 仅讨论/提及)
-*具有可重构双路径输运的单 MoTe2/MoS2 异质结晶体管用于多值逻辑与传感器内频率编码*
-- **分类**：[凝聚态] 二维材料与范德华异质结构 / 量子输运与STM ｜ [拉曼] 非拉曼核心
-- **一作**：Jianping Zhang（University of Electronic Science and Technology of China）
-- **通讯**：Zhen Yuan*（University of Electronic Science and Technology of China）、Huiling Tai*（University of Electronic Science and Technology of China）
-- **材料体系**：MoTe2/MoS2
-- **核心机制与创新**：本文报道了一种基于单一 MoTe2/MoS2 范德华异质结的双反双极性晶体管（bi-AAT）。研究发现：在反向偏压下，厚度匹配异质结的静电屏蔽效应分别在垂直结（带对带隧穿 BTBT）与侧向结（热发射）引发双跨导峰；在正向偏压下，NO2 气体表面掺杂充当化学栅极，增强层间激子复合（由 PL 光谱证实）重新激活垂直输运路径。由此实现了单器件四值逻辑反相器与传感内气体浓度谐波频率编码。
-- **拉曼相关性说明**：论文重点使用了 PL（光致发光）光谱证实层间激子复合过程，未对拉曼光谱特征峰进行定量分析。
-- **原文链接**：https://doi.org/10.1002/adfm.79840
+### 1. [Advanced Materials | 2026-12-28 Early View] Wafer‐Scale Uniform Graphene Buffer Layer on SiC by Liquid‐Phase Atomic‐Layer Exfoliation for III–Nitride Remote Epitaxy (⭐ 3.0 · 仅讨论/提及)
+*液相原子层剥离在碳化硅上制备晶圆级均匀石墨烯缓冲层用于Ⅲ族氮化物远程外延*
+- **分类**：[凝聚态] 二维材料与范德华异质结构 ｜ [拉曼] 非拉曼核心
+- **一作**：Seokje Lee（需全文确认（通常为第一作者所属科研机构））
+- **通讯**：Jeehwan Kim*（需全文确认（通常为末位作者））
+- **材料体系**：C/SiC, GaN/AlGaN/AlN
+- **核心机制与创新**：本研究针对远程外延制备自支撑单晶半导体薄膜对晶圆级超均匀原子层界面的苛刻要求，开发了一种液相原子层剥离（LPALE）技术。利用氧自由基表面功能化与水辅助界面分层脱附的循环反应，从非均匀外延石墨烯/碳化硅基底上逐层可控剥离多余石墨烯层，并结合氢自由基处理钝化缺陷并修复暴露石墨烯缓冲层（GBL）的sp2网络结构。该均一原子级缓冲层能够有效渗透衬底静电势场，成功引导高质量单晶Ⅲ族氮化物（GaN/AlGaN/AlN）的4英寸晶圆级远程外延生长，并借助范德华弱耦合界面实现无损完整机械剥离，为可集成柔性单晶光电器件提供了规模化制备范式。
+- **拉曼相关性说明**：论文聚焦于晶圆级液相原子层剥离方法与Ⅲ族氮化物远程外延制备，涉及石墨烯sp2晶格修复表征，未开展拉曼物理机制探测，属于二维材料微纳加工与外延生长应用研究。
+- **原文链接**：https://doi.org/10.1002/adma.76124
 
-### 2. [Physical Review Letters | 2026-12-24 在线发表] Disorder-Governed Superconductivity and Uemura Scaling in ${\mathrm{Sn}}_{1−δ}\mathrm{Te}$ (⭐ 3.5 · 仅讨论/提及)
-*Sn1-δTe 中无序主导的超导性与植村定标律*
-- **分类**：[凝聚态] 超导 / 声子与晶格动力学 ｜ [拉曼] 非拉曼核心
-- **一作**：李明涛 (Mingtao Li)（Center for High Pressure Science and Technology Advanced Research）
-- **通讯**：Wenge Yang*（Center for High Pressure Science and Technology Advanced Research (需全文确认（通常为末位作者）)）
-- **材料体系**：Sn1-δTe
-- **核心机制与创新**：本文揭示了窄带隙半导体 Sn1-δTe 中缺陷无序在极高压力条件下的双重调控机制。研究发现，Sn 空位虽会损害常规半导体性能，但在高压下能显著增强电子-声子耦合强度，稳定正交相半金属与立方 CsCl 型金属相中的弱耦合体超导态，并引发超导转变温度 Tc 提升与超流体刚度下降的非同寻常的反比组合，确立了由无序主导的植村（Uemura）定标关系。
-- **拉曼相关性说明**：本研究侧重于高压金刚石对压砧实验与第一性原理计算调控超导态及电子-声子耦合，正文未直接涉及拉曼光谱实验或计算。
-- **原文链接**：https://doi.org/10.1103/f4k3-gjrv
+### 2. [Advanced Materials | 2026-12-28 Early View] Large Unconventional Spin–Orbit Torque in Substitutional Pt1‐xAuxSn4 Semimetals (⭐ 2.0 · 仅讨论/提及)
+*置换掺杂Pt1-xAuxSn4半金属中巨大的非常规自旋轨道矩*
+- **分类**：[凝聚态] 磁性与自旋电子学 / 拓扑物态 ｜ [拉曼] 非拉曼核心
+- **一作**：Yi Zhang（需全文确认（通常为第一作者所属科研机构））
+- **通讯**：Shouguo Wang*（需全文确认（通常为末位作者））
+- **材料体系**：Pt1-xAuxSn4
+- **核心机制与创新**：本工作研究了拓扑半金属体系中非常规自旋轨道矩（SOT）的贝里曲率调控机制。通过在具有非中心对称特征的PtSn4中引入同结构异价Au原子置换掺杂（Pt1-xAuxSn4），有效调移体系费米面至自旋轨道耦合引起的能带反转（avoided crossings）邻近能区。第一性原理电子结构计算揭示，费米能级微调打破了布里渊区内异号自旋贝里曲率（Spin Berry Curvature）热点的对称抵消，极大增强了垂直极化（z极化）的非常规自旋霍尔电导率（SHC高达1.11 × 105 (ħ/2e) (Ω m)-1），从而在零外加磁场下实现了对垂直磁化的高效确定性全电学翻转。
+- **拉曼相关性说明**：论文聚焦于置换掺杂拓扑半金属的能带演化、自旋贝里曲率计算以及零磁场自旋轨道矩磁化翻转物理机制，未涉及拉曼光谱实验或晶格声子表征，属于拓扑自旋电子学前沿研究。
+- **原文链接**：https://doi.org/10.1002/adma.76274
 
-### 3. [Physical Review Letters | 2026-12-24 在线发表] Magnetic Order, Magnons, and Crystal Fields in van der Waals CeSiI (⭐ 3.2 · 仅讨论/提及)
-*范德华重费米子超导体 CeSiI 中的磁有序、磁振子与晶体场*
-- **分类**：[凝聚态] 二维材料与范德华异质结构 / 磁性与自旋电子学 / 超导 ｜ [拉曼] 非拉曼核心
-- **一作**：Wolfgang Simeth（Los Alamos National Laboratory）
-- **通讯**：Allen Olaf Scheie*（Los Alamos National Laboratory (需全文确认（通常为末位作者）)）
-- **材料体系**：CeSiI
-- **核心机制与创新**：该论文针对新型范德华重费米子超导体 CeSiI，利用中子散射与非弹性 X 射线散射（RIXS）解构了其底层电子与磁学哈密顿量。研究确立了晶体电场基态与磁振子色散关系，阐明了在准二维晶格上以最近邻铁磁交换作用为主导的高向同性海森堡相互作用，揭示了稳定共旋转自旋摆线（spin cycloid）磁结构的微观物理图像。
-- **拉曼相关性说明**：论文利用 RIXS 和中子散射研究晶体场和磁激发能谱，正文未采用拉曼散射光谱。
-- **原文链接**：https://doi.org/10.1103/tq6k-wy73
+### 3. [Applied Physics Letters | 2026-12-28 在线发表] Lattice-cooling-dominated carrier dynamics in narrow-bandgap Nb 4 C 3 T x MXene thin films (⭐ 2.0 · 仅讨论/提及)
+*窄带隙 Nb4C3Tx MXene 薄膜中晶格冷却主导的载流子动力学*
+- **分类**：[凝聚态] 二维材料与范德华异质结构 / 声子与晶格动力学 ｜ [拉曼] 非拉曼核心
+- **一作**：未提供（需正文确认）（需全文确认（通常为第一作者））
+- **通讯**：未提供（需正文确认）*（需全文确认（通常为末位作者））
+- **材料体系**：Nb4C3Tx
+- **核心机制与创新**：通过非接触光泵浦-太赫兹探测光谱（OPTP）揭示了窄带隙 Nb4C3Tx MXene 薄膜中长寿命光响应的物理根源。研究发现慢弛豫时间随薄膜厚度呈线性增加，与晶格冷却热扩散行为完全对应。结合时域 Drude-Smith 模型分析表明，载流子散射时间的恢复动态遵循局部载流子散射环境的演化，证实界面热散失为主导慢光电导恢复的根本机制。
+- **拉曼相关性说明**：该研究采用光泵浦-太赫兹探测光谱（OPTP）表征超快载流子与晶格热弛豫动力学，正文中未使用拉曼光谱手段。
+- **原文链接**：https://doi.org/10.1063/5.0368951

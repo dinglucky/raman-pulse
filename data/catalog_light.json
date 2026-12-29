@@ -1,5 +1,313 @@
 [
   {
+    "id": "p_43f9a724d81c",
+    "doi": "10.1002/adma.76124",
+    "url": "https://doi.org/10.1002/adma.76124",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-28",
+    "pubStatus": "Early View",
+    "journal": "Advanced Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.7,
+    "ramanRole": "mention",
+    "materialFormula": "C/SiC, GaN/AlGaN/AlN",
+    "cmpCategories": [
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Wafer‐Scale Uniform Graphene Buffer Layer on SiC by Liquid‐Phase Atomic‐Layer Exfoliation for III–Nitride Remote Epitaxy",
+    "titleZh": "液相原子层剥离在碳化硅上制备晶圆级均匀石墨烯缓冲层用于Ⅲ族氮化物远程外延",
+    "authors": "Seokje Lee, Jeehwan Kim*",
+    "firstAuthors": [
+      {
+        "name": "Seokje Lee",
+        "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Jeehwan Kim",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文提出了一种创新的液相原子层逐层减薄策略（LPALE），解决了碳化硅晶圆上高温生长石墨烯层数非均匀性的长期挑战，并在4英寸尺度成功实现了高质量Ⅲ族氮化物异质结的远程外延与自支撑剥离，对异质集成与柔性电子学具有高学术与工业应用价值。"
+  },
+  {
+    "id": "p_eb2ab41f4b80",
+    "doi": "10.1002/adma.76274",
+    "url": "https://doi.org/10.1002/adma.76274",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-28",
+    "pubStatus": "Early View",
+    "journal": "Advanced Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Pt<sub>1-x</sub>Au<sub>x</sub>Sn<sub>4</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Large Unconventional Spin–Orbit Torque in Substitutional Pt1‐xAuxSn4 Semimetals",
+    "titleZh": "置换掺杂Pt1-xAuxSn4半金属中巨大的非常规自旋轨道矩",
+    "authors": "Yi Zhang, Shouguo Wang*",
+    "firstAuthors": [
+      {
+        "name": "Yi Zhang",
+        "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Shouguo Wang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该工作通过异价同构掺杂手段实现了对自旋贝里曲率热点抵消效应的微观抑制，在Pt-Au-Sn拓扑晶体中获得了迄今报道极高数值的非常规自旋流产生效率，突破了垂直磁化确定性翻转需外加磁场的瓶颈，对开发低功耗超高密度SOT-MRAM具有重要指导价值。"
+  },
+  {
+    "id": "p_048e15f11d0b",
+    "doi": "10.1063/5.0368951",
+    "url": "https://doi.org/10.1063/5.0368951",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-28",
+    "pubStatus": "在线发表",
+    "journal": "Applied Physics Letters",
+    "journalGroup": "IOP / AIP 系列",
+    "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "Nb<sub>4</sub>C<sub>3</sub>T<sub>x</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "lattice dynamics",
+      "carrier dynamics",
+      "optical pump-terahertz probe"
+    ],
+    "titleEn": "Lattice-cooling-dominated carrier dynamics in narrow-bandgap Nb 4 C 3 T x MXene thin films",
+    "titleZh": "窄带隙 Nb<sub>4</sub>C<sub>3</sub>T<sub>x</sub> MXene 薄膜中晶格冷却主导的载流子动力学",
+    "authors": "未提供（需正文确认）*",
+    "firstAuthors": [
+      {
+        "name": "未提供（需正文确认）",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "未提供（需正文确认）",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文研究了二维 MXene 薄膜中的晶格热冷却与超快载流子动力学，虽然高度关注声子/晶格弛豫，但具体采用的是太赫兹时域光谱而非拉曼光谱。"
+  },
+  {
+    "id": "p_147cd05013b3",
+    "doi": "10.1063/5.0363010",
+    "url": "https://doi.org/10.1063/5.0363010",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-28",
+    "pubStatus": "在线发表",
+    "journal": "Applied Physics Letters",
+    "journalGroup": "IOP / AIP 系列",
+    "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.4,
+    "ramanRole": "mention",
+    "materialFormula": "4H-SiC",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Host-divacancy interplay in 4H-SiC: PL1 ensemble for robust room-temperature quantum magnetometry",
+    "titleZh": "4H-SiC 中基质与双空位色心的相互作用：用于稳健室温量子磁力计的 PL1 色心系综",
+    "authors": "未提供（需正文确认）*",
+    "firstAuthors": [
+      {
+        "name": "未提供（需正文确认）",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "未提供（需正文确认）",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章涉及宽禁带半导体中固态缺陷色心的光致发光（PL）与量子磁敏探测，不属于拉曼光谱重点范畴。"
+  },
+  {
+    "id": "p_5a632a15eb53",
+    "doi": "10.1002/adfm.80107",
+    "url": "https://doi.org/10.1002/adfm.80107",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-28",
+    "pubStatus": "Early View",
+    "journal": "Advanced Functional Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Ni<sub>1-x</sub>W<sub>x</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Tuning of Multi‐Directional Spin Orbit Torque in Epitaxial Ni1−xWx Thin Films",
+    "titleZh": "外延 Ni1-xWx 薄膜中多方向自旋轨道矩的有效调控",
+    "authors": "Brahmdutta Dixit, Jian-Ping Wang*, Tony Low*",
+    "firstAuthors": [
+      {
+        "name": "Brahmdutta Dixit",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Jian-Ping Wang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      },
+      {
+        "name": "Tony Low",
+        "affiliation": "需全文确认 · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章属于凝聚态自旋电子学研究，未采用拉曼光谱技术。"
+  },
+  {
+    "id": "p_225ca1d2601e",
+    "doi": "10.1063/5.0364807",
+    "url": "https://doi.org/10.1063/5.0364807",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-28",
+    "pubStatus": "在线发表",
+    "journal": "Applied Physics Letters",
+    "journalGroup": "IOP / AIP 系列",
+    "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+    "ramanScore": 1.2,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "La<sub>2-x</sub>Sr<sub>x</sub>CuO<sub>4</sub>, YBa<sub>2</sub>Cu<sub>3</sub>O<sub>7-δ</sub>, BaTiO<sub>3</sub>, PMN-PT",
+    "cmpCategories": [
+      "超导",
+      "铁电与多铁材料"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Electrically rewritable superconductivity via ferroelastic domain imprinting",
+    "titleZh": "基于铁弹性畴印记的电调控可反复擦写超导态",
+    "authors": "未提供*",
+    "firstAuthors": [
+      {
+        "name": "未提供",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "未提供",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章属于超导与铁电物理理论模拟前沿研究，未包含拉曼光谱相关内容。"
+  },
+  {
+    "id": "p_d3a5ecf37efe",
+    "doi": "10.1002/adma.76256",
+    "url": "https://doi.org/10.1002/adma.76256",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-28",
+    "pubStatus": "Early View",
+    "journal": "Advanced Materials",
+    "journalGroup": "Wiley 系列",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "Hf<sub>0.5</sub>Zr<sub>0.5</sub>O<sub>2</sub>-ZrO<sub>2</sub>",
+    "cmpCategories": [
+      "铁电与多铁材料"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Stacking Sequence Encoded Built‐In Fields in Hafnium Oxide Ferroelectrics",
+    "titleZh": "氧化铪基铁电体中堆叠顺序编码的内建电场",
+    "authors": "Junseok Kim, Changhwan Shin*",
+    "firstAuthors": [
+      {
+        "name": "Junseok Kim",
+        "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Changhwan Shin",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文确立了利用界面组分梯度与堆叠顺序确定性调控铁电材料内建电场的物理规律，解决了HfO2基铁电存储器中极化不对称翻转的起源争议，为长寿命非对称FeFET和类脑神经形态忆容器的物理设计提供了全新思路。"
+  },
+  {
+    "id": "p_70037212da38",
+    "doi": "10.1063/5.0358244",
+    "url": "https://doi.org/10.1063/5.0358244",
+    "archiveDate": "2026-12-29",
+    "date": "2026-12-28",
+    "pubStatus": "在线发表",
+    "journal": "Applied Physics Letters",
+    "journalGroup": "IOP / AIP 系列",
+    "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "Superconductors",
+    "cmpCategories": [
+      "超导",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "High-order matching network for broadband parametric amplifiers with impedance mismatch tolerance",
+    "titleZh": "用于具备阻抗失配容忍度的宽带参量放大器的高阶匹配网络",
+    "authors": "未提供（需正文确认）*",
+    "firstAuthors": [
+      {
+        "name": "未提供（需正文确认）",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "未提供（需正文确认）",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章聚焦于超导量子比特读取的高阶匹配网络参量放大器设计与电学传输测量，属于纯超导量子器件研究，未包含拉曼光谱相关内容。"
+  },
+  {
     "id": "p_7aa26db00308",
     "doi": "10.1002/adfm.79840",
     "url": "https://doi.org/10.1002/adfm.79840",

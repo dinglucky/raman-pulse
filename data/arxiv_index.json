@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-28",
-  "updatedAt": "2026-12-28T09:56:44+08:00",
+  "latestDate": "2026-12-29",
+  "updatedAt": "2026-12-29T12:17:47+08:00",
   "dates": [
+    {
+      "date": "2026-12-29",
+      "file": "data/arxiv_archive/2026-12-29.json",
+      "fetchedCount": 384,
+      "selectedCount": 12,
+      "ramanCoreCount": 0,
+      "hotTopics": [
+        "拓扑物态",
+        "超导",
+        "磁性与自旋电子学"
+      ]
+    },
     {
       "date": "2026-12-28",
       "file": "data/arxiv_archive/2026-12-28.json",

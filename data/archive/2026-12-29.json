@@ -1,0 +1,428 @@
+{
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T12:15:25+08:00",
+  "syncLabel": "2026-12-29 · 12:15 自动同步",
+  "kpi": {
+    "fetchedCount": 344,
+    "selectedCount": 8,
+    "selectedRate": "2.3%",
+    "ramanCoreCount": 0,
+    "hotTopics": [
+      "磁性与自旋电子学",
+      "二维材料与范德华异质结构",
+      "超导"
+    ]
+  },
+  "papers": [
+    {
+      "id": "p_43f9a724d81c",
+      "journal": "Advanced Materials",
+      "journalGroup": "Wiley 系列",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-28",
+      "pubStatus": "Early View",
+      "doi": "10.1002/adma.76124",
+      "url": "https://doi.org/10.1002/adma.76124",
+      "ramanScore": 3.0,
+      "impactScore": 8.7,
+      "materialFormula": "C/SiC, GaN/AlGaN/AlN",
+      "cmpCategories": [
+        "二维材料与范德华异质结构"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Wafer‐Scale Uniform Graphene Buffer Layer on SiC by Liquid‐Phase Atomic‐Layer Exfoliation for III–Nitride Remote Epitaxy",
+      "titleZh": "液相原子层剥离在碳化硅上制备晶圆级均匀石墨烯缓冲层用于Ⅲ族氮化物远程外延",
+      "firstAuthors": [
+        {
+          "name": "Seokje Lee",
+          "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Jeehwan Kim",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Seokje Lee, Jeehwan Kim*",
+      "mechanism": "本研究针对远程外延制备自支撑单晶半导体薄膜对晶圆级超均匀原子层界面的苛刻要求，开发了一种液相原子层剥离（LPALE）技术。利用氧自由基表面功能化与水辅助界面分层脱附的循环反应，从非均匀外延石墨烯/碳化硅基底上逐层可控剥离多余石墨烯层，并结合氢自由基处理钝化缺陷并修复暴露石墨烯缓冲层（GBL）的sp<sup>2</sup>网络结构。该均一原子级缓冲层能够有效渗透衬底静电势场，成功引导高质量单晶Ⅲ族氮化物（GaN/AlGaN/AlN）的4英寸晶圆级远程外延生长，并借助范德华弱耦合界面实现无损完整机械剥离，为可集成柔性单晶光电器件提供了规模化制备范式。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文聚焦于晶圆级液相原子层剥离方法与Ⅲ族氮化物远程外延制备，涉及石墨烯sp2晶格修复表征，未开展拉曼物理机制探测，属于二维材料微纳加工与外延生长应用研究。",
+      "reason": "本文提出了一种创新的液相原子层逐层减薄策略（LPALE），解决了碳化硅晶圆上高温生长石墨烯层数非均匀性的长期挑战，并在4英寸尺度成功实现了高质量Ⅲ族氮化物异质结的远程外延与自支撑剥离，对异质集成与柔性电子学具有高学术与工业应用价值。",
+      "deepDive": {
+        "background": "远程外延技术利用二维材料屏蔽共价键但允许基底静电势穿透的特性，可实现单晶薄膜的范德华转印与基底重复利用。然而，SiC热解生长石墨烯常伴随台阶边缘多层堆叠等非均匀性缺陷，严重阻碍大面积均匀远程外延的实现。",
+        "method": "采用交替的氧自由基功能化与去离子水辅助剥离工艺，逐层精准移除SiC表面多余的外延石墨烯层；随后通过氢自由基热退火还原含氧基团并恢复GBL的sp<sup>2</sup>结构；最后通过MOCVD外延生长GaN/AlGaN/AlN异质膜并进行机械剥落验证。",
+        "innovations": [
+          "开发了基于化学功能化与液体剥离耦合的液相原子层精准减薄（LPALE）技术，实现晶圆尺度单层石墨烯缓冲层的超平整制备。",
+          "利用氢自由基修复被剥离表面，有效还原界面共轭网络并减小界面粗糙度与缺陷态。",
+          "首次在4英寸SiC晶圆上演示了高质量、无裂纹GaN基异质结构的完整远程外延生长及原子级平整分离。"
+        ],
+        "limitations": "自由基功能化与水剥离循环周期较长，且工艺对局域缺陷敏感度高，石墨烯缓冲层与界面结合键的长期环境稳定性仍需深入验证。"
+      },
+      "bibtex": "@article{seokjelee2026wafer,\n  title={Wafer‐Scale Uniform Graphene Buffer Layer on SiC by Liquid‐Phase Atomic‐Layer Exfoliation for III–Nitride Remote Epitaxy},\n  author={Seokje Lee, Jaehyeong Lee, Donghan Kim, Seong Ho Cho, Jekyung Kim, Jin Feng, Han Ik Kim, Jaehyeon Kim, Changhyun Lim, Yuxing Ren, Doyoon Lee, Jung‐El Ryu, Joonghoon Choi, Yuahn Jang, Hyung‐Sang Park, Young‐Kyun Noh, Honghwi Park, Ki Seok Kim, Gyu‐Chul Yi, Young Joon Hong, Yun Seog Lee, Hongsik Park, Jeehwan Kim},\n  journal={Advanced Materials},\n  year={2026},\n  doi={10.1002/adma.76124}\n}"
+    },
+    {
+      "id": "p_eb2ab41f4b80",
+      "journal": "Advanced Materials",
+      "journalGroup": "Wiley 系列",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-28",
+      "pubStatus": "Early View",
+      "doi": "10.1002/adma.76274",
+      "url": "https://doi.org/10.1002/adma.76274",
+      "ramanScore": 2.0,
+      "impactScore": 8.8,
+      "materialFormula": "Pt<sub>1-x</sub>Au<sub>x</sub>Sn<sub>4</sub>",
+      "cmpCategories": [
+        "磁性与自旋电子学",
+        "拓扑物态"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Large Unconventional Spin–Orbit Torque in Substitutional Pt1‐xAuxSn4 Semimetals",
+      "titleZh": "置换掺杂Pt1-xAuxSn4半金属中巨大的非常规自旋轨道矩",
+      "firstAuthors": [
+        {
+          "name": "Yi Zhang",
+          "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Shouguo Wang",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Yi Zhang, Shouguo Wang*",
+      "mechanism": "本工作研究了拓扑半金属体系中非常规自旋轨道矩（SOT）的贝里曲率调控机制。通过在具有非中心对称特征的PtSn<sub>4</sub>中引入同结构异价Au原子置换掺杂（Pt<sub>1-x</sub>Au<sub>x</sub>Sn<sub>4</sub>），有效调移体系费米面至自旋轨道耦合引起的能带反转（avoided crossings）邻近能区。第一性原理电子结构计算揭示，费米能级微调打破了布里渊区内异号自旋贝里曲率（Spin Berry Curvature）热点的对称抵消，极大增强了垂直极化（z极化）的非常规自旋霍尔电导率（SHC高达1.11 × 10<sup>5</sup> (ħ/2e) (Ω m)<sup>-1</sup>），从而在零外加磁场下实现了对垂直磁化的高效确定性全电学翻转。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文聚焦于置换掺杂拓扑半金属的能带演化、自旋贝里曲率计算以及零磁场自旋轨道矩磁化翻转物理机制，未涉及拉曼光谱实验或晶格声子表征，属于拓扑自旋电子学前沿研究。",
+      "reason": "该工作通过异价同构掺杂手段实现了对自旋贝里曲率热点抵消效应的微观抑制，在Pt-Au-Sn拓扑晶体中获得了迄今报道极高数值的非常规自旋流产生效率，突破了垂直磁化确定性翻转需外加磁场的瓶颈，对开发低功耗超高密度SOT-MRAM具有重要指导价值。",
+      "deepDive": {
+        "background": "基于自旋轨道矩（SOT）的全电学控制垂直磁化是下一代低功耗自旋存储的核心技术，但传统自旋霍尔效应产生的面内自旋极化无法直接打破垂直翻转的时间反演对称性，急需寻找能产生大尺度垂直自旋流（z极化自旋）的低对称性量子拓扑材料。",
+        "method": "利用助熔剂法生长高质量Pt<sub>1-x</sub>Au<sub>x</sub>Sn<sub>4</sub>单晶并微加工成霍尔器件，结合谐波霍尔电压测量与自旋力矩铁磁共振（ST-FMR）表征SOT效率；基于DFT密度泛函理论进行能带重构与动量空间自旋贝里曲率积分计算。",
+        "innovations": [
+          "提出了利用同构Au/Pt连续置换调控节线半金属费米能级、抑制异号自旋贝里曲率抵消的拓扑能带工程策略。",
+          "在中间组分实现了高达1.11 × 10<sup>5</sup> (ħ/2e) (Ω m)<sup>-1</sup>的非常规垂直自旋电导率和2.89 × 10<sup>5</sup> (ħ/2e) (Ω m)<sup>-1</sup>的常规自旋电导率。",
+          "展示了无需辅助面内磁场的垂直磁化纯全电学低阈值翻转功能器件。"
+        ],
+        "limitations": "四元合金薄膜的外延生长与化学计量比均匀性在大面积晶圆集成工艺中极具挑战，其实际界面自旋透明度仍受界面自旋轨道散射强烈制约。"
+      },
+      "bibtex": "@article{yizhang2026large,\n  title={Large Unconventional Spin–Orbit Torque in Substitutional Pt1‐xAuxSn4 Semimetals},\n  author={Yi Zhang, Yunchi Zhao, Zeyu Zhang, Jie Qi, He Huang, Jiaxu Li, He Yu, Guang Yang, Haochang Lyu, Bowen Dong, Bokai Shao, Jingyan Zhang, Hongxiang Wei, Ying Zhang, Baogen Shen, Shouguo Wang},\n  journal={Advanced Materials},\n  year={2026},\n  doi={10.1002/adma.76274}\n}"
+    },
+    {
+      "id": "p_048e15f11d0b",
+      "journal": "Applied Physics Letters",
+      "journalGroup": "IOP / AIP 系列",
+      "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+      "date": "2026-12-28",
+      "pubStatus": "在线发表",
+      "doi": "10.1063/5.0368951",
+      "url": "https://doi.org/10.1063/5.0368951",
+      "ramanScore": 2.0,
+      "impactScore": 8.5,
+      "materialFormula": "Nb<sub>4</sub>C<sub>3</sub>T<sub>x</sub>",
+      "cmpCategories": [
+        "二维材料与范德华异质结构",
+        "声子与晶格动力学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [
+        "lattice dynamics",
+        "carrier dynamics",
+        "optical pump-terahertz probe"
+      ],
+      "titleEn": "Lattice-cooling-dominated carrier dynamics in narrow-bandgap Nb 4 C 3 T x MXene thin films",
+      "titleZh": "窄带隙 Nb<sub>4</sub>C<sub>3</sub>T<sub>x</sub> MXene 薄膜中晶格冷却主导的载流子动力学",
+      "firstAuthors": [
+        {
+          "name": "未提供（需正文确认）",
+          "affiliation": "需全文确认（通常为第一作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "未提供（需正文确认）",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "未提供（需正文确认）*",
+      "mechanism": "通过非接触光泵浦-太赫兹探测光谱（OPTP）揭示了窄带隙 Nb<sub>4</sub>C<sub>3</sub>T<sub>x</sub> MXene 薄膜中长寿命光响应的物理根源。研究发现慢弛豫时间随薄膜厚度呈线性增加，与晶格冷却热扩散行为完全对应。结合时域 Drude-Smith 模型分析表明，载流子散射时间的恢复动态遵循局部载流子散射环境的演化，证实界面热散失为主导慢光电导恢复的根本机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "该研究采用光泵浦-太赫兹探测光谱（OPTP）表征超快载流子与晶格热弛豫动力学，正文中未使用拉曼光谱手段。",
+      "reason": "论文研究了二维 MXene 薄膜中的晶格热冷却与超快载流子动力学，虽然高度关注声子/晶格弛豫，但具体采用的是太赫兹时域光谱而非拉曼光谱。",
+      "deepDive": {
+        "background": "窄带隙 MXenes 材料在红外光电探测与全光学调制中应用前景广阔，控制其光响应恢复速度对高速器件至关重要。然而 Nb<sub>4</sub>C<sub>3</sub>T<sub>x</sub> MXene 中长寿命光响应的微观物理起源此前尚不明确。",
+        "method": "利用光泵浦-太赫兹探测光谱（OPTP）测量不同厚度及退火处理的 Nb<sub>4</sub>C<sub>3</sub>T<sub>x</sub> 薄膜的瞬态太赫兹传输，并采用随延迟时间变化的 Drude-Smith 准则拟合提取载流子散射时间与电导率弛豫动态。",
+        "innovations": [
+          "建立了 Nb<sub>4</sub>C<sub>3</sub>T<sub>x</sub> 薄膜慢光电导恢复时间与薄膜厚度的线性比例关系，确立了晶格冷却为主导机制；",
+          "结合 Drude-Smith 分析证明了载流子散射时间的恢复直接追踪瞬态太赫兹热响应；",
+          "证实热退火可通过改善界面热散散显著加快恢复过程，为 MXene 光电器件的速度调控提供了热管理策略。"
+        ],
+        "limitations": "未深入结合高分辨率的时间分辨拉曼光谱对特定声子模的非平衡热占据与衰减通道进行直接选择性探测。"
+      },
+      "bibtex": "@article{paper2026lattice,\n  title={Lattice-cooling-dominated carrier dynamics in narrow-bandgap Nb 4 C 3 T x MXene thin films},\n  author={未提供（需正文确认）},\n  journal={Applied Physics Letters},\n  volume={129},\n  number={26},\n  pages={261902},\n  year={2026},\n  doi={10.1063/5.0368951}\n}"
+    },
+    {
+      "id": "p_147cd05013b3",
+      "journal": "Applied Physics Letters",
+      "journalGroup": "IOP / AIP 系列",
+      "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+      "date": "2026-12-28",
+      "pubStatus": "在线发表",
+      "doi": "10.1063/5.0363010",
+      "url": "https://doi.org/10.1063/5.0363010",
+      "ramanScore": 2.0,
+      "impactScore": 8.4,
+      "materialFormula": "4H-SiC",
+      "cmpCategories": [
+        "磁性与自旋电子学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Host-divacancy interplay in 4H-SiC: PL1 ensemble for robust room-temperature quantum magnetometry",
+      "titleZh": "4H-SiC 中基质与双空位色心的相互作用：用于稳健室温量子磁力计的 PL1 色心系综",
+      "firstAuthors": [
+        {
+          "name": "未提供（需正文确认）",
+          "affiliation": "需全文确认（通常为第一作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "未提供（需正文确认）",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "未提供（需正文确认）*",
+      "mechanism": "本研究阐明了 4H-SiC 中热退火工程制备的 PL1 双空位色心系综与其宿主晶格环境的相互作用物理机制。动力学分析表明热退火诱导了 PL1 的优先形成，且局部宿主环境中的面内应变会引起光检测磁共振（ODMR）谱线展宽，而 PL1 与背景荧光强度比则决定了 ODMR 对比度，共同调制了室温量子磁测灵敏度。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文研究 4H-SiC 固态色心的量子磁测与 ODMR 性能，正文未包含拉曼光谱相关测试或理论计算。",
+      "reason": "文章涉及宽禁带半导体中固态缺陷色心的光致发光（PL）与量子磁敏探测，不属于拉曼光谱重点范畴。",
+      "deepDive": {
+        "background": "碳化硅（4H-SiC）中的双空位色心是实现室温量子传感和量子信息处理的重要候选体系，但宿主晶格质量及微观应变环境对色心系综相干与磁测性能的影响机制仍需明确。",
+        "method": "通过热退火工程可控调控 4H-SiC 中 PL1 色心系综的浓度与基质环境，结合光致发光光谱（PL）和光检测磁共振（ODMR）测量分析了色心相干特性与应变展宽效应。",
+        "innovations": [
+          "揭示了加工退火过程中 PL1 双空位色心系综的优先形成动力学机制；",
+          "阐明了局域面内应变展宽 ODMR 线宽以及荧光背景调控 ODMR 对比度的微观结构-性能关联；",
+          "建立了针对 4H-SiC 量子磁力计在低色心浓度下灵敏度起伏的优化指导框架。"
+        ],
+        "limitations": "未引入共焦拉曼光谱或应变敏感拉曼峰漂移测试来定量评估局域微观应变场的空间分布。"
+      },
+      "bibtex": "@article{paper2026host,\n  title={Host-divacancy interplay in 4H-SiC: PL1 ensemble for robust room-temperature quantum magnetometry},\n  author={未提供（需正文确认）},\n  journal={Applied Physics Letters},\n  volume={129},\n  number={26},\n  pages={261901},\n  year={2026},\n  doi={10.1063/5.0363010}\n}"
+    },
+    {
+      "id": "p_5a632a15eb53",
+      "journal": "Advanced Functional Materials",
+      "journalGroup": "Wiley 系列",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-28",
+      "pubStatus": "Early View",
+      "doi": "10.1002/adfm.80107",
+      "url": "https://doi.org/10.1002/adfm.80107",
+      "ramanScore": 1.5,
+      "impactScore": 8.8,
+      "materialFormula": "Ni<sub>1-x</sub>W<sub>x</sub>",
+      "cmpCategories": [
+        "磁性与自旋电子学"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Tuning of Multi‐Directional Spin Orbit Torque in Epitaxial Ni1−xWx Thin Films",
+      "titleZh": "外延 Ni1-xWx 薄膜中多方向自旋轨道矩的有效调控",
+      "firstAuthors": [
+        {
+          "name": "Brahmdutta Dixit",
+          "affiliation": "需全文确认",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Jian-Ping Wang",
+          "affiliation": "需全文确认（通常为末位作者）"
+        },
+        {
+          "name": "Tony Low",
+          "affiliation": "需全文确认 · 需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Brahmdutta Dixit, Jian-Ping Wang*, Tony Low*",
+      "mechanism": "通过生长外延 Ni<sub>1-x</sub>W<sub>x</sub> 薄膜，利用钨（W）杂质掺杂与外延应变破缺自旋轨道耦合对称性，系统调控并增强多方向自旋轨道矩（SOT）。该工作揭示了固溶体合金中自旋霍尔效应与外延对称性破缺对面内及面外自旋力矩产量的联合调控机制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文为磁性与自旋电子学领域研究，聚焦于外延 Ni1-xWx 薄膜的自旋轨道矩调控，未涉及拉曼光谱实验或理论计算。",
+      "reason": "文章属于凝聚态自旋电子学研究，未采用拉曼光谱技术。",
+      "deepDive": {
+        "background": "高效磁随机存储器（MRAM）与自旋逻辑器件需要高效率且具有多方向（特别是垂直面外）自旋流调控能力的自旋轨道矩材料。",
+        "method": "采用分子束外延/磁控溅射生长外延 Ni<sub>1-x</sub>W<sub>x</sub> 组分梯度薄膜，结合自旋力矩铁磁共振（ST-FMR）及谐波测量方法测定自旋轨道矩效率与方向分量。",
+        "innovations": [
+          "实现了外延 Ni<sub>1-x</sub>W<sub>x</sub> 合金中多方向自旋轨道矩的可控调节",
+          "结合理论模型阐明了掺杂与应变诱导对称性破缺对自旋流产生的贡献机制"
+        ],
+        "limitations": "仍需在实际磁性隧道结（MTJ）器件中进一步验证其高频翻转响应能力与温度稳定性。"
+      },
+      "bibtex": "@article{brahmduttadixit2026multi,\n  title={Tuning of Multi‐Directional Spin Orbit Torque in Epitaxial Ni1−xWx Thin Films},\n  author={Brahmdutta Dixit, Yifei Yang, Seungjun Lee, Yu‐Chia Chen, Shivasheesh Varshney, Michael Odlyzko, Zach Creswell, Shawn Li, Tony Low, Jian‐Ping Wang},\n  journal={Advanced Functional Materials},\n  year={2026},\n  doi={10.1002/adfm.80107}\n}"
+    },
+    {
+      "id": "p_225ca1d2601e",
+      "journal": "Applied Physics Letters",
+      "journalGroup": "IOP / AIP 系列",
+      "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+      "date": "2026-12-28",
+      "pubStatus": "在线发表",
+      "doi": "10.1063/5.0364807",
+      "url": "https://doi.org/10.1063/5.0364807",
+      "ramanScore": 1.2,
+      "impactScore": 8.2,
+      "materialFormula": "La<sub>2-x</sub>Sr<sub>x</sub>CuO<sub>4</sub>, YBa<sub>2</sub>Cu<sub>3</sub>O<sub>7-δ</sub>, BaTiO<sub>3</sub>, PMN-PT",
+      "cmpCategories": [
+        "超导",
+        "铁电与多铁材料"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Electrically rewritable superconductivity via ferroelastic domain imprinting",
+      "titleZh": "基于铁弹性畴印记的电调控可反复擦写超导态",
+      "firstAuthors": [
+        {
+          "name": "未提供",
+          "affiliation": "需全文确认",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "未提供",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "未提供*",
+      "mechanism": "利用铁电衬底的可写铁弹性铁电畴产生的非挥发性应变场印记到超导薄膜中，联合相场模型与时间依赖 Ginzburg-Landau 理论，通过 90° 与 180° 的电偶极双开关协议在对称性上区分应变通道与电荷通道的贡献，实现了临界电流密度的高开关比电控调制。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文为铁电/超导异质结中电场调控超导态的理论与相场模拟研究，未涉及拉曼光谱。",
+      "reason": "文章属于超导与铁电物理理论模拟前沿研究，未包含拉曼光谱相关内容。",
+      "deepDive": {
+        "background": "利用电场可逆非挥发地调控超导态（如临界电流与转变温度）是开发超导量子电路与低功耗逻辑器件的关键目标。",
+        "method": "构建耦合相场与时间依赖 Ginzburg-Landau（TDGL）方程，引入六阶 Landau-Devonshire 相场以及 Fourier 微弹性模型描述铁电畴应力传递。",
+        "innovations": [
+          "提出了基于铁弹性畴印记的四阶临界电流电控切换机制，ON/OFF 开关比超过 10<sup>5</sup>",
+          "设计了 90°/180° 双开关协议，仅凭对称性即可明确区分应力介导与电荷屏蔽介导机制"
+        ],
+        "limitations": "目前主要基于理论相场与模型仿真，异质结界面的缺陷与剪切应力传递效率需要在实验中进一步精确定量验证。"
+      },
+      "bibtex": "@article{paper2026electrically,\n  title={Electrically rewritable superconductivity via ferroelastic domain imprinting},\n  author={未提供},\n  journal={Applied Physics Letters},\n  volume={129},\n  number={26},\n  pages={262902},\n  year={2026},\n  doi={10.1063/5.0364807}\n}"
+    },
+    {
+      "id": "p_d3a5ecf37efe",
+      "journal": "Advanced Materials",
+      "journalGroup": "Wiley 系列",
+      "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+      "date": "2026-12-28",
+      "pubStatus": "Early View",
+      "doi": "10.1002/adma.76256",
+      "url": "https://doi.org/10.1002/adma.76256",
+      "ramanScore": 1.0,
+      "impactScore": 8.5,
+      "materialFormula": "Hf<sub>0.5</sub>Zr<sub>0.5</sub>O<sub>2</sub>-ZrO<sub>2</sub>",
+      "cmpCategories": [
+        "铁电与多铁材料"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "Stacking Sequence Encoded Built‐In Fields in Hafnium Oxide Ferroelectrics",
+      "titleZh": "氧化铪基铁电体中堆叠顺序编码的内建电场",
+      "firstAuthors": [
+        {
+          "name": "Junseok Kim",
+          "affiliation": "需全文确认（通常为第一作者所属科研机构）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "Changhwan Shin",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "Junseok Kim, Changhwan Shin*",
+      "mechanism": "该工作揭示了氧化铪基铁电双层电容器中内建电场（E<sub>bi</sub>）的界面物理机制。通过调控铁电层（FE: HZO）与反铁电层（AFE: ZrO<sub>2</sub>）的原子层沉积堆叠顺序，在异质界面处构建了非对称的内禀组分梯度，从而在微观上编码了方向与大小确定的局域静电势梯度。深度分辨XPS直接证实FE-AFE与AFE-FE结构分别产生+0.32 MV/cm和-0.47 MV/cm的强内建电场。朗道自由能热力学分析表明，该内建电场显著扭曲了双势阱铁电能垒的对称性，赋予器件持久稳定的极化印迹（Imprint）特性，即便经过高达10<sup>9</sup>次电学循环仍能克服电荷屏蔽维持非对称翻转。",
+      "ramanFeature": null,
+      "ramanMentionNote": "论文聚焦于氧化铪基铁电/反铁电异质结的堆叠顺序工程、内建电场与极化翻转微观物理机制，未包含拉曼光谱实验或晶格振动理论计算，属于典型凝聚态多铁/铁电材料前沿。",
+      "reason": "本文确立了利用界面组分梯度与堆叠顺序确定性调控铁电材料内建电场的物理规律，解决了HfO2基铁电存储器中极化不对称翻转的起源争议，为长寿命非对称FeFET和类脑神经形态忆容器的物理设计提供了全新思路。",
+      "deepDive": {
+        "background": "在超小尺寸氧化铪基铁电存储与神经形态计算器件中，极化印迹效应引起的非对称翻转通常被视作退化缺陷。然而若能确定性编码内建电场，将可定向设计程序化优先的非易失器件，当前对其微观成因仍缺乏清晰的物理图景与控制手段。",
+        "method": "利用原子层沉积（ALD）制备具有反向堆叠构型（FE-AFE vs AFE-FE）的HZO-ZrO2双层电容，结合深度分辨X射线光电子能谱（XPS）测量异质界面静电势降，并通过唯象朗道自由能理论计算极化双势阱演化规律。",
+        "innovations": [
+          "提出通过超薄多层膜堆叠构序精确编码微观静电势梯度的界面工程新策略。",
+          "利用深度分辨XPS量化揭示了异质界面处氧空位与阳离子扩散诱导的内建静电场绝对数值与方向极性。",
+          "证实该组分梯度编码的内建电场具有极高的抗疲劳性，历经10<sup>9</sup>次交变电场循环依然能稳定维持非对称翻转特性。"
+        ],
+        "limitations": "内建电场高度依赖ALD生长过程中的界面扩散动力学，热退火工艺容差较小；且界面偶极子与高密度局域缺陷对介电损耗的长期累积效应需进一步评估。"
+      },
+      "bibtex": "@article{junseokkim2026stacking,\n  title={Stacking Sequence Encoded Built‐In Fields in Hafnium Oxide Ferroelectrics},\n  author={Junseok Kim, Hyeonjung Park, Changwoo Han, Huiseong Shin, Myeongjae Choi, Seungjoon Jeong, Changhwan Shin},\n  journal={Advanced Materials},\n  year={2026},\n  doi={10.1002/adma.76256}\n}"
+    },
+    {
+      "id": "p_70037212da38",
+      "journal": "Applied Physics Letters",
+      "journalGroup": "IOP / AIP 系列",
+      "journalColor": "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800",
+      "date": "2026-12-28",
+      "pubStatus": "在线发表",
+      "doi": "10.1063/5.0358244",
+      "url": "https://doi.org/10.1063/5.0358244",
+      "ramanScore": 1.0,
+      "impactScore": 8.2,
+      "materialFormula": "Superconductors",
+      "cmpCategories": [
+        "超导",
+        "量子输运与STM"
+      ],
+      "ramanCategories": [],
+      "ramanRole": "mention",
+      "ramanKeywords": [],
+      "titleEn": "High-order matching network for broadband parametric amplifiers with impedance mismatch tolerance",
+      "titleZh": "用于具备阻抗失配容忍度的宽带参量放大器的高阶匹配网络",
+      "firstAuthors": [
+        {
+          "name": "未提供（需正文确认）",
+          "affiliation": "需全文确认（通常为第一作者）",
+          "coFirst": false
+        }
+      ],
+      "correspondingAuthors": [
+        {
+          "name": "未提供（需正文确认）",
+          "affiliation": "需全文确认（通常为末位作者）"
+        }
+      ],
+      "authors": "未提供（需正文确认）*",
+      "mechanism": "本研究通过对比基于 2 阶、3 阶和 4 阶匹配网络的超导集总元件半波长片上谐振器参量放大器（IMPA），揭示了高阶匹配网络在抑制低温环境中阻抗失配对参数漂移影响的微观机制。实验证实 3 阶与 4 阶匹配网络将中心谐振频率偏差从 2 阶的 700 MHz 显著压制至 55 MHz 以内，且在 530 MHz 带宽内实现了 >17.2 dB 的增益与接近量子极限的噪声温度，为可扩展超导量子计算的高保真度读取提供了高容错放大方案。",
+      "ramanFeature": null,
+      "ramanMentionNote": "本文属于超导量子线路与量子有限参量放大器前沿研究，正文未涉及拉曼光谱实验或理论计算。",
+      "reason": "文章聚焦于超导量子比特读取的高阶匹配网络参量放大器设计与电学传输测量，属于纯超导量子器件研究，未包含拉曼光谱相关内容。",
+      "deepDive": {
+        "background": "超导量子比特的高保真度读取（≥99.9%）依赖于量子极限宽带参量放大器。然而传统阻抗匹配参量放大器（IMPA）对低温测量环境中的输入阻抗波动极其敏感，导致其实际中心频率和带宽严重偏离设计预测。",
+        "method": "利用片上集总元件半波长谐振器设计并制备了基于 2 阶、3 阶及 4 阶匹配网络的 IMPA 器件，在低温下对其微波传输特性、中心频率偏移量、增益带宽积和饱和功率进行了系统测量与对比。",
+        "innovations": [
+          "系统比较了高阶（3阶、4阶）与低阶（2阶）匹配网络在阻抗失配下的参数稳定性；",
+          "将实际中心谐振频率与理论计算值的偏差由 700 MHz 大幅压低至 55 MHz 以下；",
+          "在 N=4 谐振器器件中同时实现了 530 MHz 宽带、>17.2 dB 增益以及接近量子极限的噪声性能。"
+        ],
+        "limitations": "高阶匹配网络增加了片上谐振器的物理尺寸与电路复杂性，对加工工艺的均匀性和容差提出了更高要求。"
+      },
+      "bibtex": "@article{paper2026high,\n  title={High-order matching network for broadband parametric amplifiers with impedance mismatch tolerance},\n  author={未提供（需正文确认）},\n  journal={Applied Physics Letters},\n  volume={129},\n  number={26},\n  pages={264001},\n  year={2026},\n  doi={10.1063/5.0358244}\n}"
+    }
+  ]
+}

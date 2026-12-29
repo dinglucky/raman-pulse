@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-28",
-  "updatedAt": "2026-12-28T09:52:52+08:00",
+  "latestDate": "2026-12-29",
+  "updatedAt": "2026-12-29T12:15:25+08:00",
   "dates": [
+    {
+      "date": "2026-12-29",
+      "file": "data/archive/2026-12-29.json",
+      "fetchedCount": 344,
+      "selectedCount": 8,
+      "ramanCoreCount": 0,
+      "hotTopics": [
+        "磁性与自旋电子学",
+        "二维材料与范德华异质结构",
+        "超导"
+      ]
+    },
     {
       "date": "2026-12-28",
       "file": "data/archive/2026-12-28.json",
