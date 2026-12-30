@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T12:17:47+08:00",
+  "updatedAt": "2026-12-30T10:50:41+08:00",
   "byArxivId": {
     "2612.08789": {
       "arxivId": "2612.08789",
@@ -915,9 +915,9 @@
     "2612.39506": {
       "arxivId": "2612.39506",
       "doi": "arXiv:2612.39506",
-      "version": 1,
-      "pubStatus": "预印本 v1",
-      "statusRank": 1,
+      "version": 2,
+      "pubStatus": "预印本 v2",
+      "statusRank": 2,
       "titleNormalized": "polarizationandstackingcontrolchiralphononsinthevanderwaalsferroelectricnbocl2",
       "journal": "arXiv · cond-mat.mtrl-sci",
       "journalGroup": "cond-mat.mtrl-sci",
@@ -1612,6 +1612,97 @@
       "journalGroup": "cond-mat.supr-con",
       "archiveDate": "2026-12-29",
       "firstSeenAt": "2026-12-29T12:17:47+08:00",
+      "selected": true
+    },
+    "2612.43212": {
+      "arxivId": "2612.43212",
+      "doi": "arXiv:2612.43212",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "pressuretunedmagneticphononsviacrystalfieldcouplinginaspinorbitentangledmagnet",
+      "journal": "arXiv · cond-mat.str-el",
+      "journalGroup": "cond-mat.str-el",
+      "archiveDate": "2026-12-30",
+      "firstSeenAt": "2026-12-30T10:50:41+08:00",
+      "selected": true
+    },
+    "2612.44015": {
+      "arxivId": "2612.44015",
+      "doi": "arXiv:2612.44015",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "intercalantinducedaltermagnetismandkagomemodulationintransitionmetaldichalcogenidefe14nbse2",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2026-12-30",
+      "firstSeenAt": "2026-12-30T10:50:41+08:00",
+      "selected": true
+    },
+    "2612.44899": {
+      "arxivId": "2612.44899",
+      "doi": "arXiv:2612.44899",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "thunderpressureeffectsofelectroniccorrelationonsuperconductivity",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "archiveDate": "2026-12-30",
+      "firstSeenAt": "2026-12-30T10:50:41+08:00",
+      "selected": true
+    },
+    "2612.44763": {
+      "arxivId": "2612.44763",
+      "doi": "arXiv:2612.44763",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "topologicalflatbandsfractionalquantumanomaloushalleffectsandsuperconductivityinmoiresemiconductors",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "archiveDate": "2026-12-30",
+      "firstSeenAt": "2026-12-30T10:50:41+08:00",
+      "selected": true
+    },
+    "2612.44919": {
+      "arxivId": "2612.44919",
+      "doi": "arXiv:2612.44919",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "orbitalselectivescanningtunnelingspectroscopyofbilayernickelatesuperconductors",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "archiveDate": "2026-12-30",
+      "firstSeenAt": "2026-12-30T10:50:41+08:00",
+      "selected": true
+    },
+    "2612.09043": {
+      "arxivId": "2612.09043",
+      "doi": "arXiv:2612.09043",
+      "version": 2,
+      "pubStatus": "预印本 v2",
+      "statusRank": 2,
+      "titleNormalized": "imagingthesuperconductinggapsignviaspinresolvedtunnelingaroundasinglemagneticatom",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "archiveDate": "2026-12-30",
+      "firstSeenAt": "2026-12-30T10:50:41+08:00",
+      "selected": true
+    },
+    "2602.07758": {
+      "arxivId": "2602.07758",
+      "doi": "arXiv:2602.07758",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "bernalstackingandsymmetryinequivalentantiferromagnetisminmsi2n4heterobilayers",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2026-12-30",
+      "firstSeenAt": "2026-12-30T10:50:41+08:00",
       "selected": true
     }
   }

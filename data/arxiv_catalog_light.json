@@ -1,5 +1,334 @@
 [
   {
+    "id": "p_15d40c4434d3",
+    "doi": "arXiv:2612.43212",
+    "url": "https://arxiv.org/abs/2612.43212",
+    "archiveDate": "2026-12-30",
+    "date": "2026-12-27",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 9.8,
+    "impactScore": 9.2,
+    "ramanRole": "experimental",
+    "materialFormula": "Na<sub>2</sub>BaCo(PO<sub>4</sub>)<sub>2</sub>",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [
+      "声子与电子-声子耦合",
+      "磁性拉曼散射"
+    ],
+    "ramanKeywords": [
+      "high-pressure Raman spectroscopy",
+      "crystal-field coupling",
+      "magnetic phonons",
+      "vibronic hybridization",
+      "phonon self-energy"
+    ],
+    "titleEn": "Pressure-Tuned Magnetic Phonons via Crystal-Field Coupling in a Spin-Orbit-Entangled Magnet",
+    "titleZh": "自旋轨道纠缠磁性材料中通过晶体场耦合压力调控磁声子",
+    "authors": "Ghulam Hussain Jianbo Zhang, B. Shanta Caoshun Zhang, et al., Xiawa Wang*",
+    "firstAuthors": [
+      {
+        "name": "Ghulam Hussain Jianbo Zhang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "B. Shanta Caoshun Zhang",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Xiawa Wang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文利用高压拉曼光谱实验系统研究了三角晶格磁体 Na<sub>2</sub>BaCo(PO<sub>4</sub>)<sub>2</sub> 中的磁声子耦合与晶体场激发机制，属于高质量的实验拉曼光谱前沿研究。"
+  },
+  {
+    "id": "p_7a06562d4373",
+    "doi": "arXiv:2612.44015",
+    "url": "https://arxiv.org/abs/2612.44015",
+    "archiveDate": "2026-12-30",
+    "date": "2026-12-28",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 2.0,
+    "impactScore": 9.0,
+    "ramanRole": "mention",
+    "materialFormula": "Fe<sub>1/4</sub>NbSe<sub>2</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Altermagnetism",
+      "Kagome modulation",
+      "Scanning tunneling microscopy",
+      "Neutron diffraction"
+    ],
+    "titleEn": "Intercalant-Induced Altermagnetism and Kagome Modulation in Transition Metal Dichalcogenide Fe$_{1/4}$NbSe$_2$",
+    "titleZh": "过渡金属硫属化物 Fe<sub>1/4</sub>NbSe<sub>2</sub> 中嵌入剂诱导的交变磁性与类交联蜂窝（Kagome）调制",
+    "authors": "Avinash Sah, Bingjun Shi, et al., Guang Bian*",
+    "firstAuthors": [
+      {
+        "name": "Avinash Sah",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Bingjun Shi",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Guang Bian",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "虽然该文研究范德华磁性材料的结构与磁性，但核心实验方法为STM、中子衍射、输运和ARPES，未将拉曼作为研究手段，拉曼角色判定为 mention。"
+  },
+  {
+    "id": "p_73ee3288d2b6",
+    "doi": "arXiv:2612.44899",
+    "url": "https://arxiv.org/abs/2612.44899",
+    "archiveDate": "2026-12-30",
+    "date": "2026-12-28",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "Th",
+    "cmpCategories": [
+      "声子与晶格动力学",
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "density functional perturbation theory",
+      "electron-phonon coupling",
+      "superconductivity",
+      "DFT+U",
+      "lattice dynamics"
+    ],
+    "titleEn": "Th under pressure: effects of electronic correlation on superconductivity",
+    "titleZh": "压力下的钍：电子关联对超导电性的影响",
+    "authors": "Alberto González-Manzano, Rolf Heid, Omar De la Peña-Seaman*",
+    "firstAuthors": [
+      {
+        "name": "Alberto González-Manzano",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Rolf Heid",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Omar De la Peña-Seaman",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文聚焦于高压下钍的晶格动力学与超导电性（DFT+U 计算），完全不涉及拉曼光谱研究，属于纯超导与声子理论计算论文。"
+  },
+  {
+    "id": "p_9b123e1c7612",
+    "doi": "arXiv:2612.44763",
+    "url": "https://arxiv.org/abs/2612.44763",
+    "archiveDate": "2026-12-30",
+    "date": "2026-12-28",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.0,
+    "impactScore": 9.5,
+    "ramanRole": "mention",
+    "materialFormula": "莫尔半导体超晶格 (Moire Semiconductors)",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "拓扑物态",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Topological flat bands, fractional quantum anomalous Hall effects, and superconductivity in moire semiconductors",
+    "titleZh": "莫尔半导体中的拓扑平带、分形量子反常霍尔效应与超导研究进展",
+    "authors": "Ning Mao, Ang-Kun Wu, et al., Tingxin Li*",
+    "firstAuthors": [
+      {
+        "name": "Ning Mao",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Ang-Kun Wu",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Tingxin Li",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "这是一篇关于莫尔半导体拓扑物态和FQAH效应的全面综述，未进行拉曼光谱的专项研究或测量，拉曼角色判定为 mention。"
+  },
+  {
+    "id": "p_285e206a7dae",
+    "doi": "arXiv:2612.44919",
+    "url": "https://arxiv.org/abs/2612.44919",
+    "archiveDate": "2026-12-30",
+    "date": "2026-12-28",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "双层镍酸盐超导体 (Bilayer Nickelates)",
+    "cmpCategories": [
+      "超导",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Orbital-selective Scanning Tunneling Spectroscopy of Bilayer Nickelate Superconductors",
+    "titleZh": "双层镍酸盐超导体的轨道选择性扫描隧道谱研究",
+    "authors": "Hangbing Chu, Haiying Shen, Zongzheng Du, et al., Xiangang Wan*",
+    "firstAuthors": [
+      {
+        "name": "Hangbing Chu",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Haiying Shen",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Zongzheng Du",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Xiangang Wan",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该预印本完全聚焦于双层镍酸盐的扫描隧道谱、三伦元介导配对模型及轨道选择性隧穿机制，未开展拉曼实验或理论拉曼计算，因此拉曼角色判定为 mention。"
+  },
+  {
+    "id": "p_9b352c76bcd4",
+    "doi": "arXiv:2612.09043",
+    "url": "https://arxiv.org/abs/2612.09043",
+    "archiveDate": "2026-12-30",
+    "date": "2026-12-29",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "Superconductors",
+    "cmpCategories": [
+      "超导",
+      "拓扑物态",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Imaging the Superconducting Gap Sign via Spin-Resolved Tunneling around a Single Magnetic Atom",
+    "titleZh": "通过单磁性原子周围的自旋分辨隧穿成像超导能隙符号",
+    "authors": "Payman Kazemikhah, Xiangyu Luo, et al., M. Zahid Hasan*",
+    "firstAuthors": [
+      {
+        "name": "Payman Kazemikhah",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Xiangyu Luo",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "M. Zahid Hasan",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文聚焦于超导能隙符号的自旋分辨STM成像理论，属于超导与量子输运范畴，与拉曼光谱无关。"
+  },
+  {
+    "id": "p_ed3aa9528940",
+    "doi": "arXiv:2602.07758",
+    "url": "https://arxiv.org/abs/2602.07758",
+    "archiveDate": "2026-12-30",
+    "date": "2026-12-29",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "MSi<sub>2</sub>N<sub>4</sub> (M = Mn, Fe)",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Bernal Stacking and Symmetry-Inequivalent Antiferromagnetism in MSi$_2$N$_4$ Heterobilayers",
+    "titleZh": "MSi<sub>2</sub>N<sub>4</sub>异质双层中的贝尔纳堆垛与对称性不等价反铁磁性",
+    "authors": "Brandon Pedroza-Rojas, David W. Facemyer, Ariadna Sánchez-Castillo*",
+    "firstAuthors": [
+      {
+        "name": "Brandon Pedroza-Rojas",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "David W. Facemyer",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Ariadna Sánchez-Castillo",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文属于二维材料磁性与对称性破缺的第一性原理与自旋哈密顿量理论计算，不涉及拉曼光谱研究。"
+  },
+  {
     "id": "p_febf59d9aa22",
     "doi": "arXiv:2612.39220",
     "url": "https://arxiv.org/abs/2612.39220",
@@ -1799,7 +2128,7 @@
     "url": "https://arxiv.org/abs/2612.39506",
     "archiveDate": "2026-12-25",
     "date": "2026-12-24",
-    "pubStatus": "预印本 v1",
+    "pubStatus": "预印本 v2",
     "journal": "arXiv · cond-mat.mtrl-sci",
     "journalGroup": "cond-mat.mtrl-sci",
     "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
