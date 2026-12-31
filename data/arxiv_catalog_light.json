@@ -1,5 +1,492 @@
 [
   {
+    "id": "p_fddc6c1f30aa",
+    "doi": "arXiv:2612.46681",
+    "url": "https://arxiv.org/abs/2612.46681",
+    "archiveDate": "2026-12-31",
+    "date": "2026-12-29",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 8.8,
+    "impactScore": 8.5,
+    "ramanRole": "theoretical",
+    "materialFormula": "MoS<sub>2</sub>, WS<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "二维材料拉曼光谱",
+      "手性声子",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Chiral phonons",
+      "Phonon magnetic moment",
+      "Electron-phonon coupling",
+      "Cross-circular Raman",
+      "E'' mode",
+      "E' mode"
+    ],
+    "titleEn": "Tunable Giant Phonon Magnetic Moments from Multiband Electron-Phonon Coupling",
+    "titleZh": "多能带电子-声子耦合诱导的可调控巨声子磁矩",
+    "authors": "Tingting Wang†, et al., Lifa Zhang*, Jiangbin Gong*",
+    "firstAuthors": [
+      {
+        "name": "Tingting Wang",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": true
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Lifa Zhang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      },
+      {
+        "name": "Jiangbin Gong",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该工作通过第一性原理多能带理论计算深入剖析了手性声子巨磁矩与电子-声子耦合的内在联系，揭示了交叉圆偏振拉曼读取手性声子响应的对称性机制，具有极高的理论与拉曼光谱学参考价值。"
+  },
+  {
+    "id": "p_2abcd4b702bb",
+    "doi": "arXiv:2612.45284",
+    "url": "https://arxiv.org/abs/2612.45284",
+    "archiveDate": "2026-12-31",
+    "date": "2026-12-29",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 4.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "HfO2",
+    "cmpCategories": [
+      "铁电与多铁材料",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "piezoelectric",
+      "ferroelectric domains"
+    ],
+    "titleEn": "Resolving ferroelectric domains in epitaxial hafnia",
+    "titleZh": "解析外延氧化铪薄膜中的铁电畴",
+    "authors": "Johanna van Gent González, Martin F. Sarott, et al., Beatriz Noheda*",
+    "firstAuthors": [
+      {
+        "name": "Johanna van Gent González",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Martin F. Sarott",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Beatriz Noheda",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "属于铁电材料微观结构表征，未涉及拉曼光谱相关内容。"
+  },
+  {
+    "id": "p_b96159a11339",
+    "doi": "arXiv:2612.47630",
+    "url": "https://arxiv.org/abs/2612.47630",
+    "archiveDate": "2026-12-31",
+    "date": "2026-12-30",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "MoS2/WS2/MoSe2/WSe2",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "phonon modes",
+      "electron-phonon coupling"
+    ],
+    "titleEn": "Two-stage spectral stabilization of hybrid-functional spinor Hamiltonians for relaxed moire semiconductors",
+    "titleZh": "弛豫莫尔半导体杂化泛函旋量哈密顿量的两阶段谱稳定化方法",
+    "authors": "Wenbo Fu, Haifeng Lv, et al., Zhou Lu*",
+    "firstAuthors": [
+      {
+        "name": "Wenbo Fu",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Haifeng Lv",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Zhou Lu",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "属于计算材料学与莫尔超晶格电子结构方法学研究，未涉及拉曼具体分析。"
+  },
+  {
+    "id": "p_4139369b6a10",
+    "doi": "arXiv:2612.45355",
+    "url": "https://arxiv.org/abs/2612.45355",
+    "archiveDate": "2026-12-31",
+    "date": "2026-12-29",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 2.5,
+    "impactScore": 8.2,
+    "ramanRole": "mention",
+    "materialFormula": "alpha-MnO2",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "电荷密度波"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "magnons",
+      "altermagnetism"
+    ],
+    "titleEn": "Electronic and magnonic nematic director in mirrorless C4 altermagnets",
+    "titleZh": "无镜面C4交变磁体中的电子与磁振子向列指向矢",
+    "authors": "Sarbajit Mazumdar, Matteo Dürrnagel, et al., Michael Klett*",
+    "firstAuthors": [
+      {
+        "name": "Sarbajit Mazumdar",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Matteo Dürrnagel",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Michael Klett",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "属于强关联电子体系与交变磁性理论预测，未涉及拉曼散射研究。"
+  },
+  {
+    "id": "p_742d9a3a5dda",
+    "doi": "arXiv:2604.03099",
+    "url": "https://arxiv.org/abs/2604.03099",
+    "archiveDate": "2026-12-31",
+    "date": "2026-12-30",
+    "pubStatus": "预印本 v3",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 2.0,
+    "impactScore": 8.0,
+    "ramanRole": "mention",
+    "materialFormula": "α-RuCl<sub>3</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Proximate quantum spin liquids and Majorana continua in magnetically ordered Kitaev magnets",
+    "titleZh": "磁有序 Kitaev 磁体中邻近量子自旋液体与马约拉纳连续谱",
+    "authors": "Peng Rao†, Johannes Knolle*, Roderich Moessner*",
+    "firstAuthors": [
+      {
+        "name": "Peng Rao",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": true
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Johannes Knolle",
+        "affiliation": "需全文确认（通常为末位作者）"
+      },
+      {
+        "name": "Roderich Moessner",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该预印本为强关联体系与量子自旋液体的理论研究，核心手段为 Stoner-RPA 马约拉纳理论与非弹性中子散射（INS）强度计算，完全未涉及拉曼光谱测量或理论拉曼计算。"
+  },
+  {
+    "id": "p_e709ef1440a7",
+    "doi": "arXiv:2612.46566",
+    "url": "https://arxiv.org/abs/2612.46566",
+    "archiveDate": "2026-12-31",
+    "date": "2026-12-29",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 2.0,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "MoTe2/WSe2",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Voltage Tunable Resonant Transport across MoTe2/WSe2 Heterostructure at Room Temperature",
+    "titleZh": "室温下MoTe2/WSe2异质结构中电压可调谐共振输运",
+    "authors": "Kajal Sharma, Abir Mukherjee, et al., Samaresh Das*",
+    "firstAuthors": [
+      {
+        "name": "Kajal Sharma",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Abir Mukherjee",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Samaresh Das",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文属于二维材料量子输运与半导体器件范畴，未开展拉曼表征。"
+  },
+  {
+    "id": "p_1bf8a2fa66f3",
+    "doi": "arXiv:2612.44784",
+    "url": "https://arxiv.org/abs/2612.44784",
+    "archiveDate": "2026-12-31",
+    "date": "2026-12-28",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.0,
+    "impactScore": 7.5,
+    "ramanRole": "mention",
+    "materialFormula": "FeTe0.55Se0.45",
+    "cmpCategories": [
+      "超导",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "magnetic resonance"
+    ],
+    "titleEn": "Origin and Signatures of the Josephson Diode Effect in van der Waals Josephson Junctions with Bilayer Interfacial Magnetization",
+    "titleZh": "具有双层界面磁化的范德华约瑟夫森结中约瑟夫森二极管效应的起源与特征",
+    "authors": "Cheong-Eung Ahn, Seung-Hyun Shin, Gil-Ho Lee*, Gil Young Cho*",
+    "firstAuthors": [
+      {
+        "name": "Cheong-Eung Ahn",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Seung-Hyun Shin",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Gil-Ho Lee",
+        "affiliation": "需全文确认（通常为末位作者）"
+      },
+      {
+        "name": "Gil Young Cho",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该预印本专注于超导与界面磁化引起的约瑟夫森二极管效应，属于凝聚态超导与自旋电子学范畴，完全未涉及拉曼光谱的研究。"
+  },
+  {
+    "id": "p_29b4408a4121",
+    "doi": "arXiv:2612.47587",
+    "url": "https://arxiv.org/abs/2612.47587",
+    "archiveDate": "2026-12-31",
+    "date": "2026-12-30",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.5,
+    "impactScore": 7.8,
+    "ramanRole": "mention",
+    "materialFormula": "Skyrmions",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Magnon thermal Hall transport beyond the skyrmion crystal",
+    "titleZh": "超越斯天明子晶体的磁子热霍尔输运",
+    "authors": "H. Diego Rosales†, Roberto E. Troncoso*",
+    "firstAuthors": [
+      {
+        "name": "H. Diego Rosales",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": true
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Roberto E. Troncoso",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该工作属于磁性拓扑结构与自旋热电输运的实空间数值计算研究，未涉及拉曼光谱学。"
+  },
+  {
+    "id": "p_df46b1174844",
+    "doi": "arXiv:2612.46436",
+    "url": "https://arxiv.org/abs/2612.46436",
+    "archiveDate": "2026-12-31",
+    "date": "2026-12-29",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.5,
+    "impactScore": 7.5,
+    "ramanRole": "mention",
+    "materialFormula": "Graphene/hBN/BSCCO",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Electrical control of amplitude and phase in graphene-superconductor terahertz nanoplasmonic waveguide modulators",
+    "titleZh": "石墨烯-超导体太赫兹纳米等离激元波导调制器中振幅与相位的电控研究",
+    "authors": "Samane Kalhor†, et al., Kaveh Delfanazari*",
+    "firstAuthors": [
+      {
+        "name": "Samane Kalhor",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": true
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Kaveh Delfanazari",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该文章为太赫兹纳米光子学与超导器件的电磁数值模拟与理论设计，未使用或计算拉曼光谱。"
+  },
+  {
+    "id": "p_bc77992506a0",
+    "doi": "arXiv:2612.46342",
+    "url": "https://arxiv.org/abs/2612.46342",
+    "archiveDate": "2026-12-31",
+    "date": "2026-12-29",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.5,
+    "impactScore": 7.2,
+    "ramanRole": "mention",
+    "materialFormula": "Co<sub>3</sub>Sn<sub>2</sub>S<sub>2</sub>",
+    "cmpCategories": [
+      "拓扑物态",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Thermally robust and fragile surface states in the magnetic Weyl semimetal Co3Sn2S2",
+    "titleZh": "磁性外尔半金属 Co3Sn2S2 中热稳定与脆弱的表面态",
+    "authors": "Himanshu Lohani†*",
+    "firstAuthors": [
+      {
+        "name": "Himanshu Lohani",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": true
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Himanshu Lohani",
+        "affiliation": "需全文确认（通常为通讯作者） · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该文纯粹属于电子结构与拓扑表面态的 ARPES 实验与 DFT 理论研究，未涉及任何拉曼光谱表征或拉曼理论。"
+  },
+  {
+    "id": "p_3058ef953436",
+    "doi": "arXiv:2612.45240",
+    "url": "https://arxiv.org/abs/2612.45240",
+    "archiveDate": "2026-12-31",
+    "date": "2026-12-29",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 0.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "Nb/Bi<sub>2</sub>Te<sub>3</sub>",
+    "cmpCategories": [
+      "超导",
+      "拓扑物态"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Multiscale First-Principles Framework for Superconductivity at Finite Temperature",
+    "titleZh": "有限温度超导的多尺度第一性原理框架",
+    "authors": "Mitra Dowlatabadi, Nicolas Baù, Junfeng Qiao, et al., Antimo Marrazzo*",
+    "firstAuthors": [
+      {
+        "name": "Mitra Dowlatabadi",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Nicolas Baù",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      },
+      {
+        "name": "Junfeng Qiao",
+        "affiliation": "需全文确认（通常为末位作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Antimo Marrazzo",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文专注于超导异质结构的多尺度第一性原理框架与微观电子结构研究，完全不涉及拉曼散射或声子拉曼表征，判定为 mention 角色。"
+  },
+  {
     "id": "p_15d40c4434d3",
     "doi": "arXiv:2612.43212",
     "url": "https://arxiv.org/abs/2612.43212",
