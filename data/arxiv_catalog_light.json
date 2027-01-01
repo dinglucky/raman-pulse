@@ -1,5 +1,359 @@
 [
   {
+    "id": "p_91749e952dca",
+    "doi": "arXiv:2612.48767",
+    "url": "https://arxiv.org/abs/2612.48767",
+    "archiveDate": "2027-01-01",
+    "date": "2026-12-31",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 9.6,
+    "impactScore": 8.7,
+    "ramanRole": "experimental",
+    "materialFormula": "ReS<sub>2</sub>/ReSe<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "莫尔超晶格",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "TERS",
+      "Tip-enhanced Raman scattering",
+      "ReS2/ReSe2",
+      "Twisted heterostructure",
+      "Vibrational coupling"
+    ],
+    "titleEn": "Tip-enhanced vibrational and electronic coupling in a twisted ReS2/ReSe2 heterostructure",
+    "titleZh": "转角ReS2/ReSe2异质结中针尖增强的振动与电子耦合研究",
+    "authors": "Sean Knapp, et al., Dmitri V. Voronine*",
+    "firstAuthors": [
+      {
+        "name": "Sean Knapp",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Dmitri V. Voronine",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文结合纳米级 TERS 与 TEPL 技术探究二维转角异质结的振动与电子耦合，属于前沿二维材料拉曼光谱与纳米光学物理研究。"
+  },
+  {
+    "id": "p_582e84530781",
+    "doi": "arXiv:2612.48627",
+    "url": "https://arxiv.org/abs/2612.48627",
+    "archiveDate": "2027-01-01",
+    "date": "2026-12-31",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 9.2,
+    "impactScore": 7.8,
+    "ramanRole": "experimental",
+    "materialFormula": "Au/Au-bimetallic nanostructures",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "SERS",
+      "Plasmon-enhanced Raman",
+      "Klarite",
+      "Inverted pyramidal nanocavities",
+      "Polystyrene nanoplastics"
+    ],
+    "titleEn": "Highly Flexible Klarite SERS Tape for Ultra-Sensitive Molecular Sensing and Trace-level Polystyrene Nanoplastic Detection",
+    "titleZh": "高柔性Klarite型SERS胶带用于超灵敏分子传感与微量聚苯乙烯纳米塑料检测",
+    "authors": "Kirti Singh, et al., P. M. Sarun*",
+    "firstAuthors": [
+      {
+        "name": "Kirti Singh",
+        "affiliation": "需全文确认（通常为第一作者单位）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "P. M. Sarun",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "该文属于典型的高灵敏度SERS技术研发与应用创新论文，涉及拉曼光谱增强机制的深刻物理分析与实验验证，符合SERS与TERS专题标准。"
+  },
+  {
+    "id": "p_8dc9385604df",
+    "doi": "arXiv:2611.13264",
+    "url": "https://arxiv.org/abs/2611.13264",
+    "archiveDate": "2027-01-01",
+    "date": "2026-12-31",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 4.5,
+    "impactScore": 9.1,
+    "ramanRole": "mention",
+    "materialFormula": "WSe<sub>2</sub>",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "铁电与多铁材料"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Hybridization-brightened interlayer excitons in multilayer WSe2 controlled by sliding ferroelectricity",
+    "titleZh": "滑动铁电调控多层WSe2中杂化发亮的高能层间激子",
+    "authors": "Youngki Yeo, et al., Moshe Ben Shalom*",
+    "firstAuthors": [
+      {
+        "name": "Youngki Yeo",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Moshe Ben Shalom",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文核心研究手段为光致发光（PL）与GW-BSE计算，并非拉曼散射专题研究。"
+  },
+  {
+    "id": "p_0ee89f15da74",
+    "doi": "arXiv:2612.48360",
+    "url": "https://arxiv.org/abs/2612.48360",
+    "archiveDate": "2027-01-01",
+    "date": "2026-12-30",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 4.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "X<sub>2</sub>MH<sub>6</sub>",
+    "cmpCategories": [
+      "超导",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "phonon"
+    ],
+    "titleEn": "High-throughput discovery of ambient-pressure superconductors via rapid screening of electron-phonon coupling",
+    "titleZh": "基于电子-声子耦合快速筛选的高压/常压超导体高通量发现",
+    "authors": "Feng Zheng, et al., Yang Sun*",
+    "firstAuthors": [
+      {
+        "name": "Feng Zheng",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yang Sun",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "文章属于理论计算与机器学习筛选高通量超导材料的综述/研究，虽深入讨论电子-声子耦合，但未涉及拉曼光谱技术。"
+  },
+  {
+    "id": "p_3fb1f538924a",
+    "doi": "arXiv:2612.49606",
+    "url": "https://arxiv.org/abs/2612.49606",
+    "archiveDate": "2027-01-01",
+    "date": "2026-12-31",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 3.5,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "Altermagnet",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Inelastic Scattering Between Propagating and Domain-Wall-Bound Magnons in Altermagnets",
+    "titleZh": "交错磁体中传播磁振子与畴壁束缚磁振子之间的非弹性散射",
+    "authors": "Chuhan Liu, et al., Peng Yan*",
+    "firstAuthors": [
+      {
+        "name": "Chuhan Liu",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Peng Yan",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文属于交错磁体磁振子理论与微磁学模拟范畴，不包含拉曼光谱或光散研究。"
+  },
+  {
+    "id": "p_b9dff7cc5f79",
+    "doi": "arXiv:2612.49193",
+    "url": "https://arxiv.org/abs/2612.49193",
+    "archiveDate": "2027-01-01",
+    "date": "2026-12-31",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.str-el",
+    "journalGroup": "cond-mat.str-el",
+    "journalColor": "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800",
+    "ramanScore": 3.0,
+    "impactScore": 8.5,
+    "ramanRole": "mention",
+    "materialFormula": "K<sub>2</sub>Ni<sub>2</sub>(SeO<sub>3</sub>)<sub>3</sub>",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Disentangling Disorder and Quantum Fluctuations in a Triangular Bilayer Antiferromagnet",
+    "titleZh": "解耦三角双层反铁磁体中的无序与量子涨落",
+    "authors": "Bhushan Thipe, et al., Xiaojian Bai*",
+    "firstAuthors": [
+      {
+        "name": "Bhushan Thipe",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Xiaojian Bai",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文重点采用中子散射与理论建模探讨受阻磁体中的磁激发与无序，不包含拉曼光谱相关研究。"
+  },
+  {
+    "id": "p_42d8a140810f",
+    "doi": "arXiv:2603.13604",
+    "url": "https://arxiv.org/abs/2603.13604",
+    "archiveDate": "2027-01-01",
+    "date": "2026-12-31",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 2.5,
+    "impactScore": 9.0,
+    "ramanRole": "mention",
+    "materialFormula": "La<sub>3</sub>Ni<sub>2</sub>O<sub>7</sub>",
+    "cmpCategories": [
+      "超导"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Hierarchical structure of primary and hybridization-induced superconducting correlations in bilayer nickelates",
+    "titleZh": "双层镍基超导体中主导与杂化诱导超导关联的层级结构",
+    "authors": "Hiroshi Watanabe, et al., Kazuhiko Kuroki*",
+    "firstAuthors": [
+      {
+        "name": "Hiroshi Watanabe",
+        "affiliation": "需全文确认（通常为第一作者）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Kazuhiko Kuroki",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文关注双层镍基超导体的理论电子模型与超导配对机理，不属于拉曼光谱相关研究。"
+  },
+  {
+    "id": "p_0e7f5ec3a280",
+    "doi": "arXiv:2612.47946",
+    "url": "https://arxiv.org/abs/2612.47946",
+    "archiveDate": "2027-01-01",
+    "date": "2026-12-30",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.6,
+    "ramanRole": "mention",
+    "materialFormula": "Fe/FeSn",
+    "cmpCategories": [
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Stabilizing quasi-hexagonal structure of an elemental ferromagnet via kagome antiferromagnetic superlattices",
+    "titleZh": "通过Kagome反铁磁超晶格稳定单质铁磁体的拟六方相结构",
+    "authors": "Xiaoyue Song, et al., Kaiyou Wang*",
+    "firstAuthors": [
+      {
+        "name": "Xiaoyue Song",
+        "affiliation": "需全文确认（通常为第一作者/共同一作）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Kaiyou Wang",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文重点在于超晶格界面外延生长、磁力显微镜（MFM）及强磁场输运测量，不包含拉曼光谱相关内容。"
+  },
+  {
+    "id": "p_0e9ac98df342",
+    "doi": "arXiv:2612.48155",
+    "url": "https://arxiv.org/abs/2612.48155",
+    "archiveDate": "2027-01-01",
+    "date": "2026-12-30",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.0,
+    "impactScore": 8.3,
+    "ramanRole": "mention",
+    "materialFormula": "GeSe/Graphene",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "铁电与多铁材料",
+      "磁性与自旋电子学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [],
+    "titleEn": "Charge-to-spin conversion and nonlinear Hall transport in graphene controlled by in-plane polarization switching of ferroelectric GeSe",
+    "titleZh": "面内铁电GeSe极化翻转对石墨烯中电荷-自旋转换与非线性霍尔输运的调控研究",
+    "authors": "Yaroslav Zhumagulov, Marko Milivojević*",
+    "firstAuthors": [
+      {
+        "name": "Yaroslav Zhumagulov",
+        "affiliation": "需全文确认（通常为第一作者/共同一作）",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Marko Milivojević",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本文采用第一性原理下折叠与对称性分析探讨异质结电荷-自旋转换机制，不涉及拉曼光谱表征或拉曼理论计算。"
+  },
+  {
     "id": "p_fddc6c1f30aa",
     "doi": "arXiv:2612.46681",
     "url": "https://arxiv.org/abs/2612.46681",
@@ -909,7 +1263,7 @@
     "url": "https://arxiv.org/abs/2612.42288",
     "archiveDate": "2026-12-29",
     "date": "2026-12-26",
-    "pubStatus": "预印本 v1",
+    "pubStatus": "预印本 v2",
     "journal": "arXiv · cond-mat.mes-hall",
     "journalGroup": "cond-mat.mes-hall",
     "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",

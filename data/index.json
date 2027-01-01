@@ -1,7 +1,19 @@
 {
-  "latestDate": "2026-12-31",
-  "updatedAt": "2026-12-31T10:21:21+08:00",
+  "latestDate": "2027-01-01",
+  "updatedAt": "2027-01-01T10:21:45+08:00",
   "dates": [
+    {
+      "date": "2027-01-01",
+      "file": "data/archive/2027-01-01.json",
+      "fetchedCount": 352,
+      "selectedCount": 22,
+      "ramanCoreCount": 0,
+      "hotTopics": [
+        "拓扑物态",
+        "二维材料与范德华异质结构",
+        "声子与晶格动力学"
+      ]
+    },
     {
       "date": "2026-12-31",
       "file": "data/archive/2026-12-31.json",

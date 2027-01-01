@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T10:23:48+08:00",
+  "updatedAt": "2027-01-01T10:28:55+08:00",
   "byArxivId": {
     "2612.08789": {
       "arxivId": "2612.08789",
@@ -1487,9 +1487,9 @@
     "2612.42288": {
       "arxivId": "2612.42288",
       "doi": "arXiv:2612.42288",
-      "version": 1,
-      "pubStatus": "预印本 v1",
-      "statusRank": 1,
+      "version": 2,
+      "pubStatus": "预印本 v2",
+      "statusRank": 2,
       "titleNormalized": "coneselectiveaharonovbohmfluxfromadislocationintwistedbilayergraphene",
       "journal": "arXiv · cond-mat.mes-hall",
       "journalGroup": "cond-mat.mes-hall",
@@ -1860,6 +1860,123 @@
       "archiveDate": "",
       "firstSeenAt": "2026-12-31T10:23:48+08:00",
       "selected": false
+    },
+    "2612.48767": {
+      "arxivId": "2612.48767",
+      "doi": "arXiv:2612.48767",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "tipenhancedvibrationalandelectroniccouplinginatwistedres2rese2heterostructure",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2027-01-01",
+      "firstSeenAt": "2027-01-01T10:28:55+08:00",
+      "selected": true
+    },
+    "2612.48627": {
+      "arxivId": "2612.48627",
+      "doi": "arXiv:2612.48627",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "highlyflexibleklariteserstapeforultrasensitivemolecularsensingandtracelevelpolystyrenenanoplasticdetection",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2027-01-01",
+      "firstSeenAt": "2027-01-01T10:28:55+08:00",
+      "selected": true
+    },
+    "2611.13264": {
+      "arxivId": "2611.13264",
+      "doi": "arXiv:2611.13264",
+      "version": 2,
+      "pubStatus": "预印本 v2",
+      "statusRank": 2,
+      "titleNormalized": "hybridizationbrightenedinterlayerexcitonsinmultilayerwse2controlledbyslidingferroelectricity",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2027-01-01",
+      "firstSeenAt": "2027-01-01T10:28:55+08:00",
+      "selected": true
+    },
+    "2612.48360": {
+      "arxivId": "2612.48360",
+      "doi": "arXiv:2612.48360",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "highthroughputdiscoveryofambientpressuresuperconductorsviarapidscreeningofelectronphononcoupling",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "archiveDate": "2027-01-01",
+      "firstSeenAt": "2027-01-01T10:28:55+08:00",
+      "selected": true
+    },
+    "2612.49606": {
+      "arxivId": "2612.49606",
+      "doi": "arXiv:2612.49606",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "inelasticscatteringbetweenpropagatinganddomainwallboundmagnonsinaltermagnets",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "archiveDate": "2027-01-01",
+      "firstSeenAt": "2027-01-01T10:28:55+08:00",
+      "selected": true
+    },
+    "2612.49193": {
+      "arxivId": "2612.49193",
+      "doi": "arXiv:2612.49193",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "disentanglingdisorderandquantumfluctuationsinatriangularbilayerantiferromagnet",
+      "journal": "arXiv · cond-mat.str-el",
+      "journalGroup": "cond-mat.str-el",
+      "archiveDate": "2027-01-01",
+      "firstSeenAt": "2027-01-01T10:28:55+08:00",
+      "selected": true
+    },
+    "2603.13604": {
+      "arxivId": "2603.13604",
+      "doi": "arXiv:2603.13604",
+      "version": 2,
+      "pubStatus": "预印本 v2",
+      "statusRank": 2,
+      "titleNormalized": "hierarchicalstructureofprimaryandhybridizationinducedsuperconductingcorrelationsinbilayernickelates",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "archiveDate": "2027-01-01",
+      "firstSeenAt": "2027-01-01T10:28:55+08:00",
+      "selected": true
+    },
+    "2612.47946": {
+      "arxivId": "2612.47946",
+      "doi": "arXiv:2612.47946",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "stabilizingquasihexagonalstructureofanelementalferromagnetviakagomeantiferromagneticsuperlattices",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2027-01-01",
+      "firstSeenAt": "2027-01-01T10:28:55+08:00",
+      "selected": true
+    },
+    "2612.48155": {
+      "arxivId": "2612.48155",
+      "doi": "arXiv:2612.48155",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "chargetospinconversionandnonlinearhalltransportingraphenecontrolledbyinplanepolarizationswitchingofferroelectricgese",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "archiveDate": "2027-01-01",
+      "firstSeenAt": "2027-01-01T10:28:55+08:00",
+      "selected": true
     }
   }
 }
