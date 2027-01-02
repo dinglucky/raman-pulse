@@ -1,5 +1,307 @@
 [
   {
+    "id": "p_ad5a87c9b47f",
+    "doi": "arXiv:2612.50732",
+    "url": "https://arxiv.org/abs/2612.50732",
+    "archiveDate": "2027-01-02",
+    "date": "2026-12-31",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 9.5,
+    "impactScore": 8.2,
+    "ramanRole": "experimental",
+    "materialFormula": "GeSe",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "二维材料拉曼光谱",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Polarized Raman",
+      "Low-frequency Raman",
+      "Interlayer phonons",
+      "Raman tensor",
+      "Phonon modes"
+    ],
+    "titleEn": "Anisotropic high and low-frequency Raman polar response in group IV Metal Monochalcogenide Germanium Selenide",
+    "titleZh": "四族单硫属化合物硒化锗高频与低频拉曼偏振响应的异向性",
+    "authors": "Jenaina Ribeiro-Soares, et al., Raphael Longuinhos*",
+    "firstAuthors": [
+      {
+        "name": "Jenaina Ribeiro-Soares",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Raphael Longuinhos",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "结合高低频偏振拉曼光谱测定与虚部拉曼张量理论建模，构建了块体GeSe的完整拉曼指纹谱，为研究正交低对称层状材料的层间耦合与应变效应提供了精确的模型标尺。"
+  },
+  {
+    "id": "p_754e9198d37d",
+    "doi": "arXiv:2612.48708",
+    "url": "https://arxiv.org/abs/2612.48708",
+    "archiveDate": "2027-01-02",
+    "date": "2026-12-30",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 8.5,
+    "impactScore": 8.5,
+    "ramanRole": "theoretical",
+    "materialFormula": "General Materials",
+    "cmpCategories": [
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [
+      "拉曼光谱新技术与仪器方法",
+      "声子与电子-声子耦合"
+    ],
+    "ramanKeywords": [
+      "Raman spectroscopy",
+      "Phonon modes",
+      "Fano",
+      "Lorentzian",
+      "Lineshape Fitting"
+    ],
+    "titleEn": "RamanSuite: From Spectral Correction to Lineshape Fitting and Analysis of Temperature-Dependent Phonon Lineshapes",
+    "titleZh": "RamanSuite：从光谱校正到线型拟合及温度依赖声子线型分析的集成工具",
+    "authors": "Shubham Farswan, Kaushik Sen*",
+    "firstAuthors": [
+      {
+        "name": "Shubham Farswan",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Kaushik Sen",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "提出了一种高精度、易推广的拉曼光谱定量拟合与声子线型分析开源计算平台，填补了复杂物理线型（如Fano和DHO）自动化分析工具的空白。"
+  },
+  {
+    "id": "p_7c53974067e5",
+    "doi": "arXiv:2612.49917",
+    "url": "https://arxiv.org/abs/2612.49917",
+    "archiveDate": "2027-01-02",
+    "date": "2026-12-31",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 4.2,
+    "impactScore": 9.0,
+    "ramanRole": "mention",
+    "materialFormula": "h-BN, g-GaN, 3R-MoS2, 3R-WSe2, gamma-InSe",
+    "cmpCategories": [
+      "二维材料与范德华异质结构",
+      "铁电与多铁材料",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "phonon propagation",
+      "acoustic phonon modes"
+    ],
+    "titleEn": "Relativistic dynamics of the sliding ferroelectric domain wall",
+    "titleZh": "滑动铁电畴壁的相对论动力学",
+    "authors": "Yubai Shi, et al., Ri He*",
+    "firstAuthors": [
+      {
+        "name": "Yubai Shi",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Ri He",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文属于范德华铁电物理与畴壁动力学重大理论突破，但非拉曼光谱研究专题。"
+  },
+  {
+    "id": "p_f2042ec7f7fb",
+    "doi": "arXiv:2612.48277",
+    "url": "https://arxiv.org/abs/2612.48277",
+    "archiveDate": "2027-01-02",
+    "date": "2026-12-30",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.supr-con",
+    "journalGroup": "cond-mat.supr-con",
+    "journalColor": "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
+    "ramanScore": 4.0,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "Ni2TiB6, KAlB4, MgB2",
+    "cmpCategories": [
+      "超导",
+      "声子与晶格动力学"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "electron-phonon coupling",
+      "phonon modes"
+    ],
+    "titleEn": "Layer-dependent electron-phonon coupling and superconductivity in MgB2-type ternary borides",
+    "titleZh": "MgB2型三元硼化物中层依赖的电子-声子耦合与超导电性",
+    "authors": "Feng Zheng, et al., Yang Sun*",
+    "firstAuthors": [
+      {
+        "name": "Feng Zheng",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Yang Sun",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "属于常规超导理论计算与高通量筛选前沿研究，未对拉曼光谱响应或拉曼散射截面开展专门分析。"
+  },
+  {
+    "id": "p_c0e78f9a6616",
+    "doi": "arXiv:2612.51056",
+    "url": "https://arxiv.org/abs/2612.51056",
+    "archiveDate": "2027-01-02",
+    "date": "2027-01-01",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 3.5,
+    "impactScore": 7.0,
+    "ramanRole": "mention",
+    "materialFormula": "PVDF-BaSn0.05Ti0.95O3",
+    "cmpCategories": [
+      "铁电与多铁材料"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "Raman spectroscopy"
+    ],
+    "titleEn": "Flexible PVDF-BaSn$_{0.05}$Ti$_{0.95}$O$_{3}$ composites for integrated energy Storage, harvesting, and sensing",
+    "titleZh": "用于集成能量存储、收集和传感的柔性PVDF-BaSn0.05Ti0.95O3复合材料",
+    "authors": "Subhasis Sarangi, et al., Amritendu Roy*",
+    "firstAuthors": [
+      {
+        "name": "Subhasis Sarangi",
+        "affiliation": "Indian Institute of Technology",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Amritendu Roy",
+        "affiliation": "Indian Institute of Technology Bhubaneswar · 需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "论文重点为铁电/压电复合材料的储能与能量收集器件性能研究，拉曼光谱仅用于辅助物相鉴定。"
+  },
+  {
+    "id": "p_4bf1235dc231",
+    "doi": "arXiv:2612.49107",
+    "url": "https://arxiv.org/abs/2612.49107",
+    "archiveDate": "2027-01-02",
+    "date": "2026-12-31",
+    "pubStatus": "预印本 v1",
+    "journal": "arXiv · cond-mat.mtrl-sci",
+    "journalGroup": "cond-mat.mtrl-sci",
+    "journalColor": "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800",
+    "ramanScore": 1.5,
+    "impactScore": 8.8,
+    "ramanRole": "mention",
+    "materialFormula": "CrI<sub>3</sub>, MnTe",
+    "cmpCategories": [
+      "磁性与自旋电子学",
+      "二维材料与范德华异质结构"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "spin Hamiltonian",
+      "magnon Wannier functions",
+      "Dzyaloshinskii-Moriya interaction",
+      "altermagnetism"
+    ],
+    "titleEn": "First-Principles Spin Hamiltonians from Maximally Localized Magnon Wannier Functions",
+    "titleZh": "基于最大局域化磁子Wannier函数的第一性原理自旋哈密顿量构建",
+    "authors": "Yaroslav Zhumagulov, et al., Oleg V. Yazyev*",
+    "firstAuthors": [
+      {
+        "name": "Yaroslav Zhumagulov",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Oleg V. Yazyev",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本论文属于自旋电子学与理论计算凝聚态物理的重大突破，针对二维磁体与交叠磁体提出了不依赖刚性磁矩假设的自旋哈密顿量构建新范式，因未直接涉及拉曼光谱计算，拉曼角色归为mention。"
+  },
+  {
+    "id": "p_bd96aefd2c1d",
+    "doi": "arXiv:2507.20391",
+    "url": "https://arxiv.org/abs/2507.20391",
+    "archiveDate": "2027-01-02",
+    "date": "2027-01-01",
+    "pubStatus": "预印本 v2",
+    "journal": "arXiv · cond-mat.mes-hall",
+    "journalGroup": "cond-mat.mes-hall",
+    "journalColor": "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800",
+    "ramanScore": 1.2,
+    "impactScore": 8.1,
+    "ramanRole": "mention",
+    "materialFormula": "TBLG",
+    "cmpCategories": [
+      "莫尔超晶格",
+      "二维材料与范德华异质结构",
+      "量子输运与STM"
+    ],
+    "ramanCategories": [],
+    "ramanKeywords": [
+      "chiral tunneling",
+      "twisted bilayer graphene",
+      "interlayer bias",
+      "Fabry-Pérot interference"
+    ],
+    "titleEn": "Angle-dependent chiral tunneling in biased twisted bilayer graphene",
+    "titleZh": "带偏置电压旋转双层石墨烯中的角度依赖手性穿透",
+    "authors": "Nadia Benlakhouy, et al., Abdelouahed El Fatimy*",
+    "firstAuthors": [
+      {
+        "name": "Nadia Benlakhouy",
+        "affiliation": "需全文确认",
+        "coFirst": false
+      }
+    ],
+    "correspondingAuthors": [
+      {
+        "name": "Abdelouahed El Fatimy",
+        "affiliation": "需全文确认（通常为末位作者）"
+      }
+    ],
+    "reason": "本论文研究莫尔范德华体系中的电子手性穿透与理论输运计算，虽然属于凝聚态物理前沿，但未涉及任何拉曼光谱表征或拉曼散射理论，因此判定为mention，ramanScore较低。"
+  },
+  {
     "id": "p_91749e952dca",
     "doi": "arXiv:2612.48767",
     "url": "https://arxiv.org/abs/2612.48767",

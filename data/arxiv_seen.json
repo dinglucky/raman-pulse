@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T10:28:55+08:00",
+  "updatedAt": "2027-01-02T10:34:21+08:00",
   "byArxivId": {
     "2612.08789": {
       "arxivId": "2612.08789",
@@ -1976,6 +1976,97 @@
       "journalGroup": "cond-mat.mes-hall",
       "archiveDate": "2027-01-01",
       "firstSeenAt": "2027-01-01T10:28:55+08:00",
+      "selected": true
+    },
+    "2612.50732": {
+      "arxivId": "2612.50732",
+      "doi": "arXiv:2612.50732",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "anisotropichighandlowfrequencyramanpolarresponseingroupivmetalmonochalcogenidegermaniumselenide",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2027-01-02",
+      "firstSeenAt": "2027-01-02T10:34:21+08:00",
+      "selected": true
+    },
+    "2612.48708": {
+      "arxivId": "2612.48708",
+      "doi": "arXiv:2612.48708",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "ramansuitefromspectralcorrectiontolineshapefittingandanalysisoftemperaturedependentphononlineshapes",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2027-01-02",
+      "firstSeenAt": "2027-01-02T10:34:21+08:00",
+      "selected": true
+    },
+    "2612.49917": {
+      "arxivId": "2612.49917",
+      "doi": "arXiv:2612.49917",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "relativisticdynamicsoftheslidingferroelectricdomainwall",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2027-01-02",
+      "firstSeenAt": "2027-01-02T10:34:21+08:00",
+      "selected": true
+    },
+    "2612.48277": {
+      "arxivId": "2612.48277",
+      "doi": "arXiv:2612.48277",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "layerdependentelectronphononcouplingandsuperconductivityinmgb2typeternaryborides",
+      "journal": "arXiv · cond-mat.supr-con",
+      "journalGroup": "cond-mat.supr-con",
+      "archiveDate": "2027-01-02",
+      "firstSeenAt": "2027-01-02T10:34:21+08:00",
+      "selected": true
+    },
+    "2612.51056": {
+      "arxivId": "2612.51056",
+      "doi": "arXiv:2612.51056",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "flexiblepvdfbasn005ti095o3compositesforintegratedenergystorageharvestingandsensing",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2027-01-02",
+      "firstSeenAt": "2027-01-02T10:34:21+08:00",
+      "selected": true
+    },
+    "2612.49107": {
+      "arxivId": "2612.49107",
+      "doi": "arXiv:2612.49107",
+      "version": 1,
+      "pubStatus": "预印本 v1",
+      "statusRank": 1,
+      "titleNormalized": "firstprinciplesspinhamiltoniansfrommaximallylocalizedmagnonwannierfunctions",
+      "journal": "arXiv · cond-mat.mtrl-sci",
+      "journalGroup": "cond-mat.mtrl-sci",
+      "archiveDate": "2027-01-02",
+      "firstSeenAt": "2027-01-02T10:34:21+08:00",
+      "selected": true
+    },
+    "2507.20391": {
+      "arxivId": "2507.20391",
+      "doi": "arXiv:2507.20391",
+      "version": 2,
+      "pubStatus": "预印本 v2",
+      "statusRank": 2,
+      "titleNormalized": "angledependentchiraltunnelinginbiasedtwistedbilayergraphene",
+      "journal": "arXiv · cond-mat.mes-hall",
+      "journalGroup": "cond-mat.mes-hall",
+      "archiveDate": "2027-01-02",
+      "firstSeenAt": "2027-01-02T10:34:21+08:00",
       "selected": true
     }
   }
